@@ -11,15 +11,17 @@ export default function GrowthSection() {
           src="/Rectangle 21.svg"
           alt="background glow"
           width={900}
-          height={800}
-          className="absolute top-1/2 left-0 -translate-y-1/2 opacity-90 blur-2xl"
+          height={900}
+          className="absolute top-1/2 left-0 -translate-y-1/2 opacity-90 blur-3xl"
         />
         <Image
           src="/Rectangle 22.svg"
           alt="background glow"
           width={900}
           height={900}
-          className="absolute top-1/2 right-0 -translate-y-1/2 opacity-90 blur-2xl"
+          className="absolute top-1/2 right-0 -translate-y-1/2 opacity-90 blur-3xl"
+        />
+        <div className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600/70 rounded-ful blur-[140px]"
         />
       </div>
 

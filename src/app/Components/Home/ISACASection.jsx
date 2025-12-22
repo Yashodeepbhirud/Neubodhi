@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function ISACASection() {
   return (
@@ -33,10 +34,13 @@ export default function ISACASection() {
             {/* Hover Overlay */}
             <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
 
-              {/* Circular Arrow */}
-              <div className="w-24 h-24 rounded-full bg-white flex items-center justify-center shadow-lg">
-                <span className="text-4xl  -rotate-45 leading-none">→</span>
-              </div>
+              <Image
+              src="/Hover-button.svg"
+              alt="Hover SVG"
+              width={28}
+              height={28}
+              className="w-28 h-28"
+              />
 
             </div>
           </div>
@@ -46,9 +50,9 @@ export default function ISACASection() {
       {/* Learn More Button */}
       <div className="flex justify-center mt-12">
         <Link href="/Projects">
-          <button className="group relative flex items-center justify-center px-8 py-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
+          <button className="group relative flex items-center justify-center px-6 py-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
 
-            <span className="text-lg pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
+            <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
               Learn More
             </span>
 

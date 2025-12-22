@@ -4,7 +4,7 @@ export default function HomeSections() {
   return (
     <div className="w-full">
       {/* HERO SECTION */}
-      <section className="relative w-full pt-[5px] px-6 sm:px-10 md:px-20 pb-32 md:pb-20">
+      <section className="relative container w-full pt-[5px] px-6 sm:px-10 md:px-20 pb-32 md:pb-20">
         {/* Spline 3D Background */}
         <iframe
           src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
@@ -14,7 +14,7 @@ export default function HomeSections() {
         ></iframe>
 
         {/* Hero Content */}
-        <div className="content w-full animate-slide-in-left md:pl-0 pl-4">
+        <div className="content w-full animate-slide-in-left md:ml-0 pl-4">
           <h1 className="text-zinc-900 text-5xl sm:text-5xl md:text-6xl font-bold font-['Orbitron'] mb-4 leading-16 sm:leading-18 md:leading-20">
             Artificial <br />
             Intelligence & <br />
@@ -41,6 +41,7 @@ export default function HomeSections() {
           </Link>
         </div>
       </section>
+
 
       {/* SPACING */}
       <div className="w-full mb-[60px]" />

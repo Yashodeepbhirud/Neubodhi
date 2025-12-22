@@ -75,14 +75,20 @@ export default function ConnectSection(){
 
           <button
            type="submit"
-           className="group relative w-full h-16 bg-[#969696] rounded-2xl flex items-center justify-between px-6 font-['Exo_2']"
+           className="group relative w-full h-16 bg-[#484AB8] overflow-hidden rounded-2xl flex items-center justify-between px-6 font-['Exo_2']"
           >
-          <span className="text-white text-base font-semibold font-['Exo_2']">
+          <span className="text-white text-base z-10 font-semibold font-['Exo_2'] group-hover:opacity-0">
            Lets Connect
           </span>
 
-          <span className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-black text-xl translate-x-4">
-           ➜
+          <span className=" absolute right-2 w-12 h-12 bg-white rounded-xl flex items-center justify-center text-black text- transition-all duration-500 ease-in-out origin-right group-hover:w-125 group-hover: group-hover:rounded-2xl">
+           <Image
+           src="/Back button.svg"
+           alt="Hover SVG"
+           width={24}
+           height={24}
+           className="object-contain group-hover:-rotate-45"
+           />
           </span>
          </button>
          </Link>
