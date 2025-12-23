@@ -3,11 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from 'react';
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [open,setOpen] = useState(false);
 
-  const isActive = (href) => pathname === href;
+  const isActive = (href) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
 
   return (
     <nav className="w-full bg-transparent">
@@ -27,7 +35,7 @@ export default function Navbar() {
         </div>
 
         {/* RIGHT: Links */}
-        <div className="flex flex-row gap-4 sm:gap-6 text-sm sm:text-base overflow-x-auto">                
+        <div className="hidden sm:flex flex-row gap-4 sm:gap-6 text-sm sm:text-base">                
           <Link
             href="/"
             className={`text-base font-normal font-exo2 ${
@@ -64,7 +72,53 @@ export default function Navbar() {
             ContactUs
           </Link>
         </div>
+
+        <button 
+        className="sm:hidden text-2xl text-zinc-900"
+        onClick={() => setOpen(!open)}>
+          ☰
+        </button>
       </div>
+
+      {open && (
+        <div className="sm:hidden px-4 pb-6 flex flex-col gap-4">
+          <Link
+            href="/"
+            className={`text-base font-normal font-exo2 ${
+              isActive("/") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
+            }`}
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/Projects"
+            className={`text-base font-normal font-exo2 ${
+              isActive("/Projects") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
+            }`}
+          >
+            Projects
+          </Link>
+          
+          <Link
+            href="/AboutUs"
+            className={`text-base font-normal font-exo2 ${
+              isActive("/AboutUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
+            }`}
+          >
+            AboutUs
+          </Link>
+          
+          <Link
+            href="/ContactUs"
+            className={`text-base font-normal font-exo2 ${
+              isActive("/ContactUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
+            }`}
+          >
+            ContactUs
+          </Link>
+        </div>
+      )}
     </nav>
   );
 }

@@ -16,7 +16,7 @@ export default function ConnectSection(){
             <div className="flex justify-center items-center gap-4 mb-[100px]">
               <TextRevealCard 
               text="You got an idea"
-              revealText="We got the solution"
+              revealText="We got the solution💡"
               className="text-1xl md:text-1xl font font-['Exo_2']"
               />
             </div>
