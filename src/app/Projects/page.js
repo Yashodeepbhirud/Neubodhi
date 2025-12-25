@@ -5,7 +5,7 @@ export default function Projects() {
   return (
     <div className="w-full inline-flex flex-col justify-start items-center gap-6 pt-9 pb-14 bg-[url(/Grids.png)] bg-cover bg-center bg-no-repeat">
        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span className="w-[1583px] h-80 text-center justify-center text-[350px] font-semibold font-['Orbitron'] leading-[0.25] tracking-[38.5px] text-[#F8F8FF] select-none translate-y-60 translate-x-10 [text-shadow:0px_4px_4px_rgb(126_126_126_/0.25)]">
+        <span className=" w-[900px] sm:w-[1200px] lg:w-[1583px] h-40 sm:h-60 lg:h-80 text-center justify-center text-[120px] sm:text-[220px] lg:text-[350px] font-semibold font-['Orbitron'] leading-[0.25] tracking-[12px] sm:tracking-[24px] lg:tracking-[38.5px] text-[#F8F8FF] select-none translate-y-60 translate-x-0 sm:translate-x-6 lg:translate-x-10 [text-shadow:0px_4px_4px_rgb(126_126_126_/0.25)]">
           ISACA
         </span>
       </div>

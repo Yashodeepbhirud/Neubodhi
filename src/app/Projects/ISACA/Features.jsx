@@ -4,15 +4,15 @@ export default function Features() {
 
       {/* Background Gradient */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-  <div
-    className="absolute left-[-35%] top-[10%] w-[3000px] h-[700px] rotate-[-12deg]"
-    style={{
-      background:
-        "linear-gradient(90deg, rgba(63,94,251,0.45) 0%, rgba(63,94,251,0.22) 35%, rgba(63,94,251,0.08) 55%, rgba(63,94,251,0.02) 70%, transparent 85%)",
-      filter: "blur(90px)",
-    }}
-  />
-</div>
+        <div
+          className="absolute left-[-35%] top-[10%] w-[3000px] h-[700px] -rotate-12d"
+          style={{
+          background:
+          "linear-gradient(90deg, rgba(63,94,251,0.45) 0%, rgba(63,94,251,0.22) 35%, rgba(63,94,251,0.08) 55%, rgba(63,94,251,0.02) 70%, transparent 85%)",
+          filter: "blur(90px)",
+          }}
+        />
+        </div>
 
 
       {/* Content */}
