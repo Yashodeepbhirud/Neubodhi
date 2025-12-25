@@ -1,5 +1,37 @@
+"use client";
 
-export default function IsacaHeroSection() {
+import { useState } from "react";
+
+export default function HeroSection() {
+  const features = [
+    {
+      title: "GPS-Based Navigation",
+      description: "GPS-driven localization for intelligent maritime navigation"
+    },
+    {
+      title: "Autopilot-Enabled",
+      description: "Pre-set waypoints and adaptive course correction"
+    },
+    {
+      title: "Remote Manual Override",
+      description: "Control from land-based or on board operator stations when necessary"
+    },
+    {
+      title: "Path Optimization Algorithms",
+      description: "Incorporates terrain data, marine traffic and enviromental conditions to compute the most efficient and safest navigation path"
+    },
+    {
+      title: "Fail-Safe Redundancy",
+      description: "Ensure missions continuity through intelligent error correction and fallback systems"
+    },
+    {
+      title: "Dead-Reckoning",
+      description: "INS(Inertial Navigation System) offers 1% distance travelled performance in GPS/GNSS denied conditions"
+    },
+  ];
+
+  const [openIndex, setOpenIndex] = useState(null);
+
   return (
     <section className="w-full px-4 sm:px-6 pt-6">
 
@@ -60,7 +92,7 @@ export default function IsacaHeroSection() {
       <div className="max-w-7xl mx-auto py-24">
 
         {/* Heading + Description */}
-        <div className="max-w-xl mb-14">
+        <div className="max-w-[600px] mb-14">
           <h2 className="text-3xl sm:text-4xl font-normal font-['Orbitron'] text-zinc-900 mb-6">
             What is <span className="font-bold">ISACA</span>?
           </h2>
@@ -77,31 +109,39 @@ export default function IsacaHeroSection() {
 
           {/* Feature List */}
           <ul className="space-y-4">
-            {[
-              "GPS-Based Navigation",
-              "Autopilot-Enabled",
-              "Remote Manual Override",
-              "Path Optimization Algorithms",
-              "Fail-Safe Redundancy",
-              "Dead-Reckoning",
-            ].map((item, index) => (
-              <li
-                key={index}
-                className="flex items-center gap-4 bg-[#F3F3FF] rounded-xl px-5 py-4 shadow-sm"
-              >
-                <span className="w-8 h-8 flex items-center justify-center rounded-full bg-[#EEF0FF] text-[#1B1B1B] text-lg font-semibold">
-                  +
-                </span>
+            {features.map((item, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <li
+                  key={index}
+                  className={`flex flex-col gap-2 rounded-full px-5 py-4 shadow-sm cursor-pointer transition-all duration-300 ${
+                    isOpen ? "bg-black text-white rounded-2xl max-h-[200px]" : "bg-[#F3F3FF] text-zinc-800 rounded-full max-h-[60px]"
+                  }`}
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                >
+                  {/* Title Row */}
+                  <div className="flex items-center gap-4">
+                    <span className={`w-8 h-8 flex items-center justify-center rounded-full text-2xl font-semibold transition-colors duration-300 ease-in-out${
+                      isOpen ? "bg-white text-white rotate-45" : "bg-[#F8F8FF] text-[#1B1B1B] rotate-0"
+                    }`}>
+                      +
+                    </span>
+                    <span className="text-base font-['Exo_2'] font-semibold">{item.title}</span>
+                  </div>
 
-                <span className="text-zinc-800 font-medium">
-                  {item}
-                </span>
-              </li>
-            ))}
+                  {/* Description Below Title */}
+                  {isOpen && (
+                    <p className="mt-2 text-base font-['Exo_2'] translate-x-12">
+                      {item.description}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           {/* 3D Placeholder */}
-          <div className="w-full h-[420px] sm:h-[470px] bg-white rounded-3xl border border-dashed border-neutral-300 flex items-center justify-center">
+          <div className="w-full h-[420px] sm:h-[470px]  rounded-3xl border-neutral-300 flex items-center justify-center">
             <span className="text-neutral-400 text-sm font-['Exo_2']">
               3D Model
             </span>

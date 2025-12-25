@@ -3,7 +3,12 @@ import Link from "next/link";
 
 export default function Projects() {
   return (
-    <div className="w-full inline-flex flex-col justify-start items-center gap-6 pt-9 pb-14">
+    <div className="w-full inline-flex flex-col justify-start items-center gap-6 pt-9 pb-14 bg-[url(/Grids.png)] bg-cover bg-center bg-no-repeat">
+       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <span className="w-[1583px] h-80 text-center justify-center text-[350px] font-semibold font-['Orbitron'] leading-[0.25] tracking-[38.5px] text-[#F8F8FF] select-none translate-y-60 translate-x-10 [text-shadow:0px_4px_4px_rgb(126_126_126_/0.25)]">
+          ISACA
+        </span>
+      </div>
       <div className=" w-[320px] sm:w-[543px] ">
         <h2 className="self-stretch text-center justify-start text-zinc-900 text-5xl font-semibold font-['Orbitron'] mb-4">
           Our Products
