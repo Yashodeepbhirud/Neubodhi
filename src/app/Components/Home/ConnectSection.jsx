@@ -40,7 +40,7 @@ export default function ConnectSection(){
              ].map((item, i) => (
               <li key={i} className="flex items-center gap-3">
                 <Image
-                 src="/tick-circle-icon.svg"
+                 src="/icons/tick-circle-icon.svg"
                  alt="tick icon"
                  width={16}
                  height={16}
@@ -83,7 +83,7 @@ export default function ConnectSection(){
 
           <span className=" absolute right-2 w-12 h-12 bg-white rounded-xl flex items-center justify-center text-black text- transition-all duration-500 ease-in-out origin-right group-hover:w-125 group-hover: group-hover:rounded-2xl">
            <Image
-           src="/Back button.svg"
+           src="/icons/Back button.svg"
            alt="Hover SVG"
            width={24}
            height={24}

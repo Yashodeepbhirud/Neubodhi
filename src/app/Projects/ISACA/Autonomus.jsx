@@ -46,7 +46,7 @@ export default function Autonomus(){
           {/* Center Image */}
           <div className="flex justify-center w-[700px] h-[600px] -ml-[90px]">
             <Image
-              src="/boat1.svg"
+              src="/images/boat1.svg"
               alt="Autonomous Vessel"
               width={700}
               height={800}
@@ -82,7 +82,7 @@ export default function Autonomus(){
           <div
             className="relative h-[420px] rounded-[48px] overflow-hidden"
             style={{
-            backgroundImage: "url('/boat2.svg')",
+            backgroundImage: "url('/images/boat2.svg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             }}
@@ -131,7 +131,7 @@ export default function Autonomus(){
                 <div className="text-center">
                   <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
                     <Image
-                      src="/chip-fill.svg"
+                      src="/icons/chip-fill.svg"
                       alt="Visual Sensor"
                       width={30}
                       height={30}
@@ -148,7 +148,7 @@ export default function Autonomus(){
                 <div className="text-center">
                   <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
                     <Image
-                      src="/chip-fill.svg"
+                      src="/icons/chip-fill.svg"
                       alt="Visual Sensor"
                       width={30}
                       height={30}
@@ -165,7 +165,7 @@ export default function Autonomus(){
                 <div className="text-center">
                   <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
                     <Image
-                      src="/chip-fill.svg"
+                      src="/icons/chip-fill.svg"
                       alt="Visual Sensor"
                       width={30}
                       height={30}
@@ -182,26 +182,26 @@ export default function Autonomus(){
             </div>
             
             {/* Right Image Card */}
-            <div className="relative  h-[420px] rounded-[40px] overflow-hidden">
-              <Image
-                src="/Bg1.svg"
-                alt="Sensor Background"
-                fill
-                className=" object-cover "
-                priority
-              />
-
-              {/* Optional dark overlay for depth */}
-              <div className="absolute inset-0 bg-black/10" />
-
-              {/* Boat Image (Foreground) */}
-              <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative h-[420px] rounded-[72px]">
+              <div className="absolute inset-0 rounded-[72px] overflow-hidden">
                 <Image
-                  src="/boat3.svg"
+                  src="/images/Bg1.svg"
+                  alt="Sensor Background"
+                  fill
+                  className=" object-cover"
+                  priority
+                />
+                <div className="absolute inset-0 bg-black/10" />
+              </div>
+
+              {/* Boat Image */}
+              <div className="absolute inset-0 w-[800px] flex items-center justify-center">
+                <Image
+                  src="/images/boat3.svg"
                   alt="Multi Sensor Vessel"
                   width={6200}
                   height={420}
-                  className="object-contain absolute bottom-6 right-6"
+                  className="object-contain absolute bottom-[-15] right-32"
                   priority
                 />
               </div>

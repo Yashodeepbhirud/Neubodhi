@@ -1,0 +1,133 @@
+import Image from "next/image";
+
+export default function Capabilities() {
+  return (
+    <section className="w-full py-32 px-4 sm:px-6">
+       <div className="max-w-7xl mx-auto space-y-32">
+
+        {/* TOP FEATURE CARD */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+
+          {/* Left Card */}
+          <div className="space-y-6 text-center">
+            <span className="inline-block mx-auto px-4 py-4 text-sm text-center rounded-3xl bg-violet-50 text-gray-900 font-normal font-['Exo_2']">
+              Autonomous Navigation
+            </span>
+
+            <h3 className="text-2xl sm:text-3xl text-center font-normal font-['Exo_2'] text-gray-900">
+              Environmental Detection
+            </h3>
+
+            <p className="text-gray-400 text-xl text-center font-light font-['Exo_2']">
+              Enables the boat to move without human input by sensing its surroundings,
+              planning routes to waypoints, and dynamically replanning when obstacles appear.
+            </p>
+
+            <div className="flex items-center justify-center gap-8 pt-6 text-sm text-gray-600">
+              <div className="flex items-center gap-2 ">
+                <Image src="/icons/temaki-boat.svg" alt="Boat" width={24} height={24} />
+                <span className="text-black text-base font-light font-['Exo_2'] justify-center">2–5 nautical miles</span>
+                <Image src="/icons/token-ice.svg" alt="Power" width={24} height={24} />
+              </div>    
+            </div>
+          </div>
+
+          {/* Right Card */}
+          <div className="space-y-6 text-center">
+            <span className="inline-block px-4 py-4 text-sm rounded-3xl bg-violet-50 text-gray-900 font-normal font-['Exo_2']">
+              Override
+            </span>
+
+            <h3 className="text-2xl sm:text-3xl font-normal font-['Exo_2'] text-gray-900">
+              Autonomous With Override
+            </h3>
+
+            <p className="text-gray-400 text-xl text-center font-light font-['Exo_2']">
+              The boat runs autonomously but can be instantly taken over using the remote
+              joystick if a collision risk or replanning failure occurs.
+            </p>
+
+            <div className="flex items-center justify-center gap-2 pt-6 text-sm text-gray-600">
+              <div className="flex items-center gap-2 ">
+                <Image
+                  src="/icons/streering.svg"
+                  alt="Control"
+                  width={24}
+                  height={24}
+                />
+                <span className="text-black text-base font-light font-['Exo_2'] justify-center">Take control when needed</span>
+                <Image 
+                  src="/icons/temaki-boat.svg"
+                  alt="Boat"
+                  width={24}
+                  height={24}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/*  CENTER TEXT  */}
+        <div className="text-center max-w-4xl mx-auto">
+          <span className="inline-block px-4 py-4 mb-8 text-sm rounded-3xl bg-violet-50 text-gray-900 font-normal font-['Exo_2']">
+            Autonomous Navigation
+          </span>
+
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-normal font-['Exo_2'] text-gray-900 leading-tight">
+            Last up to 500Km straight
+          </h2>
+
+          <p className="mt-6 text-gray-400 text-2xl font-normal font-['Exo_2']">
+            Fully electric propulsion for cleaner and noise-free operations
+          </p>
+        </div>
+
+        {/* BOTTOM */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 px-[60px] text-center">
+
+          <div className="space-y-3">
+            <Image
+              src="/icons/battery-charge.svg"
+              alt="Charging"
+              width={24}
+              height={24}
+              className="mx-auto"
+            />
+            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">4 Hrs</h4>
+            <p className="text-base text-gray-900 font-light font-['Exo_2']">
+              Takes time to fully charge <br /> the vessel
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <Image
+              src="/icons/battery-filled.svg"
+              alt="Motor"
+              width={24}
+              height={24}
+              className="mx-auto"
+            />
+            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">BLDC</h4>
+            <p className="text-base text-gray-900 font-light font-['Exo_2']">
+              The motor type we have <br /> integrated in the vessel
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <Image
+              src="/icons/battery-fill.svg"
+              alt="Battery Life"
+              width={24}
+              height={24}
+              className="mx-auto"
+            />
+            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">5+ Yrs</h4>
+            <p className="text-base text-gray-900 font-light font-['Exo_2']">
+              The duration which <br /> battery could last up to
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

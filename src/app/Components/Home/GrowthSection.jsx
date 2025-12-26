@@ -48,7 +48,7 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Innovation
                 </h3>
-                <Image src="/Idea-icon.svg" 
+                <Image src="/icons/Idea-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Innovation" />
@@ -65,7 +65,7 @@ export default function GrowthSection() {
                   Dedicated Team
                 </h3>
                 <Image 
-                src="/Dedicated-team-icon.svg" 
+                src="/icons/Dedicated-team-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Team" />
@@ -82,7 +82,7 @@ export default function GrowthSection() {
                   Customer Driven Tech
                 </h3>
                 <Image 
-                src="/Customer driven tech icon.svg" 
+                src="/icons/Customer driven tech icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Customer Tech" />
@@ -99,7 +99,7 @@ export default function GrowthSection() {
                   Performance
                 </h3>
                 <Image 
-                src="/Performance-icon.svg" 
+                src="/icons/Performance-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Performance" />
