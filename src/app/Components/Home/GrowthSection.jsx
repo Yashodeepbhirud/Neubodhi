@@ -44,12 +44,10 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Innovation
                 </h3>
-                <Image
-                  src="/Idea-icon.svg"
-                  width={30}
-                  height={30}
-                  alt="Innovation"
-                />
+                <Image src="/icons/Idea-icon.svg" 
+                width={30} 
+                height={30} 
+                alt="Innovation" />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
                 In AI and robotics, innovation drives progress. From predictive
@@ -64,12 +62,11 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Dedicated Team
                 </h3>
-                <Image
-                  src="/Dedicated-team-icon.svg"
-                  width={30}
-                  height={30}
-                  alt="Team"
-                />
+                <Image 
+                src="/icons/Dedicated-team-icon.svg" 
+                width={30} 
+                height={30} 
+                alt="Team" />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
                 Our strength lies in our people. With a multidisciplinary team
@@ -86,12 +83,11 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Customer Driven Tech
                 </h3>
-                <Image
-                  src="/Customer driven tech icon.svg"
-                  width={30}
-                  height={30}
-                  alt="Customer Tech"
-                />
+                <Image 
+                src="/icons/Customer driven tech icon.svg" 
+                width={30} 
+                height={30} 
+                alt="Customer Tech" />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
                 Our solutions are centered around you. We continuously adapt and
@@ -105,12 +101,11 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Performance
                 </h3>
-                <Image
-                  src="/Performance-icon.svg"
-                  width={30}
-                  height={30}
-                  alt="Performance"
-                />
+                <Image 
+                src="/icons/Performance-icon.svg" 
+                width={30} 
+                height={30} 
+                alt="Performance" />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
                 In AI and robotics, performance is everything. Whether it's

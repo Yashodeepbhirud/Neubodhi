@@ -24,7 +24,7 @@ export default function Navbar() {
         {/* LEFT: Logo + Name */}
         <div className="flex items-center gap-2 shrink-0">
           <Image
-            src="/neubodhi-logo.png"
+            src="/images/neubodhi-logo.png"
             width={30}
             height={36}
             alt="Neubodhi Logo"

@@ -1,0 +1,214 @@
+import Image from "next/image";
+
+export default function Autonomus(){
+    return(
+      <section className="w-full bg-[#F7F8FC] py-24 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Heading */}
+        <div className="text-center mb-20">
+          <h2 className="text-4xl sm:text-5xl md:text-7xl font-normal font-['Orbitron'] text-neutral-400">
+            The Ultimate{" "}
+            <span className="font-medium text-zinc-900 text-7xl font-['Orbitron']">Autonomous</span>
+          </h2>
+          <h3 className="text-4xl sm:text-5xl md:text-7xl font-medium font-['Orbitron'] text-zinc-900 mt-3">
+            Navigation{" "}
+            <span className="font-normal font-['Orbitron'] text-zinc-400 text-7xl">System</span>
+          </h3>
+        </div>
+
+        {/* Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-0">
+          
+          {/* Left Features */}
+          <div className="space-y-20 text-left max-w-xs">
+            <div>
+              <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2']">
+                Collision Avoidance
+              </h4>
+              <p className="text-neutral-400 text-base font-light font-['Exo_2'] max-w-xs mt-4">
+                COLREG by International Maritime Organization MARPOL (Marine Pollution)
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2']">
+                Environmental Compliance
+              </h4>
+              <p className="mt-4 text-neutral-400 text-base font-light font-['Exo_2'] leading-relaxed max-w-xs">
+                Noise – Low Noise Level<br />
+                Pollution Prevention – Zero Emission<br />
+                Operating Range – 0°C to 55°C<br />
+                Storage Range – -20°C to 70°C
+              </p>
+            </div>
+          </div>
+
+          {/* Center Image */}
+          <div className="flex justify-center w-[700px] h-[600px] -ml-[90px]">
+            <Image
+              src="/images/boat1.svg"
+              alt="Autonomous Vessel"
+              width={700}
+              height={800}
+              className="object-contain"
+              priority
+            />
+          </div>
+
+          {/* Right Features */}
+          <div className="space-y-20 text-right">
+            <div>
+              <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] max-w-xs ml-auto">
+                Safety Operations of Autonomous Vessels
+              </h4>
+              <p className="mt-4 text-neutral-400 text-base font-light font-['Exo_2'] max-w-xs ml-auto">
+                Unmanned Surface Vehicle (USV)
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-2xl font-semibold font-['Exo_2']">
+                Emergency System
+              </h4>
+              <p className="mt-4 text-neutral-400 text-base font-light font-['Exo_2'] max-w-xs ml-auto">
+                Distress Signals, Shutdown Systems, GPS-Enabled Beacons
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div className="mt-20">
+          <div
+            className="relative h-[420px] rounded-[48px] overflow-hidden"
+            style={{
+            backgroundImage: "url('/images/boat2.svg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            }}
+          >
+            {/* Dark Gradient Overlay */}
+            <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
+
+            {/* Content */}
+            <div className="relative z-10 h-full flex flex-col justify-center items-center px-12 max-w-xl">
+              <span className="inline-flex w-fit mb-4 rounded-3xl bg-violet-50 px-4 py-3 text-sm font-normal text-zinc-900 font-['Exo_2']">
+                User Control
+              </span>
+
+              <h3 className="text-slate-50 text-3xl sm:text-3xl text-center font-normal font-['Exo_2'] leading-tight">
+                Real Time Manual <br />
+                Intervention When Needed
+              </h3>
+
+              <p className="mt-4 text-slate-50 text-base text-center font-light font-['Exo_2']">
+                ISACA’s navigation core is built for fully autonomous <br /> operations, yet
+                flexible enough to allow manual <br /> interventions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-38">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            {/* LeFT Content */}
+            <div className="max-w-xl flex flex-col items-center">
+              <span className="inline-flex mx-auto mb-4 rounded-3xl bg-violet-50 px-4 py-1 text-sm font-normal text-zinc-900 font-['Exo_2']">
+                Sensor Suite
+              </span>
+
+              <h3 className="text-3xl sm:text-3xl text-center font-normal font-['Exo_2'] text-zinc-900">
+                Multi Sensor Integration
+              </h3>
+
+              <p className="mt-4 text-neutral-400 text-xl text-center font-light font-['Exo_2'] leading-relaxed">
+                A robust mix of Radar and Infra-red/RGB cameras that continuously scans
+                the environment to detect obstacles and gather real-time data.
+              </p>
+
+              {/* Sensor Icons */}
+              <div className="mt-10 flex gap-10 justify-center">
+                <div className="text-center">
+                  <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
+                    <Image
+                      src="/icons/chip-fill.svg"
+                      alt="Visual Sensor"
+                      width={30}
+                      height={30}
+                    />
+                  </div>
+                  <p className="text-base font-['Exo_2'] font-medium text-zinc-900">
+                    Visual Sensor
+                  </p>
+                  <p className="text-base font-normal text-neutral-400">
+                  Up to 2nm range
+                  </p>
+                </div>
+
+                <div className="text-center">
+                  <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
+                    <Image
+                      src="/icons/chip-fill.svg"
+                      alt="Visual Sensor"
+                      width={30}
+                      height={30}
+                    />
+                  </div>
+                  <p className="text-base font-medium font-['Exo_2'] text-zinc-900">
+                    Thermal Sensor
+                  </p>
+                  <p className="text-base font-normal text-neutral-400">
+                    Up to 2nm range
+                  </p>
+                </div>
+
+                <div className="text-center">
+                  <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
+                    <Image
+                      src="/icons/chip-fill.svg"
+                      alt="Visual Sensor"
+                      width={30}
+                      height={30}
+                    />
+                  </div>
+                  <p className="text-base font-medium font-['Exo_2'] text-zinc-900">
+                    Radar Detection
+                  </p>
+                  <p className="text-base font-normal text-neutral-400">
+                    Up to 5nm range
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            {/* Right Image Card */}
+            <div className="relative h-[420px] rounded-[72px]">
+              <div className="absolute inset-0 rounded-[72px] overflow-hidden">
+                <Image
+                  src="/images/Bg1.svg"
+                  alt="Sensor Background"
+                  fill
+                  className=" object-cover"
+                  priority
+                />
+                <div className="absolute inset-0 bg-black/10" />
+              </div>
+
+              {/* Boat Image */}
+              <div className="absolute inset-0 w-[800px] flex items-center justify-center">
+                <Image
+                  src="/images/boat3.svg"
+                  alt="Multi Sensor Vessel"
+                  width={6200}
+                  height={420}
+                  className="object-contain absolute bottom-[-15] right-32"
+                  priority
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    )
+}

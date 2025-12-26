@@ -35,7 +35,7 @@ export default function ISACASection() {
             <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
 
               <Image
-              src="/Hover-button.svg"
+              src="/icons/Hover-button.svg"
               alt="Hover SVG"
               width={40}
               height={40}

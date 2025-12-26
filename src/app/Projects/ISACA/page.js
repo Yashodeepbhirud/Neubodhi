@@ -1,14 +1,17 @@
-export default function IsacaProject() {
-  return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center px-6">
-      <h1 className="text-4xl font-bold font-['Orbitron'] mb-6">
-        ISACA Project
-      </h1>
+import HeroSection from "./HeroSection";
+import Features from "./Features";
+import Autonomus from "./Autonomus";
+import Capabilities from "./Capabilities";
+import Navy from "./Navy";
 
-      <p className="max-w-2xl text-center text-neutral-400 font-['Exo_2']">
-        AI operational autonomous surface vehicle with obstacle detection and
-        collision avoidance system.
-      </p>
+export default function ISACA() {
+  return (
+    <div>
+      <HeroSection />
+      <Features />
+      <Autonomus />
+      <Capabilities />
+      <Navy />
     </div>
   );
 }
