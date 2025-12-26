@@ -4,31 +4,28 @@ import { CardSpotlight } from "@/components/ui/card-spotlight";
 export default function GrowthSection() {
   return (
     <section className="relative w-full bg-[#1B1B1B] py-14 sm:py-20 md:py-24 overflow-x-hidden">
-
       {/* BACKGROUND (FULL WIDTH) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/Rectangle 21.svg"
           alt="background glow"
           width={900}
-          height={900}
-          className="absolute top-1/2 left-0 -translate-y-1/2 opacity-90 blur-3xl"
+          height={800}
+          className="absolute top-1/3 left-66 -translate-y-1/2 opacity-90 blur-3xl"
         />
         <Image
           src="/Rectangle 22.svg"
           alt="background glow"
           width={900}
-          height={900}
-          className="absolute top-1/2 right-0 -translate-y-1/2 opacity-90 blur-3xl"
+          height={800}
+          className="absolute top-1/3 right-66 -translate-y-1/2 opacity-90 blur-3xl"
         />
-        <div className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600/70 rounded-ful blur-[140px]"
-        />
+        <div className="absolute left-1/3 top-[32%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600/70 rounded-ful blur-[140px]" />
       </div>
 
       {/* CONTENT (FULL WIDTH PADDING) */}
       <div className="relative z-10 w-full px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-
           {/* HEADING */}
           <div className="text-center max-w-[760px] mx-auto mb-10 sm:mb-14">
             <span className="inline-flex items-center justify-center gap-2.5 px-4 py-4 sm:py-3 mb-6 rounded-full border border-neutral-200 text-sm sm:text-[15px] text-neutral-300 font-extralight font-['Exo_2']">
@@ -42,20 +39,23 @@ export default function GrowthSection() {
 
           {/* CARDS */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Innovation
                 </h3>
-                <Image src="/Idea-icon.svg" 
-                width={30} 
-                height={30} 
-                alt="Innovation" />
+                <Image
+                  src="/Idea-icon.svg"
+                  width={30}
+                  height={30}
+                  alt="Innovation"
+                />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
-                In AI and robotics, innovation drives progress. From predictive analytics to real-time vision systems, 
-                we build transformative solutions that push the boundaries of what's possible—empowering businesses to lead in a competitive world.
+                In AI and robotics, innovation drives progress. From predictive
+                analytics to real-time vision systems, we build transformative
+                solutions that push the boundaries of what's possible—empowering
+                businesses to lead in a competitive world.
               </p>
             </CardSpotlight>
 
@@ -64,15 +64,20 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Dedicated Team
                 </h3>
-                <Image 
-                src="/Dedicated-team-icon.svg" 
-                width={30} 
-                height={30} 
-                alt="Team" />
+                <Image
+                  src="/Dedicated-team-icon.svg"
+                  width={30}
+                  height={30}
+                  alt="Team"
+                />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
-                Our strength lies in our people. With a multidisciplinary team of researchers, engineers, designers, software developers, and domain experts, 
-                we combine deep technical expertise with a shared passion for innovation. Every project is handled with care, collaboration, and a relentless focus on quality and results.
+                Our strength lies in our people. With a multidisciplinary team
+                of researchers, engineers, designers, software developers, and
+                domain experts, we combine deep technical expertise with a
+                shared passion for innovation. Every project is handled with
+                care, collaboration, and a relentless focus on quality and
+                results.
               </p>
             </CardSpotlight>
 
@@ -81,15 +86,17 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Customer Driven Tech
                 </h3>
-                <Image 
-                src="/Customer driven tech icon.svg" 
-                width={30} 
-                height={30} 
-                alt="Customer Tech" />
+                <Image
+                  src="/Customer driven tech icon.svg"
+                  width={30}
+                  height={30}
+                  alt="Customer Tech"
+                />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
-                Our solutions are centered around you. We continuously adapt and iterate based on real user feedback to build technologies 
-                that truly solve client-specific problems and drive success.
+                Our solutions are centered around you. We continuously adapt and
+                iterate based on real user feedback to build technologies that
+                truly solve client-specific problems and drive success.
               </p>
             </CardSpotlight>
 
@@ -98,18 +105,22 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
                   Performance
                 </h3>
-                <Image 
-                src="/Performance-icon.svg" 
-                width={30} 
-                height={30} 
-                alt="Performance" />
+                <Image
+                  src="/Performance-icon.svg"
+                  width={30}
+                  height={30}
+                  alt="Performance"
+                />
               </div>
               <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
-                In AI and robotics, performance is everything. Whether it's real-time data processing, autonomous navigation, or system scalability, we engineer for excellence. 
-                Our solutions are rigorously tested and optimized to ensure speed, precision, reliability, and long-term value—so our client’s business can move faster and smarter.
+                In AI and robotics, performance is everything. Whether it's
+                real-time data processing, autonomous navigation, or system
+                scalability, we engineer for excellence. Our solutions are
+                rigorously tested and optimized to ensure speed, precision,
+                reliability, and long-term value—so our client’s business can
+                move faster and smarter.
               </p>
             </CardSpotlight>
-
           </div>
         </div>
       </div>
