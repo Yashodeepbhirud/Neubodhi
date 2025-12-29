@@ -16,11 +16,11 @@ export default function Features() {
 
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-28 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-28 items-center text-center lg:text-left">
 
         {/* Left */}
         <div className="max-w-2xl">
-          <h2 className="text-5xl font-semibold font-['Orbitron'] text-white mb-4">
+          <h2 className="text-5xl font-semibold font-['Orbitron'] text-white leading-[60px] mb-4">
             What We Brought to <br /> the Vessel
           </h2>
           <p className="text-violet-100 text-2xl font-extralight leading-9 font-['Exo_2']">
@@ -30,7 +30,7 @@ export default function Features() {
         </div>
 
         {/* Right Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 ml-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 mx-auto lg:mx-0 lg:ml-20">
 
           <div className="bg-slate-50 rounded-[32px] px-8 py-10 flex flex-col gap-2.5 shadow-xl min-h-[260px]">
             <h3 className="text-6xl font-semibold font-['Orbitron'] text-zinc-900 mb-2 leading-9">

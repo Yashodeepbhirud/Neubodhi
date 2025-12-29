@@ -8,11 +8,11 @@ export default function Autonomus(){
         <div className="text-center mb-20">
           <h2 className="text-4xl sm:text-5xl md:text-7xl font-normal font-['Orbitron'] text-neutral-400">
             The Ultimate{" "}
-            <span className="font-medium text-zinc-900 text-7xl font-['Orbitron']">Autonomous</span>
+            <span className="font-medium text-zinc-900 text-4xl sm:text-5xl md:text-7xl font-['Orbitron']">Autonomous</span>
           </h2>
           <h3 className="text-4xl sm:text-5xl md:text-7xl font-medium font-['Orbitron'] text-zinc-900 mt-3">
             Navigation{" "}
-            <span className="font-normal font-['Orbitron'] text-zinc-400 text-7xl">System</span>
+            <span className="font-normal font-['Orbitron'] text-zinc-400 text-4xl sm:text-5xl md:text-7xl">System</span>
           </h3>
         </div>
 
@@ -20,7 +20,7 @@ export default function Autonomus(){
         <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-0">
           
           {/* Left Features */}
-          <div className="space-y-20 text-left max-w-xs">
+          <div className="space-y-20 text-center lg:text-left max-w-xs mx-auto lg:mx-0">
             <div>
               <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2']">
                 Collision Avoidance
@@ -44,7 +44,7 @@ export default function Autonomus(){
           </div>
 
           {/* Center Image */}
-          <div className="flex justify-center w-[700px] h-[600px] -ml-[90px]">
+          <div className="flex justify-center w-full lg:w-[700px] h-auto lg:h-[600px] mx-auto lg:-ml-[90px]">
             <Image
               src="/images/boat1.svg"
               alt="Autonomous Vessel"
@@ -56,7 +56,7 @@ export default function Autonomus(){
           </div>
 
           {/* Right Features */}
-          <div className="space-y-20 text-right">
+          <div className="space-y-20 text-center lg:text-right">
             <div>
               <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] max-w-xs ml-auto">
                 Safety Operations of Autonomous Vessels
@@ -85,7 +85,7 @@ export default function Autonomus(){
             backgroundImage: "url('/images/boat2.svg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            }}
+            }}            
           >
             {/* Dark Gradient Overlay */}
             <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
@@ -182,7 +182,7 @@ export default function Autonomus(){
             </div>
             
             {/* Right Image Card */}
-            <div className="relative h-[420px] rounded-[72px]">
+            <div className="relative h-[350px] lg:h-[420px] rounded-[72px]">
               <div className="absolute inset-0 rounded-[72px] overflow-hidden">
                 <Image
                   src="/images/Bg1.svg"
@@ -195,13 +195,13 @@ export default function Autonomus(){
               </div>
 
               {/* Boat Image */}
-              <div className="absolute inset-0 w-[800px] flex items-center justify-center">
+              <div className="absolute inset-0 w-[520px] lg:w-[800px] flex items-center justify-center">
                 <Image
                   src="/images/boat3.svg"
                   alt="Multi Sensor Vessel"
                   width={6200}
                   height={420}
-                  className="object-contain absolute bottom-[-15] right-32"
+                  className="object-contain absolute bottom-[-15] right-18 lg:right-32"
                   priority
                 />
               </div>

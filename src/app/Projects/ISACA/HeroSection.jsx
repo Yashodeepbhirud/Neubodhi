@@ -141,7 +141,7 @@ export default function HeroSection() {
           </ul>
 
           {/* 3D Placeholder */}
-          <div className="w-full h-[420px] sm:h-[470px]  rounded-3xl border-neutral-300 flex items-center justify-center">
+          <div className="hidden sm:flex w-full h-[420px] sm:h-[470px]  rounded-3xl border-neutral-300 items-center justify-center">
             <span className="text-neutral-400 text-sm font-['Exo_2']">
               3D Model
             </span>

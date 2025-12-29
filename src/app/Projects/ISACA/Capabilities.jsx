@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Capabilities() {
   return (
-    <section className="w-full py-32 px-4 sm:px-6">
+    <section className="w-full py-28 px-4 sm:px-6">
        <div className="max-w-7xl mx-auto space-y-32">
 
         {/* TOP FEATURE CARD */}
