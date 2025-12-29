@@ -3,14 +3,12 @@ import Image from "next/image";
 export default function CareersContent() {
   return (
     <main className="w-full bg-[#F7F7FB]">
-
       {/* ================================================= */}
       {/* ================= CAREERS ======================= */}
       {/* ================================================= */}
 
       <section className="w-full px-8 lg:px-20 py-28">
         <div className="mx-auto max-w-[1320px] flex flex-col items-center text-center">
-
           {/* Main Heading */}
           <h1 className="font-['Orbitron'] text-[44px] leading-tight text-[#1B1B1B] max-w-[820px]">
             We’re not actively hiring for
@@ -57,20 +55,15 @@ export default function CareersContent() {
               </div>
             </div>
 
-            <p className="text-[#7A7A7A] text-[14px]">
-              Upload Your Resume
-            </p>
+            <p className="text-[#7A7A7A] text-[14px]">Upload Your Resume</p>
           </div>
 
           {/* Bottom Caption */}
           <p className="mt-6 text-[#9A9A9A] text-[12px] max-w-[360px]">
-            “We will get back to you superfast if we find
-            something for you”
+            “We will get back to you superfast if we find something for you”
           </p>
-
         </div>
       </section>
-
     </main>
   );
 }

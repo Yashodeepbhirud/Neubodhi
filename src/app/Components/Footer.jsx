@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -27,10 +28,10 @@ export default function Footer() {
 
           <div className="flex">
             <Image
-            src="/Social.svg"
-            alt="Social Media Icons"
-            width={160}
-            height={24}
+              src="/Social.svg"
+              alt="Social Media Icons"
+              width={160}
+              height={24}
             />
           </div>
 
@@ -42,36 +43,36 @@ export default function Footer() {
           <div className="flex flex-col md:block">
             <p className="font-gilroy text-gray-600 mb-3">Company</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>About us</li>
-              <li>Contact us</li>
-              <li>Careers</li>
+              <li><Link href="/about">About us</Link></li>
+              <li><Link href="/contact">Contact us</Link></li>
+              <li><Link href="/careers">Careers</Link></li>
             </ul>
           </div>
 
           <div className="flex flex-col md:block">
             <p className="font-gilroy text-gray-600 mb-3">Product</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>Features</li>
-              <li>Pricing</li>
-              <li>Help desk</li>
-              <li>Support</li>
+              <li><Link href="/features">Features</Link></li>
+              <li><Link href="/pricing">Pricing</Link></li>
+              <li><Link href="/help-desk">Help desk</Link></li>
+              <li><Link href="/support">Support</Link></li>
             </ul>
           </div>
 
           <div className="flex flex-col md:block">
             <p className="font-gilroy text-gray-600 mb-3">Services</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>Robotics</li>
-              <li>Digital</li>
-              <li>Mechanical</li>
+              <li><Link href="/robotics">Robotics</Link></li>
+              <li><Link href="/digital">Digital</Link></li>
+              <li><Link href="/mechanical">Mechanical</Link></li>
             </ul>
           </div>
 
           <div className="flex flex-col md:block">
             <p className="font-gilroy text-gray-600 mb-3">Legal</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>Privacy Policy</li>
-              <li>Terms & Conditions</li>
+              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link href="/terms">Terms & Conditions</Link></li>
             </ul>
           </div>
 
@@ -81,4 +82,3 @@ export default function Footer() {
     </footer>
   );
 }
-
