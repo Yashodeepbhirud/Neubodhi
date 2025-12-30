@@ -3,13 +3,13 @@ import Link from "next/link";
 
 export default function Projects() {
   return (
-    <div className="w-full inline-flex flex-col justify-start items-center gap-6 pt-9 pb-14 bg-[url(/images/Grids.png)] bg-cover bg-center bg-no-repeat">
-       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span className=" w-[900px] sm:w-[1200px] lg:w-[1583px] h-40 sm:h-60 lg:h-80 text-center justify-center text-[120px] sm:text-[220px] lg:text-[350px] font-semibold font-['Orbitron'] leading-[0.25] tracking-[12px] sm:tracking-[24px] lg:tracking-[38.5px] text-[#F8F8FF] select-none translate-y-60 translate-x-0 sm:translate-x-6 lg:translate-x-10 [text-shadow:0px_4px_4px_rgb(126_126_126_/0.25)]">
+    <div className="w-full relative flex flex-col justify-start items-center gap-6 pt-9 pb-14 bg-[url(/images/Grids.png)] bg-cover bg-center bg-no-repeat">
+       
+        <span className="absolute inset-0 opacity-80 -z-10 w-[900px] sm:w-[1200px] lg:w-[1583px] h-40 sm:h-60 lg:h-80 text-center justify-center text-[120px] sm:text-[220px] lg:text-[350px] font-semibold font-['Orbitron'] leading-[0.25] tracking-[12px] sm:tracking-[24px] lg:tracking-[48.5px] text-[#F8F8FF] select-none translate-y-90 translate-x-0 sm:translate-x-6 lg:translate-x-5 [text-shadow:0px_4px_4px_rgb(126_126_126_/0.25)]">
           ISACA
         </span>
-      </div>
-      <div className=" w-[320px] sm:w-[543px] ">
+      
+      <div className=" w-[320px] sm:w-[543px] z-10">
         <h2 className="self-stretch text-center justify-start text-zinc-900 text-5xl font-semibold font-['Orbitron'] mb-4">
           Our Products
         </h2>

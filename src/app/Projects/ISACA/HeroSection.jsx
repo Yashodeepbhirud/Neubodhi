@@ -30,7 +30,7 @@ export default function HeroSection() {
     },
   ];
 
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState([]);
 
   return (
     <section className="w-full px-4 sm:px-6 pt-6">
@@ -77,7 +77,7 @@ export default function HeroSection() {
       <div className="absolute left-1/2 -bottom-16 transform -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-600">
 
         {/* Mouse */}
-        <div className="w-6 h-10 border-2 border-slate-50 rounded-full flex justify-center">
+        <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
           <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
         </div>
 
@@ -110,14 +110,20 @@ export default function HeroSection() {
           {/* Feature List */}
           <ul className="space-y-4">
             {features.map((item, index) => {
-              const isOpen = openIndex === index;
+              const isOpen = openIndex.includes(index);
               return (
                 <li
                   key={index}
                   className={`flex flex-col gap-2 rounded-full px-5 py-4 shadow-sm cursor-pointer transition-all duration-300 ${
                     isOpen ? "bg-black text-white rounded-2xl max-h-[200px]" : "bg-[#F3F3FF] text-zinc-800 rounded-full max-h-[60px]"
                   }`}
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  onClick={() => 
+                    setOpenIndex((prev) =>
+                      isOpen
+                        ? prev.filter((i) => i !== index)
+                        : [...prev, index]
+                    )
+                  }
                 >
                   {/* Title Row */}
                   <div className="flex items-center gap-4">
@@ -131,7 +137,7 @@ export default function HeroSection() {
 
                   {/* Description Below Title */}
                   {isOpen && (
-                    <p className="mt-2 text-base font-['Exo_2'] translate-x-12">
+                    <p className="mt-2 text-base font-['Exo_2'] translate-x-11">
                       {item.description}
                     </p>
                   )}

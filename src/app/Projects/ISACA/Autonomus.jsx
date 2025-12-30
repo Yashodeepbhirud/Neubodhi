@@ -16,6 +16,19 @@ export default function Autonomus(){
           </h3>
         </div>
 
+        <div className="relative w-screen left-1/2 -translate-x-1/2 mb-20">
+
+          <div className="border-t border-dashed border-neutral-300" />
+
+          <div className="absolute left-1/2 -translate-x-1/2 -top-1">
+            <div className="w-20 h-6 border-b-2 border-dashed border-neutral-400 rounded-b-full" />
+          </div>
+
+          <div className="absolute left-1/2 -translate-x-1/2 -top-2 w-2 h-2 bg-zinc-900 rounded-full" />
+
+        </div>
+
+
         {/* Content */}
         <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-0">
           

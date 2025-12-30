@@ -9,9 +9,9 @@ export default function Features() {
         <Image
           src="/Rectangle 23.svg"
           alt="Features background"
-          width={1400}
+          width={1200}
           height={1200}
-          className="object-cover "
+          className="object-cover translate-y-18 rotate-4 opacity-32"
           priority
         />
       </div>
@@ -22,7 +22,7 @@ export default function Features() {
 
         {/* Left */}
         <div className="max-w-2xl">
-          <h2 className="text-5xl font-semibold font-['Orbitron'] text-white leading-[60px] mb-4">
+          <h2 className="text-4xl font-normal font-['Orbitron'] text-slate-50 leading-[60px] mb-4">
             What We Brought to <br /> the Vessel
           </h2>
           <p className="text-violet-100 text-2xl font-extralight leading-9 font-['Exo_2']">
