@@ -1,18 +1,20 @@
+import Image from "next/image";
+
 export default function Features() {
   return (
     <section className="relative w-full px-4 sm:px-6 py-35 bg-[#0B0E14] overflow-hidden">
 
       {/* Background Gradient */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div
-          className="absolute left-[-35%] top-[10%] w-[3000px] h-[700px] -rotate-12d"
-          style={{
-          background:
-          "linear-gradient(90deg, rgba(63,94,251,0.45) 0%, rgba(63,94,251,0.22) 35%, rgba(63,94,251,0.08) 55%, rgba(63,94,251,0.02) 70%, transparent 85%)",
-          filter: "blur(90px)",
-          }}
+        <Image
+          src="/Rectangle 23.svg"
+          alt="Features background"
+          width={1400}
+          height={1200}
+          className="object-cover "
+          priority
         />
-        </div>
+      </div>
 
 
       {/* Content */}
