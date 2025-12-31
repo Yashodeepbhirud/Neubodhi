@@ -3,9 +3,7 @@ import Image from "next/image";
 export default function CareersContent() {
   return (
     <main className="w-full bg-[#F7F7FB]">
-      {/* ================================================= */}
       {/* ================= CAREERS ======================= */}
-      {/* ================================================= */}
 
       <section className="w-full px-8 lg:px-20 py-28">
         <div className="mx-auto max-w-[1320px] flex flex-col items-center text-center">
