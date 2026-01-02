@@ -391,44 +391,53 @@ export default function AboutUsContent() {
       </button>
     </div>
 
-    {/* Right Masked Video */}
-    <div
+   {/* Right Masked Video */}
+<div
+  className="
+    relative
+    w-full
+    h-[320px] sm:h-[480px]
+    lg:w-[1100px] lg:h-[680px]
+    xl:w-[1280px] xl:h-[760px]
+    ml-auto
+    lg:-ml-[500px]
+  "
+>
+  {/* Masked video */}
+  <div
+    className="relative w-full h-full animate-reveal"
+    style={{
+      WebkitMaskImage: "url('/aboutlast.svg')",
+      WebkitMaskRepeat: "no-repeat",
+      WebkitMaskPosition: "right center",
+      WebkitMaskSize: "contain",
+      maskImage: "url('/aboutlast.svg')",
+      maskRepeat: "no-repeat",
+      maskPosition: "right center",
+      maskSize: "contain",
+    }}
+  >
+    <video
+      src="/videos/aboutlast.mp4"
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
       className="
-        relative w-full
-        h-[320px] sm:h-[480px]
-        lg:w-[1100px] lg:h-[680px]
-        xl:w-[1280px] xl:h-[760px]
-        mx-auto
-        lg:-translate-x-[260px]
+        w-full h-full object-cover
+        scale-[1.50]
+        origin-left
       "
-    >
-      {/* Masked video ONLY */}
-      <div
-        className="relative w-full h-full animate-reveal"
-        style={{
-          WebkitMaskImage: "url('/aboutlast.svg')",
-          WebkitMaskRepeat: "no-repeat",
-          WebkitMaskPosition: "center",
-          WebkitMaskSize: "contain",
-          maskImage: "url('/aboutlast.svg')",
-          maskRepeat: "no-repeat",
-          maskPosition: "center",
-          maskSize: "contain",
-        }}
-      >
-        <video
-          src="/videos/aboutlast.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="w-full h-full object-cover"
-        />
-      </div>
+      style={{
+        objectPosition: "5% center",
+      }}
+    />
+  </div>
+</div>
 
       {/* Logo box – bottom left (NOT masked) */}
-      <div className="absolute bottom-6 left-180 z-20">
+      <div className="absolute bottom-6 right-20 z-20">
         <div className="flex items-center gap-2 px-3 py-2 backdrop-blur rounded-xl shadow-md">
           <Image
             src="/images/neubodhi-logo1.png"
@@ -442,7 +451,6 @@ export default function AboutUsContent() {
         </div>
       </div>
     </div>
-  </div>
 </section>
 
     </main>
