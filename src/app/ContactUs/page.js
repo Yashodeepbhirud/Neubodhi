@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ContactUsContent() {
   const [name, setName] = useState("");
@@ -12,7 +13,7 @@ export default function ContactUsContent() {
 
   return (
     <main className="w-full bg-[#F7F7FB] overflow-hidden">
-      {/* ================= CONTACT SECTION ================= */}
+      {/* CONTACT SECTION */}
       <section className="w-full px-4 lg:px-20 py-16 lg:py-24">
         <div
           className="
@@ -22,7 +23,7 @@ export default function ContactUsContent() {
             items-center
           "
         >
-          {/* ================= LEFT FORM ================= */}
+          {/* LEFT FORM */}
           <div>
             <h1 className="font-['Orbitron'] text-[32px] lg:text-[48px] leading-[1.15] text-[#1B1B1B] mb-4 lg:mb-5">
               Let’s Build The
@@ -76,33 +77,60 @@ export default function ContactUsContent() {
                 `}
               />
 
-              {/* Button */}
-              <button
-                disabled={!isActive}
-                className={`
-                  mt-4 w-full flex items-center justify-between
-                  px-6 py-3 rounded-lg text-[14px]
-                  transition-all duration-300
-                  ${isActive
-                    ? "bg-[#4B4ACF] text-white cursor-pointer"
-                    : "bg-[#B5B5B5] text-white cursor-not-allowed"
-                  }
-                `}
-              >
-                Let’s Connect
-                <span
-                  className={`
-                    px-2 py-1 rounded-md bg-white text-sm
-                    ${isActive ? "text-[#4B4ACF]" : "text-[#B5B5B5]"}
-                  `}
-                >
-                  →
-                </span>
-              </button>
+{/* Button */}
+<Link href={isActive ? "/ContactUs" : "#"} className="block">
+  <button
+    type="button"
+    disabled={!isActive}
+    className={`
+      group relative w-full h-16 overflow-hidden rounded-2xl
+      flex items-center justify-between px-6
+      font-['Exo_2'] transition-all duration-300
+      ${
+        isActive
+          ? "bg-[#484AB8] cursor-pointer"
+          : "bg-[#B5B5B5] cursor-not-allowed"
+      }
+    `}
+  >
+    {/* Text */}
+    <span
+      className={`
+        text-white text-base font-semibold z-10
+        transition-opacity duration-300
+        ${isActive ? "group-hover:opacity-0" : ""}
+      `}
+    >
+      Let’s Connect
+    </span>
+
+    {/* Expanding Icon Box */}
+    <span
+      className={`
+        absolute right-2 w-12 h-12 bg-white rounded-xl
+        flex items-center justify-center
+        transition-all duration-500 ease-in-out origin-right
+        ${isActive ? "group-hover:w-full group-hover:rounded-2xl" : ""}
+      `}
+    >
+      <Image
+        src="/icons/Back button.svg"
+        alt="Arrow"
+        width={24}
+        height={24}
+        className={`
+          object-contain transition-transform duration-300
+          ${isActive ? "group-hover:-rotate-45" : ""}
+        `}
+      />
+    </span>
+  </button>
+</Link>
+
             </form>
           </div>
 
-          {/* ================= RIGHT IMAGE ================= */}
+          {/* RIGHT IMAGE */}
           <div
             className="
               relative w-full
