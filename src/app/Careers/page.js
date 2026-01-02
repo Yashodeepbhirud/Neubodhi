@@ -1,13 +1,33 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState } from "react";
 
 export default function CareersContent() {
+  const fileInputRef = useRef(null);
+  const [fileName, setFileName] = useState("");
+
+  const handleBoxClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setFileName(file.name);
+
+    // 🔥 Future use:
+    // You can send this file to backend via FormData
+    // const formData = new FormData();
+    // formData.append("resume", file);
+  };
+
   return (
     <main className="w-full bg-[#F7F7FB]">
-      {/* ================= CAREERS ======================= */}
-
+      {/* CAREERS */}
       <section className="w-full px-8 lg:px-20 py-28">
         <div className="mx-auto max-w-[1320px] flex flex-col items-center text-center">
-          {/* Main Heading */}
+          {/* Heading */}
           <h1 className="font-['Orbitron'] text-[44px] leading-tight text-[#1B1B1B] max-w-[820px]">
             We’re not actively hiring for
             <br />
@@ -21,6 +41,7 @@ export default function CareersContent() {
 
           {/* Upload Box */}
           <div
+            onClick={handleBoxClick}
             className="
               mt-16
               w-[420px]
@@ -30,9 +51,19 @@ export default function CareersContent() {
               flex flex-col items-center justify-center
               cursor-pointer
               hover:border-[#6B6BD6]
+              hover:bg-[#F1F1FF]
               transition
             "
           >
+            {/* Hidden File Input */}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,.doc,.docx"
+              className="hidden"
+              onChange={handleFileChange}
+            />
+
             {/* Upload Icon */}
             <div className="mb-2">
               <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#1B1B1B]">
@@ -53,7 +84,16 @@ export default function CareersContent() {
               </div>
             </div>
 
-            <p className="text-[#7A7A7A] text-[14px]">Upload Your Resume</p>
+            {/* Text */}
+            <p className="text-[#7A7A7A] text-[14px]">
+              {fileName ? (
+                <span className="text-[#1B1B1B] font-medium">
+                  {fileName}
+                </span>
+              ) : (
+                "Upload Your Resume"
+              )}
+            </p>
           </div>
 
           {/* Bottom Caption */}
