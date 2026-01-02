@@ -26,13 +26,56 @@ export default function Footer() {
             Build your next landing page.
           </p>
 
-          <div className="flex">
-            <Image
-            src="/Social.svg"
-            alt="Social Media Icons"
-            width={160}
-            height={24}
-            />
+          <div className="flex gap-6">
+            <Link href="https://twitter.com" target="_blank">
+              <Image
+              src="/icons/twitter.svg"
+              alt="Twitter"
+              width={20}
+              height={20}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
+
+            <Link href="https://facebook.com" target="_blank">
+              <Image
+              src="/icons/facebook.svg"
+               alt="Facebook"
+               width={20}
+              height={20}
+                className="hover:opacity-80 transition"
+             />
+            </Link>
+
+            <Link href="https://instagram.com" target="_blank">
+              <Image
+              src="/icons/instagram.svg"
+              alt="Instagram"
+              width={20}
+              height={20}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
+
+            <Link href="https://linkedin.com" target="_blank">
+              <Image
+              src="/icons/linkedin.svg"
+              alt="Linkdin"
+              width={20}
+              height={20}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
+
+            <Link href="https://youtube.com" target="_blank">
+              <Image
+              src="/icons/youtube.svg"
+              alt="Youtube"
+              width={20}
+              height={20}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
           </div>
 
         </div>

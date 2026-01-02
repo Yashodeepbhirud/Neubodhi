@@ -42,7 +42,7 @@
 }
 
 .animate-scroll-dot {
-  animation: scrollDot 2.0s ease-in-out infinite;
+  animation: scrollDot 1.0s ease-in-out infinite;
 }
 
 
