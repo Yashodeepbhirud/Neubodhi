@@ -3,8 +3,8 @@
 // export default function AboutUsContent() {
 //   return (
 //     <main className="w-full bg-[#F7F7FB]">
-//       {/* =============== KNOW US BETTER ================== */}
- 
+//       {/* =============== KNOW US BETTER= */}
+
 //       <section className="w-full px-8 lg:px-20 pt-12">
 //         <div className="relative mx-auto max-w-[1580px] h-[840px] bg-[#151515] rounded-[40px] px-16 py-20">
 //           <h1 className="text-center font-['Orbitron'] tracking-wide mb-20">
@@ -55,7 +55,7 @@
 //         0
 //       </section>
 
-//       {/* ================= OUR MISSION =================== */}
+//       {/* OUR MISSION== */}
 
 //       <section className="w-full px-8 lg:px-20 py-28">
 //         <div className="mx-auto max-w-[1320px] grid grid-cols-2 gap-20 items-center">
@@ -84,7 +84,7 @@
 //         </div>
 //       </section>
 
-//       {/* ========== CULTURE QUOTE SECTION ================= */}
+//       {/* ========== CULTURE QUOTE SECTION */}
 
 //       <section className="relative w-full h-[875px] overflow-hidden">
 //         <Image
@@ -111,7 +111,7 @@
 //         </div>
 //       </section>
 
-//       {/* ============== MEET THE LEADERS ================= */}
+//       {/* ============== MEET THE LEADERS */}
 
 //       <section className="w-full px-8 lg:px-20 py-28">
 //         <div className="mx-auto max-w-[1320px] text-center">
@@ -139,7 +139,7 @@
 //                 </div>
 
 //                 <p className="text-[#1B1B1B] text-[14px]">
-                  
+
 //                 </p>
 //               </div>
 //             ))}
@@ -182,13 +182,12 @@
 //   );
 // }
 
-
 import Image from "next/image";
 
 export default function AboutUsContent() {
   return (
     <main className="w-full bg-[#F7F7FB] overflow-hidden">
-      {/* ================= KNOW US BETTER ================= */}
+      {/* KNOW US BETTER */}
 
       <section className="w-full px-4 lg:px-20 pt-12">
         <div
@@ -230,14 +229,17 @@ export default function AboutUsContent() {
               </p>
             </div>
 
-            {/* Center Image */}
+            {/* Center Video */}
             <div className="relative flex justify-center my-12 lg:my-0">
               <div className="relative w-[280px] lg:w-[360px] h-[340px] lg:h-[420px] rounded-[54px] overflow-hidden bg-[#E8D9C6]">
-                <Image
-                  src="/about-center-image.jpg"
-                  alt="About visual"
-                  fill
-                  className="object-cover"
+                <video
+                  src="/videos/about2.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
@@ -264,7 +266,7 @@ export default function AboutUsContent() {
         </div>
       </section>
 
-      {/* ================= OUR MISSION ================= */}
+      {/* OUR MISSION */}
 
       <section className="w-full px-4 lg:px-20 py-20 lg:py-28">
         <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -283,21 +285,24 @@ export default function AboutUsContent() {
           </div>
 
           <div className="relative w-full lg:w-[828px] h-[260px] lg:h-[586px] rounded-[40px] lg:rounded-[60px] overflow-hidden">
-            <Image
-              src="/Rectangle 47.svg"
-              alt="Our Mission"
-              fill
-              className="object-cover"
+            <video
+              src="/videos/about1.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
         </div>
       </section>
 
-      {/* ================= CULTURE QUOTE ================= */}
+      {/* CULTURE QUOTE */}
 
       <section className="relative w-full min-h-[520px] lg:h-[875px] overflow-hidden">
         <Image
-          src="/Rectangle 48.svg"
+          src="/Office.png"
           alt="Culture"
           fill
           className="object-cover grayscale"
@@ -318,7 +323,7 @@ export default function AboutUsContent() {
         </div>
       </section>
 
-      {/* ================= MEET THE LEADERS ================= */}
+      {/* MEET THE LEADERS */}
 
       <section className="w-full px-4 lg:px-20 py-20 lg:py-28">
         <div className="mx-auto max-w-[1320px] text-center">
@@ -354,45 +359,100 @@ export default function AboutUsContent() {
         </div>
       </section>
 
-      {/* ================= CTA ================= */}
+     {/* CTA */}
 
-      <section className="w-full px-4 lg:px-20 pb-24 lg:pb-28">
-        <div
-          className="
-            relative mx-auto max-w-[1680px]
-            lg:h-[854px]
-            bg-[#151515]
-            rounded-[36px] lg:rounded-[72px]
-            p-8 lg:p-16
-            grid grid-cols-1 lg:grid-cols-2
-            gap-12 items-center
-          "
-        >
-          <div className="max-w-[420px]">
-            <h3 className="text-white font-['Exo 2'] text-[26px] lg:text-[40px] mb-4">
-              We’re waiting to serve you soon!
-            </h3>
+<section className="w-full px-4 lg:px-20 pb-24 lg:pb-28">
+  <div
+    className="
+      relative mx-auto max-w-[1680px]
+      lg:h-[854px]
+      bg-[#151515]
+      rounded-[36px] lg:rounded-[72px]
+      p-8 lg:p-16
+      grid grid-cols-1 lg:grid-cols-2
+      gap-12 items-center
+      overflow-hidden
+    "
+  >
+    {/* Left Content */}
+    <div className="max-w-[420px] z-10">
+      <h3 className="text-white font-['Exo_2'] text-[26px] lg:text-[40px] mb-4">
+        We’re waiting to serve you soon!
+      </h3>
 
-            <p className="text-[#B0B0B0] text-[16px] lg:text-[20px] mb-6">
-              Whether you’re exploring advanced AI solutions, autonomous systems,
-              or custom engineering applications, we’d be glad to connect.
-            </p>
+      <p className="text-[#B0B0B0] text-[16px] lg:text-[20px] mb-6">
+        Whether you’re exploring advanced AI solutions, autonomous
+        systems, or custom engineering applications, we’d be glad to
+        connect.
+      </p>
 
-            <button className="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">
-              Connect Now →
-            </button>
-          </div>
+      <button className="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">
+        Connect Now →
+      </button>
+    </div>
 
-          <div className="relative w-full h-[260px] sm:h-[380px] lg:w-[920px] lg:h-[560px] rounded-[28px] overflow-hidden">
-            <Image
-              src="/robot-arm.svg"
-              alt="Robot"
-              fill
-              className="object-cover"
-            />
-          </div>
+   {/* Right Masked Video */}
+<div
+  className="
+    relative
+    w-full
+    h-[320px] sm:h-[480px]
+    lg:w-[1100px] lg:h-[680px]
+    xl:w-[1280px] xl:h-[760px]
+    ml-auto
+    lg:-ml-[500px]
+  "
+>
+  {/* Masked video */}
+  <div
+    className="relative w-full h-full animate-reveal"
+    style={{
+      WebkitMaskImage: "url('/aboutlast.svg')",
+      WebkitMaskRepeat: "no-repeat",
+      WebkitMaskPosition: "right center",
+      WebkitMaskSize: "contain",
+      maskImage: "url('/aboutlast.svg')",
+      maskRepeat: "no-repeat",
+      maskPosition: "right center",
+      maskSize: "contain",
+    }}
+  >
+    <video
+      src="/videos/aboutlast.mp4"
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      className="
+        w-full h-full object-cover
+        scale-[1.50]
+        origin-left
+      "
+      style={{
+        objectPosition: "5% center",
+      }}
+    />
+  </div>
+</div>
+
+      {/* Logo box – bottom left (NOT masked) */}
+      <div className="absolute bottom-6 right-20 z-20">
+        <div className="flex items-center gap-2 px-3 py-2 backdrop-blur rounded-xl shadow-md">
+          <Image
+            src="/images/neubodhi-logo1.png"
+            width={50}
+            height={20}
+            alt="Neubodhi Logo"
+          />
+          <span className="text-white  font-light font-['Exo_2'] whitespace-nowrap">
+            Neubodhi
+          </span>
         </div>
-      </section>
+      </div>
+    </div>
+</section>
+
     </main>
   );
 }
