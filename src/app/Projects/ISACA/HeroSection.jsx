@@ -49,20 +49,17 @@ export default function HeroSection() {
           loop
           muted
           playsInline
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/25" />
+        />        
 
         {/* Hero Content */}
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
-          <div className="w-full">
-            <h1 className="text-white text-4xl sm:text-6xl md:text-9xl font-['Orbitron'] tracking-widest">
+          <div className="w-full ">
+            <h1 className="text-white text-4xl sm:text-6xl md:text-9xl font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
-            <p className="text-white text-lg sm:text-4xl mt-2 font-['Exo_2']">
+            <p className="text-white text-lg sm:text-4xl mt-2 font-['Orbitron']">
               Vessel
             </p>
           </div>
@@ -157,10 +154,13 @@ export default function HeroSection() {
 
 
           {/* 3D Placeholder */}
-          <div className="hidden sm:flex w-full h-[420px] sm:h-[470px]  rounded-3xl border-neutral-300 items-center justify-center">
-            <span className="text-neutral-400 text-sm font-['Exo_2']">
-              3D Model
-            </span>
+          <div className="hidden sm:flex w-full h-[420px] sm:h-[470px] overflow-hidden rounded-3xl border-neutral-300">
+            <iframe
+              src="https://my.spline.design/iphone14procopy-qijzJmE1z29lTOuY7tAn5lpi/"
+              className="w-full h-full translate-y-14 -translate-x-8"
+              frameBorder="0"
+              allow="autoplay; fullscreen"
+            />
           </div>
         </div>
       </div>
