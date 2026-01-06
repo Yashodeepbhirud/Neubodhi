@@ -27,7 +27,7 @@ export default function Footer() {
           </p>
 
           <div className="flex gap-6">
-            <Link href="https://twitter.com" target="_blank">
+            {/*<Link href="https://twitter.com" target="_blank">
               <Image
               src="/icons/twitter.svg"
               alt="Twitter"
@@ -55,7 +55,7 @@ export default function Footer() {
               height={20}
               className="hover:opacity-80 transition"
               />
-            </Link>
+            </Link>*/}
 
             <Link href="https://linkedin.com" target="_blank">
               <Image
@@ -96,9 +96,7 @@ export default function Footer() {
             <p className="font-gilroy text-gray-600 mb-3">Product</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li><Link href="/Products/Features">Features</Link></li>
-              <li><Link href="/Products/Pricing">Pricing</Link></li>
               <li><Link href="/Products/HelpDesk">Help desk</Link></li>
-              <li><Link href="/Products/Support">Support</Link></li>
             </ul>
           </div>
 
