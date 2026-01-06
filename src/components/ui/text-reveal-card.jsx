@@ -103,7 +103,7 @@ export const TextRevealCard = ({
         <div
           className=" overflow-hidden [mask-linear-gradient(to_bottom,transparent,white,transparent)]">
           <p
-            className="text-base sm:text-[3rem] py-10 font-bold bg-clip-text text-transparent bg-neutral-500
+            className="text-base sm:text-[42px] py-10 font-bold bg-clip-text text-transparent bg-neutral-500
 ">
             {text}
           </p>

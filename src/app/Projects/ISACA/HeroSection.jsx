@@ -35,10 +35,10 @@ export default function HeroSection() {
     },
   ];
 
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState([]);
 
   return (
-    <section className="w-full px-4 sm:px-6 pt-6">
+    <section className="w-full px-4 sm:px-6 lg:px-20 pt-6">
       {/* HERO */}
       <div className="relative mx-auto max-w-7xl rounded-[72px] overflow-hidden h-[420px] sm:h-[520px] md:h-[720px]">
         {/* Background Video */}
@@ -49,20 +49,17 @@ export default function HeroSection() {
           loop
           muted
           playsInline
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/25" />
+        />        
 
         {/* Hero Content */}
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
-          <div className="w-full">
-            <h1 className="text-white text-4xl sm:text-6xl md:text-9xl font-['Orbitron'] tracking-widest">
+          <div className="w-full ">
+            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-9xl font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
-            <p className="text-white text-lg sm:text-4xl mt-2 font-['Exo_2']">
+            <p className="text-white text-lg sm:text-4xl mt-2 font-['Orbitron']">
               Vessel
             </p>
           </div>
@@ -77,7 +74,7 @@ export default function HeroSection() {
       {/* SCROLL INDICATOR */}
       <div className="absolute left-1/2 -bottom-16 transform -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-600">
         {/* Mouse */}
-        <div className="w-6 h-10 border-2 border-slate-50 rounded-full flex justify-center">
+        <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
           <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
         </div>
 
@@ -106,61 +103,69 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Feature List */}
          <ul className="space-y-4">
-  {features.map((item, index) => {
-    const isOpen = openIndex === index;
+          {features.map((item, index) => {
+            const isOpen = openIndex.includes(index);
 
-    return (
-      <li
-        key={index}
-        onClick={() => setOpenIndex(isOpen ? null : index)}
-        className={`
-          flex flex-col gap-2 px-5 py-4 shadow-sm cursor-pointer
-          transition-all duration-300 overflow-hidden
-          ${
-            isOpen
-              ? "bg-black text-white rounded-2xl max-h-[200px]"
-              : "bg-[#F3F3FF] text-zinc-800 rounded-full max-h-[60px]"
-          }
-        `}
-      >
-        {/* Title Row */}
-        <div className="flex items-center gap-4">
-          <span
-            className={`
-              w-8 h-8 flex items-center justify-center rounded-full
-              text-2xl font-semibold transition-all duration-300
-              ${
-                isOpen
-                  ? "bg-white text-black rotate-45"
-                  : "bg-[#F8F8FF] text-[#1B1B1B]"
-              }
-            `}
-          >
-            +
-          </span>
+            return (
+              <li
+                key={index}
+                onClick={() => 
+                  setOpenIndex((prev) =>
+                    prev.includes(index)
+                      ? prev.filter((i) => i !== index)
+                      : [...prev, index]
+                  )
+                }
+                className={`
+                  flex flex-col gap-2 px-5 py-4 shadow-sm cursor-pointer
+                  transition-all duration-300 overflow-hidden
+                  ${
+                    isOpen
+                      ? "bg-black text-white rounded-4xl max-h-[200px]"
+                      : "bg-[#F3F3FF] text-zinc-800 rounded-full max-h-[60px]"
+                  }
+                `}
+              >
+                {/* Title Row */}
+                  <div className="flex items-center gap-4">
+                    <span
+                      className={`
+                        w-8 h-8 flex items-center justify-center rounded-full
+                        text-2xl font-semibold transition-all duration-300
+                        ${
+                          isOpen
+                            ? "bg-black text-white rotate-45"
+                            : "bg-[#F8F8FF] text-[#1B1B1B]"
+                        }
+                      `}
+                    >
+                      +
+                    </span>
 
-          <span className="text-base font-['Exo_2'] font-semibold">
-            {item.title}
-          </span>
-        </div>
+                    <span className="text-base font-['Exo_2'] font-semibold">
+                      {item.title}
+                    </span>
+                  </div>
 
-        {/* Description */}
-        {isOpen && (
-          <p className="mt-2 text-base font-['Exo_2'] pl-12">
-            {item.description}
-          </p>
-        )}
-      </li>
-    );
-  })}
-</ul>
-
+                {/* Description */}
+                {isOpen && (
+                  <p className="mt-2 text-base font-['Exo_2'] pl-12">
+                    {item.description}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
           {/* 3D Placeholder */}
-          <div className="hidden sm:flex w-full h-[420px] sm:h-[470px]  rounded-3xl border-neutral-300 items-center justify-center">
-            <span className="text-neutral-400 text-sm font-['Exo_2']">
-              3D Model
-            </span>
+          <div className="hidden sm:flex w-full h-[420px] sm:h-[470px] overflow-hidden rounded-3xl border-neutral-300">
+            <iframe
+              src="https://my.spline.design/iphone14procopy-qijzJmE1z29lTOuY7tAn5lpi/"
+              className="w-full h-full translate-y-14 -translate-x-8"
+              frameBorder="0"
+              allow="autoplay; fullscreen"
+            />
           </div>
         </div>
       </div>

@@ -26,13 +26,56 @@ export default function Footer() {
             Build your next landing page.
           </p>
 
-          <div className="flex">
-            <Image
-            src="/Social.svg"
-            alt="Social Media Icons"
-            width={160}
-            height={24}
-            />
+          <div className="flex gap-6">
+            {/*<Link href="https://twitter.com" target="_blank">
+              <Image
+              src="/icons/twitter.svg"
+              alt="Twitter"
+              width={20}
+              height={20}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
+
+            <Link href="https://facebook.com" target="_blank">
+              <Image
+              src="/icons/facebook.svg"
+               alt="Facebook"
+               width={20}
+              height={20}
+                className="hover:opacity-80 transition"
+             />
+            </Link>
+
+            <Link href="https://instagram.com" target="_blank">
+              <Image
+              src="/icons/instagram.svg"
+              alt="Instagram"
+              width={20}
+              height={20}
+              className="hover:opacity-80 transition"
+              />
+            </Link>*/}
+
+            <Link href="https://linkedin.com" target="_blank">
+              <Image
+              src="/icons/linkedin.svg"
+              alt="Linkdin"
+              width={24}
+              height={24}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
+
+            <Link href="https://youtube.com" target="_blank">
+              <Image
+              src="/icons/youtube.svg"
+              alt="Youtube"
+              width={26}
+              height={26}
+              className="hover:opacity-80 transition"
+              />
+            </Link>
           </div>
 
         </div>
@@ -53,9 +96,7 @@ export default function Footer() {
             <p className="font-gilroy text-gray-600 mb-3">Product</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li><Link href="/Products/Features">Features</Link></li>
-              <li><Link href="/Products/Pricing">Pricing</Link></li>
               <li><Link href="/Products/HelpDesk">Help desk</Link></li>
-              <li><Link href="/Products/Support">Support</Link></li>
             </ul>
           </div>
 

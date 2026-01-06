@@ -3,8 +3,16 @@
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function ConnectSection(){
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [message, setMessage] = useState("");
+    
+    const isActive = name.trim() && email.trim() && message.trim();
+
     return(
         <section className="relative bg-[#1B1B1B] w-full ">
             <div className="text-center max-w-[760px] mx-auto mb-10 pt-10">
@@ -53,21 +61,27 @@ export default function ConnectSection(){
             </div>
 
            {/* RIGHT FORM */}
-           <form>
+          <form>
             <input
             type="text"
             placeholder="Your Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             className="w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] focus:outline-none mb-6"
             />
 
             <input
             type="email"
             placeholder="Your Email"
+             value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] focus:outline-none mb-6"
             />
 
           <textarea
             placeholder="Enter Message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
             className="w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] focus:outline-none resize-none mb-4"
           />
 
@@ -75,26 +89,54 @@ export default function ConnectSection(){
 
           <button
            type="submit"
-           className="group relative w-full h-16 bg-[#484AB8] overflow-hidden rounded-2xl flex items-center justify-between px-6 font-['Exo_2']"
+           disabled={!isActive}
+           className={`
+              group relative w-full h-16 overflow-hidden rounded-2xl
+              flex items-center justify-between px-6 font-['Exo_2']
+              transition-all duration-300
+              ${
+                isActive
+                  ? "bg-[#484AB8] cursor-pointer"
+                  : "bg-[#6F6F6F] cursor-not-allowed"
+              }
+            `}
           >
-          <span className="text-white text-base z-10 font-semibold font-['Exo_2'] group-hover:opacity-0">
+          <span 
+            className={`text-base z-10 font-semibold transition-opacity
+              ${
+                isActive
+                  ? "text-white group-hover:opacity-0"
+                  : "text-[#D1D1D1]"
+              }
+            `}
+          >
            Lets Connect
           </span>
 
-          <span className=" absolute right-2 w-12 h-12 bg-white rounded-xl flex items-center justify-center text-black text- transition-all duration-500 ease-in-out origin-right group-hover:w-125 group-hover: group-hover:rounded-2xl">
-           <Image
-           src="/icons/Back button.svg"
-           alt="Hover SVG"
-           width={24}
-           height={24}
-           className="object-contain group-hover:-rotate-45"
-           />
+          <span 
+            className={`
+              absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
+              transition-all duration-500 ease-in-out
+              ${
+                isActive
+                  ? "bg-white text-black group-hover:w-125 group-hover:rounded-2xl"
+                  : "bg-[#B5B5B5] text-[#777]"
+                }
+            `}
+          >
+            <Image
+              src="/icons/Back button.svg"
+              alt="Hover SVG"
+              width={24}
+              height={24}
+              className={isActive ? "group-hover:-rotate-45" : ""}
+            />
           </span>
-         </button>
-         </Link>
+          </button>
+          </Link>
 
           </form>
-           </div>
+          </div>
 
         </section>
     )

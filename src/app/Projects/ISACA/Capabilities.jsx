@@ -24,12 +24,15 @@ export default function Capabilities() {
             </p>
 
             <div className="flex items-center justify-center gap-8 pt-6 text-sm text-gray-600">
-              <div className="flex items-center gap-2 ">
+              <div className="flex items-center gap-6 ">
                 <Image src="/icons/temaki-boat.svg" alt="Boat" width={24} height={24} />
+                 <div className="relative flex flex-col items-center">
                 <span className="text-black text-base font-light font-['Exo_2'] justify-center">2–5 nautical miles</span>
+                <div className="w-full mt-1 border-t border-dashed border-gray-400" />
+                </div>
                 <Image src="/icons/token-ice.svg" alt="Power" width={24} height={24} />
               </div>    
-            </div>
+            </div>  
           </div>
 
           {/* Right Card */}
@@ -48,14 +51,17 @@ export default function Capabilities() {
             </p>
 
             <div className="flex items-center justify-center gap-2 pt-6 text-sm text-gray-600">
-              <div className="flex items-center gap-2 ">
+              <div className="flex items-center gap-6 ">
                 <Image
                   src="/icons/streering.svg"
                   alt="Control"
                   width={24}
                   height={24}
                 />
+                <div className="relative flex flex-col items-center">
                 <span className="text-black text-base font-light font-['Exo_2'] justify-center">Take control when needed</span>
+                <div className="w-full mt-1 border-t border-dashed border-gray-400" />
+                </div>
                 <Image 
                   src="/icons/temaki-boat.svg"
                   alt="Boat"

@@ -16,6 +16,18 @@ export default function Autonomus(){
           </h3>
         </div>
 
+        <div className="relative w-screen left-1/2 -translate-x-1/2 mb-6 ">
+          <div className="relative w-full h-[120px] sm:h-40 md:h-[120px]">
+            <Image
+            src="/images/Group 35.svg"  
+            alt="Navigation path"
+            fill
+            className="object-contain"
+            priority
+            />
+          </div>
+        </div>
+
         {/* Content */}
         <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-0">
           
@@ -133,8 +145,8 @@ export default function Autonomus(){
                     <Image
                       src="/icons/chip-fill.svg"
                       alt="Visual Sensor"
-                      width={30}
-                      height={30}
+                      width={24}
+                      height={24}
                     />
                   </div>
                   <p className="text-base font-['Exo_2'] font-medium text-zinc-900">
@@ -150,8 +162,8 @@ export default function Autonomus(){
                     <Image
                       src="/icons/chip-fill.svg"
                       alt="Visual Sensor"
-                      width={30}
-                      height={30}
+                      width={24}
+                      height={24}
                     />
                   </div>
                   <p className="text-base font-medium font-['Exo_2'] text-zinc-900">
@@ -167,8 +179,8 @@ export default function Autonomus(){
                     <Image
                       src="/icons/chip-fill.svg"
                       alt="Visual Sensor"
-                      width={30}
-                      height={30}
+                      width={24}
+                      height={24}
                     />
                   </div>
                   <p className="text-base font-medium font-['Exo_2'] text-zinc-900">
