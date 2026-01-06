@@ -50,7 +50,7 @@ export default function Robotics() {
 
 
           {/* Right Side */}
-          <div className="text-center">
+          <div className="text-center ">
             <h3 className="text-zinc-900 text-sm font-normal font-['Exo_2'] mb-4">
               How We Approach?
             </h3>

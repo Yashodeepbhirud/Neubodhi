@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full pt-20 px-20 pb-10">
+    <footer className="w-full pt-20 px-4 sm:px-10 lg:px-20 pb-10">
       <div className="flex flex-col md:flex-row md:justify-between gap-10 ">
 
         {/* Left block */}
@@ -27,37 +27,7 @@ export default function Footer() {
           </p>
 
           <div className="flex gap-6">
-            {/*<Link href="https://twitter.com" target="_blank">
-              <Image
-              src="/icons/twitter.svg"
-              alt="Twitter"
-              width={20}
-              height={20}
-              className="hover:opacity-80 transition"
-              />
-            </Link>
-
-            <Link href="https://facebook.com" target="_blank">
-              <Image
-              src="/icons/facebook.svg"
-               alt="Facebook"
-               width={20}
-              height={20}
-                className="hover:opacity-80 transition"
-             />
-            </Link>
-
-            <Link href="https://instagram.com" target="_blank">
-              <Image
-              src="/icons/instagram.svg"
-              alt="Instagram"
-              width={20}
-              height={20}
-              className="hover:opacity-80 transition"
-              />
-            </Link>*/}
-
-            <Link href="https://linkedin.com" target="_blank">
+            <Link href="https://www.linkedin.com/company/accurate-industrial-controls-pvt-ltd/" target="_blank">
               <Image
               src="/icons/linkedin.svg"
               alt="Linkdin"

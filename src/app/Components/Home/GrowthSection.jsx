@@ -11,34 +11,34 @@ export default function GrowthSection() {
           alt="background glow"
           width={900}
           height={800}
-          className="absolute top-1/3 left-18 -translate-y-1/2 -rotate-16 "
+          className="absolute top-1/3  left-18 -translate-y-1/2 -rotate-16 "
         />
         <Image
           src="/Rectangle 22.svg"
           alt="background glow"
           width={900}
-          height={800}
-          className="absolute top-1/3 right-34 -translate-y-1/2 rotate-16 opacity-90"
+          height={900}
+          className="absolute top-1/3 right-34 -translate-y-1/2 rotate-16"
         />
-        <div className="absolute left-1/3 top-[32%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600/70 rounded-ful blur-[140px]" />
+        <div className="absolute left-1/3 top-[32%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600 rounded-full blur-[140px]" />
       </div>
 
       {/* CONTENT (FULL WIDTH PADDING) */}
-      <div className="relative z-10 w-full px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-8xl px-4 sm:px-6 lg:px-20">
+        <div className="max-w-8xl mx-auto">
           {/* HEADING */}
-          <div className="text-center max-w-[760px] mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-5xl mx-auto mb-10 sm:mb-14">
             <span className="inline-flex items-center justify-center gap-2.5 px-4 py-4 sm:py-3 mb-6 rounded-full border border-neutral-200 text-sm sm:text-[15px] text-neutral-300 font-extralight font-['Exo_2']">
               What we offer?
             </span>
 
-            <h2 className="text-[28px] sm:text-[34px] md:text-[30px] font-normal font-['Orbitron'] text-neutral-200 leading-tight">
+            <h2 className="text-[28px] sm:text-[34px] md:text-4xl font-normal font-['Orbitron'] text-neutral-200 leading-tight">
               Power your growth with scalable solutions
             </h2>
           </div>
 
           {/* CARDS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
                 <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">

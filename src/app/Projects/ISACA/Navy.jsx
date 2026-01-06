@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Navy() {
   return (
     <section className="w-full px-4 sm:px-6 py-10 sm:py-16 bg-[#F7F8FC]">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-8xl mx-auto sm:px-6 lg:px-20">
         {/* Card */}
         <div className="relative h-[420px] rounded-[72px] ">
           <div className="absolute inset-0 rounded-[72px] overflow-hidden">

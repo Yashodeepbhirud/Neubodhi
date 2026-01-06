@@ -40,7 +40,7 @@ export default function HeroSection() {
   return (
     <section className="w-full px-4 sm:px-6 lg:px-20 pt-6">
       {/* HERO */}
-      <div className="relative mx-auto max-w-7xl rounded-[72px] overflow-hidden h-[420px] sm:h-[520px] md:h-[720px]">
+      <div className="relative mx-auto max-w-8xl rounded-[72px] overflow-hidden h-[420px] sm:h-[520px] md:h-[720px]">
         {/* Background Video */}
         <video
           className="absolute inset-0 w-full h-full object-cover"
@@ -67,25 +67,23 @@ export default function HeroSection() {
           {/* Bottom Bar */}
           <div className="flex items-center justify-between text-white text-3xl font-['Orbitron']">
             <span>2025</span>
+            <div className="flex flex-col items-center gap-2 mx-auto text-slate-50">
+              {/* Mouse */}
+              <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
+                <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
+              </div>
+
+              {/* Text */}
+              <span className="text-sm font-normal font-['Exo_2'] tracking-wide">
+                Scroll Down
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* SCROLL INDICATOR */}
-      <div className="absolute left-1/2 -bottom-16 transform -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-600">
-        {/* Mouse */}
-        <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
-          <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
-        </div>
-
-        {/* Text */}
-        <span className="text-sm h-4 text-slate-50 font-normal font-['Exo_2'] tracking-wide">
-          Scroll Down
-        </span>
-      </div>
-
       {/* CONTENT */}
-      <div className="max-w-7xl mx-auto py-24">
+      <div className="max-w-8xl mx-auto py-24">
         {/* Heading + Description */}
         <div className="max-w-[600px] mb-14">
           <h2 className="text-3xl sm:text-4xl font-normal font-['Orbitron'] text-zinc-900 mb-6">
