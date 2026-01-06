@@ -174,7 +174,7 @@ export default function Robotics() {
             <div className="flex flex-col items-center w-full lg:w-[450px]">
               <div className="w-full h-60 rounded-[40px] overflow-hidden mb-6">
                 <img
-                  src="/images/robotic-4.png"
+                  src="/images/robotics-4.png"
                   alt="Marine and defense robotics"
                   className="w-full h-full object-cover"
                 />

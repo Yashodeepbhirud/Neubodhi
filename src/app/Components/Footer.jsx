@@ -61,8 +61,8 @@ export default function Footer() {
               <Image
               src="/icons/linkedin.svg"
               alt="Linkdin"
-              width={20}
-              height={20}
+              width={24}
+              height={24}
               className="hover:opacity-80 transition"
               />
             </Link>
@@ -71,8 +71,8 @@ export default function Footer() {
               <Image
               src="/icons/youtube.svg"
               alt="Youtube"
-              width={20}
-              height={20}
+              width={26}
+              height={26}
               className="hover:opacity-80 transition"
               />
             </Link>

@@ -169,8 +169,8 @@ export default function Digital() {
             </div>
           </div>
 
-          <div className="flex justify-center">
-            <div className="flex flex-col items-center w-full lg:w-[450px] pr-5">
+          <div className="flex justify-center flex-col lg:flex-row gap-8">
+            <div className="flex flex-col items-center w-full lg:w-[450px]">
               <div className="w-full h-60 rounded-[40px] overflow-hidden mb-6">
                 <img
                   src="/images/digital-4.png"

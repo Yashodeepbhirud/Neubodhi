@@ -38,7 +38,7 @@ export default function HeroSection() {
   const [openIndex, setOpenIndex] = useState([]);
 
   return (
-    <section className="w-full px-4 sm:px-6 pt-6">
+    <section className="w-full px-4 sm:px-6 lg:px-20 pt-6">
       {/* HERO */}
       <div className="relative mx-auto max-w-7xl rounded-[72px] overflow-hidden h-[420px] sm:h-[520px] md:h-[720px]">
         {/* Background Video */}
@@ -55,7 +55,7 @@ export default function HeroSection() {
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
           <div className="w-full ">
-            <h1 className="text-white text-4xl sm:text-6xl md:text-9xl font-bold font-['Orbitron'] tracking-widest">
+            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-9xl font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
