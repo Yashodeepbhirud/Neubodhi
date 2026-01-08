@@ -116,10 +116,10 @@ export default function HeroSection() {
                 }
                 className={`
                   flex flex-col gap-2 px-5 py-4 shadow-sm cursor-pointer
-                  transition-all duration-300 overflow-hidden
+                  transition-all duration-300 overflow-hidden transform origin-top
                   ${
                     isOpen
-                      ? "bg-black text-white rounded-4xl max-h-[200px]"
+                      ? "bg-black text-white rounded-4xl max-h-[200px] scale-y-100"
                       : "bg-[#F3F3FF] text-zinc-800 rounded-full max-h-[60px]"
                   }
                 `}
@@ -128,7 +128,7 @@ export default function HeroSection() {
                   <div className="flex items-center gap-4">
                     <span
                       className={`
-                        w-8 h-8 flex items-center justify-center rounded-full
+                        w-9 h-9 flex items-start justify-center rounded-full
                         text-2xl font-semibold transition-all duration-300
                         ${
                           isOpen

@@ -37,12 +37,12 @@ export default function Footer() {
               />
             </Link>
 
-            <Link href="https://youtube.com" target="_blank">
+            <Link href="https://youtu.be/r8QDXXnW0nw?si=QU-JWxKpt_mwkdq3" target="_blank">
               <Image
               src="/icons/youtube.svg"
               alt="Youtube"
-              width={26}
-              height={26}
+              width={30}
+              height={30}
               className="hover:opacity-80 transition"
               />
             </Link>

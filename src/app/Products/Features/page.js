@@ -181,7 +181,14 @@ export default function Features() {
               information is handled, contact us at:
             </p>
             <span className="font-medium font-['Exo_2']">
-              Email: sales@accurateic.in
+              Email: {" "}
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
+                  target="_blank"
+                  className="text-zinc-900 hover:underline"
+                >
+                  sales@accurateic.in
+                </a>
             </span>
           </div>
         </section>

@@ -125,7 +125,7 @@ export default function Autonomus(){
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             {/* LeFT Content */}
             <div className="max-w-xl flex flex-col items-center">
-              <span className="inline-flex mx-auto mb-4 rounded-3xl bg-violet-50 px-4 py-1 text-sm font-normal text-zinc-900 font-['Exo_2']">
+              <span className="inline-flex mx-auto mb-4 rounded-3xl bg-violet-50 px-4 py-4 text-sm font-normal text-zinc-900 font-['Exo_2']">
                 Sensor Suite
               </span>
 

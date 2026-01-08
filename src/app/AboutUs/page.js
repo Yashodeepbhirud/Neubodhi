@@ -336,23 +336,24 @@ export default function AboutUsContent() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Array.from({ length: 8 }).map((_, i) => (
+            {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-[24px] bg-[#EDEDED] p-6 flex flex-col items-center"
+                className="group relative rounded-[24px] bg-[#EDEDED] p-0 flex flex-col items-center overflow-visible"
               >
-                <div className="relative w-full h-[260px] lg:w-[320px] lg:h-[300px] rounded-[20px] overflow-hidden mb-4">
+                <div className="absolute inset-0 flex items-end justify-center p-40 z-0">
+                  <p className="text-[#1B1B1B] text-[14px] text-center">
+                    Mr. Sarvesh Devi (VP)
+                  </p>
+                </div>
+                <div className="relative w-full h-[260px] lg:h-[300px] rounded-[24px] overflow-hidden transition-transform duration-900 origin-bottom-left ease-in-out group-hover:scale-40">
                   <Image
-                    src="/leader-placeholder.jpg"
+                    src="/Team Card.png"
                     alt="Leader"
                     fill
                     className="object-cover"
                   />
-                </div>
-
-                <p className="text-[#1B1B1B] text-[14px]">
-                  Mr. Sarvesh Devi (VP)
-                </p>
+                  </div>               
               </div>
             ))}
           </div>

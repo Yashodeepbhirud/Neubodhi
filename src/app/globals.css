@@ -22,7 +22,7 @@
 }
 
 .animate-slide-in-left {
-  animation: slideInFromLeft 5.0s ease-out forwards;
+  animation: slideInFromLeft 4.0s ease-out forwards;
 }
 
 
@@ -220,6 +220,6 @@ body,
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(0.06);
   }
 }

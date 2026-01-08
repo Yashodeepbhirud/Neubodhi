@@ -37,7 +37,7 @@ export default function Robotics() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20">
           {/*Left Side */}
           <div className="text-center ">
-            <h3 className="text-zinc-900 text-sm font-normal font-['Exo_2'] mb-4">
+            <h3 className="inline-block mx-auto px-4 py-4 text-center rounded-3xl bg-violet-50 text-zinc-900 text-sm font-normal font-['Exo_2'] mb-4">
               What We Do?
             </h3>
             <p className=" text-zinc-900 text-sm font-light font-['Exo_2'] leading-5 max-w-xl mx-auto lg:mx-0">
@@ -51,7 +51,7 @@ export default function Robotics() {
 
           {/* Right Side */}
           <div className="text-center ">
-            <h3 className="text-zinc-900 text-sm font-normal font-['Exo_2'] mb-4">
+            <h3 className="inline-block mx-auto px-4 py-4 text-center rounded-3xl bg-violet-50 text-zinc-900 text-sm font-normal font-['Exo_2'] mb-4">
               How We Approach?
             </h3>
             <p className=" text-zinc-900 text-sm font-light font-['Exo_2'] leading-5 max-w-xl mx-auto lg:mx-0">
