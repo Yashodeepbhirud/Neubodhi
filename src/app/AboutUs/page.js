@@ -1,202 +1,24 @@
-// import Image from "next/image";
-
-// export default function AboutUsContent() {
-//   return (
-//     <main className="w-full bg-[#F7F7FB]">
-//       {/* =============== KNOW US BETTER= */}
-
-//       <section className="w-full px-8 lg:px-20 pt-12">
-//         <div className="relative mx-auto max-w-[1580px] h-[840px] bg-[#151515] rounded-[40px] px-16 py-20">
-//           <h1 className="text-center font-['Orbitron'] tracking-wide mb-20">
-//             <span className="text-[#8B8B8B] font-light text-[86px]">
-//               KNOW US
-//             </span>{" "}
-//             <span className="text-white font-normal text-[86px]">BETTER</span>
-//           </h1>
-
-//           <div className="grid grid-cols-3 items-center">
-//             <div className="max-w-[265px] text-[#9A9A9A] text-[25px] mt-[13rem] ml-[6rem] leading-relaxed">
-//               <p>
-//                 “We don’t build concepts—we engineer systems that perform in the
-//                 real world.”
-//               </p>
-//               <p className="mt-3 text-white text-[20px]">
-//                 – Mr. Sarvesh Devi (VP)
-//               </p>
-//             </div>
-
-//             <div className="relative flex justify-center">
-//               <div className="relative w-[360px] h-[420px] rounded-[54px] overflow-hidden bg-[#E8D9C6]">
-//                 <Image
-//                   src="/about-center-image.jpg"
-//                   alt="About visual"
-//                   fill
-//                   className="object-cover"
-//                 />
-//               </div>
-
-//               <div
-//                 className="
-//       absolute right-[-72px] top-1/2 -translate-y-1/2
-//       w-[185px] h-[120px] rounded-full
-//       bg-[#151515]
-//       flex items-center justify-center
-//     "
-//               >
-//                 <span className="font-['Orbitron'] text-white text-[24px] tracking-wide">
-//                   Since 2023
-//                 </span>
-//               </div>
-//             </div>
-
-//             <div />
-//           </div>
-//         </div>
-//         0
-//       </section>
-
-//       {/* OUR MISSION== */}
-
-//       <section className="w-full px-8 lg:px-20 py-28">
-//         <div className="mx-auto max-w-[1320px] grid grid-cols-2 gap-20 items-center">
-//           <div>
-//             <h2 className="text-[#1B1B1B] font-['Orbitron'] text-[40px] mb-5">
-//               Our Mission
-//             </h2>
-
-//             <p className="text-[#6E6E6E] text-[20px] leading-relaxed max-w-[520px]">
-//               Neubodhi promotes innovation and research in the field of AI,
-//               leveraging it to solve complex engineering problems and advance
-//               technological solutions. We develop custom AI solutions that cater
-//               to the specific needs of engineering applications, providing
-//               tailored services to clients.
-//             </p>
-//           </div>
-
-//           <div className="relative w-[828px] h-[586px] rounded-[60px] overflow-hidden">
-//             <Image
-//               src="/Rectangle 47.svg"
-//               alt="Our Mission"
-//               fill
-//               className="object-cover"
-//             />
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* ========== CULTURE QUOTE SECTION */}
-
-//       <section className="relative w-full h-[875px] overflow-hidden">
-//         <Image
-//           src="/Rectangle 48.svg"
-//           alt="Culture"
-//           fill
-//           className="object-cover grayscale"
-//         />
-
-//         <div className="absolute inset-0 bg-black/60" />
-
-//         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-//           <h2 className="font-['Orbitron'] text-white text-[96px] mt-30 leading-tight max-w-[1643px]">
-//             “A culture built on
-//             <br />
-//             engineering rigor and
-//             <br />
-//             research integrity.”
-//           </h2>
-
-//           <p className="mt-52 text-[#D0D0D0] text-[14px] tracking-wide">
-//             30+ experts across multiple domains
-//           </p>
-//         </div>
-//       </section>
-
-//       {/* ============== MEET THE LEADERS */}
-
-//       <section className="w-full px-8 lg:px-20 py-28">
-//         <div className="mx-auto max-w-[1320px] text-center">
-//           <h2 className="font-['Orbitron'] text-[52px] mb-2 text-[#1B1B1B]">
-//             Meet the Leaders
-//           </h2>
-
-//           <p className="text-[#7A7A7A] text-[24px] mb-12">
-//             At the heart of Neubodhi, we have souls which thrive at excellence
-//           </p>
-
-//           <div className="grid grid-cols-4 gap-8">
-//             {Array.from({ length: 8 }).map((_, i) => (
-//               <div
-//                 key={i}
-//                 className="rounded-[24px] bg-[#EDEDED] p-6 flex flex-col items-center"
-//               >
-//                 <div className="relative w-[320px] h-[300px] rounded-[20px] overflow-hidden mb-4">
-//                   <Image
-//                     src="/leader-placeholder.jpg"
-//                     alt="Leader"
-//                     fill
-//                     className="object-cover"
-//                   />
-//                 </div>
-
-//                 <p className="text-[#1B1B1B] text-[14px]">
-
-//                 </p>
-//               </div>
-//             ))}
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* =========== CTA SECTION (ABOVE FOOTER) =========== */}
-
-//       <section className="w-full px-8 lg:px-20 pb-28">
-//         <div className="relative mx-auto max-w-[1680px] h-[854px] bg-[#151515] rounded-[72px] p-16 flex items-center justify-between">
-//           <div className="max-w-[420px]">
-//             <h3 className="text-white font-['Exo 2'] text-[40px] mb-4">
-//               We’re waiting to serve you soon!
-//             </h3>
-
-//             <p className="text-[#B0B0B0] text-[20px] mb-6">
-//               Whether you’re exploring advanced AI solutions, autonomous
-//               systems, or custom engineering applications, we’d be glad to
-//               connect.
-//             </p>
-
-//             <button className="border border-white text-white px-6 py-2 rounded-full text-md hover:bg-white hover:text-black transition">
-//               Connect Now →
-//             </button>
-//           </div>
-
-//           <div className="relative w-[920px] h-[560px] rounded-[28px] overflow-hidden">
-//             svg
-//             <Image
-//               src="/robot-arm.svg"
-//               alt="Robot"
-//               fill
-//               className="object-cover"
-//             />
-//           </div>
-//         </div>
-//       </section>
-//     </main>
-//   );
-// }
-
 import Image from "next/image";
 
 export default function AboutUsContent() {
   return (
     <main className="w-full bg-[#F7F7FB] overflow-hidden">
       {/* KNOW US BETTER */}
-
       <section className="w-full px-4 lg:px-20 pt-12">
         <div
           className="
-            relative mx-auto max-w-[1580px]
-            lg:h-[840px]
-            bg-[#151515] rounded-[40px]
-            px-6 lg:px-16 py-12 lg:py-20
-          "
+    relative
+    mx-auto
+    w-full
+    max-w-[1280px]
+    h-auto
+    lg:h-[795px]
+    bg-[#151515]
+    rounded-[72px]
+    px-6 sm:px-10 lg:px-16
+    py-10 sm:py-14 lg:py-20
+    overflow-hidden
+  "
         >
           {/* Title */}
           <h1 className="text-center font-['Orbitron'] tracking-wide mb-12 lg:mb-20">
@@ -248,7 +70,7 @@ export default function AboutUsContent() {
                 className="
                   absolute
                   bottom-[-18px] lg:bottom-auto
-                  lg:right-[-72px] lg:top-1/2 lg:-translate-y-1/2
+                  lg:right-[-118px] lg:top-1/2 lg:-translate-y-1/2
                   w-[150px] lg:w-[185px]
                   h-[90px] lg:h-[120px]
                   rounded-full bg-[#151515]
@@ -265,9 +87,7 @@ export default function AboutUsContent() {
           </div>
         </div>
       </section>
-
       {/* OUR MISSION */}
-
       <section className="w-full px-4 lg:px-20 py-20 lg:py-28">
         <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div>
@@ -284,7 +104,18 @@ export default function AboutUsContent() {
             </p>
           </div>
 
-          <div className="relative w-full lg:w-[828px] h-[260px] lg:h-[586px] rounded-[40px] lg:rounded-[60px] overflow-hidden">
+          <div
+            className="
+    relative
+    w-full
+    max-w-[628px]
+    aspect-[628/486]
+    lg:h-[486px]
+    bg-black
+    rounded-[72px] lg:rounded-[72px]
+    overflow-hidden
+  "
+          >
             <video
               src="/videos/about1.mp4"
               autoPlay
@@ -297,163 +128,242 @@ export default function AboutUsContent() {
           </div>
         </div>
       </section>
-
-      {/* CULTURE QUOTE */}
-
-      <section className="relative w-full min-h-[520px] lg:h-[875px] overflow-hidden">
+      {/* CULTURE QUOTE – TRUE FULL BLEED */}
+      <section className="relative w-screen h-[775px] overflow-hidden bg-black">
+        {/* Background Image */}
         <Image
           src="/Office.png"
           alt="Culture"
           fill
+          priority
           className="object-cover grayscale"
         />
 
-        <div className="absolute inset-0 bg-black/60" />
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/65" />
 
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-          <h2 className="font-['Orbitron'] text-white text-[28px] sm:text-[48px] lg:text-[96px] leading-tight max-w-[1643px]">
+        {/* Content Wrapper (Figma Width Control) */}
+        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+          <h2
+            className="
+        font-['Orbitron']
+        text-white
+        text-[32px]
+        sm:text-[48px]
+        lg:text-[86px]
+        xl:text-[96px]
+        leading-[1.08]
+        max-w-[1443px]
+        mx-auto
+      "
+          >
             “A culture built on <br />
             engineering rigor and <br />
             research integrity.”
           </h2>
 
-          <p className="mt-10 lg:mt-52 text-[#D0D0D0] text-[12px] lg:text-[14px] tracking-wide">
+          <p
+            className="
+        absolute
+        bottom-10
+        text-[#BDBDBD]
+        text-[12px]
+        lg:text-[14px]
+        tracking-wide
+      "
+          >
             30+ experts across multiple domains
           </p>
         </div>
       </section>
 
-      {/* MEET THE LEADERS */}
+    <section className="w-full px-4 lg:px-20 py-20 lg:py-28 bg-[#FAFAFA]">
+  <div className="mx-auto max-w-[1320px] text-center">
+    <h2 className="font-['Orbitron'] text-[32px] lg:text-[52px] mb-2 text-[#1B1B1B]">
+      Meet the Leaders
+    </h2>
 
-      <section className="w-full px-4 lg:px-20 py-20 lg:py-28">
-        <div className="mx-auto max-w-[1320px] text-center">
-          <h2 className="font-['Orbitron'] text-[32px] lg:text-[52px] mb-2 text-[#1B1B1B]">
-            Meet the Leaders
-          </h2>
+    <p className="text-[#7A7A7A] text-[16px] lg:text-[22px] mb-16">
+      At the heart of Neubodhi, we have souls which thrive at excellence
+    </p>
 
-          <p className="text-[#7A7A7A] text-[16px] lg:text-[24px] mb-12">
-            At the heart of Neubodhi, we have souls which thrive at excellence
-          </p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+      {[
+        {
+          name: "Mr. Kiran Jadhav",
+          role: "CMD at Accurate Group",
+          image: "/images/Kiran Sir.png",
+          quote:
+            "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
+        },
+        {
+          name: "Mr. Dharmesh Gala",
+          role: "Director of AI & Robotics",
+          image: "/images/Dharmesh Sir.png",
+          quote:
+            "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
+        },
+        {
+          name: "Mr. Sarvesh Devi",
+          role: "Vice President",
+          image: "/images/Sarvesh Sir.png",
+          quote:
+            "Forefront of Neubodhi’s growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
+        },
+        {
+          name: "Coming Soon",
+          role: "",
+          image: "/leader-placeholder.jpg",
+          quote: "New leadership profiles will be revealed soon.",
+        },
+      ].map((leader, i) => (
+        <div key={i} className="flex justify-center">
+          {/* CARD */}
+     <div className="group relative w-[260px] h-[360px] rounded-[32px] overflow-hidden">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div
-                key={i}
-                className="group relative rounded-[24px] bg-[#EDEDED] p-0 flex flex-col items-center overflow-visible"
-              >
-                <div className="absolute inset-0 flex items-end justify-center p-40 z-0">
-                  <p className="text-[#1B1B1B] text-[14px] text-center">
-                    Mr. Sarvesh Devi (VP)
-                  </p>
-                </div>
-                <div className="relative w-full h-[260px] lg:h-[300px] rounded-[24px] overflow-hidden transition-transform duration-900 origin-bottom-left ease-in-out group-hover:scale-40">
-                  <Image
-                    src="/Team Card.png"
-                    alt="Leader"
-                    fill
-                    className="object-cover"
-                  />
-                  </div>               
-              </div>
-            ))}
+  {/* BACK INFO CARD */}
+  <div className="absolute inset-0 bg-[#F3F5FF] p-6 text-left rounded-[32px] z-0">
+    <h3 className="text-[16px] font-semibold text-[#1B1B1B]">
+      {leader.name}
+    </h3>
+
+    {leader.role && (
+      <p className="text-[13px] text-[#8A8A8A] mt-1">
+        {leader.role}
+      </p>
+    )}
+
+    <p className="mt-5 text-[14px] text-[#4B4B4B] leading-relaxed">
+      “{leader.quote}”
+    </p>
+
+    {/* SMALL IMAGE — NOW SAFE */}
+    <div className="absolute bottom-2 left-10 w-10 h-10 rounded-full overflow-hidden border border-white">
+      <Image
+        src={leader.image}
+        alt={leader.name}
+        fill
+        className="object-cover"
+      />
+    </div>
+  </div>
+
+  {/* FRONT IMAGE CLIP WRAPPER */}
+  <div className="absolute inset-0 z-10 overflow-hidden rounded-[32px]">
+    
+    {/* TRANSFORM LAYER — SAME LOGIC */}
+    <div
+      className="
+        absolute inset-0
+        transition-transform duration-900 ease-in-out
+        origin-bottom-left
+        rounded-full
+        group-hover:translate-y-[0px]
+        group-hover:scale-[0.4]
+      "
+    >
+      <Image
+        src={leader.image}
+        alt={leader.name}
+        fill
+        priority={i < 2}
+        className="object-cover"
+      />
+
+      <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
+        <p className="text-white text-[14px] font-medium text-center">
+          {leader.name}
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+      ))}
+    </div>
+  </div>
+</section>
+
+
+      {/* CTA SECTION */}
+      <section className="w-full px-4 lg:px-20 pb-24 lg:pb-28">
+        {/* CTA CARD */}
+        <div
+          className="
+      relative mx-auto
+      max-w-[1304px]
+      aspect-[1304/654]
+      bg-[#151515]
+      rounded-[72px] lg:rounded-[72px]
+      overflow-hidden
+      grid grid-cols-1 lg:grid-cols-2
+      items-center
+      p-6 sm:p-10 lg:p-14
+    "
+        >
+          {/* LEFT CONTENT */}
+          <div className="z-10 max-w-[420px]">
+            <h3 className="text-white font-['Exo_2'] text-[26px] lg:text-[40px] mb-4">
+              We’re waiting to serve you soon!
+            </h3>
+
+            <p className="text-[#B0B0B0] text-[16px] lg:text-[20px] mb-6">
+              Whether you’re exploring advanced AI solutions, autonomous
+              systems, or custom engineering applications, we’d be glad to
+              connect.
+            </p>
+
+            <button className="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">
+              Connect Now →
+            </button>
+          </div>
+
+          {/* RIGHT MASKED VIDEO */}
+          <div className="relative h-full w-full">
+            <div
+              className="absolute inset-y-0 right-0 w-[130%] h-full"
+              style={{
+                WebkitMaskImage: "url('/aboutlast.svg')",
+                WebkitMaskRepeat: "no-repeat",
+                WebkitMaskPosition: "right center",
+                WebkitMaskSize: "contain",
+                maskImage: "url('/aboutlast.svg')",
+                maskRepeat: "no-repeat",
+                maskPosition: "right center",
+                maskSize: "contain",
+              }}
+            >
+              <video
+                src="/videos/aboutlast.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover scale-[1.35] origin-left"
+                style={{ objectPosition: "5% center" }}
+              />
+            </div>
+          </div>
+
+          {/* LOGO – BOTTOM RIGHT */}
+          <div className="absolute bottom-6 right-8 z-20">
+            <div className="flex items-center gap-2 px-3 py-2 backdrop-blur rounded-xl">
+              <Image
+                src="/images/neubodhi-logo1.png"
+                width={50}
+                height={20}
+                alt="Neubodhi Logo"
+              />
+              <span className="text-white font-light font-['Exo_2']">
+                Neubodhi
+              </span>
+            </div>
           </div>
         </div>
       </section>
-
-     {/* CTA */}
-
-<section className="w-full px-4 lg:px-20 pb-24 lg:pb-28">
-  <div
-    className="
-      relative mx-auto max-w-[1680px]
-      lg:h-[854px]
-      bg-[#151515]
-      rounded-[36px] lg:rounded-[72px]
-      p-8 lg:p-16
-      grid grid-cols-1 lg:grid-cols-2
-      gap-12 items-center
-      overflow-hidden
-    "
-  >
-    {/* Left Content */}
-    <div className="max-w-[420px] z-10">
-      <h3 className="text-white font-['Exo_2'] text-[26px] lg:text-[40px] mb-4">
-        We’re waiting to serve you soon!
-      </h3>
-
-      <p className="text-[#B0B0B0] text-[16px] lg:text-[20px] mb-6">
-        Whether you’re exploring advanced AI solutions, autonomous
-        systems, or custom engineering applications, we’d be glad to
-        connect.
-      </p>
-
-      <button className="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">
-        Connect Now →
-      </button>
-    </div>
-
-   {/* Right Masked Video */}
-<div
-  className="
-    relative
-    w-full
-    h-[320px] sm:h-[480px]
-    lg:w-[1100px] lg:h-[680px]
-    xl:w-[1280px] xl:h-[760px]
-    ml-auto
-    lg:-ml-[500px]
-  "
->
-  {/* Masked video */}
-  <div
-    className="relative w-full h-full animate-reveal"
-    style={{
-      WebkitMaskImage: "url('/aboutlast.svg')",
-      WebkitMaskRepeat: "no-repeat",
-      WebkitMaskPosition: "right center",
-      WebkitMaskSize: "contain",
-      maskImage: "url('/aboutlast.svg')",
-      maskRepeat: "no-repeat",
-      maskPosition: "right center",
-      maskSize: "contain",
-    }}
-  >
-    <video
-      src="/videos/aboutlast.mp4"
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="metadata"
-      className="
-        w-full h-full object-cover
-        scale-[1.50]
-        origin-left
-      "
-      style={{
-        objectPosition: "5% center",
-      }}
-    />
-  </div>
-</div>
-
-      {/* Logo box – bottom left (NOT masked) */}
-      <div className="absolute bottom-6 right-20 z-20">
-        <div className="flex items-center gap-2 px-3 py-2 backdrop-blur rounded-xl shadow-md">
-          <Image
-            src="/images/neubodhi-logo1.png"
-            width={50}
-            height={20}
-            alt="Neubodhi Logo"
-          />
-          <span className="text-white  font-light font-['Exo_2'] whitespace-nowrap">
-            Neubodhi
-          </span>
-        </div>
-      </div>
-    </div>
-</section>
-
     </main>
   );
 }
