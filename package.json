@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next export",
-    "start": "npx serve build",
+    "build": "next build",              // only build, no next export
+    "start": "npx serve build",         // serve from build folder
     "lint": "eslint"
   },
   "dependencies": {
