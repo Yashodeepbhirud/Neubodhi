@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <nav className="w-full bg-transparent">
-      <div className="mx-auto max-w-7xl flex items-center justify-between px-4 sm:px-6 md:px-0 py-6 gap-x-4 sm:gap-x-6 md:gap-x-12">
+      <div className="mx-auto max-w-[1580px] flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 md:gap-x-12">
         
         {/* LEFT: Logo + Name */}
         <div className="flex items-center gap-2 shrink-0">

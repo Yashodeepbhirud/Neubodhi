@@ -5,22 +5,23 @@ export default function GrowthSection() {
   return (
     <section className="relative w-full bg-[#1B1B1B] py-14 sm:py-20 md:py-24 overflow-x-hidden">
       {/* BACKGROUND (FULL WIDTH) */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/Rectangle 21.svg"
           alt="background glow"
           width={900}
-          height={800}
-          className="absolute top-1/3 left-18 -translate-y-1/2 -rotate-16 "
+          height={900}
+          className="absolute top-1/2 left-68 -translate-y-1/2 opacity-100 blur-2xl"
         />
         <Image
           src="/Rectangle 22.svg"
           alt="background glow"
           width={900}
-          height={800}
-          className="absolute top-1/3 right-34 -translate-y-1/2 rotate-16 opacity-90"
+          height={900}
+          className="absolute top-1/2 right-68 -translate-y-1/2 opacity-100 blur-2xl"
         />
-        <div className="absolute left-1/3 top-[32%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600/70 rounded-ful blur-[140px]" />
+        <div className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2w-[320px] h-80 bg-yellow-600/70 rounded-ful blur-[140px]"
+        />
       </div>
 
       {/* CONTENT (FULL WIDTH PADDING) */}
