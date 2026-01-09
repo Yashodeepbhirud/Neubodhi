@@ -59,7 +59,7 @@ export default function ConnectSection() {
       </div>
 
            {/* ===== LOWER MAIN BOX === */}
-            <div className="max-w-full mx-auto px-20 md:px-20 pb-18 grid grid-cols-1 md:grid-cols-2 md:gap-80 gap-10">
+            <div className="max-w-full mx-auto px-6 lg:px-20 pb-18 grid grid-cols-1 lg:grid-cols-2 lg:gap-80 gap-10">
 
               {/* LEFT CONTENT */}
              <div>

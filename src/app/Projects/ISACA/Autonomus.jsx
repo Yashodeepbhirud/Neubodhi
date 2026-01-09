@@ -17,7 +17,7 @@ export default function Autonomus(){
         </div>
 
         <div className="relative w-screen left-1/2 -translate-x-1/2 mb-6 ">
-          <div className="relative w-full h-[120px] sm:h-40 md:h-[120px]">
+          <div className="relative mx-auto w-full h-5 sm:h-40 md:h-[120px]">
             <Image
             src="/images/Group 35.svg"  
             alt="Navigation path"

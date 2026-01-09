@@ -37,7 +37,7 @@ export default function Footer() {
               />
             </Link>
 
-            <Link href="https://youtu.be/r8QDXXnW0nw?si=QU-JWxKpt_mwkdq3" target="_blank">
+            <Link href="https://www.youtube.com/@NeuBodhi" target="_blank">
               <Image
               src="/icons/youtube.svg"
               alt="Youtube"

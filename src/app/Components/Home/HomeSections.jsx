@@ -45,7 +45,7 @@ export default function HomeSections() {
       </section>
 
       {/* SPACING */}
-      <div className="w-full mb-[60px]" />
+      <div className="w-full lg:mb-[60px]" />
 
       {/* WHO ARE WE SECTION */}
       <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-20">
