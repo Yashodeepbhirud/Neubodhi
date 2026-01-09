@@ -1,8 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
-  output: "export",  // important for static export
-  distDir: "build"   // matches your workflow output_location
-};
+  distDir: "build",   // matches your workflow output_location
+
+  ...(process.env.NODE_ENV === "production"
+    ? {
+        output: "export",
+        images: {
+          unoptimized: true,
+        },
+      }
+    : {}),
+
+}
 
 export default nextConfig;
