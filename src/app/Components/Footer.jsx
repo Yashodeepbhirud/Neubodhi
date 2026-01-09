@@ -10,6 +10,7 @@ export default function Footer() {
         <div className="max-w-xs flex flex-col gap-6">
 
           <div className="flex items-center gap-1 shrink-0">
+            <Link href="/" className="flex items-center gap-2 shrink-0">
             <Image
               src="/images/neubodhi-logo.png"
               width={30}
@@ -19,6 +20,7 @@ export default function Footer() {
             <span className="text-zinc-900 text-base font-light font-['Exo_2'] whitespace-nowrap">
               Neubodhi
             </span>
+            </Link>
           </div>
 
           <p className="w-[234.753px] text-gray-600 text-[15px] font-normal leading-[26px] font-gilroy">
