@@ -4,18 +4,18 @@ export default function HomeSections() {
   return (
     <div className="w-full overflow-hidden">
       {/* HERO SECTION */}
-      <section className="relative container mx-auto max-w-[1580px] pt-10 lg:pt-[60px] px-4 sm:px-6 lg:px-20 pb-0 lg:pb-20">
+      <section className="relative container mx-auto max-w-[1580px] pt-10 lg:pt-[60px] px-4 sm:px-6 lg:px-20">
         
         {/* Spline 3D Background */}
         <iframe
           src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
           frameBorder="0"
           allow="autoplay; fullscreen"
-          className="spline-bg hidden lg:block absolute inset-0"
+          className="spline-bg hidden lg:block "
         ></iframe>      
 
         {/* Hero Content */}
-        <div className="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-start animate-slide-in-left">
+        <div className="relative flex flex-col items-center lg:items-start text-center lg:text-start animate-slide-in-left">
           <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-['Orbitron'] mb-4 leading-16 sm:leading-18 lg:leading-20">
             Artificial <br />
             Intelligence & <br />
@@ -41,11 +41,11 @@ export default function HomeSections() {
           </button>
           </Link>
         </div>
-        <div className="absolute z-20 w-[140px] h-10 bg-[#F8F8FF] bottom-4 right-4"></div>
+        <div className="hidden lg:block absolute w-[140px] h-10 bg-[#F8F8FF] bottom-4 right-4"></div>
       </section>
 
       {/* SPACING */}
-      <div className="w-full lg:mb-[60px]" />
+      <div className="block w-full my-10 sm:my-[60px] lg:my-[60px] border lg:border-none border-indigo-400 blur-[2.50px]" />
 
       {/* WHO ARE WE SECTION */}
       <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-20">
@@ -55,15 +55,17 @@ export default function HomeSections() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 h-auto">
           {/* LEFT */}
-          <div className="flex flex-col items-center lg:items-start pt-0 lg:pt-[39px] lg:px-0 px-4">
-            <p className="self-stretch mb-8 text-zinc-900 text-xl font-light font-['Exo_2'] leading-8">
+          <div className="flex flex-col items-center lg:items-start pt-0 lg:pt-[39px] lg:px-0 px-9">
+            <p className="self-stretch mb-8 text-zinc-900 text-base sm:text-xl text-center lg:text-start font-light font-['Exo_2'] leading-8">
               At NeuBodhi, we believe intelligence is the foundation of progress.
               By combining advanced artificial intelligence with cutting-edge
               robotics, we create solutions that go beyond automation — they
               think, adapt, and evolve.<br />
-              Our mission is simple: to solve complex engineering challenges and
-              drive innovation that shapes the future of technology. Whether it’s building smarter machines, streamlining industries, 
-              or advancing research, NeuBodhi stands at the intersection of science and possibility.
+              <span className="hidden sm:inline">
+                Our mission is simple: to solve complex engineering challenges and
+                drive innovation that shapes the future of technology. Whether it’s building smarter machines, streamlining industries, 
+                or advancing research, NeuBodhi stands at the intersection of science and possibility.
+              </span>
             </p>
 
             <div className="flex justify-start">
