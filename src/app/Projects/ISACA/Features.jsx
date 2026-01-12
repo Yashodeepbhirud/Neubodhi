@@ -18,7 +18,7 @@ export default function Features() {
 
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-28 items-center text-center lg:text-left">
+      <div className="relative z-10 mx-auto max-w-8xl  sm:px-6 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-28 items-center text-center lg:text-left">
 
         {/* Left */}
         <div className="max-w-2xl">
@@ -63,7 +63,7 @@ export default function Features() {
 
           <div className="bg-slate-50 rounded-[32px] px-8 py-10 flex flex-col gap-2.5 shadow-xl min-h-[260px]">
             <h3 className="text-6xl font-semibold font-['Orbitron'] text-zinc-900 mb-2 leading-9">
-              5.12<span className="text-lg">m</span>
+              5.12 <span className="text-lg">m</span>
             </h3>
             <p className="text-neutral-900 text-xl font-light font-['Exo_2'] leading-8">
               Overall length (LOA) of the vessel

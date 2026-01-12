@@ -39,7 +39,7 @@ export default function Projects() {
         alt="Hover SVG"
         width={40}
         height={40}
-        className="w-28 h-28"
+        className="w-40 h-40"
         />
 
         </div>

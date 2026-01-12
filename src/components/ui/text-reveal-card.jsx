@@ -62,7 +62,7 @@ export const TextRevealCard = ({
       onTouchMove={touchMoveHandler}
       ref={cardRef}
       className={cn(
-        "bg-[#1d1c20] border border-white/8 w-full max-w-[450px] px-6 py-6 rounded-xl relative overflow-hidden",
+        "bg-[#1d1c20] border border-white/8 w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[450px] px-6 py-6 rounded-xl relative overflow-hidden",
         className
       )}>
       {children}
@@ -87,7 +87,7 @@ export const TextRevealCard = ({
             style={{
               textShadow: "4px 4px 15px rgba(0,0,0,0.5)",
             }}
-            className="text-base sm:text-[35px] py-10 font-bold bg-clip-text text-transparent bg-linear-to-b from-white to-neutral-300">
+            className="text-xl sm:text-[35px] py-10 font-bold bg-clip-text text-transparent bg-linear-to-b from-white to-neutral-300">
             {revealText}
           </p>
         </motion.div>
@@ -103,7 +103,7 @@ export const TextRevealCard = ({
         <div
           className=" overflow-hidden [mask-linear-gradient(to_bottom,transparent,white,transparent)]">
           <p
-            className="text-base sm:text-[42px] py-10 font-bold bg-clip-text text-transparent bg-neutral-500
+            className="text-3xl sm:text-[42px] py-10 font-bold bg-clip-text text-transparent bg-neutral-500
 ">
             {text}
           </p>

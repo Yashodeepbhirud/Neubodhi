@@ -2,35 +2,64 @@
 
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 
-export default function ConnectSection(){
+export default function ConnectSection() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [message, setMessage] = useState("");
-    
-    const isActive = name.trim() && email.trim() && message.trim();
+  const isActive = name.trim() && email.trim() && message.trim();
 
-    return(
-        <section className="relative bg-[#1B1B1B] w-full ">
-            <div className="text-center max-w-[760px] mx-auto mb-10 pt-10">
-              <span className="inline-flex items-center justify-center gap-2.5 px-4 py-4 sm:py-3 mb-6 rounded-full border border-neutral-200 text-sm sm:text-[15px] text-neutral-300 font-extralight font-['Exo_2']">
-                Connect with us today
-              </span>
-            </div>
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!isActive) return;
 
-            <div className="flex justify-center items-center gap-4 mb-[100px]">
-              <TextRevealCard 
-              text="You got an idea"
-              revealText="We got the solution💡"
-              className="text-1xl md:text-1xl font font-['Exo_2']"
-              />
-            </div>
+    try {
+      setLoading(true);
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        alert("Message sent successfully!");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        alert("Failed to send message");
+      }
+    } catch {
+      alert("Something went wrong!");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className="relative bg-[#1B1B1B] w-full overflow-hidden">
+      {/* TOP TAG */}
+      <div className="text-center max-w-[760px] mx-auto pt-20">
+        <span className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-neutral-300 text-[14px] text-neutral-300 font-['Exo_2']">
+          Connect with us today
+        </span>
+      </div>
+
+      {/* TEXT REVEAL */}
+      <div className="flex justify-center mt-12 mb-28">
+        <TextRevealCard
+          text="You got an idea"
+          revealText="We got the solution 💡"
+          className="text-xl font-['Exo_2']"
+        />
+      </div>
 
            {/* ===== LOWER MAIN BOX === */}
-            <div className="max-w-full mx-auto px-20 md:px-20 pb-18 grid grid-cols-1 md:grid-cols-2 md:gap-80 gap-10">
+            <div className="max-w-full mx-auto px-6 lg:px-20 pb-18 grid grid-cols-1 lg:grid-cols-2 lg:gap-80 gap-10">
 
               {/* LEFT CONTENT */}
              <div>
@@ -38,80 +67,83 @@ export default function ConnectSection(){
                 What you can expect <br /> working with us?
                </h3>
 
-              <ul className="space-y-4 text-[#CFCFCF] text-sm md:text-base">
-              {[
+          <ul className="space-y-5">
+            {[
               "Deep Engineering Expertise",
               "Robotics and AI services",
               "Custom AI Solutions",
               "Autonomous Systems Development",
               "End-to-End System Integration",
-             ].map((item, i) => (
-              <li key={i} className="flex items-center gap-3">
+            ].map((item, i) => (
+              <li key={i} className="flex items-start gap-4">
                 <Image
-                 src="/icons/tick-circle-icon.svg"
-                 alt="tick icon"
-                 width={16}
-                 height={16}
-                 className="mt-1"
+                  src="/icons/tick-circle-icon.svg"
+                  alt="tick"
+                  width={18}
+                  height={18}
                 />
-                 <span className="text-neutral-200 text-base font-normal font-['Exo_2']">{item}</span>
+                <span className="text-[#CFCFCF] text-[15px] font-['Exo_2']">
+                  {item}
+                </span>
               </li>
-             ))}
-             </ul>
-            </div>
+            ))}
+          </ul>
+        </div>
 
-           {/* RIGHT FORM */}
-          <form>
-            <input
-            type="text"
+        {/* RIGHT FORM */}
+        <form onSubmit={handleSubmit} className="space-y-8">
+          <input
             placeholder="Your Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] focus:outline-none mb-6"
-            />
+            className="
+              w-full bg-transparent border-b border-[#3A3A3A]
+              py-3 text-white placeholder:text-[#7A7A7A]
+              focus:outline-none
+            "
+          />
 
-            <input
-            type="email"
+          <input
             placeholder="Your Email"
-             value={email}
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] focus:outline-none mb-6"
-            />
+            className="
+              w-full bg-transparent border-b border-[#3A3A3A]
+              py-3 text-white placeholder:text-[#7A7A7A]
+              focus:outline-none
+            "
+          />
 
           <textarea
             placeholder="Enter Message"
+            rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] focus:outline-none resize-none mb-4"
+            className="
+              w-full bg-transparent border-b border-[#3A3A3A]
+              py-3 text-white placeholder:text-[#7A7A7A]
+              resize-none focus:outline-none
+            "
           />
 
-          <Link href="/ContactUs">
-
+          {/* BUTTON (ORIGINAL STYLE PRESERVED) */}
           <button
-           type="submit"
-           disabled={!isActive}
-           className={`
+            type="submit"
+            disabled={!isActive || loading}
+            className={`
               group relative w-full h-16 overflow-hidden rounded-2xl
               flex items-center justify-between px-6 font-['Exo_2']
               transition-all duration-300
               ${
                 isActive
-                  ? "bg-[#484AB8] cursor-pointer"
+                  ? "bg-[#484AB8]"
                   : "bg-[#6F6F6F] cursor-not-allowed"
               }
             `}
           >
-          <span 
-            className={`text-base z-10 font-semibold transition-opacity
-              ${
-                isActive
-                  ? "text-white group-hover:opacity-0"
-                  : "text-[#D1D1D1]"
-              }
-            `}
-          >
-           Lets Connect
-          </span>
+            <span className="text-white font-semibold z-10">
+              {loading ? "Sending..." : "Lets Connect"}
+            </span>
 
           <span 
             className={`
@@ -133,13 +165,8 @@ export default function ConnectSection(){
             />
           </span>
           </button>
-          </Link>
-
-          </form>
-          </div>
-
-        </section>
-    )
+        </form>
+      </div>
+    </section>
+  );
 }
- 
-

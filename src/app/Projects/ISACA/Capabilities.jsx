@@ -76,7 +76,7 @@ export default function Capabilities() {
         {/*  CENTER TEXT  */}
         <div className="text-center max-w-4xl mx-auto">
           <span className="inline-block px-4 py-4 mb-8 text-sm rounded-3xl bg-violet-50 text-gray-900 font-normal font-['Exo_2']">
-            Autonomous Navigation
+            Charge Capacity
           </span>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-normal font-['Exo_2'] text-gray-900 leading-tight">

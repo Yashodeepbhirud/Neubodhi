@@ -19,10 +19,10 @@ export default function Navbar() {
 
   return (
     <nav className="w-full bg-transparent">
-      <div className="mx-auto max-w-7xl flex items-center justify-between px-4 sm:px-6 md:px-0 py-6 gap-x-4 sm:gap-x-6 md:gap-x-12">
+      <div className="mx-auto max-w-[1580px] flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 lg:gap-x-12">
         
         {/* LEFT: Logo + Name */}
-        <div className="flex items-center gap-2 shrink-0">
+        <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
             src="/images/neubodhi-logo.png"
             width={30}
@@ -32,7 +32,7 @@ export default function Navbar() {
           <span className="text-[16px] text-zinc-900 font-light font-exo2 whitespace-nowrap">
             Neubodhi
           </span>
-        </div>
+        </Link>
 
         {/* RIGHT: Links */}
         <div className="hidden sm:flex flex-row gap-4 sm:gap-6 text-sm sm:text-base">                

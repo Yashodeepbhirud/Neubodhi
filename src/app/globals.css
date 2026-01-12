@@ -22,7 +22,7 @@
 }
 
 .animate-slide-in-left {
-  animation: slideInFromLeft 5.0s ease-out forwards;
+  animation: slideInFromLeft 2.0s ease-out forwards;
 }
 
 
