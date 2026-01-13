@@ -4,50 +4,31 @@ export async function POST(req) {
   try {
     const { name, email, message } = await req.json();
 
-    // Basic validation
     if (!name || !email || !message) {
-      return new Response(
-        JSON.stringify({ success: false, error: "Missing fields" }),
-        { status: 400 }
-      );
+      return new Response(JSON.stringify({ success: false, error: "Missing fields" }), { status: 400 });
     }
 
-    // ENV validation (important for Azure debugging)
-    if (
-      !process.env.SMTP_HOST ||
-      !process.env.SMTP_PORT ||
-      !process.env.SMTP_USER ||
-      !process.env.SMTP_PASS ||
-      !process.env.RECEIVER_EMAIL
-    ) {
-      console.error("Missing ENV variables");
-      return new Response(
-        JSON.stringify({ success: false, error: "Server configuration error" }),
-        { status: 500 }
-      );
+    // Ensure env variables exist
+    const { SMTP_USER, SMTP_PASS, RECEIVER_EMAIL } = process.env;
+    if (!SMTP_USER || !SMTP_PASS || !RECEIVER_EMAIL) {
+      return new Response(JSON.stringify({ success: false, error: "Server misconfigured" }), { status: 500 });
     }
 
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT),
-      secure: Number(process.env.SMTP_PORT) === 465, // true for 465, false for 587
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT) || 587,
+      secure: false,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
     });
 
     await transporter.sendMail({
-      from: `"Neubodhi Contact" <${process.env.SMTP_USER}>`,
-      to: process.env.RECEIVER_EMAIL,
-      replyTo: email,
+      from: `"Neubodhi Contact" <${SMTP_USER}>`,
+      to: RECEIVER_EMAIL,
       subject: "New Contact Message",
       html: `
-        <h3>New Contact Request</h3>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p><strong>Message:</strong> ${message}</p>
       `,
     });
 
@@ -55,9 +36,7 @@ export async function POST(req) {
 
   } catch (error) {
     console.error("Email error:", error);
-    return new Response(
-      JSON.stringify({ success: false, error: "Email failed" }),
-      { status: 500 }
-    );
+    // Always return valid JSON
+    return new Response(JSON.stringify({ success: false, error: error.message }), { status: 500 });
   }
 }
