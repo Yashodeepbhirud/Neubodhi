@@ -41,3 +41,4 @@ jobs:
           app_location: "/"
           api_location: ""      # ✅ MUST be empty
           output_location: ".next"
+
