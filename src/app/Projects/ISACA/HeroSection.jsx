@@ -67,7 +67,7 @@ export default function HeroSection() {
           {/* Bottom Bar */}
           <div className="flex items-center justify-between text-white text-3xl font-['Orbitron']">
             <span>2025</span>
-            <div className="flex flex-col items-center gap-2 mx-auto text-slate-50">
+            <div className="flex flex-col items-center gap-2 mx-auto text-slate-50 -translate-x-12">
               {/* Mouse */}
               <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
                 <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
