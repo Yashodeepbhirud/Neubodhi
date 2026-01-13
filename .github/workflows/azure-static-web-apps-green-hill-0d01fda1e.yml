@@ -18,27 +18,31 @@ jobs:
       id-token: write
 
     steps:
+      # 1️⃣ Checkout repo
       - name: Checkout repo
         uses: actions/checkout@v3
 
+      # 2️⃣ Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: "20"
 
+      # 3️⃣ Install dependencies
       - name: Install dependencies
         run: npm install
 
+      # 4️⃣ Build Next.js app
       - name: Build app
         run: npm run build
 
+      # 5️⃣ Deploy to Azure Static Web Apps
       - name: Deploy to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
-          app_location: "/"
-          api_location: ""      # ✅ MUST be empty
-          output_location: ".next"
-
+          app_location: "/"          # Root folder of your Next.js app
+          api_location: "src/app/api" # ✅ Point to your API routes folder
+          output_location: ".next"   # Next.js build output
