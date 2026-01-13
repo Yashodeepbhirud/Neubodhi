@@ -1,12 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactCompiler: true,
-  output: 'export',
-  distDir: 'build',
-
-  images: {
-    unoptimized: true
-  }
+  reactCompiler: true
 };
 
 export default nextConfig;
