@@ -19,7 +19,7 @@ export default function HomeSections() {
           <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-['Orbitron'] mb-4 leading-16 sm:leading-18 lg:leading-20">
             Artificial <br />
             Intelligence & <br />
-            Robotics
+            Robotics <span className="block sm:hidden">Services</span>
           </h1>
 
           <div className="max-w-[385px] w-full">
@@ -48,12 +48,12 @@ export default function HomeSections() {
       <div className="block w-full my-10 sm:my-[60px] lg:my-[60px] border lg:border-none border-indigo-400 blur-[2.50px]" />
 
       {/* WHO ARE WE SECTION */}
-      <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-20">
+      <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-0 sm:pb-10 lg:pb-20">
         <h2 className="text-center text-zinc-900 text-2xl sm:text-5xl font-bold font-['Orbitron'] mb-4 lg:mb-20">
           Who are we?
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 h-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-20 h-auto">
           {/* LEFT */}
           <div className="flex flex-col items-center lg:items-start pt-0 lg:pt-[39px] lg:px-0 px-9">
             <p className="self-stretch mb-8 text-zinc-900 text-base sm:text-xl text-center lg:text-start font-light font-['Exo_2'] leading-8">
@@ -70,7 +70,7 @@ export default function HomeSections() {
 
             <div className="flex justify-start">
 
-            <Link href="/ContactUs">
+            <Link href="/ContactUs" className="hidden sm:block">
               <button className="group relative flex items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
                 <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
                   Connect Now
@@ -83,24 +83,39 @@ export default function HomeSections() {
             </div>
           </div>
 
+          <div className="block lg:hidden text-center text-neutral-400 text-base font-normal font-['Exo_2'] leading-6">
+            We are your partners in:
+          </div>
+
           {/* RIGHT */}
           <div className=" flex flex-col items-center lg:items-start gap-8 sm:gap-14 lg:gap-14 pl-0 lg:pl-44">
             {["Intelligence", "Robotics", "Business"].map((item) => (
-              <div key={item} className="flex items-end gap-3 max-w-full">
-                <div className=" w-10 text-right text-neutral-400 pb-1 text-base font-light font-['Exo_2']">
+              <div key={item} className="flex items-end gap-3 max-w-full justify-center lg:justify-start text-center lg:text-left">
+                <div className="hidden sm:block w-10 text-right text-neutral-400 pb-1 text-base font-light font-['Exo_2']">
                   your
                 </div>
                 <div className="w-full max-w-full sm:max-w-[384px] ">
                   <span className="text-zinc-900 text-4xl sm:text-5xl lg:text-6xl font-semibold sm:font-normal lg:font-normal font-['Orbitron'] tracking-wider">
                     {item}{" "}
                   </span>
-                  <span className=" text-neutral-400 text-3xl sm:text-5xl lg:text-6xl font-normal font-['Orbitron']">
+                  <span className="hidden sm:block text-neutral-400 text-3xl sm:text-5xl lg:text-6xl font-normal font-['Orbitron']">
                     Partners
                   </span>
                 </div>
               </div>
             ))}
           </div>
+
+          <Link href="/ContactUs" className="flex sm:hidden justify-center mt-4">
+              <button className="group relative flex items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
+                <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
+                  Connect Now
+                </span>
+                <span className="text-xl absolute top-1/2 -translate-y-1/2 right-4 transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
+                  ➜
+                </span>
+              </button>
+            </Link>
         </div>
       </section>
     </div>
