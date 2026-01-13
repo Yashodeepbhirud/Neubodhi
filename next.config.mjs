@@ -1,12 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactCompiler: true,
-  output: 'export',
-  distDir: 'build',
-
-  images: {
-    unoptimized: true
-  }
+  reactCompiler: true,  // your existing React compiler setting
+  distDir: 'build'      // matches workflow output_location
 };
 
 export default nextConfig;
