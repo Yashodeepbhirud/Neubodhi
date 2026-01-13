@@ -25,6 +25,10 @@
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "16.0.8"
+    "eslint-config-next": "16.0.8",
+    "tailwindcss": "^4.3.2",
+    "@tailwindcss/postcss": "^4.0.1",
+    "postcss": "^8.4.34",
+    "autoprefixer": "^10.4.14"
   }
 }
