@@ -134,7 +134,7 @@ export default function ConnectSection() {
             "
           />
 
-          {/* BUTTON (ORIGINAL STYLE PRESERVED) */}
+          {/* BUTTON */}
           <button
             type="submit"
             disabled={!isActive || loading}

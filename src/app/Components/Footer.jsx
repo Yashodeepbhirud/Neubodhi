@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full pt-20 px-4 sm:px-10 lg:px-20 pb-10">
+    <footer className="w-full pt-12 sm:pt-14 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-10">
       <div className="flex flex-col md:flex-row md:justify-between gap-10 ">
 
         {/* Left block */}

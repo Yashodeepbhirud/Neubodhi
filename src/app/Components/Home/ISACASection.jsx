@@ -18,7 +18,7 @@ export default function ISACASection() {
 
       {/* Video Card */}
       <div className="flex justify-center">
-        <Link href="/Projects">
+        <Link href="/Projects/ISACA">
           <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] sm:rounded-[40px] overflow-hidden bg-black cursor-pointer">
 
             {/* Video */}
@@ -49,7 +49,7 @@ export default function ISACASection() {
 
       {/* Learn More Button */}
       <div className="flex justify-center mt-12">
-        <Link href="/Projects">
+        <Link href="/Projects/ISACA">
           <button className="group relative flex items-center justify-center px-6 py-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
 
             <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">

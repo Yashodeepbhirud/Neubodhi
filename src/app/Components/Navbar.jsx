@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <nav className="w-full bg-transparent">
-      <div className="mx-auto max-w-[1580px] flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 lg:gap-x-12">
+      <div className="mx-auto max-w-8xl flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 lg:gap-x-12">
         
         {/* LEFT: Logo + Name */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
@@ -60,7 +60,7 @@ export default function Navbar() {
               isActive("/AboutUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
             }`}
           >
-            AboutUs
+            About Us
           </Link>
           
           <Link
@@ -69,7 +69,7 @@ export default function Navbar() {
               isActive("/ContactUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
             }`}
           >
-            ContactUs
+            Contact Us
           </Link>
         </div>
 
