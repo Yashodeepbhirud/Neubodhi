@@ -10,14 +10,15 @@ export default function AboutUsContent() {
     relative
     mx-auto
     w-full
-    max-w-[1280px]
-    h-auto
+       max-w-[1500px]
+    px-4 sm:px-6 md:px-20
     lg:h-[795px]
     bg-[#151515]
     rounded-[72px]
-    px-6 sm:px-10 lg:px-16
+    lg:px-16
     py-10 sm:py-14 lg:py-20
     overflow-hidden
+    -mt-6 lg:-mt-10
   "
         >
           {/* Title */}
@@ -70,7 +71,7 @@ export default function AboutUsContent() {
                 className="
                   absolute
                   bottom-[-18px] lg:bottom-auto
-                  lg:right-[-118px] lg:top-1/2 lg:-translate-y-1/2
+                  lg:right-[-85px] lg:top-1/2 lg:-translate-y-1/2
                   w-[150px] lg:w-[185px]
                   h-[90px] lg:h-[120px]
                   rounded-full bg-[#151515]
@@ -177,115 +178,111 @@ export default function AboutUsContent() {
         </div>
       </section>
 
-    <section className="w-full px-4 lg:px-20 py-20 lg:py-28 bg-[#FAFAFA]">
-  <div className="mx-auto max-w-[1320px] text-center">
-    <h2 className="font-['Orbitron'] text-[32px] lg:text-[52px] mb-2 text-[#1B1B1B]">
-      Meet the Leaders
-    </h2>
+      <section className="w-full px-4 lg:px-20 py-20 lg:py-28 bg-[#FAFAFA]">
+        <div className="mx-auto max-w-[1320px] text-center">
+          <h2 className="font-['Orbitron'] text-[32px] lg:text-[52px] mb-2 text-[#1B1B1B]">
+            Meet the Leaders
+          </h2>
 
-    <p className="text-[#7A7A7A] text-[16px] lg:text-[22px] mb-16">
-      At the heart of Neubodhi, we have souls which thrive at excellence
-    </p>
+          <p className="text-[#7A7A7A] text-[16px] lg:text-[22px] mb-16">
+            At the heart of Neubodhi, we have souls which thrive at excellence
+          </p>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-      {[
-        {
-          name: "Mr. Kiran Jadhav",
-          role: "CMD at Accurate Group",
-          image: "/images/Kiran Sir.png",
-          quote:
-            "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
-        },
-        {
-          name: "Mr. Dharmesh Gala",
-          role: "Director of AI & Robotics",
-          image: "/images/Dharmesh Sir.png",
-          quote:
-            "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
-        },
-        {
-          name: "Mr. Sarvesh Devi",
-          role: "Vice President",
-          image: "/images/Sarvesh Sir.png",
-          quote:
-            "Forefront of Neubodhi’s growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
-        },
-        {
-          name: "Coming Soon",
-          role: "",
-          image: "/leader-placeholder.jpg",
-          quote: "New leadership profiles will be revealed soon.",
-        },
-      ].map((leader, i) => (
-        <div key={i} className="flex justify-center">
-          {/* CARD */}
-     <div className="group relative w-[260px] h-[360px] rounded-[32px] overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            {[
+              {
+                name: "Mr. Kiran Jadhav",
+                role: "CMD at Accurate Group",
+                image: "/images/Kiran Sir.png",
+                quote:
+                  "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
+              },
+              {
+                name: "Mr. Dharmesh Gala",
+                role: "Director of AI & Robotics",
+                image: "/images/Dharmesh Sir.png",
+                quote:
+                  "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
+              },
+              {
+                name: "Mr. Sarvesh Devi",
+                role: "Vice President",
+                image: "/images/Sarvesh Sir.png",
+                quote:
+                  "Forefront of Neubodhi’s growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
+              },
+              {
+                name: "Coming Soon",
+                role: "",
+                image: "/leader-placeholder.jpg",
+                quote: "New leadership profiles will be revealed soon.",
+              },
+            ].map((leader, i) => (
+              <div key={i} className="flex justify-center">
+                {/* CARD */}
+                <div className="group relative w-[260px] h-[360px] rounded-[32px] overflow-hidden">
+                  {/* BACK INFO CARD */}
+                  <div className="absolute inset-0 bg-[#F3F5FF] p-6 text-left rounded-[32px] z-0">
+                    <h3 className="text-[16px] font-semibold text-[#1B1B1B]">
+                      {leader.name}
+                    </h3>
 
-  {/* BACK INFO CARD */}
-  <div className="absolute inset-0 bg-[#F3F5FF] p-6 text-left rounded-[32px] z-0">
-    <h3 className="text-[16px] font-semibold text-[#1B1B1B]">
-      {leader.name}
-    </h3>
+                    {leader.role && (
+                      <p className="text-[13px] text-[#8A8A8A] mt-1">
+                        {leader.role}
+                      </p>
+                    )}
 
-    {leader.role && (
-      <p className="text-[13px] text-[#8A8A8A] mt-1">
-        {leader.role}
-      </p>
-    )}
+                    <p className="mt-5 text-[14px] text-[#4B4B4B] leading-relaxed">
+                      “{leader.quote}”
+                    </p>
 
-    <p className="mt-5 text-[14px] text-[#4B4B4B] leading-relaxed">
-      “{leader.quote}”
-    </p>
+                    {/* SMALL IMAGE — NOW SAFE */}
+                    <div className="absolute bottom-2 left-10 w-10 h-10 rounded-full overflow-hidden border border-white">
+                      <Image
+                        src={leader.image}
+                        alt={leader.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
 
-    {/* SMALL IMAGE — NOW SAFE */}
-    <div className="absolute bottom-2 left-10 w-10 h-10 rounded-full overflow-hidden border border-white">
-      <Image
-        src={leader.image}
-        alt={leader.name}
-        fill
-        className="object-cover"
-      />
-    </div>
-  </div>
+                  {/* FRONT IMAGE CLIP WRAPPER */}
+                  <div className="absolute inset-0 z-10 overflow-hidden rounded-[32px]">
+                  <div
+  className="
+    absolute inset-0
+    transition-all duration-700 ease-in-out
+    origin-bottom-left
+    rounded-none
+    group-hover:rounded-2xl
+    overflow-hidden
+    group-hover:scale-[0.4]
+  "
+>
 
-  {/* FRONT IMAGE CLIP WRAPPER */}
-  <div className="absolute inset-0 z-10 overflow-hidden rounded-[32px]">
-    
-    {/* TRANSFORM LAYER — SAME LOGIC */}
-    <div
-      className="
-        absolute inset-0
-        transition-transform duration-900 ease-in-out
-        origin-bottom-left
-        rounded-full
-        group-hover:translate-y-[0px]
-        group-hover:scale-[0.4]
-      "
-    >
-      <Image
-        src={leader.image}
-        alt={leader.name}
-        fill
-        priority={i < 2}
-        className="object-cover"
-      />
+                      <Image
+                        src={leader.image}
+                        alt={leader.name}
+                        fill
+                        priority={i < 2}
+                        className="object-cover"
+                      />
 
-      <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
-        <p className="text-white text-[14px] font-medium text-center">
-          {leader.name}
-        </p>
-      </div>
-    </div>
-
-  </div>
-</div>
-</div>
-
-      ))}
-    </div>
-  </div>
-</section>
-
+                      <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <p className="text-white text-[14px] font-medium text-center">
+                          {leader.name}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CTA SECTION */}
       <section className="w-full px-4 lg:px-20 pb-24 lg:pb-28">
