@@ -30,19 +30,19 @@ jobs:
 
       # 3️⃣ Install dependencies
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       # 4️⃣ Build Next.js app
-      - name: Build app
+      - name: Build Next.js app
         run: npm run build
 
-      # 5️⃣ Deploy to Azure Static Web Apps
+      # 5️⃣ Deploy to Azure Static Web Apps (Next.js support)
       - name: Deploy to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
-          app_location: "/"          # Root folder of your Next.js app
-          api_location: "src/app/api" # ✅ Point to your API routes folder
-          output_location: ".next"   # Next.js build output
+          app_location: "/"                 # Root of Next.js app
+          api_location: "api"               # Move your API routes here for Azure Functions
+          output_location: ".next"          # Next.js build output
