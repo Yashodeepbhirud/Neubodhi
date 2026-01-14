@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Autonomus(){
     return(
-      <section className="w-full bg-[#F7F8FC] py-24 px-4 sm:px-6">
+      <section className="w-full bg-[#F7F8FC] overflow-hidden py-24 px-4 sm:px-6 lg:px-20">
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <div className="text-center mb-20">

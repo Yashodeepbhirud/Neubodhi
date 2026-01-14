@@ -82,12 +82,12 @@ export const TextRevealCard = ({
                 }
           }
           transition={isMouseOver ? { duration: 0 } : { duration: 0.4 }}
-          className="absolute bg-[#1d1c20] z-20  will-change-transform">
+          className="absolute bg-[#1d1c20] z-20  will-change-transform">  
           <p
             style={{
               textShadow: "4px 4px 15px rgba(0,0,0,0.5)",
             }}
-            className="text-xl sm:text-[35px] py-10 font-bold bg-clip-text text-transparent bg-linear-to-b from-white to-neutral-300">
+            className="text-xl sm:text-[35px] font-bold bg-clip-text text-transparent bg-linear-to-b from-white to-neutral-300">
             {revealText}
           </p>
         </motion.div>
