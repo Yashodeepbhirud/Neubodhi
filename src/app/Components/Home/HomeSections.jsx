@@ -15,7 +15,7 @@ export default function HomeSections() {
         ></iframe>      
 
         {/* Hero Content */}
-        <div className="relative flex flex-col sm:w-[460px] items-center lg:items-start text-center lg:text-start animate-slide-in-left ">
+        <div className="relative flex flex-col w-full max-w-[460px] items-center lg:items-start text-center lg:text-start animate-slide-in-left ">
           <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-['Orbitron'] mb-4 leading-16 sm:leading-18 lg:leading-20">
             Artificial
             Intelligence & 
@@ -24,7 +24,7 @@ export default function HomeSections() {
           </h1>
 
           <div className="max-w-[385px] w-full">
-            <p className="text-neutral-400 text- lg:text-xl mb-8">
+            <p className="text-neutral-400 text-base lg:text-xl mb-8">
               NeuBodhi drives innovation in AI to solve complex engineering
               challenges and advance technology.
             </p>
@@ -46,7 +46,7 @@ export default function HomeSections() {
       </section>
 
       {/* SPACING */}
-      <div className="block w-full -mt-105 sm:-mt-0 my-10 sm:my-[60px] lg:my-[60px] border lg:border-none border-indigo-400 blur-[2.50px]" />
+      <div className="block w-full -mt-36 sm:mt-0 my-10 sm:my-[60px] lg:my-[60px] border lg:border-none border-indigo-400 blur-[2.50px]" />
 
       {/* WHO ARE WE SECTION */}
       <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-2 sm:pb-10 lg:pb-20">

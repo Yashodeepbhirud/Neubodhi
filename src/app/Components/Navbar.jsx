@@ -81,7 +81,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="sm:hidden text-end px-4 pb-6 flex flex-col gap-4">
+        <div className="sm:hidden text-end px-4 flex flex-col gap-4">
           <Link
             href="/"
             className={`text-base font-normal font-exo2 ${
