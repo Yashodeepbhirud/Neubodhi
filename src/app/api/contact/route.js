@@ -1,76 +1,44 @@
 import nodemailer from "nodemailer";
-import { NextResponse } from "next/server";
 
 export async function POST(req) {
   try {
-    const body = await req.json();
-    const { name, email, message } = body || {};
+    const { name, email, message } = await req.json();
 
-    // Validate input
     if (!name || !email || !message) {
-      return NextResponse.json(
-        { success: false, error: "Missing required fields" },
-        { status: 400 }
-      );
+      return new Response(JSON.stringify({ success: false }), { status: 400 });
     }
 
-    // Validate environment variables
-    const {
-      SMTP_HOST = "smtp.gmail.com",
-      SMTP_PORT = "587",
-      SMTP_USER,
-      SMTP_PASS,
-      RECEIVER_EMAIL,
-    } = process.env;
-
-    if (!SMTP_USER || !SMTP_PASS || !RECEIVER_EMAIL) {
-      console.error("Missing SMTP environment variables");
-      return NextResponse.json(
-        { success: false, error: "Server configuration error" },
-        { status: 500 }
-      );
-    }
-
-    // Create transporter
-    const transporter = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port: Number(SMTP_PORT),
-      secure: Number(SMTP_PORT) === 465, // true for 465, false for 587
-      auth: {
-        user: SMTP_USER,
-        pass: SMTP_PASS,
-      },
-      connectionTimeout: 10_000, // 10 seconds
-      greetingTimeout: 10_000,
-      socketTimeout: 10_000,
+    console.log("ENV CHECK:", {
+      SMTP_USER: process.env.SMTP_USER,
+      SMTP_PASS: process.env.SMTP_PASS ? "LOADED" : "MISSING",
+      RECEIVER_EMAIL: process.env.RECEIVER_EMAIL,
     });
 
-    // Optional but useful in Azure
-    await transporter.verify();
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
 
-    // Send email
     await transporter.sendMail({
-      from: `"Neubodhi Contact" <${SMTP_USER}>`,
-      to: RECEIVER_EMAIL,
-      replyTo: email,
+      from: `"Neubodhi Contact" <${process.env.SMTP_USER}>`,
+      to: process.env.RECEIVER_EMAIL,
       subject: "New Contact Message",
       html: `
-        <h3>New Contact Request</h3>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, "<br/>")}</p>
+        <p><strong>Message:</strong> ${message}</p>
       `,
     });
 
-    return NextResponse.json({ success: true });
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
 
   } catch (error) {
     console.error("Email error:", error);
-
-    return NextResponse.json(
-      { success: false, error: "Failed to send message" },
-      { status: 500 }
-    );
+    return new Response(JSON.stringify({ success: false }), { status: 500 });
   }
 }
