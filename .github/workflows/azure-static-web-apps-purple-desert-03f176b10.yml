@@ -45,7 +45,7 @@ jobs:
           action: "upload"
           app_location: "/"          # Root of your Next.js app
           api_location: ""           # Skip API (Functions) deployment
-          output_location: "build"   # Output folder created by next build/export
+          output_location: ".next"   # Output folder created by next build/export
           skip_api_build: true       # Prevent API deployment errors
 
   close_pull_request_job:
@@ -58,5 +58,6 @@ jobs:
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1 }}
           action: "close"
+
 
 
