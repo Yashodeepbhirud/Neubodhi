@@ -55,7 +55,7 @@ export default function HeroSection() {
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
           <div className="w-full ">
-            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-9xl font-bold font-['Orbitron'] tracking-widest">
+            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-[141px] font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
