@@ -38,9 +38,9 @@ export default function HeroSection() {
   const [openIndex, setOpenIndex] = useState([]);
 
   return (
-    <section className="w-full px-4 sm:px-6 lg:px-20 pt-6">
+    <section className="w-full overflow-hidden px-4 sm:px-6 lg:px-20 pt-6">
       {/* HERO */}
-      <div className="relative mx-auto max-w-8xl rounded-[72px] overflow-hidden h-[420px] sm:h-[520px] md:h-[720px]">
+      <div className="relative mx-auto max-w-8xl rounded-[40px] sm:rounded-[72px] overflow-hidden h-64 sm:h-[520px] md:h-[720px]">
         {/* Background Video */}
         <video
           className="absolute inset-0 w-full h-full object-cover"
@@ -55,19 +55,19 @@ export default function HeroSection() {
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
           <div className="w-full ">
-            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-[141px] font-bold font-['Orbitron'] tracking-widest">
+            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-[141px] font-semibold sm:font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
-            <p className="text-white text-lg sm:text-4xl mt-2 font-['Orbitron']">
+            <p className="text-white text-base sm:text-4xl mt-2 font-['Orbitron']">
               Vessel
             </p>
           </div>
 
           {/* Bottom Bar */}
-          <div className="flex items-center justify-between text-white text-3xl font-['Orbitron']">
+          <div className="flex items-center justify-between text-white text-sm sm:text-3xl font-['Orbitron']">
             <span>2025</span>
-            <div className="flex flex-col items-center gap-2 mx-auto text-slate-50 -translate-x-8">
+            <div className="flex flex-col items-center gap-2 mx-auto text-slate-50 -translate-x-12">
               {/* Mouse */}
               <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
                 <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
@@ -83,10 +83,10 @@ export default function HeroSection() {
       </div>
 
       {/* CONTENT */}
-      <div className="max-w-8xl mx-auto py-24">
+      <div className="max-w-8xl mx-auto py-12 sm:py-24">
         {/* Heading + Description */}
         <div className="max-w-[600px] mb-14">
-          <h2 className="text-3xl sm:text-4xl font-normal font-['Orbitron'] text-zinc-900 mb-6">
+          <h2 className="text-2xl sm:text-4xl font-normal font-['Orbitron'] text-zinc-900 mb-6">
             What is <span className="font-bold">ISACA</span>?
           </h2>
 

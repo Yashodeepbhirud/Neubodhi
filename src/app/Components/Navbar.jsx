@@ -81,7 +81,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="sm:hidden px-4 pb-6 flex flex-col gap-4">
+        <div className="sm:hidden text-end px-4 flex flex-col gap-4">
           <Link
             href="/"
             className={`text-base font-normal font-exo2 ${
@@ -106,7 +106,7 @@ export default function Navbar() {
               isActive("/AboutUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
             }`}
           >
-            AboutUs
+            About Us
           </Link>
           
           <Link
@@ -115,7 +115,7 @@ export default function Navbar() {
               isActive("/ContactUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
             }`}
           >
-            ContactUs
+            Contact Us
           </Link>
         </div>
       )}

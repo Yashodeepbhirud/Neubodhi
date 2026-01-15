@@ -39,9 +39,9 @@ export default function GrowthSection() {
           </div>
 
           {/* CARDS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-10">
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
-              <div className="flex items-center gap-3 mb-4 flex-wrap">
+              <div className="flex items-center gap-2 sm:gap-3 mb-4 flex-wrap">
                 <h3 className="text-neutral-200 text-xl sm:text-2xl lg:text-3xl font-normal font-['Exo_2']">
                   Innovation
                 </h3>
@@ -49,7 +49,7 @@ export default function GrowthSection() {
                 width={30} 
                 height={30} 
                 alt="Innovation" 
-                className="w-5 sm:w-[30px] h-5 sm:h-[30px]"/>
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
               <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 In AI and robotics, innovation drives progress. From predictive
@@ -69,7 +69,7 @@ export default function GrowthSection() {
                 width={30} 
                 height={30} 
                 alt="Team" 
-                className="w-5 sm:w-[30px] h-5 sm:h-[30px]"/>
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
               <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 Our strength lies in our people. With a multidisciplinary team
@@ -91,7 +91,7 @@ export default function GrowthSection() {
                 width={30} 
                 height={30} 
                 alt="Customer Tech" 
-                className="w-5 sm:w-[30px] h-5 sm:h-[30px]"/>
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
               <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 Our solutions are centered around you. We continuously adapt and
@@ -110,7 +110,7 @@ export default function GrowthSection() {
                 width={30} 
                 height={30} 
                 alt="Performance" 
-                className="w-5 sm:w-[30px] h-5 sm:h-[30px]"/>
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
               <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 In AI and robotics, performance is everything. Whether it's

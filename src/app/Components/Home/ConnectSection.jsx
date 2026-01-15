@@ -53,15 +53,26 @@ export default function ConnectSection() {
       <div className="flex justify-center mt-12 mb-12 sm:mb-28">
         <TextRevealCard
           text="You got an idea"
-          revealText="We got the solution 💡"
+          revealText={
+          <span className="flex items-center gap-2 justify-center">
+            We got the solution
+            <Image
+              src="/icons/Idea.svg"
+              alt="Lightbulb"
+              width={34}
+              height={34}
+              className="inline-block"
+            />
+          </span>
+          }
           className="hidden sm:block text-xl font-['Exo_2']"
         />
         <div className="sm:hidden flex flex-col items-center">
           <span className="text-neutral-400 text-2xl text-center font-normal font-['Orbitron'] leading-8">
-            You got an idea? <br/>
+            You got an idea?<br/>
           </span>
           <span className="text-slate-50 text-2xl text-center font-normal font-['Orbitron'] leading-8">
-            We got your solution <br/>
+            We got your solution<br/>
           </span>
         </div>
       </div>
