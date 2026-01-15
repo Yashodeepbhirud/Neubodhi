@@ -43,7 +43,7 @@ export default function ConnectSection() {
   return (
     <section className="relative bg-[#1B1B1B] w-full overflow-hidden">
       {/* TOP TAG */}
-      <div className="text-center max-w-[760px] mx-auto pt-20">
+      <div className="text-center max-w-[760px] mx-auto pt-9 sm:pt-20">
         <span className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-neutral-300 text-[14px] text-neutral-300 font-['Exo_2']">
           Connect with us today
         </span>
@@ -53,19 +53,38 @@ export default function ConnectSection() {
       <div className="flex justify-center mt-12 mb-28">
         <TextRevealCard
           text="You got an idea"
-          revealText="We got the solution 💡"
-          className="text-xl font-['Exo_2']"
+          revealText={
+          <span className="flex items-center gap-2 justify-center">
+            We got the solution
+            <Image
+              src="/icons/Idea.svg"
+              alt="Lightbulb"
+              width={34}
+              height={34}
+              className="inline-block"
+            />
+          </span>
+          }
+          className="hidden sm:block text-xl font-['Exo_2']"
         />
+        <div className="sm:hidden flex flex-col items-center">
+          <span className="text-neutral-400 text-2xl text-center font-normal font-['Orbitron'] leading-8">
+            You got an idea?<br/>
+          </span>
+          <span className="text-slate-50 text-2xl text-center font-normal font-['Orbitron'] leading-8">
+            We got your solution<br/>
+          </span>
+        </div>
       </div>
 
-           {/* ===== LOWER MAIN BOX === */}
-            <div className="max-w-full mx-auto px-6 lg:px-20 pb-18 grid grid-cols-1 lg:grid-cols-2 lg:gap-80 gap-10">
+      {/* ===== LOWER MAIN BOX === */}
+      <div className="max-w-full mx-auto px-6 lg:px-20 pb-18 grid grid-cols-1 lg:grid-cols-2 lg:gap-80 gap-10">
 
-              {/* LEFT CONTENT */}
-             <div>
-               <h3 className="text-3xl md:text-4xl font-bold font-['Orbitron'] text-white mb-6">
-                What you can expect <br /> working with us?
-               </h3>
+        {/* LEFT CONTENT */}
+        <div className="hidden sm:block">
+          <h3 className="text-3xl md:text-4xl font-bold font-['Orbitron'] text-white mb-6">
+            What you can expect <br /> working with us?
+          </h3>
 
           <ul className="space-y-5">
             {[

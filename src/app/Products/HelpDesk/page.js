@@ -85,7 +85,7 @@ export default function HelpDesk() {
                 <a
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
                   target="_blank"
-                  className="text-zinc-900 hover:underline"
+                  className="text-zinc-900 hover:underline font-bold"
                 >
                   sales@accurateic.in
                 </a>

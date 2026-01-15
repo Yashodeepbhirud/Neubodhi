@@ -33,24 +33,25 @@ export default function GrowthSection() {
               What we offer?
             </span>
 
-            <h2 className="text-[28px] sm:text-[34px] md:text-4xl font-normal font-['Orbitron'] text-neutral-200 leading-tight">
+            <h2 className="text-2xl sm:text-[34px] md:text-4xl font-normal font-['Orbitron'] text-neutral-200 leading-tight">
               Power your growth with scalable solutions
             </h2>
           </div>
 
           {/* CARDS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-10">
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
-              <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
+              <div className="flex items-center gap-2 sm:gap-3 mb-4 flex-wrap">
+                <h3 className="text-neutral-200 text-xl sm:text-2xl lg:text-3xl font-normal font-['Exo_2']">
                   Innovation
                 </h3>
                 <Image src="/icons/Idea-icon.svg" 
                 width={30} 
                 height={30} 
-                alt="Innovation" />
+                alt="Innovation" 
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
-              <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
+              <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 In AI and robotics, innovation drives progress. From predictive
                 analytics to real-time vision systems, we build transformative
                 solutions that push the boundaries of what's possible—empowering
@@ -60,16 +61,17 @@ export default function GrowthSection() {
 
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
+                <h3 className="text-neutral-200 text-xl sm:text-2xl lg:text-3xl font-normal font-['Exo_2']">
                   Dedicated Team
                 </h3>
                 <Image 
                 src="/icons/Dedicated-team-icon.svg" 
                 width={30} 
                 height={30} 
-                alt="Team" />
+                alt="Team" 
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
-              <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
+              <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 Our strength lies in our people. With a multidisciplinary team
                 of researchers, engineers, designers, software developers, and
                 domain experts, we combine deep technical expertise with a
@@ -81,16 +83,17 @@ export default function GrowthSection() {
 
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
+                <h3 className="text-neutral-200 text-xl sm:text-2xl lg:text-3xl font-normal font-['Exo_2']">
                   Customer Driven Tech
                 </h3>
                 <Image 
                 src="/icons/Customer driven tech icon.svg" 
                 width={30} 
                 height={30} 
-                alt="Customer Tech" />
+                alt="Customer Tech" 
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
-              <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
+              <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 Our solutions are centered around you. We continuously adapt and
                 iterate based on real user feedback to build technologies that
                 truly solve client-specific problems and drive success.
@@ -99,16 +102,17 @@ export default function GrowthSection() {
 
             <CardSpotlight className="rounded-3xl bg-[#202020] p-8 min-h-[260px] shadow-[0_0_40px_rgba(0,0,0,0.4)]">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <h3 className="text-neutral-200 text-3xl font-normal font-['Exo_2']">
+                <h3 className="text-neutral-200 text-xl sm:text-2xl lg:text-3xl font-normal font-['Exo_2']">
                   Performance
                 </h3>
                 <Image 
                 src="/icons/Performance-icon.svg" 
                 width={30} 
                 height={30} 
-                alt="Performance" />
+                alt="Performance" 
+                className="w-6 h-6 sm:w-[30px] sm:h-[30px]"/>
               </div>
-              <p className="text-neutral-400 text-base font-normal font-['Exo_2']">
+              <p className="text-neutral-400 text-sm sm:text-base font-normal font-['Exo_2']">
                 In AI and robotics, performance is everything. Whether it's
                 real-time data processing, autonomous navigation, or system
                 scalability, we engineer for excellence. Our solutions are
