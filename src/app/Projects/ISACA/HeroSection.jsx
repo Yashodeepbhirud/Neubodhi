@@ -55,7 +55,7 @@ export default function HeroSection() {
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
           <div className="w-full ">
-            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-9xl font-semibold sm:font-bold font-['Orbitron'] tracking-widest">
+            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-[141px] font-semibold sm:font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
@@ -67,7 +67,7 @@ export default function HeroSection() {
           {/* Bottom Bar */}
           <div className="flex items-center justify-between text-white text-sm sm:text-3xl font-['Orbitron']">
             <span>2025</span>
-            <div className="hidden sm:blockflex flex-col items-center gap-2 mx-auto text-slate-50 -translate-x-12">
+            <div className="flex flex-col items-center gap-2 mx-auto text-slate-50 -translate-x-12">
               {/* Mouse */}
               <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
                 <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
