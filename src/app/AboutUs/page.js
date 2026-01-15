@@ -188,7 +188,7 @@ export default function AboutUsContent() {
             At the heart of Neubodhi, we have souls which thrive at excellence
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2 gap-y-6 place-items-center">
             {[
               {
                 name: "Mr. Kiran Jadhav",
@@ -210,12 +210,6 @@ export default function AboutUsContent() {
                 image: "/images/Sarvesh Sir.png",
                 quote:
                   "Forefront of Neubodhi’s growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
-              },
-              {
-                name: "Coming Soon",
-                role: "",
-                image: "/leader-placeholder.jpg",
-                quote: "New leadership profiles will be revealed soon.",
               },
             ].map((leader, i) => (
               <div key={i} className="flex justify-center">
