@@ -55,7 +55,7 @@ export default function HeroSection() {
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
           {/* Title */}
           <div className="w-full ">
-            <h1 className="text-neutral-50 text-4xl sm:text-6xl md:text-[141px] font-semibold sm:font-bold font-['Orbitron'] tracking-widest">
+            <h1 className="text-neutral-50 text-4xl sm:text-6xl lg:text-[141px] font-semibold sm:font-bold font-['Orbitron'] tracking-widest">
               AUTONOMOUS
             </h1>
 
@@ -69,12 +69,12 @@ export default function HeroSection() {
             <span>2025</span>
             <div className="flex flex-col items-center gap-2 mx-auto text-slate-50 -translate-x-12">
               {/* Mouse */}
-              <div className="w-5 h-8 border-2 border-slate-50 rounded-full flex justify-center">
+              <div className="hidden sm:flex w-5 h-8 border-2 border-slate-50 rounded-full  justify-center">
                 <span className="w-1 h-2 bg-slate-50 rounded-full mt-2 animate-scroll-dot" />
               </div>
 
               {/* Text */}
-              <span className="text-sm font-normal font-['Exo_2'] tracking-wide">
+              <span className="hidden sm:block text-sm font-normal font-['Exo_2'] tracking-wide">
                 Scroll Down
               </span>
             </div>
@@ -85,12 +85,12 @@ export default function HeroSection() {
       {/* CONTENT */}
       <div className="max-w-8xl mx-auto py-12 sm:py-24">
         {/* Heading + Description */}
-        <div className="max-w-[600px] mb-14">
+        <div className="max-w-[600px] mb-8 sm:mb-14 text-center sm:text-left">
           <h2 className="text-2xl sm:text-4xl font-normal font-['Orbitron'] text-zinc-900 mb-6">
             What is <span className="font-bold">ISACA</span>?
           </h2>
 
-          <p className="text-neutral-600 leading-relaxed text-xl font-light font-['Exo_2']">
+          <p className="text-neutral-600 leading-relaxed text-sm sm:text-xl font-light font-['Exo_2']">
             The ISACA Autonomous Surface Vehicle (ASV) is a next-generation
             unmanned marine platform engineered to operate independently across
             a wide range of maritime missions.

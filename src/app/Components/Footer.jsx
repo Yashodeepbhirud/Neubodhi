@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full pt-12 sm:pt-14 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-10">
+    <footer className="w-full pt-8 sm:pt-14 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-10">
       <div className="flex flex-col md:flex-row md:justify-between gap-10 ">
 
         {/* Left block */}
-        <div className="max-w-xs flex flex-col gap-6">
+        <div className="max-w-xs flex flex-col gap-2 sm:gap-6">
 
           <div className="flex items-center gap-1 shrink-0">
             <Link href="/" className="flex items-center gap-2 shrink-0">
@@ -23,12 +23,22 @@ export default function Footer() {
             </Link>
           </div>
 
-          <p className="w-[234.753px] text-gray-600 text-[15px] font-normal leading-[26px] font-gilroy">
+          <span className="block sm:hidden font-medium font-['Exo_2']">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
+              target="_blank"
+              className="text-zinc-400 hover:underline font-bold"
+            >
+              sales@accurateic.in
+            </a>
+          </span>
+
+          <p className="hidden sm:block w-[234.753px] text-gray-600 text-[15px] font-normal leading-[26px] font-gilroy">
             With lots of unique blocks, you can easily build a page without coding.
             Build your next landing page.
           </p>
 
-          <div className="flex gap-6">
+          <div className="hidden sm:flex gap-6">
             <Link href="https://www.linkedin.com/company/accurate-industrial-controls-pvt-ltd/" target="_blank">
               <Image
               src="/icons/linkedin.svg"
@@ -53,10 +63,10 @@ export default function Footer() {
         </div>
 
         {/* Links */}
-        <div className="flex flex-wrap md:flex-nowrap gap-8 md:gap-24 mt-6 md:mt-0">
+        <div className="flex flex-wrap md:flex-nowrap gap-16 sm:gap-24 mt-0 md:mt-0">
 
           <div className="flex flex-col md:block">
-            <p className="font-gilroy text-gray-600 mb-3">Company</p>
+            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">Company</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li><Link href="/AboutUs">About us</Link></li>
               <li><Link href="/ContactUs">Contact us</Link></li>
@@ -65,7 +75,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col md:block">
-            <p className="font-gilroy text-gray-600 mb-3">Product</p>
+            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">Product</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li><Link href="/Products/Features">Features</Link></li>
               <li><Link href="/Products/HelpDesk">Help desk</Link></li>
@@ -73,7 +83,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col md:block">
-            <p className="font-gilroy text-gray-600 mb-3">Services</p>
+            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">Services</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li><Link href="/Services/Robotics">Robotics</Link></li>
               <li><Link href="/Services/Digital">Digital</Link></li>
@@ -82,7 +92,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col md:block">
-            <p className="font-gilroy text-gray-600 mb-3">Legal</p>
+            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">Legal</p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li><Link href="/Legal/Policies">Privacy Policy</Link></li>
               <li><Link href="/Legal/Terms&Conditions">Terms & Conditions</Link></li>

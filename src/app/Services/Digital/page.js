@@ -7,12 +7,12 @@ export default function Digital() {
       {/* Robotics System*/}
       <section className="w-full px-4 lg:px-20 pt-12">
         <div className="relative mx-auto max-w-[1580px]
-          lg:h-80 rounded-[72px]
-          px-6 lg:px-16 py-12 lg:py-20
+          h-96 sm:h-80 rounded-[72px]
+          px-6 lg:px-16 py-18 lg:py-20
            bg-[url('/images/Bg4.png')] bg-cover bg-center bg-no-repeat"
         >
           <div className="flex flex-col justify-center text-center items-center">
-            <h1 className="text-slate-50 text-5xl font-normal font-['Orbitron'] mb-4">
+            <h1 className="text-slate-50 text-3xl sm:text-4xl lg:text-5xl font-normal font-['Orbitron'] mb-4">
               Digital & AI Systems
             </h1>
             
@@ -34,7 +34,7 @@ export default function Digital() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-12 sm:mt-20">
           {/*Left Side */}
           <div className="text-center ">
             <h3 className="text-zinc-900 text-sm font-normal font-['Exo_2'] mb-4">
@@ -62,12 +62,12 @@ export default function Digital() {
       </section>
 
       {/* Key Capabilities */}
-      <section className="w-full px-4 lg:px-20 py-20">
-        <div className="relative mx-auto max-w-[1580px] lg:h-[539px] bg-zinc-900 px-6 lg:px-16 py-12 rounded-[72px]">
+      <section className="w-full px-4 lg:px-20 py-12 sm:py-20">
+        <div className="relative mx-auto max-w-[1580px] lg:h-[539px] bg-zinc-900 px-6 lg:px-16 py-8 sm:py-12 rounded-[72px]">
           
           {/* Heading */}
-          <div className="flex justify-center text-center mb-12">
-            <h1 className="text-slate-50 text-6xl font-normal font-['Orbitron'] leading-[102.40px]">
+          <div className="flex justify-center text-center mb-8 sm:mb-12">
+            <h1 className="text-slate-50 text-3xl sm:text-5xl lg:text-6xl font-normal font-['Orbitron'] leading-[102.40px]">
               Key Capabilities
             </h1>
           </div>
@@ -75,37 +75,37 @@ export default function Digital() {
           {/* Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-xl font-normal font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font-normal font-['Exo_2'] leading-8">
                 AI & machine learning model development
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-xl font-normal font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font-normal font-['Exo_2'] leading-8">
                 Web application design & development
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-xl font- font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font- font-['Exo_2'] leading-8">
                 System monitoring and reporting tools
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-xl font-normal font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font-normal font-['Exo_2'] leading-8">
                 Mobile-responsive website development
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-xl font-normal font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font-normal font-['Exo_2'] leading-8">
                 API integration and backend services
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-xl font-normal font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font-normal font-['Exo_2'] leading-8">
                 Visualization dashboards and monitoring tools
               </p>
             </div>
@@ -118,16 +118,16 @@ export default function Digital() {
         <div className="max-w-[1580px] mx-auto text-center">
           
           {/* Heading */}
-          <h1 className="text-zinc-900 text-5xl lg:text-6xl font-normal font-['Orbitron'] leading-[102.40px]">
+          <h1 className="text-zinc-900 text-4xl sm:text-5xl lg:text-6xl font-normal font-['Orbitron'] leading-[102.40px]">
             Applications
           </h1>
           
           {/* Top row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 lg:mb-16 mt-[60px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 lg:mb-16 mt-4 sm:mt-[50px] lg:mt-[60px]">
             
             {/* Cards */}
             <div className="flex flex-col items-center">
-              <div className="relative w-full h-[260px] rounded-[48px] overflow-hidden mb-6">
+              <div className="relative w-full h-[260px] rounded-[48px] overflow-hidden mb-4 sm:mb-6">
                 <Image
                   src="/images/digital-1.png"
                   alt="Autonomous and unmanned platforms"
@@ -141,7 +141,7 @@ export default function Digital() {
             </div>
 
             <div className="flex flex-col items-center">
-              <div className="relative w-full h-[260px] rounded-[48px] overflow-hidden mb-6">
+              <div className="relative w-full h-[260px] rounded-[48px] overflow-hidden mb-4 sm:mb-6">
                 <Image
                   src="/images/digital-2.png"
                   alt="Autonomous and unmanned platforms"
@@ -155,7 +155,7 @@ export default function Digital() {
             </div>
 
             <div className="flex flex-col items-center">
-              <div className="relative w-full h-[260px] rounded-[48px] overflow-hidden mb-6">
+              <div className="relative w-full h-[260px] rounded-[48px] overflow-hidden mb-4 sm:mb-6">
                 <Image
                   src="/images/digital-3.png"
                   alt="Autonomous and unmanned platforms"
@@ -171,7 +171,7 @@ export default function Digital() {
 
           <div className="flex justify-center flex-col lg:flex-row gap-8">
             <div className="flex flex-col items-center w-full lg:w-[450px]">
-              <div className="w-full h-60 rounded-[40px] overflow-hidden mb-6">
+              <div className="w-full h-60 rounded-[40px] overflow-hidden mb-4 sm:mb-6">
                 <img
                   src="/images/digital-4.png"
                   alt="Marine and defense robotics"
@@ -184,7 +184,7 @@ export default function Digital() {
             </div>
 
             <div className="flex flex-col items-center w-full lg:w-[450px]">
-              <div className="w-full h-60 rounded-[40px] overflow-hidden mb-6">
+              <div className="w-full h-60 rounded-[40px] overflow-hidden mb-4 sm:mb-6">
                 <img
                   src="/images/digital-5.png"
                   alt="Marine and defense robotics"
@@ -202,12 +202,12 @@ export default function Digital() {
       {/* Connect Us */}
       <section className="w-full px-4 lg:px-20 py-20">
         <div className="relative mx-auto max-w-[1580px]
-          lg:h-80 rounded-[72px]
-          px-6 lg:px-16 py-12 lg:py-20
+          h-96 sm:h-80 rounded-[72px]
+          px-6 lg:px-16 py-24 lg:py-20
            bg-[url('/images/Bg4.png')] bg-cover bg-center bg-no-repeat"
         >
           <div className="flex flex-col justify-center text-center items-center">
-            <h1 className="text-slate-50 text-5xl font-normal font-['Orbitron'] mb-4">
+            <h1 className="text-slate-50 text-3xl sm:text-4xl lg:text-5xl font-normal font-['Orbitron'] mb-4">
               Connect With Us!
             </h1>
             

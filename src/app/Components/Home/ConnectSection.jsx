@@ -164,7 +164,7 @@ export default function ConnectSection() {
               {loading ? "Sending..." : "Lets Connect"}
             </span>
 
-          <span 
+            <span 
             className={`
               absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
               transition-all duration-500 ease-in-out
@@ -174,7 +174,7 @@ export default function ConnectSection() {
                   : "bg-[#B5B5B5] text-[#777]"
                 }
             `}
-          >
+            >
             <Image
               src="/icons/Back button.svg"
               alt="Hover SVG"
@@ -182,7 +182,7 @@ export default function ConnectSection() {
               height={24}
               className={isActive ? "group-hover:-rotate-45" : ""}
             />
-          </span>
+           </span>
           </button>
         </form>
       </div>

@@ -86,21 +86,37 @@ export default function ContactUsContent() {
                 disabled={!isActive || loading}
                 className={`
                   group relative w-full h-16 overflow-hidden rounded-2xl
-                  flex items-center justify-between px-6
-                  ${isActive ? "bg-[#484AB8]" : "bg-[#B5B5B5]"}
+                  flex items-center justify-between px-6 font-['Exo_2']
+                  transition-all duration-300
+                  ${
+                    isActive
+                    ? "bg-[#484AB8]"
+                    : "bg-[#6F6F6F] cursor-not-allowed"
+                  }
                 `}
               >
                 <span className="text-white font-semibold z-10">
-                  {loading ? "Sending..." : "Let’s Connect"}
+                  {loading ? "Sending..." : "Lets Connect"}
                 </span>
-
-                <span className="absolute right-2 w-12 h-12 bg-white rounded-xl flex items-center justify-center">
-                  <Image
-                    src="/icons/Back button.svg"
-                    alt="Arrow"
-                    width={24}
-                    height={24}
-                  />
+              
+                <span 
+                className={`
+                  absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
+                  transition-all duration-500 ease-in-out
+                  ${
+                    isActive
+                      ? "bg-white text-black group-hover:w-100 group-hover:rounded-2xl"
+                      : "bg-[#B5B5B5] text-[#777]"
+                    }
+                  `}
+                >
+                <Image
+                  src="/icons/Back button.svg"
+                  alt="Hover SVG"
+                  width={24}
+                  height={24}
+                  className={isActive ? "group-hover:-rotate-45" : ""}
+                />
                 </span>
               </button>
             </form>

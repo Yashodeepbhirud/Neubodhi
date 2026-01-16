@@ -74,49 +74,38 @@ export default function Navbar() {
         </div>
 
         <button 
-        className="sm:hidden text-2xl text-zinc-900"
-        onClick={() => setOpen(!open)}>
-          ☰
+        className="sm:hidden text-2xl text-zinc-900 transition-transform duration-400"
+        onClick={() => setOpen(!open)}
+        aria-label="Toggle menu">
+          {open ? "✕" : "☰"}
         </button>
       </div>
 
       {open && (
-        <div className="sm:hidden text-end px-4 flex flex-col gap-4">
-          <Link
-            href="/"
-            className={`text-base font-normal font-exo2 ${
-              isActive("/") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
-            }`}
-          >
-            Home
-          </Link>
-
-          <Link
-            href="/Projects"
-            className={`text-base font-normal font-exo2 ${
-              isActive("/Projects") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
-            }`}
-          >
-            Projects
-          </Link>
-          
-          <Link
-            href="/AboutUs"
-            className={`text-base font-normal font-exo2 ${
-              isActive("/AboutUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
-            }`}
-          >
-            About Us
-          </Link>
-          
-          <Link
-            href="/ContactUs"
-            className={`text-base font-normal font-exo2 ${
-              isActive("/ContactUs") ? "text-zinc-900" : "text-neutral-400 hover:text-zinc-900"
-            }`}
-          >
-            Contact Us
-          </Link>
+        <div className="sm:hidden absolute right-4 top-[62px] w-28 bg-[#e7e7e7] rounded-lg shadow-lg py-4 z-50">
+          <div className="flex flex-col gap-3 text-right px-4">
+          {[
+            { name: "Home", href: "/" },
+            { name: "Projects", href: "/Projects" },
+            { name: "About Us", href: "/AboutUs" },
+            { name: "Contact Us", href: "/ContactUs" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className={`text-base font-normal font-exo2 transition-colors
+                ${
+                  isActive(item.href)
+                    ? "text-zinc-900"
+                    : "text-neutral-400 hover:text-zinc-900"
+                }
+              `}
+            >
+              {item.name}
+            </Link>
+          ))}
+          </div>
         </div>
       )}
     </nav>

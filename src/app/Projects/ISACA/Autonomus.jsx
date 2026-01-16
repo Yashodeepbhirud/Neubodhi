@@ -2,17 +2,17 @@ import Image from "next/image";
 
 export default function Autonomus(){
     return(
-      <section className="w-full bg-[#F7F8FC] overflow-hidden py-24 px-4 sm:px-6 lg:px-20">
+      <section className="w-full bg-[#F7F8FC] overflow-hidden py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-20">
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
-        <div className="text-center mb-20">
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-normal font-['Orbitron'] text-neutral-400">
+        <div className="text-center mb-6 sm:mb-16 lg:mb-20">
+          <h2 className="text-3xl sm:text-5xl md:text-7xl font-normal font-['Orbitron'] text-neutral-400">
             The Ultimate{" "}
-            <span className="font-medium text-zinc-900 text-4xl sm:text-5xl md:text-7xl font-['Orbitron']">Autonomous</span>
+            <span className="font-medium text-zinc-900 text-3xl sm:text-5xl md:text-7xl font-['Orbitron']">Autonomous</span>
           </h2>
-          <h3 className="text-4xl sm:text-5xl md:text-7xl font-medium font-['Orbitron'] text-zinc-900 mt-3">
+          <h3 className="text-3xl sm:text-5xl md:text-7xl font-medium font-['Orbitron'] text-zinc-900">
             Navigation{" "}
-            <span className="font-normal font-['Orbitron'] text-zinc-400 text-4xl sm:text-5xl md:text-7xl">System</span>
+            <span className="font-normal font-['Orbitron'] text-zinc-400 text-3xl sm:text-5xl md:text-7xl">System</span>
           </h3>
         </div>
 
@@ -32,21 +32,21 @@ export default function Autonomus(){
         <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-0">
           
           {/* Left Features */}
-          <div className="space-y-20 text-center lg:text-left max-w-xs mx-auto lg:mx-0">
+          <div className="order-2 sm::order-1 space-y-6 sm:space-y-20 text-left max-w-xs mx-auto lg:mx-0 mb-6 sm:mb-0">
             <div>
-              <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2']">
+              <h4 className="text-zinc-900 text-base sm:text-xl lg:text-2xl font-semibold font-['Exo_2']">
                 Collision Avoidance
               </h4>
-              <p className="text-neutral-400 text-base font-light font-['Exo_2'] max-w-xs mt-4">
+              <p className="text-neutral-400 text-sm sm:text-base font-light font-['Exo_2'] max-w-xs mt-2 sm:mt-4">
                 COLREG by International Maritime Organization MARPOL (Marine Pollution)
               </p>
             </div>
 
             <div>
-              <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2']">
+              <h4 className="text-zinc-900 text-base sm:text-xl lg:text-2xl font-semibold font-['Exo_2']">
                 Environmental Compliance
               </h4>
-              <p className="mt-4 text-neutral-400 text-base font-light font-['Exo_2'] leading-relaxed max-w-xs">
+              <p className="mt-2 sm:mt-4 text-neutral-400 text-sm sm:text-base font-light font-['Exo_2'] leading-relaxed max-w-xs">
                 Noise – Low Noise Level<br />
                 Pollution Prevention – Zero Emission<br />
                 Operating Range – 0°C to 55°C<br />
@@ -56,7 +56,7 @@ export default function Autonomus(){
           </div>
 
           {/* Center Image */}
-          <div className="flex justify-center w-full lg:w-[700px] h-auto lg:h-[600px] mx-auto lg:-ml-[90px]">
+          <div className="order-1 sm:order-2 flex justify-center w-full lg:w-[700px] h-auto lg:h-[600px] mx-auto lg:-ml-[90px]">
             <Image
               src="/images/boat1.svg"
               alt="Autonomous Vessel"
@@ -68,21 +68,21 @@ export default function Autonomus(){
           </div>
 
           {/* Right Features */}
-          <div className="space-y-20 text-center lg:text-right">
+          <div className="order-3 space-y-6 sm:space-y-20 text-left lg:text-right max-w-xs mx-auto lg:ml-auto lg:mr-0 lg:-mt-12">
             <div>
-              <h4 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] max-w-xs ml-auto">
+              <h4 className="text-zinc-900 text-base sm:text-xl lg:text-2xl font-semibold font-['Exo_2']">
                 Safety Operations of Autonomous Vessels
               </h4>
-              <p className="mt-4 text-neutral-400 text-base font-light font-['Exo_2'] max-w-xs ml-auto">
+              <p className="mt-2 sm:mt-4 text-neutral-400 text-sm sm:text-base font-light font-['Exo_2']">
                 Unmanned Surface Vehicle (USV)
               </p>
             </div>
 
             <div>
-              <h4 className="text-2xl font-semibold font-['Exo_2']">
+              <h4 className="text-base sm:text-xl lg:text-2xl font-semibold font-['Exo_2']">
                 Emergency System
               </h4>
-              <p className="mt-4 text-neutral-400 text-base font-light font-['Exo_2'] max-w-xs ml-auto">
+              <p className="mt-2 sm:mt-4 text-neutral-400 text-sm sm:text-base font-light font-['Exo_2']">
                 Distress Signals, Shutdown Systems, GPS-Enabled Beacons
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function Autonomus(){
             }}            
           >
             {/* Dark Gradient Overlay */}
-            <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
+            <div className="hidden sm:block absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
 
             {/* Content */}
             <div className="relative z-10 h-full flex flex-col justify-center items-center px-12 max-w-xl">

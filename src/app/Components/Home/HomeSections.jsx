@@ -5,7 +5,7 @@ export default function HomeSections() {
     <div className="w-full overflow-hidden">
       {/* HERO SECTION */}
       <section className="relative container mx-auto max-w-[1580px] pt-10 lg:pt-[60px] px-4 sm:px-6 lg:px-20">
-        
+
         {/* Spline 3D Background */}
         <iframe
           src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
@@ -16,6 +16,7 @@ export default function HomeSections() {
 
         {/* Hero Content */}
         <div className="relative flex flex-col w-full max-w-[460px] items-center lg:items-start text-center lg:text-start animate-slide-in-left ">
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] rounded-full bg-[#185E9B] blur-[63px] sm:hidden -z-10"></div>
           <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-['Orbitron'] mb-4 leading-16 sm:leading-18 lg:leading-20">
             Artificial
             Intelligence & 
@@ -46,7 +47,7 @@ export default function HomeSections() {
       </section>
 
       {/* SPACING */}
-      <div className="block w-full -mt-36 sm:mt-0 my-10 sm:my-[60px] lg:my-[60px] border lg:border-none border-indigo-400 blur-[2.50px]" />
+      <div className="block w-full -mt-68 sm:mt-0 my-10 sm:my-[60px] lg:my-[60px] border lg:border-none bg-linear-to-r from-[#8789FD] to-[#E99C9C] blur-[1.50px]" />
 
       {/* WHO ARE WE SECTION */}
       <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-2 sm:pb-10 lg:pb-20">
@@ -71,7 +72,7 @@ export default function HomeSections() {
 
             <div className="flex justify-start">
 
-            <Link href="/ContactUs" className="hidden lg:block">
+            <Link href="/ContactUs" className="hidden sm:block">
               <button className="group order-3 relative flex items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
                 <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
                   Connect Now
@@ -84,7 +85,7 @@ export default function HomeSections() {
             </div>
           </div>
 
-          <div className="block lg:hidden text-center text-neutral-400 text-base font-normal font-['Exo_2'] leading-6">
+          <div className="block sm:hidden text-center text-neutral-400 text-base font-normal font-['Exo_2'] leading-6">
             We are your partners in:
           </div>
 
@@ -107,7 +108,7 @@ export default function HomeSections() {
             ))}
           </div>
           
-          <Link href="/ContactUs" className="flex lg:hidden justify-center mt-8">
+          <Link href="/ContactUs" className="flex sm:hidden justify-center mt-8">
             <button className="group relative flex items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
               <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
                 Connect Now

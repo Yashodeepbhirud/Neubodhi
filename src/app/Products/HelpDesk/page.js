@@ -4,34 +4,34 @@ export default function HelpDesk() {
       <div className="max-w-8xl mx-auto px-5 sm:px-6 lg:px-20 py-16">
 
         {/* Page Title */}
-        <h1 className="text-[46px] sm:text-[46px] font-['Orbitron'] mb-2">
+        <h1 className="text-3xl sm:text-4xl font-['Orbitron'] mb-2">
           Neubodhi - Help Desk
         </h1>
 
-        <p className="text-[14px] text-gray-500 mb-6">
+        <p className="text-base text-gray-500 mb-6">
           (Last Updated: Dec 2025)
         </p>
 
-        <hr className="mb-10 border-gray-300" />
+        <hr className="mb-6 sm:mb-10 border-gray-300" />
 
         {/* Intro */}
-        <p className="text-zinc-900 text-base font-semibold font-['Exo_2'] leading-6 mb-4">
+        <p className="text-zinc-900 text-sm sm:text-base font-semibold font-['Exo_2'] leading-6 mb-4">
           Technical assistance, guidance, and support—when reliability matters.
         </p>
 
-        <p className="text-zinc-900 text-base font-normal font-['Exo_2'] leading-6 mb-12">
+        <p className="text-zinc-900 text-sm sm:text-base font-normal font-['Exo_2'] leading-6 mb-12">
           The NeuBodhi Help Desk is designed to support users, partners, 
           and collaborators with clear communication and timely technical assistance. 
           Whether you have a question about our systems, need guidance, or want to report an issue, our team is here to help.
         </p>
 
-        <section>
+        <section className="space-y-6 sm:space-y-10">
           <div>
             <h2 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] leading-10 mb-6">
               How We Can Help
             </h2>
 
-            <ul className="list-disc pl-6 space-y-2 text-[16px] mb-4">
+            <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base mb-4">
               <li>Technical questions related to our AI, robotics, and autonomous systems</li>
               <li>Assistance with deployed solutions or ongoing projects</li>
               <li>Clarification on system behavior, diagnostics, or data outputs</li>
@@ -40,15 +40,15 @@ export default function HelpDesk() {
             </ul>
           </div>
 
-          <div className="pt-10">
+          <div>
             <h2 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] leading-10 mb-6">
               Support Approach
             </h2>
 
-            <p className="text-zinc-900 text-base font-semibold font-['Exo_2'] leading-6 mb-3">
+            <p className="text-zinc-900 text-sm sm:text-base font-semibold font-['Exo_2'] leading-6 mb-3">
               At NeuBodhi, support is handled with the same engineering discipline as our development work:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-[16px] mb-4">
+            <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base mb-4">
               <li>Clear and structured problem understanding</li>
               <li>Engineering-led investigation and response</li>
               <li>Practical, reliable resolutions</li>
@@ -56,16 +56,16 @@ export default function HelpDesk() {
             </ul>
           </div>
 
-          <div className="pt-10">
+          <div>
             <h2 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] leading-10 mb-6">
               Request Support
             </h2>
 
-            <p className="text-zinc-900 text-base font-semibold font-['Exo_2'] leading-6 mb-3">
+            <p className="text-zinc-900 text-sm sm:text-base font-semibold font-['Exo_2'] leading-6 mb-3">
               If you need assistance, please reach out with relevant details so we can respond effectively, 
               what to include in your request:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-[16px] mb-4">
+            <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base mb-4">
               <li>Your name and organization</li>
               <li>Nature of the issue or inquiry</li>
               <li>Relevant system or project reference</li>
@@ -73,11 +73,11 @@ export default function HelpDesk() {
             </ul>
           </div>
 
-          <div className="pt-10">
+          <div>
             <h2 className="text-zinc-900 text-2xl font-semibold font-['Exo_2'] leading-10 mb-6">
               Support Channels
             </h2>
-            <p className="text-zinc-900 text-base  font-['Exo_2'] leading-6 mb-3">
+            <p className="text-zinc-900 text-sm sm:text-base  font-['Exo_2'] leading-6 mb-3">
               If you need any guidance or querries, please contact:
             </p>
             <span className="font-medium font-['Exo_2']">
