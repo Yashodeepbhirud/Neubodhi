@@ -105,7 +105,7 @@ export default function ContactUsContent() {
                     transition-all duration-500 ease-in-out
                     ${
                       isActive
-                      ? "bg-white text-black group-hover:w-125 group-hover:rounded-2xl"
+                      ? "bg-white text-black group-hover:w-100 group-hover:rounded-2xl"
                       : "bg-[#B5B5B5] text-[#777]"
                     }
                   `}
