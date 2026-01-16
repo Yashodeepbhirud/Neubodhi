@@ -43,7 +43,6 @@
 //   }
 // }
 
-
 import nodemailer from "nodemailer";
 
 /* Optional GET handler for sanity check */
@@ -58,6 +57,7 @@ export async function POST(req) {
   try {
     const { name, email, message } = await req.json();
 
+    // Validate input
     if (!name || !email || !message) {
       return new Response(
         JSON.stringify({
@@ -68,20 +68,44 @@ export async function POST(req) {
       );
     }
 
+    // Validate environment variables
+    const {
+      SMTP_HOST = "smtp.gmail.com",
+      SMTP_PORT = "587",
+      SMTP_USER,
+      SMTP_PASS,
+      RECEIVER_EMAIL,
+    } = process.env;
+
+    if (!SMTP_USER || !SMTP_PASS || !RECEIVER_EMAIL) {
+      console.error("Missing SMTP environment variables");
+      return new Response(
+        JSON.stringify({ success: false, error: "Server configuration error" }),
+        { status: 500 }
+      );
+    }
+
+    // Create transporter using Gmail App Password
     const transporter = nodemailer.createTransport({
-      host: process.env.MAIL_HOST || "smtp.sendgrid.net",
-      port: Number(process.env.MAIL_PORT) || 587,
-      secure: false,
+      host: SMTP_HOST,
+      port: Number(SMTP_PORT),
+      secure: Number(SMTP_PORT) === 465, // true for 465, false for 587
       auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_PASS,
+        user: SMTP_USER,
+        pass: SMTP_PASS,
       },
       connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 10000,
     });
 
+    // Optional verify (can help catch misconfig issues early)
+    await transporter.verify();
+
+    // Send the email
     await transporter.sendMail({
-      from: `"Neubodhi Contact" <${process.env.MAIL_FROM}>`,
-      to: process.env.RECEIVER_EMAIL,
+      from: `"Neubodhi Contact" <${SMTP_USER}>`,
+      to: RECEIVER_EMAIL,
       replyTo: email,
       subject: "New Contact Form Submission",
       html: `
@@ -89,14 +113,11 @@ export async function POST(req) {
         <p><b>Name:</b> ${name}</p>
         <p><b>Email:</b> ${email}</p>
         <p><b>Message:</b></p>
-        <p>${message}</p>
+        <p>${message.replace(/\n/g, "<br/>")}</p>
       `,
     });
 
-    return new Response(
-      JSON.stringify({ success: true }),
-      { status: 200 }
-    );
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
 
   } catch (error) {
     console.error("CONTACT API ERROR:", error);
@@ -104,12 +125,12 @@ export async function POST(req) {
     return new Response(
       JSON.stringify({
         success: false,
-        error:
-          process.env.NODE_ENV === "development"
-            ? error.message
-            : "Mail service unavailable",
+        error: process.env.NODE_ENV === "development"
+          ? error.message
+          : "Mail service unavailable",
       }),
       { status: 500 }
     );
   }
 }
+
