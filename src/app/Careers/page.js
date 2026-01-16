@@ -2,159 +2,266 @@
 
 import { useRef, useState } from "react";
 
-export default function CareersContent() {
-  const fileInputRef = useRef(null);
+/* DATA (AS PER FIGMA) */
 
+const JOBS = [
+  {
+    id: "ux-designer",
+    title: "UX Designer",
+    department: "Design",
+    location: "Pune",
+    skills:
+      "UX Process, Design Thinking, UI Design, Figma, Problem Solving, Prototyping, Micro interactions",
+    description:
+      "We are seeking a UX Designer who can create intuitive, user-centered digital experiences. The role involves researching user needs, designing user flows and wireframes, and collaborating with product, design, and development teams to deliver functional and visually consistent interfaces. The UX Designer will continuously validate designs through testing and iteration to ensure usability, accessibility, and business alignment.",
+    responsibilities: [
+      "Conduct user research and usability testing",
+      "Translate insights into user flows, wireframes, and prototypes",
+      "Design intuitive, accessible, and user-centered interfaces",
+      "Collaborate with product managers, developers, and stakeholders",
+      "Validate designs through testing and iteration",
+      "Maintain design consistency using design systems",
+      "Improve user experience based on data and feedback",
+    ],
+    requirements: [
+      "Proven experience in UX design for digital products",
+      "Strong understanding of user-centered design principles",
+      "Proficiency in wireframing and prototyping tools (e.g., Figma, Adobe XD)",
+      "Ability to conduct and interpret user research and usability tests",
+      "Strong communication skills and collaboration skills",
+      "Understanding of accessibility and usability standards",
+      "Attention to detail with a problem-solving mindset",
+    ],
+    tools: [
+      "Figma",
+      "Adobe XD",
+      "Sketch",
+      "InVision",
+      "Miro / FigJam",
+      "Usability Testing Tools (Maze, UserTesting)",
+      "Design Systems & Component Libraries"
+    ],
+  },
+  {
+    id: "full-stack-developer",
+    title: "Full Stack Developer",
+    department: "Development",
+    location: "Pune",
+    skills:
+      "Frontend Dev, Backend Dev, Database Design, Version Control, API Integration, Application Security",
+    description:
+      "We are looking for a Full Stack Developer responsible for building, optimizing, and maintaining scalable web applications across frontend and backend systems.",
+    responsibilities: [
+      "Develop and maintain frontend and backend features",
+      "Design and integrate RESTful APIs",
+      "Work with databases and server-side logic",
+      "Ensure application performance and security",
+      "Collaborate with designers and product teams",
+    ],
+    requirements: [
+      "Strong JavaScript and backend experience",
+      "Experience with REST APIs and databases",
+      "Understanding of security best practices",
+      "Git version control experience",
+    ],
+    tools: ["React", "Node.js", "Express", "PostgreSQL", "Git"],
+  },
+];
+
+/* SVG ICONS */
+
+const ArrowRight = () => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14" />
+    <path d="M13 6l6 6-6 6" />
+  </svg>
+);
+
+const ArrowLeft = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 12H5" />
+    <path d="M11 18l-6-6 6-6" />
+  </svg>
+);
+
+const ArrowUp = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 19V5" />
+    <path d="M5 12l7-7 7 7" />
+  </svg>
+);
+
+export default function CareersPage() {
+  const fileInputRef = useRef(null);
+  const [view, setView] = useState("LIST");
+  const [activeJob, setActiveJob] = useState(null);
   const [file, setFile] = useState(null);
-  const [fileName, setFileName] = useState("");
-  const [status, setStatus] = useState(""); // success | error
   const [loading, setLoading] = useState(false);
 
-  const handleBoxClick = () => {
-    fileInputRef.current?.click();
-  };
+  const submitResume = async () => {
+    if (!file) return;
 
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0];
-    if (!selectedFile) return;
+    setLoading(true);
+    const formData = new FormData();
+    formData.append("resume", file);
 
-    setFile(selectedFile);
-    setFileName(selectedFile.name);
-    setStatus("");
-  };
+    await fetch("/api/careers", {
+      method: "POST",
+      body: formData,
+    });
 
-  const handleSubmit = async () => {
-    if (!file) {
-      setStatus("error");
-      return;
-    }
-
-    try {
-      setLoading(true);
-
-      const formData = new FormData();
-      formData.append("resume", file);
-
-      const res = await fetch("/api/careers", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
-
-      if (!data.success) throw new Error();
-
-      setStatus("success");
-      setFile(null);
-      setFileName("");
-    } catch {
-      setStatus("error");
-    } finally {
-      setLoading(false);
-    }
+    setLoading(false);
+    setFile(null);
+    setView("SUCCESS");
   };
 
   return (
-    <main className="w-full bg-[#F7F7FB]">
-      <section className="w-full px-8 lg:px-20 py-28">
-        <div className="mx-auto max-w-[1320px] flex flex-col items-center text-center">
-          {/* Heading */}
-          <h1 className="font-['Orbitron'] text-[44px] leading-tight text-[#1B1B1B] max-w-[820px]">
-            We’re not actively hiring for
-            <br />
-            specific roles right now.
-          </h1>
+    <main className="w-full bg-[#F7F7FB] min-h-screen font-exo2 text-[16px] text-[#6B6B6B]">
 
-          {/* Subtext */}
-          <p className="mt-4 text-[#9A9A9A] text-[14px] max-w-[520px]">
-            “We’re not hiring right now, but we’re open to the right people”
-          </p>
+      
 
-          {/* Upload Box */}
-          <div
-            onClick={handleBoxClick}
-            className="
-              mt-16 w-[420px] h-[140px]
-              rounded-[24px] border border-dashed border-[#CFCFCF]
-              flex flex-col items-center justify-center cursor-pointer
-              hover:border-[#6B6BD6] hover:bg-[#F1F1FF]
-              transition
-            "
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf,.doc,.docx"
-              className="hidden"
-              onChange={handleFileChange}
-            />
+      {/* LIST VIEW */}
+      {view === "LIST" && (
+        <section className="px-6 lg:px-20 pt-32 pb-24">
+          <div className="max-w-[1320px] mx-auto">
+            <h1 className="font-orbitron text-[48px] font-bold text-center text-[#1B1B1B]">
+              Join the team behind the future of Work!
+            </h1>
 
-            <div className="mb-2 w-10 h-10 flex items-center justify-center rounded-lg bg-[#1B1B1B]">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="17 8 12 3 7 8" />
-                <line x1="12" y1="3" x2="12" y2="15" />
-              </svg>
+            <p className="mt-4 text-center">
+              Apply to the position best suitable for you!
+            </p>
+
+            <div className="mt-24 border-t border-b">
+              {JOBS.map((job) => (
+                <div
+                  key={job.id}
+                  onClick={() => {
+                    setActiveJob(job);
+                    setView("DETAIL");
+                  }}
+                  className="grid grid-cols-[2fr_1fr_4fr_auto] gap-8 py-10 items-center cursor-pointer border-b last:border-b-0"
+                >
+                  <div>
+                    <h3 className="font-orbitron text-[32px] font-bold text-[#1B1B1B]">
+                      {job.title}
+                    </h3>
+                    <p className="font-orbitron text-[20px]">{job.department}</p>
+                  </div>
+
+                  <div className="font-orbitron text-[20px]">{job.location}</div>
+
+                  <div className="font-orbitron text-[20px] leading-[1.6]">
+                    {job.skills}
+                  </div>
+
+                  <div className="w-14 h-14 flex items-center justify-center rounded-full border border-[#1B1B1B] text-[#1B1B1B]">
+                    <ArrowRight />
+                  </div>
+                </div>
+              ))}
             </div>
+          </div>
+        </section>
+      )}
 
-            <p className="text-[#7A7A7A] text-[14px]">
-              {fileName ? (
-                <span className="text-[#1B1B1B] font-medium">{fileName}</span>
-              ) : (
-                "Upload Your Resume"
-              )}
+      {/* DETAIL VIEW */}
+      {view === "DETAIL" && activeJob && (
+        <section className="px-6 lg:px-20 pt-10 pb-24">
+          <div className="max-w-[1320px] mx-auto">
+            <button
+              onClick={() => setView("LIST")}
+              className="mb-10 flex items-center gap-2 text-[#6B6B6B]"
+            >
+              <ArrowLeft /> Back to Careers
+            </button>
+
+            <h1 className="font-orbitron text-[48px] font-bold text-center text-[#1B1B1B] mb-24">
+              {activeJob.title}
+            </h1>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[2fr_2fr_1.3fr] gap-20">
+              <div>
+                <h3 className="font-orbitron font-bold text-[#1B1B1B] mb-4">
+                  Job Description
+                </h3>
+                <p className="leading-[1.7]">{activeJob.description}</p>
+
+                <h3 className="font-orbitron font-bold text-[#1B1B1B] mt-12 mb-4">
+                  Key Responsibilities
+                </h3>
+                <ul className="list-disc ml-4 space-y-3">
+                  {activeJob.responsibilities.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-orbitron font-bold text-[#1B1B1B] mb-4">
+                  Candidate Requirements
+                </h3>
+                <ul className="list-disc ml-4 space-y-3">
+                  {activeJob.requirements.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+
+                <h3 className="font-orbitron font-bold text-[#1B1B1B] mt-12 mb-4">
+                  Familiar Tools
+                </h3>
+                <ul className="space-y-2">
+                  {activeJob.tools.map((tool, i) => (
+                    <li key={i}>{tool}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div
+                  onClick={() => fileInputRef.current.click()}
+                  className="h-[170px] rounded-[20px] border border-dashed border-[#A0A0A0] flex flex-col items-center justify-center cursor-pointer"
+                >
+                  <div className="w-10 h-10 mb-3 flex items-center justify-center bg-[#1B1B1B] rounded-lg text-white">
+                    <ArrowUp />
+                  </div>
+                  <p>Upload Your Resume</p>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    hidden
+                    onChange={(e) => setFile(e.target.files[0])}
+                  />
+                </div>
+
+                <button
+                  onClick={submitResume}
+                  disabled={loading}
+                  className="mt-8 w-full h-[56px] rounded-xl bg-[#1B1B1B] text-white flex items-center justify-center gap-3"
+                >
+                  {loading ? "Submitting..." : "Submit Resume"}
+                  <ArrowRight />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SUCCESS */}
+      {view === "SUCCESS" && (
+        <section className="flex items-center justify-center min-h-[70vh]">
+          <div className="text-center">
+            <div className="text-4xl mb-6">🎉</div>
+            <h1 className="font-orbitron font-bold text-[#1B1B1B]">
+              Application Successfully Submitted!
+            </h1>
+            <p className="mt-2">
+              You will hear back from us soon if shortlisted.
             </p>
           </div>
-
-          {/* Submit Button */}
-          <button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="
-              mt-10 group relative flex items-center justify-center
-              p-4 gap-2 rounded-xl border-2 border-[#D9D9D9]
-              bg-[#1B1B1B] text-zinc-300
-              shadow-[4px_4px_10px_rgba(72,74,184,0.25)]
-              hover:bg-gray-900 transition-all duration-300
-              disabled:opacity-60 disabled:cursor-not-allowed
-            "
-          >
-            <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0">
-              {loading ? "Submitting..." : "Submit Resume"}
-            </span>
-
-            <span className="text-xl absolute right-4 transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-              ➜
-            </span>
-          </button>
-
-          {/* Status Messages */}
-          {status === "success" && (
-            <p className="mt-4 text-green-900 text-sm">
-              ✅ Resume submitted successfully
-            </p>
-          )}
-
-          {status === "error" && (
-            <p className="mt-4 text-red-500 text-sm">
-              ⚠ Please upload a valid resume 
-            </p>
-          )}
-
-          <p className="mt-6 text-[#9A9A9A] text-[12px] max-w-[360px]">
-            “We will get back to you superfast if we find something for you”
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
     </main>
   );
 }

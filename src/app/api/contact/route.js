@@ -1,15 +1,69 @@
+// import nodemailer from "nodemailer";
+
+// export async function POST(req) {
+//   try {
+//     const { name, email, message } = await req.json();
+
+//     if (!name || !email || !message) {
+//       return new Response(JSON.stringify({ success: false }), { status: 400 });
+//     }
+
+//     console.log("ENV CHECK:", {
+//       SMTP_USER: process.env.SMTP_USER,
+//       SMTP_PASS: process.env.SMTP_PASS ? "LOADED" : "MISSING",
+//       RECEIVER_EMAIL: process.env.RECEIVER_EMAIL,
+//     });
+
+//     const transporter = nodemailer.createTransport({
+//       host: "smtp.gmail.com",
+//       port: 587,
+//       secure: false,
+//       auth: {
+//         user: process.env.SMTP_USER,
+//         pass: process.env.SMTP_PASS,
+//       },
+//     });
+
+//     await transporter.sendMail({
+//       from: `"Neubodhi Contact" <${process.env.SMTP_USER}>`,
+//       to: process.env.RECEIVER_EMAIL,
+//       subject: "New Contact Message",
+//       html: `
+//         <p><strong>Name:</strong> ${name}</p>
+//         <p><strong>Email:</strong> ${email}</p>
+//         <p><strong>Message:</strong> ${message}</p>
+//       `,
+//     });
+
+//     return new Response(JSON.stringify({ success: true }), { status: 200 });
+
+//   } catch (error) {
+//     console.error("Email error:", error);
+//     return new Response(JSON.stringify({ success: false }), { status: 500 });
+//   }
+// }
+
 import nodemailer from "nodemailer";
-import { NextResponse } from "next/server";
+
+/* Optional GET handler for sanity check */
+export async function GET() {
+  return new Response(
+    JSON.stringify({ message: "Contact API is live" }),
+    { status: 200 }
+  );
+}
 
 export async function POST(req) {
   try {
-    const body = await req.json();
-    const { name, email, message } = body || {};
+    const { name, email, message } = await req.json();
 
     // Validate input
     if (!name || !email || !message) {
-      return NextResponse.json(
-        { success: false, error: "Missing required fields" },
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: "All fields are required",
+        }),
         { status: 400 }
       );
     }
@@ -25,13 +79,13 @@ export async function POST(req) {
 
     if (!SMTP_USER || !SMTP_PASS || !RECEIVER_EMAIL) {
       console.error("Missing SMTP environment variables");
-      return NextResponse.json(
-        { success: false, error: "Server configuration error" },
+      return new Response(
+        JSON.stringify({ success: false, error: "Server configuration error" }),
         { status: 500 }
       );
     }
 
-    // Create transporter
+    // Create transporter using Gmail App Password
     const transporter = nodemailer.createTransport({
       host: SMTP_HOST,
       port: Number(SMTP_PORT),
@@ -40,37 +94,43 @@ export async function POST(req) {
         user: SMTP_USER,
         pass: SMTP_PASS,
       },
-      connectionTimeout: 10_000, // 10 seconds
-      greetingTimeout: 10_000,
-      socketTimeout: 10_000,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 10000,
     });
 
-    // Optional but useful in Azure
+    // Optional verify (can help catch misconfig issues early)
     await transporter.verify();
 
-    // Send email
+    // Send the email
     await transporter.sendMail({
       from: `"Neubodhi Contact" <${SMTP_USER}>`,
       to: RECEIVER_EMAIL,
       replyTo: email,
-      subject: "New Contact Message",
+      subject: "New Contact Form Submission",
       html: `
         <h3>New Contact Request</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Message:</strong></p>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Email:</b> ${email}</p>
+        <p><b>Message:</b></p>
         <p>${message.replace(/\n/g, "<br/>")}</p>
       `,
     });
 
-    return NextResponse.json({ success: true });
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
 
   } catch (error) {
-    console.error("Email error:", error);
+    console.error("CONTACT API ERROR:", error);
 
-    return NextResponse.json(
-      { success: false, error: "Failed to send message" },
+    return new Response(
+      JSON.stringify({
+        success: false,
+        error: process.env.NODE_ENV === "development"
+          ? error.message
+          : "Mail service unavailable",
+      }),
       { status: 500 }
     );
   }
 }
+
