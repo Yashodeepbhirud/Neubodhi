@@ -21,10 +21,12 @@
   }
 }
 
+@media (min-width: 1024px) {
 .animate-slide-in-left {
   animation: slideInFromLeft 1.0s;
   animation-delay: 3s;
   animation-fill-mode: both;
+}
 }
 
 

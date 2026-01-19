@@ -16,8 +16,8 @@ export default function Autonomus(){
           </h3>
         </div>
 
-        <div className="relative w-screen left-1/2 -translate-x-1/2 mb-6 ">
-          <div className="relative mx-auto w-full h-5 sm:h-40 md:h-[120px]">
+        <div className="relative w-screen left-1/2 -translate-x-1/2 mb-6">
+          <div className="relative mx-auto w- sm:w-full h-5 sm:h-40 lg:h-[120px]">
             <Image
             src="/images/Group 35.svg"  
             alt="Navigation path"
@@ -103,25 +103,25 @@ export default function Autonomus(){
             <div className="hidden sm:block absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
 
             {/* Content */}
-            <div className="relative z-10 h-full flex flex-col justify-center items-center px-12 max-w-xl">
+            <div className="relative z-10 h-full flex flex-col justify-center items-center px-12 w-96 sm:w-125">
               <span className="inline-flex w-fit mb-4 rounded-3xl bg-violet-50 px-4 py-3 text-sm font-normal text-zinc-900 font-['Exo_2']">
                 User Control
               </span>
 
-              <h3 className="text-slate-50 text-3xl sm:text-3xl text-center font-normal font-['Exo_2'] leading-tight">
-                Real Time Manual <br />
+              <h3 className="text-slate-50 text-xl sm:text-3xl lg:text-3xl text-center font-semibold sm:font-normal font-['Exo_2'] leading-tight">
+                Real Time Manual
                 Intervention When Needed
               </h3>
 
               <p className="mt-4 text-slate-50 text-base text-center font-light font-['Exo_2']">
-                ISACA’s navigation core is built for fully autonomous <br /> operations, yet
-                flexible enough to allow manual <br /> interventions.
+                ISACA’s navigation core is built for fully autonomous operations, yet
+                flexible enough to allow manual interventions.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-38">
+        <div className="mt-20 sm:mt-38">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             {/* LeFT Content */}
             <div className="max-w-xl flex flex-col items-center">
@@ -129,17 +129,17 @@ export default function Autonomus(){
                 Sensor Suite
               </span>
 
-              <h3 className="text-3xl sm:text-3xl text-center font-normal font-['Exo_2'] text-zinc-900">
+              <h3 className="text-2xl sm:text-3xl text-center font-medium sm:font-normal font-['Exo_2'] text-zinc-900">
                 Multi Sensor Integration
               </h3>
 
-              <p className="mt-4 text-neutral-400 text-xl text-center font-light font-['Exo_2'] leading-relaxed">
+              <p className="mt-4 text-neutral-400 text-sm sm:text-lg lg:text-xl text-center font-light font-['Exo_2'] leading-relaxed">
                 A robust mix of Radar and Infra-red/RGB cameras that continuously scans
                 the environment to detect obstacles and gather real-time data.
               </p>
 
               {/* Sensor Icons */}
-              <div className="mt-10 flex gap-10 justify-center">
+              <div className="w-full mt-10 sm:flex grid grid-cols-2 gap-10 sm:justify-center">
                 <div className="text-center">
                   <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
                     <Image
@@ -149,7 +149,7 @@ export default function Autonomus(){
                       height={24}
                     />
                   </div>
-                  <p className="text-base font-['Exo_2'] font-medium text-zinc-900">
+                  <p className="text-base font-['Exo_2'] font-semibold sm:font-medium text-zinc-900">
                     Visual Sensor
                   </p>
                   <p className="text-base font-normal text-neutral-400">
@@ -166,7 +166,7 @@ export default function Autonomus(){
                       height={24}
                     />
                   </div>
-                  <p className="text-base font-medium font-['Exo_2'] text-zinc-900">
+                  <p className="text-base font-semibold sm:font-medium font-['Exo_2'] text-zinc-900">
                     Thermal Sensor
                   </p>
                   <p className="text-base font-normal text-neutral-400">
@@ -174,7 +174,7 @@ export default function Autonomus(){
                   </p>
                 </div>
 
-                <div className="text-center">
+                <div className="text-center col-span-2 sm:col-span-1">
                   <div className="mx-auto mb-2 h-10 w-10 flex items-center justify-center rounded-full bg-zinc-100">
                     <Image
                       src="/icons/chip-fill.svg"
@@ -183,7 +183,7 @@ export default function Autonomus(){
                       height={24}
                     />
                   </div>
-                  <p className="text-base font-medium font-['Exo_2'] text-zinc-900">
+                  <p className="text-base font-semibold sm:font-medium font-['Exo_2'] text-zinc-900">
                     Radar Detection
                   </p>
                   <p className="text-base font-normal text-neutral-400">
@@ -194,7 +194,7 @@ export default function Autonomus(){
             </div>
             
             {/* Right Image Card */}
-            <div className="relative h-[350px] lg:h-[420px] rounded-[72px]">
+            <div className="relative h-[330px] lg:h-[420px] rounded-[72px]">
               <div className="absolute inset-0 rounded-[72px] overflow-hidden">
                 <Image
                   src="/images/Bg1.svg"
@@ -213,7 +213,7 @@ export default function Autonomus(){
                   alt="Multi Sensor Vessel"
                   width={6200}
                   height={420}
-                  className="object-contain absolute bottom-[-15] right-18 lg:right-32"
+                  className="object-contain absolute bottom-[-20] sm:bottom-[-15] right-20 sm:right-32  rotate-y-20 sm:rotate-y-0"
                   priority
                 />
               </div>

@@ -2,11 +2,11 @@ import Image from "next/image";
 
 export default function Capabilities() {
   return (
-    <section className="w-full py-28 px-4 sm:px-6">
-       <div className="max-w-7xl mx-auto space-y-32">
+    <section className="w-full py-12 sm:py-28 px-4 sm:px-6">
+       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-32">
 
         {/* TOP FEATURE CARD */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16">
 
           {/* Left Card */}
           <div className="space-y-6 text-center">
@@ -14,11 +14,11 @@ export default function Capabilities() {
               Autonomous Navigation
             </span>
 
-            <h3 className="text-2xl sm:text-3xl text-center font-normal font-['Exo_2'] text-gray-900">
+            <h3 className="text-2xl sm:text-3xl text-center font-medium sm:font-normal font-['Exo_2'] text-gray-900">
               Environmental Detection
             </h3>
 
-            <p className="text-gray-400 text-xl text-center font-light font-['Exo_2']">
+            <p className="text-gray-400 text-sm sm:text-lg lg:text-xl text-center font-light font-['Exo_2']">
               Enables the boat to move without human input by sensing its surroundings,
               planning routes to waypoints, and dynamically replanning when obstacles appear.
             </p>
@@ -41,11 +41,11 @@ export default function Capabilities() {
               Override
             </span>
 
-            <h3 className="text-2xl sm:text-3xl font-normal font-['Exo_2'] text-gray-900">
+            <h3 className="text-2xl sm:text-3xl font-medium sm:font-normal font-['Exo_2'] text-gray-900">
               Autonomous With Override
             </h3>
 
-            <p className="text-gray-400 text-xl text-center font-light font-['Exo_2']">
+            <p className="text-gray-400 text-sm sm:text-lg lg:text-xl text-center font-light font-['Exo_2']">
               The boat runs autonomously but can be instantly taken over using the remote
               joystick if a collision risk or replanning failure occurs.
             </p>
@@ -80,16 +80,16 @@ export default function Capabilities() {
           </span>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-normal font-['Exo_2'] text-gray-900 leading-tight">
-            Last up to 500Km straight
+            Last up to 46-55Km straight
           </h2>
 
-          <p className="mt-6 text-gray-400 text-2xl font-normal font-['Exo_2']">
+          <p className="mt-6 text-gray-400 text-sm sm:text-xl lg:text-2xl font-normal font-['Exo_2']">
             Fully electric propulsion for cleaner and noise-free operations
           </p>
         </div>
 
         {/* BOTTOM */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 px-[60px] text-center">
+        <div className="w-full max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-10 text-center">
 
           <div className="space-y-3">
             <Image
@@ -99,7 +99,7 @@ export default function Capabilities() {
               height={24}
               className="mx-auto"
             />
-            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">4 Hrs</h4>
+            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">3-4 Hrs</h4>
             <p className="text-base text-gray-900 font-light font-['Exo_2']">
               Takes time to fully charge <br /> the vessel
             </p>
@@ -115,11 +115,11 @@ export default function Capabilities() {
             />
             <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">BLDC</h4>
             <p className="text-base text-gray-900 font-light font-['Exo_2']">
-              The motor type we have <br /> integrated in the vessel
+              The motor type we have integrated in the vessel with 20HP output
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 col-span-2 sm:col-span-1">
             <Image
               src="/icons/battery-fill.svg"
               alt="Battery Life"
@@ -127,9 +127,10 @@ export default function Capabilities() {
               height={24}
               className="mx-auto"
             />
-            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">5+ Yrs</h4>
+            <h4 className="text-3xl font-semibold text-gray-900 font-['Exo_2']">LiFePO4</h4>
             <p className="text-base text-gray-900 font-light font-['Exo_2']">
-              The duration which <br /> battery could last up to
+              batteries 144V (Propulsion <br /> 
+              battery) 48V (System Battery)
             </p>
           </div>
         </div>

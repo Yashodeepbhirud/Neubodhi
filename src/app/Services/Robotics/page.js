@@ -7,11 +7,12 @@ export default function Robotics() {
       {/* Robotics System*/}
       <section className="w-full px-4 lg:px-20 pt-12">
         <div className="relative mx-auto max-w-[1580px]
-          h-96 sm:h-80 rounded-[72px]
-          px-6 lg:px-16 py-18 sm:py-20
-           bg-[url('/images/Bg3.svg')] bg-cover bg-center bg-no-repeat"
+          h-96 sm:h-80 rounded-[72px] overflow-hidden"
         >
-          <div className="flex flex-col justify-center text-center items-center">
+          <div className="absolute inset-0 bg-[url('/images/Bg3.svg')] 
+               bg-cover bg-center bg-no-repeat"/>
+
+          <div className="relative z-10 h-full px-6 lg:px-16 flex flex-col justify-center text-center items-center">
             <h1 className="text-slate-50 text-3xl sm:text-4xl lg:text-5xl font-normal font-['Orbitron'] mb-4">
               Robotics Systems Engineering
             </h1>
