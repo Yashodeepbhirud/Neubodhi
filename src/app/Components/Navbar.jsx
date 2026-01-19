@@ -82,7 +82,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="sm:hidden absolute right-4 top-[62px] w-28 bg-[#e7e7e7] rounded-lg shadow-lg py-4 z-50">
+        <div className="sm:hidden absolute right-4 top-[62px] w-28 bg-[#F8F8FF] rounded-lg shadow-lg py-4 z-50">
           <div className="flex flex-col gap-3 text-right px-4">
           {[
             { name: "Home", href: "/" },
@@ -105,8 +105,7 @@ export default function Navbar() {
               {item.name}
             </Link>
           ))}
-          </div>
-        </div>
+          </div>  </div>
       )}
     </nav>
   );

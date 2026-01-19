@@ -89,7 +89,7 @@ export default function ContactUsContent() {
                   flex items-center justify-between px-6 font-['Exo_2']
                   transition-all duration-300
                   ${
-                    isActive
+                  isActive
                     ? "bg-[#484AB8]"
                     : "bg-[#6F6F6F] cursor-not-allowed"
                   }
@@ -100,11 +100,11 @@ export default function ContactUsContent() {
                 </span>
               
                 <span 
-                className={`
-                  absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
-                  transition-all duration-500 ease-in-out
-                  ${
-                    isActive
+                  className={`
+                    absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
+                    transition-all duration-500 ease-in-out
+                    ${
+                      isActive
                       ? "bg-white text-black group-hover:w-100 group-hover:rounded-2xl"
                       : "bg-[#B5B5B5] text-[#777]"
                     }
@@ -117,8 +117,8 @@ export default function ContactUsContent() {
                   height={24}
                   className={isActive ? "group-hover:-rotate-45" : ""}
                 />
-                </span>
-              </button>
+              </span>
+            </button>
             </form>
           </div>
 

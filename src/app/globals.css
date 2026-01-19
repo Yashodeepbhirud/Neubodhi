@@ -225,3 +225,11 @@ body,
     transform: scale(1);
   }
 }
+
+.font-orbitron {
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.font-exo2 {
+  font-family: var(--font-exo2), sans-serif;
+}

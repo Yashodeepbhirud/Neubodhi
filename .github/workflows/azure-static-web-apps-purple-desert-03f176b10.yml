@@ -40,12 +40,12 @@ jobs:
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_PURPLE_DESERT_03F176B10 }}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1}}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
           app_location: "/"          # Root of your Next.js app
           api_location: ""           # Skip API (Functions) deployment
-          output_location: "build"   # Output folder created by next build/export
+          output_location: ".next"   # Output folder created by next build/export
           skip_api_build: true       # Prevent API deployment errors
 
   close_pull_request_job:
@@ -56,6 +56,10 @@ jobs:
       - name: Close Pull Request
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_PURPLE_DESERT_03F176B10 }}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1 }}
           action: "close"
+
+
+
+
 

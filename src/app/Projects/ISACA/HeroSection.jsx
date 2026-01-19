@@ -49,7 +49,7 @@ export default function HeroSection() {
           loop
           muted
           playsInline
-        />        
+        />
 
         {/* Hero Content */}
         <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
@@ -100,61 +100,77 @@ export default function HeroSection() {
         {/* Features + 3D */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Feature List */}
-         <ul className="space-y-4">
-          {features.map((item, index) => {
-            const isOpen = openIndex.includes(index);
+          <ul className="space-y-4">
+            {features.map((item, index) => {
+              const isOpen = openIndex.includes(index);
 
-            return (
-              <li
-                key={index}
-                onClick={() => 
-                  setOpenIndex((prev) =>
-                    prev.includes(index)
-                      ? prev.filter((i) => i !== index)
-                      : [...prev, index]
-                  )
-                }
-                className={`
-                  flex flex-col gap-2 px-5 py-4 shadow-sm cursor-pointer
-                  transition-all duration-300 overflow-hidden transform origin-top
-                  ${
-                    isOpen
-                      ? "bg-black text-white rounded-4xl max-h-[200px] scale-y-100"
-                      : "bg-[#F3F3FF] text-zinc-800 rounded-full max-h-[60px]"
+              return (
+                <li
+                  key={index}
+                  onClick={() =>
+                    setOpenIndex((prev) =>
+                      prev.includes(index)
+                        ? prev.filter((i) => i !== index)
+                        : [...prev, index]
+                    )
                   }
-                `}
-              >
-                {/* Title Row */}
-                  <div className="flex items-center gap-4">
-                    <span
+                  className={`
+    cursor-pointer select-none
+    px-5 py-4
+    transition-colors duration-75
+    ${
+      isOpen
+        ? "bg-black text-white rounded-2xl"
+        : "bg-[#F3F3FF] text-zinc-800 rounded-full"
+    }
+  `}
+                >
+                  <div
+                    className={`
+      grid
+      transition-[grid-template-rows] duration-100 ease-out
+      ${isOpen ? "grid-rows-[auto_1fr]" : "grid-rows-[auto_0fr]"}
+    `}
+                  >
+                    {/* TITLE ROW */}
+                    <div className="flex items-center gap-4">
+                      <span
+                        className={`
+          w-9 h-9 flex items-center justify-center rounded-full
+          text-2xl font-semibold
+          transition-transform duration-75
+          ${
+            isOpen
+              ? "bg-black text-white rotate-45"
+              : "bg-[#F8F8FF] text-[#1B1B1B]"
+          }
+        `}
+                      >
+                        +
+                      </span>
+
+                      <span className="text-base font-['Exo_2'] font-semibold">
+                        {item.title}
+                      </span>
+                    </div>
+
+                    {/* DESCRIPTION (FAST + VISIBLE) */}
+                    <div
                       className={`
-                        w-9 h-9 flex items-start justify-center rounded-full
-                        text-2xl font-semibold transition-all duration-300
-                        ${
-                          isOpen
-                            ? "bg-black text-white rotate-45"
-                            : "bg-[#F8F8FF] text-[#1B1B1B]"
-                        }
-                      `}
+        overflow-hidden pl-12
+        transition-opacity duration-75
+        ${isOpen ? "opacity-100 mt-3" : "opacity-0"}
+      `}
                     >
-                      +
-                    </span>
-
-                    <span className="text-base font-['Exo_2'] font-semibold">
-                      {item.title}
-                    </span>
+                      <p className="text-base font-['Exo_2'] opacity-90">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-
-                {/* Description */}
-                {isOpen && (
-                  <p className="mt-2 text-base font-['Exo_2'] pl-12">
-                    {item.description}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
 
           {/* 3D Placeholder */}
           <div className="hidden sm:flex w-full h-[420px] sm:h-[470px] overflow-hidden rounded-3xl border-neutral-300">
