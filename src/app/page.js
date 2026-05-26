@@ -1,9 +1,9 @@
-import HomeSections from "./Components/Home/HomeSections";
-import GrowthSection from "./Components/Home/GrowthSection";
-import ISACASection from "./Components/Home/ISACASection";
-import ConnectSection from "./Components/Home/ConnectSection";
+import HomeSections from "@/components/home/HomeSections";
+import GrowthSection from "@/components/home/GrowthSection";
+import ISACASection from "@/components/home/ISACASection";
+import ConnectSection from "@/components/home/ConnectSection";
 
-export default function Home() {
+export default function home() {
   return (
     <div className="overflow-x-hidden">
       <HomeSections />
@@ -13,7 +13,6 @@ export default function Home() {
       <ISACASection />
       <div className="h-20" />
       <ConnectSection />
-
     </div>
-  );  
+  );
 }

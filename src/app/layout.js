@@ -1,19 +1,19 @@
-import {Exo_2, Orbitron } from "next/font/google";
+import { Exo_2, Orbitron } from "next/font/google";
 import "./globals.css";
-import Navbar from "./Components/Navbar";
-import Footer from "./Components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const exo2 = Exo_2({
   variable: "--font-exo2",
   subsets: ["latin"],
   weight: ["300", "400"],
-})
+});
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
   subsets: ["latin"],
-  weight: ["400", "700"]
-})
+  weight: ["400", "700"],
+});
 
 export const metadata = {
   title: "Neubodhi Website",
@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
         className={`${exo2.variable} ${orbitron.variable} antialiased bg-[#F8F8FF] overflow-x-hidden`}
       >
         <Navbar />
-        
+
         {children}
 
         <Footer />
