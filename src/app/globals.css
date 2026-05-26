@@ -3,12 +3,6 @@
 /*---break---*/
 @custom-variant dark (&:is(.dark *));
 
-/*@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}*/
 
 @keyframes slideInFromLeft {
   0% {
@@ -49,11 +43,6 @@
   animation: scrollDot 1.0s ease-in-out infinite;
 }
 
-
-
-.font-exo2 {
-  font-family: var(--font-exo2);
-}
 
 
 /*---break---*/

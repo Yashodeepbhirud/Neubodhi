@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { projects } from "@/data/index";
 
-export default function Projects() {
+export default function ProjectsPage() {
   return (
     <div className="w-full relative flex flex-col justify-start items-center gap-10 pt-9 pb-14 bg-[url(/images/Grids.png)] bg-cover bg-center bg-no-repeat">
       {/* BACKGROUND TEXT */}
@@ -13,7 +13,7 @@ export default function Projects() {
       {/* HEADER */}
       <div className="w-[320px] sm:w-[543px] z-10">
         <h2 className="text-center text-zinc-900 text-2xl sm:text-4xl lg:text-5xl font-semibold font-['Orbitron'] mb-4">
-          Our Products
+          Our Projects
         </h2>
 
         <p className="text-center text-neutral-400 text-sm sm:text-lg lg:text-xl font-light font-['Exo_2'] leading-7">
@@ -29,7 +29,7 @@ export default function Projects() {
             <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] overflow-hidden bg-black cursor-pointer">
               {/* VIDEO */}
               <video
-                src={project.heroSection?.heroVideo}
+                src={project.heroSection.heroVideo}
                 autoPlay
                 muted
                 loop
@@ -51,7 +51,7 @@ export default function Projects() {
               {/* TITLE OVERLAY */}
               <div className="absolute bottom-4 left-4 text-white font-['Exo_2']">
                 <h3 className="text-lg font-bold">
-                  {project.heroSection?.heroTitle}
+                  {project.heroSection.heroTitle}
                 </h3>
               </div>
             </div>

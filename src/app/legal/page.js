@@ -12,7 +12,7 @@ export default function LegalPage() {
             <div className="p-4 border rounded-lg hover:bg-gray-100">
               <h2 className="text-xl font-semibold">{item.title}</h2>
               <p className="text-gray-600">
-                {item.description || "Learn more about this policy"}
+                {item.description}
               </p>
             </div>
           </Link>

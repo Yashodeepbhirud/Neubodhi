@@ -1,9 +1,12 @@
 import Image from "next/image";
 
-export default function Capabilities({ data = {} }) {
-  const topCards = data.topCards || [];
-  const center = data.center || {};
-  const bottom = data.bottom || [];
+export default function ProjectCapabilities({ data }) {
+  if (!data) return null;
+
+  const { topCards, center, bottom } = data;
+  const hasContent = topCards.length > 0 || center.title || bottom.length > 0;
+
+  if (!hasContent) return null;
 
   const renderIcon = (src, alt) =>
     src ? (
@@ -14,14 +17,6 @@ export default function Capabilities({ data = {} }) {
         height={24}
       />
     ) : null;
-
-  if (
-    topCards.length === 0 &&
-    !center.title &&
-    bottom.length === 0
-  ) {
-    return null;
-  }
 
   return (
     <section
@@ -34,7 +29,7 @@ export default function Capabilities({ data = {} }) {
         {topCards.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16">
             {topCards.map((card, index) => {
-              const icons = card.icons || [];
+              const icons = card.icons;
 
               return (
                 <div

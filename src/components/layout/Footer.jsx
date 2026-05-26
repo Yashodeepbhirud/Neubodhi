@@ -31,9 +31,9 @@ export default function Footer() {
             </a>
           </span>
 
-          <p className="hidden sm:block w-[234.753px] text-gray-600 text-[15px] font-normal leading-[26px] font-gilroy">
-            With lots of unique blocks, you can easily build a page without
-            coding. Build your next landing page.
+          <p className="hidden sm:block w-[234.753px] text-gray-600 text-[15px] font-normal leading-[26px] font-['Exo_2']">
+            Engineering intelligent systems across AI, robotics, autonomy, and
+            electric platforms for real-world deployment.
           </p>
 
           <div className="hidden sm:flex gap-6">
@@ -43,7 +43,7 @@ export default function Footer() {
             >
               <Image
                 src="/icons/linkedin.svg"
-                alt="Linkdin"
+                alt="LinkedIn"
                 width={24}
                 height={24}
                 className="hover:opacity-80 transition"
@@ -101,13 +101,13 @@ export default function Footer() {
             </p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li>
-                <Link href="/services/Robotics">Robotics</Link>
+                <Link href="/services/robotics">Robotics</Link>
               </li>
               <li>
-                <Link href="/services/Digital">Digital</Link>
+                <Link href="/services/digital">Digital</Link>
               </li>
               <li>
-                <Link href="/services/Mechanical">Mechanical</Link>
+                <Link href="/services/mechanical">Mechanical</Link>
               </li>
             </ul>
           </div>

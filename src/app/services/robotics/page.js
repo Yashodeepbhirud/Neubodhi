@@ -89,7 +89,7 @@ export default function RoboticsPage() {
             </div>
 
             <div className="rounded-3xl border border-slate-50 px-6 py-6 text-center">
-              <p className="text-slate-50 text-lg sm:text-xl font- font-['Exo_2'] leading-8">
+              <p className="text-slate-50 text-lg sm:text-xl font-normal font-['Exo_2'] leading-8">
                 Sensor integration (vision, IMU, encoders, etc.)
               </p>
             </div>
@@ -180,7 +180,7 @@ export default function RoboticsPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <p className="text-zinc-900 text-xl font-noemal font-['Exo_2'] leading-8">
+              <p className="text-zinc-900 text-xl font-normal font-['Exo_2'] leading-8">
                 Marine and defense robotics
               </p>
             </div>

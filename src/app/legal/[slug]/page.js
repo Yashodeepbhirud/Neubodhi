@@ -5,9 +5,19 @@ export async function generateStaticParams() {
   return generateStaticParamsForCategory("legal");
 }
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const page = getItemBySlug(slug, "legal");
+  if (!page) return {};
+
+  return {
+    title: page.title || "Neubodhi - Legal",
+    description: page.intro?.[0] || "",
+  };
+}
+
 export default async function LegalSlugPage({ params }) {
   const { slug } = await params;
-
   const page = getItemBySlug(slug, "legal");
 
   if (!page) {
@@ -16,34 +26,68 @@ export default async function LegalSlugPage({ params }) {
 
   return (
     <section className="bg-[#F7F8FB] text-gray-900">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <h1 className="text-3xl font-bold mb-2">{page.title}</h1>
-        <p className="text-gray-500 mb-6">(Last Updated: {page.updated})</p>
+      <div className="max-w-8xl mx-auto px-5 sm:px-6 lg:px-20 py-16">
+        <h1 className="text-3xl sm:text-4xl font-['Orbitron'] mb-2">
+          {page.title}
+        </h1>
+
+        <p className="text-base text-gray-500 mb-6">
+          (Last Updated: {page.updated})
+        </p>
+
+        <hr className="mb-6 sm:mb-10 border-gray-300" />
 
         {page.intro?.map((text, i) => (
-          <p key={i} className="mb-4 text-gray-700">
+          <p
+            key={i}
+            className="text-sm sm:text-base font-['Exo_2'] leading-7 mb-4"
+          >
             {text}
           </p>
         ))}
 
-        <div className="space-y-10 mt-10">
+        <div className="space-y-12 mt-10">
           {page.sections?.map((section, i) => (
             <div key={i}>
-              <h2 className="text-2xl font-semibold mb-3">{section.title}</h2>
+              <h2 className="text-2xl font-['Exo_2'] font-semibold mb-4">
+                {section.title}
+              </h2>
 
-              {section.text && <p className="text-gray-700">{section.text}</p>}
+              {section.blocks?.map((block, j) => (
+                <div key={j} className="mb-4">
+                  {block.subtitle && (
+                    <p className="text-sm sm:text-base font-semibold font-['Exo_2'] mb-3">
+                      {block.subtitle}
+                    </p>
+                  )}
 
-              {section.content?.list && (
-                <ul className="list-disc pl-6 space-y-2">
-                  {section.content.list.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
+                  {block.list && block.list.length > 0 && (
+                    <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base font-['Exo_2'] mb-3">
+                      {block.list.map((item, k) => (
+                        <li key={k}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
 
-              {section.content?.note && (
-                <p className="mt-3 text-gray-600">{section.content.note}</p>
-              )}
+                  {block.text && (
+                    <p className="text-sm sm:text-base font-['Exo_2'] leading-7">
+                      {block.text}
+                    </p>
+                  )}
+
+                  {block.email && (
+                    <p className="text-sm sm:text-base font-['Exo_2'] leading-7">
+                      Email:{" "}
+                      <a
+                        href={`mailto:${block.email}`}
+                        className="text-zinc-900 hover:underline font-bold"
+                      >
+                        {block.email}
+                      </a>
+                    </p>
+                  )}
+                </div>
+              ))}
             </div>
           ))}
         </div>

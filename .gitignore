@@ -39,5 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# user uploads (PII)
+/uploads/
+
 # Added by code-review-graph
 .code-review-graph/

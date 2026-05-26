@@ -112,8 +112,8 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
-          </div>{" "}
         </div>
+      </div>
       )}
     </nav>
   );

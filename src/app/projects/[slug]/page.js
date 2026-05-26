@@ -2,10 +2,10 @@ import { notFound } from "next/navigation";
 import { getItemBySlug, generateStaticParamsForCategory } from "@/lib/slugs";
 
 import ProjectHeroSection from "@/components/projects/ProjectHeroSection";
-import ProjectAutonomous from "@/components/projects/ProjectAutonomous";
+import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import ProjectFeatures from "@/components/projects/ProjectFeatures";
 import ProjectCapabilities from "@/components/projects/ProjectCapabilities";
-import ProjectNavy from "@/components/projects/ProjectNavy";
+import ProjectCTA from "@/components/projects/ProjectCTA";
 
 export async function generateStaticParams() {
   return generateStaticParamsForCategory("projects");
@@ -23,10 +23,10 @@ export default async function ProjectPage({ params }) {
   return (
     <main>
       <ProjectHeroSection project={project} />
-      <ProjectAutonomous data={project.autonomousSection} />
+      <ProjectShowcase data={project.showcaseSection} />
       <ProjectFeatures data={project.featuresSection} />
       <ProjectCapabilities data={project.capabilitiesSection} />
-      <ProjectNavy data={project.navySection} />
+      <ProjectCTA data={project.ctaSection} />
     </main>
   );
 }

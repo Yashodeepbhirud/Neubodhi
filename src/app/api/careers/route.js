@@ -28,17 +28,25 @@ export async function POST(req) {
       );
     }
 
+    const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+    if (file.size > MAX_SIZE) {
+      return NextResponse.json(
+        { success: false, message: "File too large (max 5 MB)" },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
     const uploadDir = path.join(process.cwd(), "uploads/resumes");
 
-    // Create folder if not exists
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
 
-    const fileName = `resume_${Date.now()}_${file.name.replace(/\s+/g, "_")}`;
+    const safeName = path.basename(file.name).replace(/[^a-zA-Z0-9._-]/g, "_");
+    const fileName = `resume_${Date.now()}_${safeName}`;
     const filePath = path.join(uploadDir, fileName);
 
     fs.writeFileSync(filePath, buffer);

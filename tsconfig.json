@@ -1,39 +1,34 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-
-    "lib": ["dom", "dom.iterable", "esnext"],
-
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
     "noEmit": true,
     "incremental": true,
-
     "module": "esnext",
-    "moduleResolution": "node",
-
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-
     "jsx": "react-jsx",
-
     "baseUrl": ".",
-
-    "ignoreDeprecations": "6.0",
-
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": [
+        "src/*"
+      ]
     },
-
     "plugins": [
       {
         "name": "next"
       }
     ]
   },
-
   "include": [
     "next-env.d.ts",
     "src/**/*",
@@ -42,6 +37,7 @@
     "build/types/**/*.ts",
     "build/dev/types/**/*.ts"
   ],
-
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

@@ -1,14 +1,7 @@
 import Image from "next/image";
 
-export default function Features({ data = {} }) {
-  const section = data;
-  if (!section) {
-    return (
-      <div className="w-full py-20 text-center text-white bg-[#0B0E14]">
-        Loading features...
-      </div>
-    );
-  }
+export default function ProjectFeatures({ data }) {
+  if (!data || !data.heading) return null;
 
   return (
     <section
@@ -19,7 +12,7 @@ export default function Features({ data = {} }) {
       {/* Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
-          src="/Rectangle 23.svg"
+          src={data.backgroundImage}
           alt="Features background"
           fill
           className="object-cover opacity-30 rotate-90 sm:rotate-6"
@@ -32,17 +25,17 @@ export default function Features({ data = {} }) {
         {/* Left */}
         <div className="max-w-[450px]">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-['Orbitron'] text-slate-50 leading-[38px] sm:leading-[60px] mb-4">
-            {section.heading}
+            {data.heading}
           </h2>
 
           <p className="text-violet-100 text-sm sm:text-xl lg:text-2xl font-light font-['Exo_2'] leading-9">
-            {section.description}
+            {data.description}
           </p>
         </div>
 
         {/* Right Cards */}
         <div className="grid grid-cols-2 gap-5 sm:gap-10 mx-auto lg:mx-0 lg:ml-20">
-          {section?.cards?.map((card, index) => (
+          {data.cards.map((card, index) => (
             <div
               key={index}
               className={`w-full max-w-60 rounded-[32px] px-6 py-6 sm:py-10 flex flex-col gap-2.5 shadow-xl min-h-60
