@@ -3,9 +3,9 @@ name: Inspectra Review
 
 on:
   pull_request:
-  branches:
-      - Production
-      - UAT
+    branches:
+        - Production
+        - UAT
 
 jobs:
   inspectra:
