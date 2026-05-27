@@ -24,9 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # PyPI 0.1.0 fetches github.com/.../pull/N.diff without auth (404 on private repos).
-      # Install from main until a release includes the API-based get_pr_diff fix.
-      - run: pip install "inspectra @ git+https://github.com/iamakashsoni/inspectra.git"
+      - run: pip install inspectra --upgrade
 
       - run: ollama serve &
         continue-on-error: true
