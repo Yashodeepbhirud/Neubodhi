@@ -57,7 +57,7 @@ export default function ConnectSection() {
           <span className="flex items-center gap-2 justify-center">
             We got the solution
             <Image
-              src="/icons/Idea.svg"
+              src="/icons/idea.svg"
               alt="Lightbulb"
               width={34}
               height={34}
@@ -176,7 +176,7 @@ export default function ConnectSection() {
             `}
             >
             <Image
-              src="/icons/Back button.svg"
+              src="/icons/back button.svg"
               alt="Hover SVG"
               width={24}
               height={24}

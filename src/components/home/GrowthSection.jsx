@@ -7,14 +7,14 @@ export default function GrowthSection() {
       {/* BACKGROUND (FULL WIDTH) */}
        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/Rectangle 21.svg"
+          src="/rectangle 21.svg"
           alt="background glow"
           width={900}
           height={900}
           className="absolute top-1/2 left-68 -translate-y-1/2 opacity-100 blur-2xl"
         />
         <Image
-          src="/Rectangle 22.svg"
+          src="/rectangle 22.svg"
           alt="background glow"
           width={900}
           height={900}
@@ -45,7 +45,7 @@ export default function GrowthSection() {
                 <h3 className="text-neutral-200 text-xl sm:text-2xl lg:text-3xl font-normal font-['Exo_2']">
                   Innovation
                 </h3>
-                <Image src="/icons/Idea-icon.svg" 
+                <Image src="/icons/idea-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Innovation" 
@@ -65,7 +65,7 @@ export default function GrowthSection() {
                   Dedicated Team
                 </h3>
                 <Image 
-                src="/icons/Dedicated-team-icon.svg" 
+                src="/icons/dedicated-team-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Team" 
@@ -87,7 +87,7 @@ export default function GrowthSection() {
                   Customer Driven Tech
                 </h3>
                 <Image 
-                src="/icons/Customer driven tech icon.svg" 
+                src="/icons/customer driven tech icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Customer Tech" 
@@ -106,7 +106,7 @@ export default function GrowthSection() {
                   Performance
                 </h3>
                 <Image 
-                src="/icons/Performance-icon.svg" 
+                src="/icons/performance-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Performance" 

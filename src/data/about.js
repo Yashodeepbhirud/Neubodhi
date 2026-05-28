@@ -18,7 +18,7 @@ const about = {
   },
 
   culture: {
-    backgroundImage: "/Office.png",
+    backgroundImage: "/office.png",
     quote:
       "\"A culture built on engineering rigor and research integrity.\"",
     stat: "30+ experts across multiple domains",
@@ -32,21 +32,21 @@ const about = {
       {
         name: "Mr. Kiran Jadhav",
         role: "CMD at Accurate Group",
-        image: "/images/Kiran Sir.png",
+        image: "/images/kiran sir.png",
         quote:
           "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
       },
       {
         name: "Mr. Dharmesh Gala",
         role: "Director of AI & Robotics",
-        image: "/images/Dharmesh Sir.png",
+        image: "/images/dharmesh sir.png",
         quote:
           "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
       },
       {
         name: "Mr. Sarvesh Devi",
         role: "Vice President",
-        image: "/images/Sarvesh Sir.png",
+        image: "/images/sarvesh sir.png",
         quote:
           "Forefront of Neubodhi's growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
       },

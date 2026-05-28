@@ -3,11 +3,13 @@ const projects = [
     slug: "isaca",
 
     heroSection: {
-      heroVideo: "/videos/ISACA PROJECT DEMO VIDEO.mp4",
+      heroVideo: "/videos/isaca project demo video.mp4",
       heroTitle: "AUTONOMOUS",
       heroSubtitle: "Vessel",
       title: "ISACA",
       year: "2025",
+      heroTitle1: "ISACA",
+
       description:
         "The ISACA Autonomous Surface Vehicle (ASV) is a next-generation unmanned marine platform engineered to operate independently across a wide range of maritime missions.",
       splineUrl:
@@ -38,6 +40,11 @@ const projects = [
           description:
             "Ensures mission continuity through multi-layer fallback systems and redundant hardware.",
         },
+        {
+          title: "Dead-Reckoning",
+          description:
+            "INS (Inertial Navigation System) offers 1% distance travelled performance in GPS/GNSSdenied conditions.",
+        },
       ],
     },
 
@@ -46,101 +53,147 @@ const projects = [
         line1: { normal: "The Ultimate", bold: "Autonomous" },
         line2: { bold: "Navigation", normal: "System" },
       },
-      pathImage: "/images/Group 35.svg",
+      pathImage: "/images/group 35.svg",
       centerImage: "/images/boat1.svg",
 
       leftFeatures: [
         {
-          title: "GPS-Based Navigation",
+          title: "Collison Avoidance",
           description:
-            "GPS-driven localization for intelligent maritime navigation",
+            "COLREG by International Maritime Organization MARPOL (Marine Pollution)",
         },
         {
-          title: "Autopilot-Enabled",
-          description: "Pre-set waypoints and adaptive course correction",
-        },
-        {
-          title: "Remote Manual Override",
+          title: "Environmental Compliance",
           description:
-            "Control from land-based or onboard operator stations when necessary",
+            "Noise - Low Noise Level Pollution Prevention - Zero Emission Operating Range - 0°C to 55°C Storage Range - 20°C to 70°C",
         },
       ],
 
       rightFeatures: [
         {
-          title: "Path Optimization Algorithms",
-          description:
-            "Computes safest and most efficient navigation routes",
+          title: "Safety Operations of Autonomous Vessels",
+          description: "Unmanned Surface Vehicle (USV)",
         },
         {
-          title: "Fail-Safe Redundancy",
+          title: "Emergency System",
           description:
-            "Ensures mission continuity through fallback systems",
-        },
-        {
-          title: "Dead-Reckoning",
-          description:
-            "Maintains navigation accuracy in GPS-denied environments",
+            "Distress Signals, Shutdown Systems, GPS-Enabled Beacons",
         },
       ],
 
       highlight: {
         tag: "User Control",
-        title: "Manual Override Capability",
-        description:
-          "Operators can instantly take control whenever required.",
-        backgroundImage: "/images/boat2.svg",
+        title: "Real Time Manual Intervention When Needed",
+        description: "ISACA’s navigation core is built for fully autonomous operations, yet flexible enough to allow manual interventions.",
+        backgroundImage: "/images/image7.svg",
       },
     },
 
     featuresSection: {
-      heading: "Advanced Capabilities",
-      description: "Enterprise-grade autonomous system",
-      backgroundImage: "/Rectangle 23.svg",
+      heading: "What We Brought to the Vessel",
+      description:
+        "Engineering the intelligence, safety, and autonomy behind real-world maritime operations",
+      backgroundImage: "/rectangle 23.svg",
       cards: [
-        { value: "99%", text: "System Accuracy", variant: "primary" },
-        { value: "AI", text: "Decision Engine", variant: "secondary" },
+        {
+          value: "32+",
+          text: "Sensors mounted on the vessel",
+          variant: "secondary",
+        },
+        {
+          value: "4+",
+          text: "AI models trained for advance autonomy",
+          variant: "primary",
+        },
+        {
+          value: "55 npi",
+          text: "Average cruising speed which is around 80-90km",
+          variant: "secondary",
+        },
+        {
+          value: "5.12 m",
+          text: "Overall length (LOA) of the vessel",
+          variant: "secondary",
+        },
       ],
     },
 
     capabilitiesSection: {
       topCards: [
         {
-          tag: "Navigation",
-          title: "Smart Navigation Engine",
-          description: "AI-powered route planning and obstacle avoidance.",
-          highlight: "Real-Time Routing",
-          icons: ["/icons/gps.svg", "/icons/radar.svg"],
+          tag: "Sensor Suite",
+          title: "Multi Sensor Integration",
+          description:
+            "A robust mix of Radar and Infra-red/RGB cameras that continuously scans the environment to detect obstacles and gather real-time data.",
+          boatImage: "/images/boat3.svg",
+          backgroundImage: "/images/bg1.svg",
+          specs: [
+            {
+              icon: "/icons/chip-fill.svg",
+              label: "Visual Sensor",
+              range: "Up to 2nm range",
+            },
+            {
+              icon: "/icons/chip-fill.svg",
+              label: "Thermal Sensor",
+              range: "Up to 2nm range",
+            },
+            {
+              icon: "/icons/chip-fill.svg",
+              label: "Radar Detection",
+              range: "Up to 5nm range",
+            },
+          ],
         },
       ],
 
-      center: {
-        tag: "Capabilities",
-        title: "Built For Autonomous Operations",
-        description: "Advanced sensor fusion and navigation intelligence.",
+      center: [
+        {
+          tag: "Autonomous Navigation",
+          title: "Environmental Detection",
+          description:
+            "Enables the boat to move without human input by sensing its surroundings, planning routes to waypoints, and dynamically replanning when obstacles appear.",
+          distance: "2-5 nautical miles",
+        },
+        {
+          tag: "Override",
+          title: "Autonomous With Override",
+          description:
+            "The boat runs autonomously but can be instantly taken over using the remote joystick if a collision risk or replanning failure occurs.",
+          control: "Take control when needed",
+        },
+      ],
+
+      chargeCapacity: {
+        tag: "Charge Capacity",
+        title: "Last up to 46-55Km straight",
+        description:
+          "Fully electric propulsion for cleaner and noise-free operations",
       },
 
       bottom: [
         {
-          icon: "/icons/ai.svg",
-          title: "AI",
-          description: "Artificial Intelligence",
+          icon: "/icons/battery-charge.svg",
+          title: "3-4 Hrs",
+          description: "Takes time to fully charge the vessel",
         },
         {
-          icon: "/icons/radar.svg",
-          title: "Radar",
-          description: "Obstacle Detection",
+          icon: "/icons/performance1.svg",
+          title: "BLDC",
+          description:
+            "The motor type we have integrated in the vessel with 20HP output",
         },
         {
-          icon: "/icons/gps.svg",
-          title: "GPS",
-          description: "Precision Navigation",
+          icon: "/icons/batteryfull.svg",
+          title: "LiFePO4",
+          description:
+            "batteries 144V (Propulsion battery) 48V (System Battery)",
         },
       ],
     },
 
     ctaSection: {
-      backgroundImage: "/images/Bg2.svg",
+      backgroundImage: "/images/bg2.svg",
       foregroundImage: "/images/boat4.svg",
       title: "Built for NAVY",
       description: "Designed for extreme maritime conditions.",
@@ -153,7 +206,7 @@ const projects = [
     slug: "surveillance-ai",
 
     heroSection: {
-      heroVideo: "/videos/surveillance.mp4",
+      heroImage: "/images/surveillance.mp4",
       heroTitle: "SURVEILLANCE AI",
       heroSubtitle: "Smart Monitoring System",
       title: "Surveillance AI",
@@ -190,7 +243,7 @@ const projects = [
         line1: { normal: "Intelligent", bold: "Surveillance" },
         line2: { bold: "Monitoring", normal: "Platform" },
       },
-      pathImage: "/images/Group 35.svg",
+      pathImage: "/images/group 35.svg",
       centerImage: "/images/surveillance.svg",
 
       leftFeatures: [
@@ -226,7 +279,7 @@ const projects = [
     featuresSection: {
       heading: "AI Capabilities",
       description: "Advanced surveillance intelligence.",
-      backgroundImage: "/Rectangle 23.svg",
+      backgroundImage: "/rectangle 23.svg",
       cards: [
         { value: "AI", text: "Detection", variant: "primary" },
         { value: "24/7", text: "Monitoring", variant: "secondary" },
@@ -290,7 +343,7 @@ const projects = [
         line1: { normal: "Advanced", bold: "Battery" },
         line2: { bold: "Digital Twin", normal: "Platform" },
       },
-      pathImage: "/images/Group 35.svg",
+      pathImage: "/images/group 35.svg",
       centerImage: "/images/battery.svg",
 
       leftFeatures: [
@@ -326,7 +379,7 @@ const projects = [
     featuresSection: {
       heading: "Energy Intelligence",
       description: "Battery optimization system.",
-      backgroundImage: "/Rectangle 23.svg",
+      backgroundImage: "/rectangle 23.svg",
       cards: [
         { value: "AI", text: "Prediction", variant: "primary" },
         { value: "Live", text: "Monitoring", variant: "secondary" },
@@ -348,6 +401,105 @@ const projects = [
       buttonLink: "/contact",
     },
   },
-];
 
+  // {
+  //   slug: "",
+
+  //   heroSection: {
+  //     heroVideo: "/videos/aldds.mp4",
+  //     heroTitle: "AUTONOMOUS",
+  //     heroSubtitle: "Last Mile Delivery",
+  //     title: "",
+  //     year: "2025",
+  //     description:
+  //       "",
+  //     splineUrl: "",
+  //     heroFeatures: [
+  //       {
+  //         title: "Autonomous Navigation",
+  //         description:
+  //           "AI-powered route planning with real-time obstacle detection and avoidance.",
+  //       },
+  //       {
+  //         title: "Package Verification",
+  //         description:
+  //           "Computer vision-based package identification and delivery confirmation.",
+  //       },
+  //       {
+  //         title: "Real-Time Tracking",
+  //         description:
+  //           "GPS and telemetry integration for live delivery monitoring and updates.",
+  //       },
+  //       {
+  //         title: "Smart Routing",
+  //         description:
+  //           "Dynamic route optimization based on traffic, weather, and delivery priorities.",
+  //       },
+  //     ],
+  //   },
+
+  //   showcaseSection: {
+  //     heading: {
+  //       line1: { normal: "Last-Mile", bold: "Autonomous" },
+  //       line2: { bold: "Delivery", normal: "System" },
+  //     },
+  //     pathImage: "/images/group 35.svg",
+  //     centerImage: "/images/delivery.svg",
+
+  //     leftFeatures: [
+  //       {
+  //         title: "Package Detection",
+  //         description: "Computer vision for precise package identification.",
+  //       },
+  //       {
+  //         title: "Collision Avoidance",
+  //         description:
+  //           "Multi-sensor fusion for obstacle detection and avoidance.",
+  //       },
+  //     ],
+
+  //     rightFeatures: [
+  //       {
+  //         title: "Real-Time Dispatch",
+  //         description: "Intelligent scheduling and route optimization.",
+  //       },
+  //       {
+  //         title: "Delivery Confirmation",
+  //         description: "Automated confirmation and status updates.",
+  //       },
+  //     ],
+
+  //     highlight: {
+  //       tag: "Smart Delivery",
+  //       title: "Last-Mile Autonomous System",
+  //       description: "Efficient and reliable autonomous delivery platform.",
+  //       backgroundImage: "/images/delivery-bg.svg",
+  //     },
+  //   },
+
+  //   featuresSection: {
+  //     heading: "Delivery Intelligence",
+  //     description: "Autonomous last-mile solution.",
+  //     backgroundImage: "/rectangle 23.svg",
+  //     cards: [
+  //       { value: "AI", text: "Navigation", variant: "primary" },
+  //       { value: "24/7", text: "Delivery", variant: "secondary" },
+  //     ],
+  //   },
+
+  //   capabilitiesSection: {
+  //     topCards: [],
+  //     center: {},
+  //     bottom: [],
+  //   },
+
+  //   ctaSection: {
+  //     backgroundImage: "/images/delivery-bg.svg",
+  //     foregroundImage: "/images/delivery.svg",
+  //     title: "Delivery System",
+  //     description: "Smart autonomous delivery platform.",
+  //     buttonText: "Connect Now",
+  //     buttonLink: "/contact",
+  //   },
+]
 export default projects;
