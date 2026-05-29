@@ -4,7 +4,7 @@ import { projects } from "@/data/index";
 
 export default function Projects() {
   return (
-    <div className="w-full relative flex flex-col justify-start items-center gap-10 pt-9 pb-14 bg-[url(/images/Grids.png)] bg-cover bg-center bg-no-repeat">
+    <div className="w-full relative flex flex-col justify-start items-center gap-10 pt-9 pb-14 bg-[url(/images/grids.png)] bg-cover bg-center bg-no-repeat">
       {/* BACKGROUND TEXT */}
       <span className="hidden sm:block absolute inset-0 opacity-80 -z-10 w-[150px] sm:w-[1200px] lg:w-[1583px] h-40 sm:h-60 lg:h-80 text-center text-[100px] sm:text-[220px] lg:text-[350px] font-semibold font-['Orbitron'] leading-[0.25] tracking-[12px] sm:tracking-[24px] lg:tracking-[48.5px] text-[#F8F8FF] select-none translate-y-108 lg:translate-y-90">
         PROJECTS
@@ -40,7 +40,7 @@ export default function Projects() {
               {/* HOVER */}
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <Image
-                  src="/icons/Hover-button.svg"
+                  src="/icons/hover-button.svg"
                   alt="Hover"
                   width={40}
                   height={40}
