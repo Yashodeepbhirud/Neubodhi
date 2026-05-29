@@ -19,7 +19,7 @@ export default function Footer() {
                 Neubodhi
               </span>
             </Link>
-          </div>            
+          </div>
 
           <span className="block sm:hidden font-medium font-['Exo_2']">
             <a

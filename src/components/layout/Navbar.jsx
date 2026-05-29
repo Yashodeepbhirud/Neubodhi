@@ -12,7 +12,7 @@ const servicesMenu = [
     icon: "/icons/robo-icon.svg",
   },
   {
-    name: "AI services",
+    name: "AI Services",
     href: "/services/digital",
     icon: "/icons/service-icon.svg",
   },
@@ -35,12 +35,12 @@ function ServiceMenuItem({ item }) {
   return (
     <Link
       href={item.href}
-      className="flex items-center gap-3 px-3 py-2 text-sm text-zinc-900 transition-colors hover:text-black"
+      className="flex items-center gap-3 px-3 py-2 text-sm text-zinc-900 transition-colors hover:bg-zinc-100 rounded hover:text-black"
     >
       <Image
         src={item.icon}
-        width={18}
-        height={18}
+        width={24}
+        height={24}
         alt={item.name}
         className="text-slate-700"
       />
@@ -62,7 +62,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="w-full bg-transparent">
+    <nav className="w-full bg-transparent z-50 relative">
       <div className="mx-auto max-w-8xl flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 lg:gap-x-12">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
@@ -91,10 +91,13 @@ export default function Navbar() {
                   }`}
                 >
                   {item.name}
-                  <span className="text-sm">▾</span>
+                  <span className="text-sm transition-transform duration-300 group-hover:rotate-180">
+                    ▾
+                  </span>{" "}
                 </button>
 
-                <div className="absolute left-0 top-full mt-2 min-w-[220px] opacity-0 invisible transition-all duration-200 group-hover:opacity-100 group-hover:visible">
+                <div className="absolute left-0 top-full z-9999 mt-2 min-w-[220px] opacity-0 invisible transition-all duration-200 group-hover:opacity-100 group-hover:visible bg-[#F3F3FF] rounded-lg border border-zinc-200">
+                  {" "}
                   {item.submenu.map((subItem) => (
                     <ServiceMenuItem key={subItem.href} item={subItem} />
                   ))}
