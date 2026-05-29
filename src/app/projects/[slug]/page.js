@@ -23,8 +23,8 @@ export default async function ProjectPage({ params }) {
   return (
     <main>
       <ProjectHeroSection project={project} />
-      <ProjectShowcase data={project.showcaseSection} />
       <ProjectFeatures data={project.featuresSection} />
+      <ProjectShowcase data={project.showcaseSection} />
       <ProjectCapabilities data={project.capabilitiesSection} />
       <ProjectCTA data={project.ctaSection} />
     </main>

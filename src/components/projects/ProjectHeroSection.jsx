@@ -52,7 +52,7 @@ export default function ProjectHeroSection({ project }) {
       <div className="max-w-8xl mx-auto py-12 sm:py-24">
         <div className="max-w-[600px] mb-8 sm:mb-14 text-center sm:text-left">
           <h2 className="text-2xl sm:text-4xl font-normal font-['Orbitron'] text-zinc-900 mb-6">
-            What is <span className="font-bold">{hero.heroTitle}</span>?
+            What is <span className="font-bold">{hero.heroTitle1}</span>?
           </h2>
 
           <p className="text-neutral-600 leading-relaxed text-sm sm:text-xl font-light font-['Exo_2']">

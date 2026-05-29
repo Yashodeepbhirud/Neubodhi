@@ -111,7 +111,7 @@ export default function ContactPage() {
                   `}
                 >
                   <Image
-                    src="/icons/Back button.svg"
+                    src="/icons/back-button.svg"
                     alt="Hover SVG"
                     width={24}
                     height={24}
@@ -137,7 +137,7 @@ export default function ContactPage() {
   "
           >
             <Image
-              src="/Rectangle 53.svg"
+              src="/rectangle53.svg"
               alt="Handshake"
               fill
               priority
