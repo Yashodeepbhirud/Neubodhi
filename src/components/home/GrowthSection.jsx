@@ -7,14 +7,14 @@ export default function GrowthSection() {
       {/* BACKGROUND (FULL WIDTH) */}
        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/rectangle 21.svg"
+          src="/rectangle21.svg"
           alt="background glow"
           width={900}
           height={900}
           className="absolute top-1/2 left-68 -translate-y-1/2 opacity-100 blur-2xl"
         />
         <Image
-          src="/rectangle 22.svg"
+          src="/rectangle22.svg"
           alt="background glow"
           width={900}
           height={900}
@@ -87,7 +87,7 @@ export default function GrowthSection() {
                   Customer Driven Tech
                 </h3>
                 <Image 
-                src="/icons/customer driven tech icon.svg" 
+                src="/icons/customer-driven-tech-icon.svg" 
                 width={30} 
                 height={30} 
                 alt="Customer Tech" 

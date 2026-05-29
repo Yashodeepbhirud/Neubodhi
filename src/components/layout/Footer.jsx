@@ -19,7 +19,7 @@ export default function Footer() {
                 Neubodhi
               </span>
             </Link>
-          </div>
+          </div>            
 
           <span className="block sm:hidden font-medium font-['Exo_2']">
             <a
@@ -89,13 +89,13 @@ export default function Footer() {
               <li>
                 <Link href="/products/features">Features</Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href="/products/helpdesk">Help desk</Link>
-              </li>
+              </li> */}
             </ul>
           </div>
 
-          <div className="flex flex-col md:block">
+          {/* <div className="flex flex-col md:block">
             <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
               Services
             </p>
@@ -110,7 +110,7 @@ export default function Footer() {
                 <Link href="/services/mechanical">Mechanical</Link>
               </li>
             </ul>
-          </div>
+          </div> */}
 
           <div className="flex flex-col md:block">
             <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">

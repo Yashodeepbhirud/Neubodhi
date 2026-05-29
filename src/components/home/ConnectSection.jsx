@@ -176,7 +176,7 @@ export default function ConnectSection() {
             `}
             >
             <Image
-              src="/icons/back button.svg"
+              src="/icons/back-button.svg"
               alt="Hover SVG"
               width={24}
               height={24}

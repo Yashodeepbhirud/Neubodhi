@@ -3,7 +3,7 @@ const projects = [
     slug: "isaca",
 
     heroSection: {
-      heroVideo: "/videos/isaca project demo video.mp4",
+      heroVideo: "/videos/isaca-project-demo-video.mp4",
       heroTitle: "AUTONOMOUS",
       heroSubtitle: "Vessel",
       title: "ISACA",
@@ -53,7 +53,7 @@ const projects = [
         line1: { normal: "The Ultimate", bold: "Autonomous" },
         line2: { bold: "Navigation", normal: "System" },
       },
-      pathImage: "/images/group 35.svg",
+      pathImage: "/images/group35.svg",
       centerImage: "/images/boat1.svg",
 
       leftFeatures: [
@@ -93,7 +93,7 @@ const projects = [
       heading: "What We Brought to the Vessel",
       description:
         "Engineering the intelligence, safety, and autonomy behind real-world maritime operations",
-      backgroundImage: "/rectangle 23.svg",
+      backgroundImage: "/rectangle23.svg",
       cards: [
         {
           value: "32+",
@@ -173,18 +173,18 @@ const projects = [
 
       bottom: [
         {
-          icon: "/icons/battery-charge.svg",
+          icon: "/icons/battery1.svg",
           title: "3-4 Hrs",
           description: "Takes time to fully charge the vessel",
         },
         {
-          icon: "/icons/performance1.svg",
+          icon: "/icons/battery2.svg",
           title: "BLDC",
           description:
             "The motor type we have integrated in the vessel with 20HP output",
         },
         {
-          icon: "/icons/batteryfull.svg",
+          icon: "/icons/battery3.svg",
           title: "LiFePO4",
           description:
             "batteries 144V (Propulsion battery) 48V (System Battery)",
@@ -243,7 +243,7 @@ const projects = [
         line1: { normal: "Intelligent", bold: "Surveillance" },
         line2: { bold: "Monitoring", normal: "Platform" },
       },
-      pathImage: "/images/group 35.svg",
+      pathImage: "/images/group35.svg",
       centerImage: "/images/surveillance.svg",
 
       leftFeatures: [
@@ -279,7 +279,7 @@ const projects = [
     featuresSection: {
       heading: "AI Capabilities",
       description: "Advanced surveillance intelligence.",
-      backgroundImage: "/rectangle 23.svg",
+      backgroundImage: "/rectangle23.svg",
       cards: [
         { value: "AI", text: "Detection", variant: "primary" },
         { value: "24/7", text: "Monitoring", variant: "secondary" },
@@ -343,7 +343,7 @@ const projects = [
         line1: { normal: "Advanced", bold: "Battery" },
         line2: { bold: "Digital Twin", normal: "Platform" },
       },
-      pathImage: "/images/group 35.svg",
+      pathImage: "/images/group35.svg",
       centerImage: "/images/battery.svg",
 
       leftFeatures: [
@@ -379,7 +379,7 @@ const projects = [
     featuresSection: {
       heading: "Energy Intelligence",
       description: "Battery optimization system.",
-      backgroundImage: "/rectangle 23.svg",
+      backgroundImage: "/rectangle23.svg",
       cards: [
         { value: "AI", text: "Prediction", variant: "primary" },
         { value: "Live", text: "Monitoring", variant: "secondary" },
