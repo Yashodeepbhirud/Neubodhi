@@ -1,16 +1,29 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import Image from "next/image";
-import { useState } from "react";
 
 export default function ConnectSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const isActive = name.trim() && email.trim() && message.trim();
+  const isActive =
+    name.trim() && email.trim() && subject.trim() && message.trim();
+
+  useEffect(() => {
+    if (!submitted) return;
+
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [submitted]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,20 +34,23 @@ export default function ConnectSection() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, subject, message }),
       });
 
       const data = await res.json();
+
       if (data.success) {
-        alert("Message sent successfully!");
+        setSubmitted(true);
         setName("");
         setEmail("");
+        setSubject("");
         setMessage("");
       } else {
-        alert("Failed to send message");
+        alert(data?.error || "Failed to send message");
       }
-    } catch {
-      alert("Something went wrong!");
+    } catch (error) {
+      console.error("Connect form submission failed:", error);
+      alert("Failed to send message");
     } finally {
       setLoading(false);
     }
@@ -54,25 +70,27 @@ export default function ConnectSection() {
         <TextRevealCard
           text="You got an idea"
           revealText={
-          <span className="flex items-center gap-2 justify-center">
-            We got the solution
-            <Image
-              src="/icons/Idea.svg"
-              alt="Lightbulb"
-              width={34}
-              height={34}
-              className="inline-block"
-            />
-          </span>
+            <span className="flex items-center gap-2 justify-center">
+              We got the solution
+              <Image
+                src="/icons/Idea.svg"
+                alt="Lightbulb"
+                width={34}
+                height={34}
+                className="inline-block"
+              />
+            </span>
           }
           className="hidden sm:block text-xl font-['Exo_2']"
         />
         <div className="sm:hidden flex flex-col items-center">
           <span className="text-neutral-400 text-2xl text-center font-normal font-['Orbitron'] leading-8">
-            You got an idea?<br/>
+            You got an idea?
+            <br />
           </span>
           <span className="text-slate-50 text-2xl text-center font-normal font-['Orbitron'] leading-8">
-            We got your solution<br/>
+            We got your solution
+            <br />
           </span>
         </div>
       </div>
@@ -108,83 +126,98 @@ export default function ConnectSection() {
             ))}
           </ul>
         </div>
+          {/* RIGHT FORM */}
 
-        {/* RIGHT FORM */}
-        <form onSubmit={handleSubmit} className="space-y-8">
-          <input
-            placeholder="Your Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="
-              w-full bg-transparent border-b border-[#3A3A3A]
-              py-3 text-white placeholder:text-[#7A7A7A]
-              focus:outline-none
-            "
-          />
+        <div className="lg:flex lg:h-full lg:flex-col lg:justify-center">
+          {submitted ? (
+            <div className="max-w-[520px] space-y-4">
+              <div className="text-white text-4xl font-normal font-['Orbitron']">
+                We have successfully received your request!
+              </div>
+              <div className="text-neutral-400 text-base font-light font-['Exo_2'] leading-5">
+                Our team will get back to you shortly.
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <input
+                placeholder="Your Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="
+                  w-full bg-transparent border-b border-[#3A3A3A]
+                  py-3 text-white placeholder:text-[#7A7A7A]
+                  focus:outline-none
+                "
+              />
 
-          <input
-            placeholder="Your Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="
-              w-full bg-transparent border-b border-[#3A3A3A]
-              py-3 text-white placeholder:text-[#7A7A7A]
-              focus:outline-none
-            "
-          />
+              <input
+                placeholder="Your Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="
+                  w-full bg-transparent border-b border-[#3A3A3A]
+                  py-3 text-white placeholder:text-[#7A7A7A]
+                  focus:outline-none
+                "
+              />
 
-          <textarea
-            placeholder="Enter Message"
-            rows={3}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="
-              w-full bg-transparent border-b border-[#3A3A3A]
-              py-3 text-white placeholder:text-[#7A7A7A]
-              resize-none focus:outline-none
-            "
-          />
+              <input
+                placeholder="Subject"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className="
+                  w-full bg-transparent border-b border-[#3A3A3A]
+                  py-3 text-white placeholder:text-[#7A7A7A]
+                  focus:outline-none
+                "
+              />
 
-          {/* BUTTON */}
-          <button
-            type="submit"
-            disabled={!isActive || loading}
-            className={`
-              group relative w-full h-16 overflow-hidden rounded-2xl
-              flex items-center justify-between px-6 font-['Exo_2']
-              transition-all duration-300
-              ${
-                isActive
-                  ? "bg-[#484AB8]"
-                  : "bg-[#6F6F6F] cursor-not-allowed"
-              }
-            `}
-          >
-            <span className="text-white font-semibold z-10">
-              {loading ? "Sending..." : "Let’s Connect"}
-            </span>
+              <textarea
+                placeholder="Enter Message"
+                rows={3}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="
+                  w-full bg-transparent border-b border-[#3A3A3A]
+                  py-3 text-white placeholder:text-[#7A7A7A]
+                  resize-none focus:outline-none
+                "
+              />
 
-            <span 
-            className={`
-              absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
-              transition-all duration-500 ease-in-out
-              ${
-                isActive
-                  ? "bg-white text-black group-hover:w-125 group-hover:rounded-2xl"
-                  : "bg-[#B5B5B5] text-[#777]"
-                }
-            `}
-            >
-            <Image
-              src="/icons/Back button.svg"
-              alt="Hover SVG"
-              width={24}
-              height={24}
-              className={isActive ? "group-hover:-rotate-45" : ""}
-            />
-           </span>
-          </button>
-        </form>
+              <button
+                type="submit"
+                disabled={!isActive || loading}
+                className={`
+                  group relative w-full h-16 overflow-hidden rounded-2xl
+                  flex items-center justify-between px-6 font-['Exo_2']
+                  transition-all duration-300
+                  ${isActive ? "bg-[#484AB8]" : "bg-[#6F6F6F] cursor-not-allowed"}
+                `}
+              >
+                <span className="text-white font-semibold z-10">
+                  {loading ? "Sending..." : "Let's Connect"}
+                </span>
+
+                <span
+                  className={`
+                    absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
+                    transition-all duration-500 ease-in-out
+                    ${isActive ? "bg-white text-black group-hover:w-125 group-hover:rounded-2xl" : "bg-[#B5B5B5] text-[#777]"}
+                  `}
+                >
+                  <Image
+                    src="/icons/Back button.svg"
+                    alt="Hover SVG"
+                    width={24}
+                    height={24}
+                    className={isActive ? "group-hover:-rotate-45" : ""}
+                  />
+                </span>
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );
