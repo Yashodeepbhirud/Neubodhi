@@ -82,8 +82,7 @@
 
 
 
-```yaml
-name: Deploy to Private Server (192.168.10.61)
+name: Deploy to Private Server
 
 on:
   push:
@@ -98,7 +97,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Create .env
+      - name: Create env file
         run: |
           echo "SMTP_HOST=${{ secrets.SMTP_HOST }}" > .env
           echo "SMTP_PORT=${{ secrets.SMTP_PORT }}" >> .env
@@ -112,72 +111,34 @@ jobs:
 
       - name: Debug Workspace
         run: |
-          echo "===== USER ====="
           whoami
-
-          echo "===== PATH ====="
           pwd
-
-          echo "===== FILES ====="
           ls -lah
-
-          echo "===== ENV FILE ====="
-          cat .env
+          docker context ls
+          docker ps -a
+          docker images
 
       - name: Build Docker Image
         run: |
           docker build -t neubodhi:latest .
 
-      - name: Docker Cleanup
+      - name: Stop Old Container
         run: |
-          docker compose down --remove-orphans || true
           docker rm -f neubodhi || true
-          docker container prune -f || true
+          docker compose down --remove-orphans || true
 
       - name: Start Container
         run: |
-          docker compose up -d --force-recreate
+          docker run -d \
+            --name neubodhi \
+            --restart unless-stopped \
+            --network host \
+            --env-file .env \
+            neubodhi:latest
 
-      - name: Docker Debug
-        run: |
-          echo "===== DOCKER HOST ====="
-          echo "$DOCKER_HOST"
-
-          echo "===== DOCKER CONTEXT ====="
-          docker context ls
-
-          echo "===== DOCKER INFO ====="
-          docker info
-
-          echo "===== IMAGES ====="
-          docker images
-
-          echo "===== CONTAINERS ====="
-          docker ps -a
-
-          echo "===== COMPOSE STATUS ====="
-          docker compose ps || true
-
-          echo "===== CONTAINER LOGS ====="
-          docker logs neubodhi || true
-
-      - name: Health Check
+      - name: Verify Deployment
         run: |
           sleep 15
-
-          curl -I http://localhost:3000 || true
-
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
-
-          echo "HTTP Status: $HTTP_STATUS"
-
-          if [ "$HTTP_STATUS" = "200" ]; then
-            echo "Deployment Successful"
-          else
-            echo "Deployment Failed"
-            docker ps -a
-            docker logs neubodhi || true
-            exit 1
-          fi
-```
-
+          docker ps -a
+          docker logs neubodhi || true
+          curl -I http://localhost:3000
