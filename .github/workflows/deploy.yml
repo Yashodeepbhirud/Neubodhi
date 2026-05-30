@@ -38,28 +38,27 @@ jobs:
       - name: Build Next.js App
         run: npm run build
 
-      # 5️⃣ Write .env file
+      # 5️⃣ Write .env file in workspace first then copy
       - name: Write .env file
         run: |
-          {
-            echo "SMTP_HOST=${{ secrets.SMTP_HOST }}"
-            echo "SMTP_PORT=${{ secrets.SMTP_PORT }}"
-            echo "SMTP_USER=${{ secrets.SMTP_USER }}"
-            echo "SMTP_PASS=${{ secrets.SMTP_PASS }}"
-            echo "HR_EMAIL=${{ secrets.HR_EMAIL }}"
-            echo "OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}"
-            echo "NODE_ENV=production"
-            echo "PORT=3000"
-          } > /var/www/neubodhi/.env
+          echo "SMTP_HOST=${{ secrets.SMTP_HOST }}" > .env
+          echo "SMTP_PORT=${{ secrets.SMTP_PORT }}" >> .env
+          echo "SMTP_USER=${{ secrets.SMTP_USER }}" >> .env
+          echo "SMTP_PASS=${{ secrets.SMTP_PASS }}" >> .env
+          echo "HR_EMAIL=${{ secrets.HR_EMAIL }}" >> .env
+          echo "OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}" >> .env
+          echo "NODE_ENV=production" >> .env
+          echo "PORT=3000" >> .env
           echo "✅ .env written"
 
-      # 6️⃣ Deploy to Nginx web root
+      # 6️⃣ Deploy to web root
       - name: Deploy to Server
         run: |
           rm -rf /var/www/neubodhi/.next
           rm -rf /var/www/neubodhi/public
           cp -r .next /var/www/neubodhi/
           cp -r public /var/www/neubodhi/
+          cp .env /var/www/neubodhi/.env
           cp package.json /var/www/neubodhi/
           cp next.config.* /var/www/neubodhi/ 2>/dev/null || true
           echo "✅ Deployed at $(date)"
