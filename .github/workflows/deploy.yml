@@ -72,40 +72,6 @@ jobs:
           pm2 restart neubodhi || pm2 start npm --name "neubodhi" -- start
           pm2 save
 
-      # 8️⃣ Trigger QA Cypress Tests
-      - name: 🔔 Trigger QA Cypress Tests
-        if: always()
-        run: |
-          echo "========================================"
-          echo "Deploy status : ${{ steps.deploy.outcome }}"
-          echo "Triggered by  : ${{ github.actor }}"
-          echo "Commit        : ${{ github.sha }}"
-          echo "Targeting QA repo branch: CICD"
-          echo "========================================"
-          HTTP_STATUS=$(curl -s -o /tmp/curl_response.txt -w "%{http_code}" \
-            -X POST \
-            -H "Authorization: token ${{ secrets.QA_TRIGGER_TOKEN }}" \
-            -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/repos/AccurateIC/QA-automation-testing-workspace/dispatches \
-            -d '{
-              "event_type": "deployment-done",
-              "client_payload": {
-                "environment": "production",
-                "url": "http://192.168.10.61",
-                "triggered_by": "${{ github.actor }}",
-                "commit": "${{ github.sha }}",
-                "branch": "${{ github.ref_name }}"
-              }
-            }')
-          echo "HTTP Status: $HTTP_STATUS"
-          cat /tmp/curl_response.txt
-          if [ "$HTTP_STATUS" = "204" ]; then
-            echo "✅ QA pipeline triggered successfully!"
-          else
-            echo "❌ Failed to trigger QA pipeline. HTTP: $HTTP_STATUS"
-            exit 1
-          fi
-
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: self-hosted
