@@ -55,9 +55,9 @@ jobs:
           docker run -d \
             --name neubodhi \
             --restart always \
+            --user root \
             -p 3000:3000 \
             --env-file .env \
-            --sysctl net.ipv4.ip_unprivileged_port_start=0 \
             neubodhi:latest
           echo "✅ Container started"
 
@@ -83,4 +83,6 @@ jobs:
     steps:
       - name: Cleanup on PR Close
         run: |
-          echo "PR closed — no action needed for self-hosted deployment."
+          docker stop neubodhi || true
+          docker rm neubodhi || true
+          echo "✅ Cleanup done"
