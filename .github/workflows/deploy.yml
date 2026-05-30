@@ -78,25 +78,17 @@ jobs:
           sed -i 's|"start": ".*"|"start": "node .next/standalone/server.js"|' /var/www/neubodhi/package.json
           echo "✅ Start script fixed"
 
-      # 9️⃣ Restart via systemctl
-      - name: Restart Neubodhi Service
+      # 9️⃣ Restart App
+      - name: Restart Neubodhi App
         run: |
-          sudo /usr/bin/systemctl restart neubodhi
-          sleep 3
-          sudo /usr/bin/systemctl status neubodhi --no-pager
-          echo "✅ Service restarted"
-
-      # 🔟 Health Check
-      - name: Health Check
-        run: |
+          /usr/local/bin/restart-neubodhi.sh
           sleep 5
           HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
-          echo "Health check: $HTTP_STATUS"
+          echo "Health: $HTTP_STATUS"
           if [ "$HTTP_STATUS" = "200" ]; then
             echo "✅ App is up at http://192.168.10.61"
           else
             echo "❌ App not responding. HTTP: $HTTP_STATUS"
-            sudo /bin/systemctl status neubodhi --no-pager
             exit 1
           fi
 
