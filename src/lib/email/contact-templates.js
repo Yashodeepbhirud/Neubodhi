@@ -50,8 +50,6 @@ A new user has submitted the contact form on the Neubodhi website.
 
 Name: ${name}
 Email: ${email}
-Subject: ${subject}
-
 Message:
 ${message}
 

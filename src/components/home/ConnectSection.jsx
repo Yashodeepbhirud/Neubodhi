@@ -161,7 +161,7 @@ export default function ConnectSection() {
             `}
           >
             <span className="text-white font-semibold z-10">
-              {loading ? "Sending..." : "Lets Connect"}
+              {loading ? "Sending..." : "Let’s Connect"}
             </span>
 
             <span 

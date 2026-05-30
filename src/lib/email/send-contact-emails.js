@@ -25,7 +25,7 @@ export async function sendContactEmails({
     from: `"Neubodhi Contact" <${senderEmail}>`,
     to: adminRecipients,
     replyTo: email,
-    subject: `New Contact Submission - ${headerSubject}`,
+    subject: `${headerSubject}`,
     html: buildContactSubmissionEmailHtml({ name, email, subject, message }),
     text: buildContactSubmissionEmailText({ name, email, subject, message }),
     attachments: mailAttachments,
