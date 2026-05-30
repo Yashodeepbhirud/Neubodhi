@@ -57,6 +57,7 @@ jobs:
             --restart always \
             -p 3000:3000 \
             --env-file .env \
+            --sysctl net.ipv4.ip_unprivileged_port_start=0 \
             neubodhi:latest
           echo "✅ Container started"
 
