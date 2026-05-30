@@ -81,7 +81,7 @@ jobs:
       # 9️⃣ Restart App
       - name: Restart Neubodhi App
         run: |
-          /usr/local/bin/restart-neubodhi.sh
+          /root/restart-neubodhi.sh
           sleep 5
           HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
           echo "Health: $HTTP_STATUS"
