@@ -1,0 +1,8 @@
+services:
+  neubodhi:
+    image: neubodhi:latest
+    container_name: neubodhi
+    restart: always
+    network_mode: host
+    env_file:
+      - .env
