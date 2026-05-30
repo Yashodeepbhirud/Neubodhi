@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function ContactPage() {
@@ -13,6 +13,16 @@ export default function ContactPage() {
 
   const isActive =
     name.trim() && email.trim() && subject.trim() && message.trim();
+
+  useEffect(() => {
+    if (!submitted) return;
+
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [submitted]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -31,7 +41,7 @@ export default function ContactPage() {
       const data = await res.json();
 
       if (data.success) {
-      setSubmitted(true);
+        setSubmitted(true);
         setName("");
         setEmail("");
         setSubject("");
