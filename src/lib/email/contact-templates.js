@@ -19,16 +19,8 @@ export function buildContactSubmissionEmailHtml({ name, email, subject, message 
       <div style="font-size:16px;line-height:1.85;color:${TEXT_COLOR};margin-bottom:24px;max-width:560px;">
         <p style="margin:0 0 12px 0;">${escapeHtml(name)} has submitted the contact form on the Neubodhi website.</p>
         <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">
+
           <tr>
-            <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};width:80px;vertical-align:top;">Email:</td>
-            <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};vertical-align:top;">${escapeHtml(email)}</td>
-          </tr>
-          <tr>
-            <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};width:80px;vertical-align:top;">Subject:</td>
-            <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};vertical-align:top;">${escapeHtml(subject)}</td>
-          </tr>
-          <tr>
-            <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};width:80px;vertical-align:top;">Message:</td>
             <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};vertical-align:top;">${escapeHtml(message)}</td>
           </tr>
         </table>
@@ -50,7 +42,6 @@ A new user has submitted the contact form on the Neubodhi website.
 
 Name: ${name}
 Email: ${email}
-Message:
 ${message}
 
 Please check the details above and respond to the user at your earliest convenience.`;
