@@ -81,7 +81,11 @@ jobs:
       # 9️⃣ Restart App
       - name: Restart Neubodhi App
         run: |
-          /root/restart-neubodhi.sh
+          pkill -f "node .next/standalone/server.js" || true
+          pkill -f "npm start" || true
+          sleep 2
+          cd /var/www/neubodhi
+          nohup npm start > /var/log/neubodhi.log 2>&1 &
           sleep 5
           HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
           echo "Health: $HTTP_STATUS"
