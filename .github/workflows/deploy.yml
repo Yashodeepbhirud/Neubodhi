@@ -22,15 +22,6 @@ jobs:
         with:
           submodules: true
           lfs: false
-          
-           # 0️⃣ Debug Docker
-      - name: Debug Docker
-        run: |
-          echo "whoami: $(whoami)"
-          echo "docker socket: $(ls -la /var/run/docker.sock)"
-          echo "docker context: $(docker context ls)"
-          docker ps -a
-          docker images
 
       # 2️⃣ Write .env file
       - name: Write .env file
@@ -51,22 +42,16 @@ jobs:
           docker build -t neubodhi:latest .
           echo "✅ Docker image built"
 
-      # 4️⃣ Stop and remove old container
+      # 4️⃣ Stop old container via compose
       - name: Stop Old Container
         run: |
-          docker stop neubodhi || true
-          docker rm neubodhi || true
+          docker compose down || true
           echo "✅ Old container removed"
 
-      # 5️⃣ Run new container
+      # 5️⃣ Run new container via compose
       - name: Run New Container
         run: |
-          docker run -d \
-            --name neubodhi \
-            --restart always \
-            --network host \
-            --env-file .env \
-            neubodhi:latest
+          docker compose up -d
           echo "✅ Container started"
 
       # 6️⃣ Health Check
@@ -79,7 +64,7 @@ jobs:
             echo "✅ App is up at http://192.168.10.61"
           else
             echo "❌ App not responding. HTTP: $HTTP_STATUS"
-            docker logs neubodhi
+            docker compose logs
             exit 1
           fi
 
@@ -91,6 +76,5 @@ jobs:
     steps:
       - name: Cleanup on PR Close
         run: |
-          docker stop neubodhi || true
-          docker rm neubodhi || true
+          docker compose down || true
           echo "✅ Cleanup done"
