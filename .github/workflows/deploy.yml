@@ -73,9 +73,9 @@ jobs:
       # 8️⃣ Restart via systemctl
       - name: Restart Neubodhi Service
         run: |
-          /bin/systemctl restart neubodhi
+         sudo /bin/systemctl restart neubodhi
           sleep 3
-          /bin/systemctl status neubodhi --no-pager
+         sudo /bin/systemctl status neubodhi --no-pager
           echo "✅ Service restarted"
 
   close_pull_request_job:
