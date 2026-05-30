@@ -55,7 +55,6 @@ jobs:
           docker run -d \
             --name neubodhi \
             --restart always \
-            --privileged \
             -p 3000:3000 \
             --env-file .env \
             neubodhi:latest
