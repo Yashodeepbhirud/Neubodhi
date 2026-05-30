@@ -1,0 +1,117 @@
+name: Deploy to Private Server (192.168.10.61)
+
+on:
+  push:
+    branches:
+      - UAT
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - UAT
+
+jobs:
+  build_and_deploy_job:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: self-hosted
+    name: Build and Deploy Job
+
+    steps:
+      # 1️⃣ Checkout the repo
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+        with:
+          submodules: true
+          lfs: false
+
+      # 2️⃣ Setup Node.js 20
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # 3️⃣ Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4️⃣ Build Next.js app
+      - name: Build Next.js App
+        run: npm run build
+
+      # 5️⃣ Write .env file
+      - name: Write .env file
+        run: |
+          cat > /var/www/neubodhi/.env << EOF
+          SMTP_HOST=${{ secrets.SMTP_HOST }}
+          SMTP_PORT=${{ secrets.SMTP_PORT }}
+          SMTP_USER=${{ secrets.SMTP_USER }}
+          SMTP_PASS=${{ secrets.SMTP_PASS }}
+          HR_EMAIL=${{ secrets.HR_EMAIL }}
+          OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}
+          NODE_ENV=production
+          PORT=3000
+          EOF
+          echo "✅ .env written"
+
+      # 6️⃣ Deploy to Nginx web root
+      - name: Deploy to Server
+        run: |
+          rm -rf /var/www/neubodhi/.next
+          rm -rf /var/www/neubodhi/public
+          cp -r .next /var/www/neubodhi/
+          cp -r public /var/www/neubodhi/
+          cp package.json /var/www/neubodhi/
+          cp next.config.* /var/www/neubodhi/ 2>/dev/null || true
+          echo "✅ Deployed at $(date)"
+
+      # 7️⃣ Restart Next.js with PM2
+      - name: Restart App with PM2
+        run: |
+          cd /var/www/neubodhi
+          npm install --production
+          pm2 restart neubodhi || pm2 start npm --name "neubodhi" -- start
+          pm2 save
+
+      # 8️⃣ Trigger QA Cypress Tests
+      - name: 🔔 Trigger QA Cypress Tests
+        if: always()
+        run: |
+          echo "========================================"
+          echo "Deploy status : ${{ steps.deploy.outcome }}"
+          echo "Triggered by  : ${{ github.actor }}"
+          echo "Commit        : ${{ github.sha }}"
+          echo "Targeting QA repo branch: CICD"
+          echo "========================================"
+          HTTP_STATUS=$(curl -s -o /tmp/curl_response.txt -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: token ${{ secrets.QA_TRIGGER_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/AccurateIC/QA-automation-testing-workspace/dispatches \
+            -d '{
+              "event_type": "deployment-done",
+              "client_payload": {
+                "environment": "production",
+                "url": "http://192.168.10.61",
+                "triggered_by": "${{ github.actor }}",
+                "commit": "${{ github.sha }}",
+                "branch": "${{ github.ref_name }}"
+              }
+            }')
+          echo "HTTP Status: $HTTP_STATUS"
+          cat /tmp/curl_response.txt
+          if [ "$HTTP_STATUS" = "204" ]; then
+            echo "✅ QA pipeline triggered successfully!"
+          else
+            echo "❌ Failed to trigger QA pipeline. HTTP: $HTTP_STATUS"
+            exit 1
+          fi
+
+  close_pull_request_job:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: self-hosted
+    name: Close Pull Request Job
+
+    steps:
+      - name: Cleanup on PR Close
+        run: |
+          echo "PR closed — no action needed for self-hosted deployment."
