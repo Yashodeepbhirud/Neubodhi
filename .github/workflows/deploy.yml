@@ -56,10 +56,12 @@ jobs:
         run: |
           rm -rf /var/www/neubodhi/.next
           rm -rf /var/www/neubodhi/public
+          rm -rf /var/www/neubodhi/node_modules
           cp -r .next /var/www/neubodhi/
           cp -r public /var/www/neubodhi/
           cp .env /var/www/neubodhi/.env
           cp package.json /var/www/neubodhi/
+          cp package-lock.json /var/www/neubodhi/
           cp next.config.* /var/www/neubodhi/ 2>/dev/null || true
           echo "✅ Deployed at $(date)"
 
@@ -70,13 +72,33 @@ jobs:
           npm install --omit=dev
           echo "✅ Dependencies installed"
 
-      # 8️⃣ Restart via systemctl
+      # 8️⃣ Fix start script
+      - name: Fix start script
+        run: |
+          sed -i 's|"start": ".*"|"start": "node .next/standalone/server.js"|' /var/www/neubodhi/package.json
+          echo "✅ Start script fixed"
+
+      # 9️⃣ Restart via systemctl
       - name: Restart Neubodhi Service
         run: |
-         sudo /bin/systemctl restart neubodhi
+          sudo /bin/systemctl restart neubodhi
           sleep 3
-         sudo /bin/systemctl status neubodhi --no-pager
+          sudo /bin/systemctl status neubodhi --no-pager
           echo "✅ Service restarted"
+
+      # 🔟 Health Check
+      - name: Health Check
+        run: |
+          sleep 5
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
+          echo "Health check: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "✅ App is up at http://192.168.10.61"
+          else
+            echo "❌ App not responding. HTTP: $HTTP_STATUS"
+            sudo /bin/systemctl status neubodhi --no-pager
+            exit 1
+          fi
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
