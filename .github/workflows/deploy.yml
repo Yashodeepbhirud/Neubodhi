@@ -1,88 +1,4 @@
-# name: Deploy to Private Server (192.168.10.61)
-
-# on:
-#   push:
-#     branches:
-#       - UAT
-#   pull_request:
-#     types: [opened, synchronize, reopened, closed]
-#     branches:
-#       - UAT
-
-# jobs:
-#   build_and_deploy_job:
-#     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
-#     runs-on: self-hosted
-#     name: Build and Deploy Job
-
-#     steps:
-#       # 1️⃣ Checkout the repo
-#       - name: Checkout Repository
-#         uses: actions/checkout@v3
-#         with:
-#           submodules: true
-#           lfs: false
-
-#       # 2️⃣ Write .env file
-#       - name: Write .env file
-#         run: |
-#           echo "SMTP_HOST=${{ secrets.SMTP_HOST }}" > .env
-#           echo "SMTP_PORT=${{ secrets.SMTP_PORT }}" >> .env
-#           echo "SMTP_USER=${{ secrets.SMTP_USER }}" >> .env
-#           echo "SMTP_PASS=${{ secrets.SMTP_PASS }}" >> .env
-#           echo "HR_EMAIL=${{ secrets.HR_EMAIL }}" >> .env
-#           echo "OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}" >> .env
-#           echo "NODE_ENV=production" >> .env
-#           echo "PORT=3000" >> .env
-#           echo "✅ .env written"
-
-#       # 3️⃣ Build Docker image
-#       - name: Build Docker Image
-#         run: |
-#           docker build -t neubodhi:latest .
-#           echo "✅ Docker image built"
-
-#       # 4️⃣ Stop old container via compose
-#       - name: Stop Old Container
-#         run: |
-#           docker compose down || true
-#           echo "✅ Old container removed"
-
-#       # 5️⃣ Run new container via compose
-#       - name: Run New Container
-#         run: |
-#           docker compose up -d
-#           echo "✅ Container started"
-
-#       # 6️⃣ Health Check
-#       - name: Health Check
-#         run: |
-#           sleep 5
-#           HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
-#           echo "Health: $HTTP_STATUS"
-#           if [ "$HTTP_STATUS" = "200" ]; then
-#             echo "✅ App is up at http://192.168.10.61"
-#           else
-#             echo "❌ App not responding. HTTP: $HTTP_STATUS"
-#             docker compose logs
-#             exit 1
-#           fi
-
-#   close_pull_request_job:
-#     if: github.event_name == 'pull_request' && github.event.action == 'closed'
-#     runs-on: self-hosted
-#     name: Close Pull Request Job
-
-#     steps:
-#       - name: Cleanup on PR Close
-#         run: |
-#           docker compose down || true
-#           echo "✅ Cleanup done"
-
-
-
-
-name: Deploy to Private Server
+name: Deploy to Private Server (192.168.10.61)
 
 on:
   push:
@@ -91,12 +7,15 @@ on:
 
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux, X64]
+    name: Deploy to 192.168.10.61
 
     steps:
+      # 1️⃣ Checkout the repo
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # 2️⃣ Write .env file
       - name: Create env file
         run: |
           echo "SMTP_HOST=${{ secrets.SMTP_HOST }}" > .env
@@ -108,7 +27,9 @@ jobs:
           echo "NODE_ENV=production" >> .env
           echo "PORT=3000" >> .env
           echo "HOSTNAME=0.0.0.0" >> .env
+          echo "✅ .env written"
 
+      # 3️⃣ Debug Workspace
       - name: Debug Workspace
         run: |
           whoami
@@ -118,15 +39,20 @@ jobs:
           docker ps -a
           docker images
 
+      # 4️⃣ Build Docker image
       - name: Build Docker Image
         run: |
           docker build -t neubodhi:latest .
+          echo "✅ Docker image built"
 
+      # 5️⃣ Stop old container
       - name: Stop Old Container
         run: |
           docker rm -f neubodhi || true
           docker compose down --remove-orphans || true
+          echo "✅ Old container removed"
 
+      # 6️⃣ Start new container
       - name: Start Container
         run: |
           docker run -d \
@@ -135,10 +61,19 @@ jobs:
             --network host \
             --env-file .env \
             neubodhi:latest
+          echo "✅ Container started"
 
+      # 7️⃣ Verify Deployment
       - name: Verify Deployment
         run: |
           sleep 15
           docker ps -a
           docker logs neubodhi || true
-          curl -I http://localhost:3000
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
+          echo "Health: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "✅ App is up at http://192.168.10.61"
+          else
+            echo "❌ App not responding. HTTP: $HTTP_STATUS"
+            exit 1
+          fi
