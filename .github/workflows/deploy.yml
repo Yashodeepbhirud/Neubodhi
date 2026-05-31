@@ -7,7 +7,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, neubodhi-server]
+    runs-on: [self-hosted, ai_server]
     name: Deploy to 192.168.10.61
 
     steps:
