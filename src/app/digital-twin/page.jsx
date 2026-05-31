@@ -1,11 +1,9 @@
-
 import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
 
 const DigitalTwin = () => {
   return (
     <section className="w-full min-h-screen overflow-hidden">
-
       {/* ─── Hero  */}
       <div
         style={{
@@ -15,7 +13,6 @@ const DigitalTwin = () => {
         className="pb-16"
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-
           {/* Top Row */}
           <div className="pt-16 flex justify-between items-center">
             <h2 className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron']">
@@ -38,17 +35,15 @@ const DigitalTwin = () => {
                 width={1100}
                 height={650}
                 priority
-                className="w-full max-w-[1100px] h-auto object-contain"
+                className="w-[1292px] h-[969px]  h-auto object-contain"
               />
             </div>
           </div>
-
         </div>
       </div>
 
       {/*  What is Digital Twin + Capabilities  */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-
         {/* What is Digital Twin */}
         <div className="max-w-[1100px] mx-auto text-center mt-12 lg:mt-16">
           <h2 className="text-[28px] lg:text-[42px] font-['Orbitron'] text-zinc-900">
@@ -73,10 +68,7 @@ const DigitalTwin = () => {
         <div className="max-w-[1200px] mx-auto mt-16 pb-24">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-28">
             {digitalTwinData.capabilities.items.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col gap-4"
-              >
+              <div key={item.id} className="flex flex-col gap-4">
                 {/* Icon + Title */}
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 shrink-0 flex items-center justify-center">
@@ -101,12 +93,10 @@ const DigitalTwin = () => {
             ))}
           </div>
         </div>
-
       </div>
 
       {/* ─── Key Platform Highlights ─── */}
       <div className="mt-[79px] relative w-full bg-[#1B1B1B] overflow-hidden">
-
         {/* gradient SVG */}
         <Image
           src={`/jnpaDIgitalTwin/${digitalTwinData.keyPlatformHighlights.gradientImage}`}
@@ -120,7 +110,6 @@ const DigitalTwin = () => {
         {/* Content */}
         <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 py-24 lg:py-32">
           <div className="flex flex-col lg:flex-row justify-between items-start gap-20 lg:gap-56">
-
             {/*  heading + subtitle */}
             <div className="w-full lg:w-[522px] flex flex-col gap-4 shrink-0">
               <h2 className="w-full lg:w-96 text-slate-50 text-3xl lg:text-4xl font-normal font-['Orbitron'] leading-[60px]">
@@ -133,36 +122,112 @@ const DigitalTwin = () => {
 
             {/* stat cards */}
             <div className="flex flex-wrap gap-12 justify-start items-start">
-              {digitalTwinData.keyPlatformHighlights.stats.map((stat, index) => (
-                <div
-                  key={stat.id}
-                  className={`w-60 h-64 px-6 py-8 rounded-[32px] inline-flex flex-col justify-center items-start gap-2.5
+              {digitalTwinData.keyPlatformHighlights.stats.map(
+                (stat, index) => (
+                  <div
+                    key={stat.id}
+                    className={`w-60 h-64 px-6 py-8 rounded-[32px] inline-flex flex-col justify-center items-start gap-2.5
                     ${index === 1 ? "bg-indigo-700" : "bg-slate-50"}`}
-                >
-                  <div className="w-48 flex flex-col justify-start items-start gap-4">
-                    <div
-                      className={`self-stretch h-14 font-semibold font-['Orbitron'] leading-9
+                  >
+                    <div className="w-48 flex flex-col justify-start items-start gap-4">
+                      <div
+                        className={`self-stretch h-14 font-semibold font-['Orbitron'] leading-9
                         ${stat.id === 4 ? "text-5xl" : "text-6xl"}
                         ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
-                    >
-                      {stat.value}
-                    </div>
-                    <div
-                      className={`self-stretch text-xl font-light font-['Exo_2'] leading-8
+                      >
+                        {stat.value}
+                      </div>
+                      <div
+                        className={`self-stretch text-xl font-light font-['Exo_2'] leading-8
                         ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
-                    >
-                      {stat.description}
+                      >
+                        {stat.description}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ),
+              )}
             </div>
-
           </div>
         </div>
-
+      </div>
+      {/* ─── Core System Modules ─── */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20">
+        <h2 className="text-center text-zinc-900 text-5xl lg:text-7xl font-normal font-['Orbitron'] leading-[100.80px]">
+          CORE SYSTEM MODULES
+        </h2>
+        <Image
+          src="/jnpaDIgitalTwin/VectorLine.svg"
+          alt="divider"
+          width={1021}
+          height={42}
+          className="w-full h-auto"
+        />
       </div>
 
+      <div className="mt-[119px]  flex justify-center">
+  <Image
+    src="/jnpaDIgitalTwin/laptopStraight.svg"
+    alt="Laptop"
+    width={600}
+    height={400}
+    className="h-auto w-[1000px] h-[634px]"
+  />
+</div>
+
+
+{/* ─── Module Features ─── */}
+<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-24 pb-32">
+  {/* First Row */}
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-24 gap-x-40">
+    {digitalTwinData.modules.items.slice(0, 4).map((item) => (
+      <div
+        key={item.id}
+        className="flex flex-col items-center text-center"
+      >
+        <Image
+          src={`/jnpaDIgitalTwin/${item.icon}.svg`}
+          alt={item.title}
+          width={72}
+          height={72}
+          className="mb-6 object-contain"
+        />
+
+        <h3 className="text-[32px] font-normal font-['Exo_2'] text-zinc-900 mb-4">
+          {item.title}
+        </h3>
+
+        <p className="max-w-[520px] text-neutral-500 text-xl font-light font-['Exo_2'] leading-8">
+          {item.description}
+        </p>
+      </div>
+    ))}
+  </div>
+  <div className="mt-24 flex justify-center">
+    {digitalTwinData.modules.items.slice(4, 5).map((item) => (
+      <div
+        key={item.id}
+        className="flex flex-col items-center text-center"
+      >
+        <Image
+          src={`/jnpaDIgitalTwin/${item.icon}.svg`}
+          alt={item.title}
+          width={72}
+          height={72}
+          className="mb-6 object-contain"
+        />
+
+        <h3 className="text-[32px] font-normal font-['Exo_2'] text-zinc-900 mb-4">
+          {item.title}
+        </h3>
+
+        <p className="max-w-[520px] text-neutral-500 text-xl font-light font-['Exo_2'] leading-8">
+          {item.description}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
     </section>
   );
 };

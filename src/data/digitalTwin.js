@@ -1,68 +1,3 @@
-// export const digitalTwinData ={
-//   "title": "Digital Twin",
-//   "year": "2026",
-//   "heroImage": "digitalTwin.svg",
-//   "section": {
-//     "heading": "What is a DIGITAL TWIN?",
-//     "description": "JNPA Digital Twin is a browser-based 3D platform that provides a real-time operational view of the Jawaharlal Nehru Port. It visualizes key port assets—including terminals, vessels, cranes, trucks, gates, roads, and rail links—in a single interactive environment, enabling stakeholders to monitor operations, track movement, and identify congestion efficiently."
-//   },
-//   "capabilities": {
-//     "title": "Core Capabilities",
-//     "items": [
-//       {
-//         "id": 1,
-//         "icon": "portView",
-//         "title": "Real-time 3D port view",
-//         "description": "A live, three-dimensional visual of the entire port scene—terminals, roads, berths—all updating continuously so operators always see the current state at a glance."
-//       },
-//       {
-//         "id": 2,
-//         "icon": "terminalActivity",
-//         "title": "Terminal activity visualization",
-//         "description": "Shows which terminal blocks and cranes are active, idle, or busy with cargo handling—making it easy to see resource usage across the port at any moment."
-//       },
-//       {
-//         "id": 3,
-//         "icon": "railRoad",
-//         "title": "Rail and road flow mapping",
-//         "description": "Displays the movement of goods and vehicles along internal roads and rail links, including rake positions and any delays or diversions."
-//       },
-//       {
-//         "id": 4,
-//         "icon": "operatorNotification",
-//         "title": "Operator notification overlays",
-//         "description": "Important alerts, warnings, and status updates are displayed directly on the 3D scene as overlays, so operators don't need to switch between screens to stay informed."
-//       },
-//       {
-//         "id": 5,
-//         "icon": "VesselTracking",
-//         "title": "Vessel and truck tracking",
-//         "description": "Monitors the position and movement of ships and trucks within the port, showing where they are, where they're headed, and their current status."
-//       },
-//       {
-//         "id": 6,
-//         "icon": "GetCongestion",
-//         "title": "Gate congestion monitoring",
-//         "description": "Tracks vehicle queues and wait times at entry and exit gates, highlighting bottlenecks so operators can act before congestion spreads."
-//       },
-//       {
-//         "id": 7,
-//         "icon": "eventAlert",
-//         "title": "Event alert cascade",
-//         "description": "When one incident occurs (like a gate closure), the system automatically triggers and displays the chain of follow-on effects across the port."
-//       },
-//       {
-//         "id": 8,
-//         "icon": "SecenarioSimulation",
-//         "title": "Scenario-based simulation",
-//         "description": "Allows planners to run 'what-if' situations—replaying past events or simulating future ones—to test responses and improve decision-making without affecting live operations."
-//       }
-//     ]
-//   }
-// }
-
-
-
 
 export const digitalTwinData = {
   title: "Digital Twin",
@@ -134,6 +69,49 @@ export const digitalTwinData = {
       },
     ],
   },
+
+modules: {
+  heading: "Digital Twin Modules",
+  items: [
+    {
+      id: 1,
+      icon: "vesselTrackingModel",
+      title: "Vessel Tracking Model",
+      description:
+        "Tracks ship positions, berth status, and movement cycles across the port scene. It supports arrival, docking, operation, and departure states so operators can understand vessel flow clearly.",
+    },
+    {
+      id: 2,
+      icon: "landsideTrafficModule",
+      title: "Landside Traffic Module",
+      description:
+        "Visualizes trucks, road congestion, gate queues, and cargo rerouting around the terminal. This helps highlight bottlenecks and operational delays on the landside network.",
+    },
+    {
+      id: 3,
+      icon: "simulationEngineModule",
+      title: "Simulation Engine Module",
+      description:
+        "Generates structured, repeatable state changes for port entities using deterministic logic. This allows the scene to replay scenarios and later connect to real port feeds.",
+    },
+    {
+      id: 4,
+      icon: "terminalActivityModule",
+      title: "Terminal Activity Module",
+      description:
+        "Displays terminal blocks, crane operations, and cargo handling areas in 3D. It gives a clear visual picture of which terminal zones are active and how resources are being used.",
+    },
+    {
+      id: 5,
+      icon: "eventCascadeModule",
+      title: "Event Cascade Module",
+      description:
+        "Handles operational incidents such as gate closure, inter-terminal transfers, ITHRO alerts, FOIS exceptions, and operator notifications. It shows how one disruption can trigger a visible chain reaction across port operations.",
+    },
+  ],
+},
+
+
   keyPlatformHighlights: {
     heading: "Key Platform Highlights",
     subheading:
