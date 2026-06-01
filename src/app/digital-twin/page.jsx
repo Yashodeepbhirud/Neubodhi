@@ -11,7 +11,7 @@ const DigitalTwin = () => {
           background:
             "linear-gradient(180deg, #F8F8FF 0%, rgba(223, 235, 255, 0.5) 50%, #DAE5FF 100%)",
         }}
-        className="pb-16"
+        className=""
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           {/* ─── Back Button ─── */}
@@ -38,9 +38,6 @@ const DigitalTwin = () => {
               <h2 className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron'] lg:ml-[75px]">
                 {digitalTwinData.title}
               </h2>
-              <span className="ml-auto text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron']">
-                {digitalTwinData.year}
-              </span>
             </div>
 
             {/* Hero Section */}
@@ -48,7 +45,7 @@ const DigitalTwin = () => {
               <h1 className="text-center text-zinc-900 text-[70px] sm:text-[100px] lg:text-[170px] font-bold font-['Orbitron'] leading-none p">
                 MONITORING 
               </h1>
-              <div className="flex justify-center -mt-4 lg:-mt-8">
+              <div className="flex justify-center -mt-24 lg:-mt-36">
                 <Image
                   src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                   alt="Digital Twin Dashboard"
@@ -66,7 +63,7 @@ const DigitalTwin = () => {
       {/*  What is Digital Twin + Capabilities  */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* What is Digital Twin */}
-        <div className="max-w-[1100px] mx-auto text-center mt-12 lg:mt-16">
+          <div className="max-w-[1100px] mx-auto text-center mt-20">
           <h2 className="text-[28px] lg:text-[42px] font-['Orbitron'] text-zinc-900">
             {digitalTwinData.section.heading}
           </h2>
