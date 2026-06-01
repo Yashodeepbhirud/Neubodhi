@@ -120,25 +120,32 @@ export default function Navbar() {
         </div>
 
         <button
-          className="sm:hidden text-2xl text-zinc-900 transition-transform duration-400"
+          className="sm:hidden relative flex h-8 w-8 flex-col items-end justify-center gap-1.5"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
         >
-          ☰
+          <span
+            className={`block h-0.5 rounded-full bg-[#1B1B1B] transition-all duration-300 ${
+              mobileOpen ? "w-[22px] translate-y-2 rotate-45" : "w-[22px]"
+            }`}
+          />
+
+          <span
+            className={`block h-0.5 rounded-full bg-[#1B1B1B] transition-all duration-300 ${
+              mobileOpen ? "opacity-0" : "w-[17px]"
+            }`}
+          />
+
+          <span
+            className={`block h-0.5 rounded-full bg-[#1B1B1B] transition-all duration-300 ${
+              mobileOpen ? "w-[22px] -translate-y-2 -rotate-45" : "w-[11px]"
+            }`}
+          />
         </button>
       </div>
 
       {mobileOpen && (
         <div className="sm:hidden absolute right-4 top-[62px] w-[150px] bg-[#F3F3FF] rounded-2xl shadow-lg py-3 z-50">
-          <div className="flex justify-end px-4 pb-2">
-            <button
-              onClick={() => setMobileOpen(false)}
-              className="text-xl text-zinc-900"
-              aria-label="Close menu"
-            >
-              ✕
-            </button>
-          </div>
           <div className="flex flex-col gap-2 px-4 text-right">
             {navItems.map((item) =>
               item.submenu ? (
