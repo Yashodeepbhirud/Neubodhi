@@ -11,7 +11,7 @@ export default function ContactPage() {
       <div className="flex-col lg:flex-row inline-flex justify-start items-center gap-8 lg:gap-[201px]">
 
         {/* LEFT FORM or SUCCESS */}
-        <div className="w-full lg:w-[800px] inline-flex flex-col justify-start items-center lg:items-start gap-6 lg:gap-10">
+        <div className="w-full lg:w-[300px] inline-flex flex-col justify-start items-center lg:items-start gap-6 lg:gap-10">
           <ContactForm
             variant="light"
             title="Let's Build The Future Together!"
@@ -22,7 +22,7 @@ export default function ContactPage() {
         </div>
 
         {/* RIGHT IMAGE */}
-        <div className="hidden lg:block relative w-full lg:w-[859px] h-[300px] lg:h-[593px] rounded-3xl lg:rounded-[72px] overflow-hidden shrink-0">
+        <div className="hidden lg:block relative w-full lg:w-[859px] h-[200px] lg:h-[593px] rounded-3xl lg:rounded-[72px] overflow-hidden shrink-0">
           <Image
             src="/Rectangle 53.svg"
             alt="Handshake"
