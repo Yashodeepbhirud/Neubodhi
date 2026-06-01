@@ -160,26 +160,23 @@ const DigitalTwin = () => {
           <div className="relative mt-8 min-h-[400px] overflow-hidden pb-0 sm:min-h-[480px] lg:min-h-[540px] lg:pt-4">
             <div className="relative z-[1] mx-auto w-full max-w-[min(100%,1200px)]">
               <div className="mb-1 flex justify-between gap-6 px-1 sm:mb-2">
-                <h2 className="whitespace-nowrap text-xl font-normal font-['Orbitron'] text-zinc-900 sm:text-2xl lg:text-3xl">
+                <h2 className="whitespace-nowrap lg:ml-[20px] text-xl font-normal font-['Orbitron'] text-zinc-900 sm:text-2xl lg:text-3xl">
                   {digitalTwinData.title}
                 </h2>
-                <span className="whitespace-nowrap text-xl font-normal font-['Orbitron'] text-zinc-900 sm:text-2xl lg:text-3xl">
-                  {digitalTwinData.year}
-                </span>
               </div>
               <h1 className="text-center text-[70px] font-bold font-['Orbitron'] leading-[0.92] tracking-tight text-zinc-900 sm:text-[100px] lg:text-[170px]">
                 MONITORING
               </h1>
 
               <div className="relative z-10 -mt-[7rem] flex justify-center sm:-mt-[9rem] lg:-mt-[14rem]">
-                <div className="flex -translate-x-29 w-full max-w-[1100px] justify-start mt-26">
+                <div className="flex -translate-x-34 w-full max-w-[900px] justify-start mt-26 sm:max-w-[920px]">
                   <Image
                     src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                     alt="Digital Twin Dashboard"
-                    width={1100}
-                    height={650}
+                    width={920}
+                    height={544}
                     priority
-                    className="h-auto w-full max-w-[1100px] object-contain -mb-14 sm:-mb-16 lg:-mb-24"
+                    className="h-auto w-full max-w-[900px] object-contain sm:max-w-[920px]"
                   />
                 </div>
               </div>
@@ -191,11 +188,17 @@ const DigitalTwin = () => {
       {/*  What is Digital Twin + Capabilities  */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* What is Digital Twin */}
-          <div className="self-stretch h-16 text-center justify-center mt-20">
+        <div className="self-stretch h-16 text-center justify-center mt-20">
           <h2>
-            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">What is a </span>
-            <span className="text-zinc-900 text-4xl font-semibold font-['Orbitron'] leading-[67px]">DIGITAL TWIN</span>
-            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">?</span>
+            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">
+              What is a{" "}
+            </span>
+            <span className="text-zinc-900 text-4xl font-semibold font-['Orbitron'] leading-[67px]">
+              DIGITAL TWIN
+            </span>
+            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">
+              ?
+            </span>
           </h2>
           <div className="w-8 h-[2px] bg-zinc-900 mx-auto mt-[1] mb-8" />
           <p className={`${SECTION_DESCRIPTION_CLASS} max-w-[1400px]`}>
@@ -246,15 +249,14 @@ const DigitalTwin = () => {
       </div>
 
       <div className="mt-20 flex justify-center">
-  <Image
-    src="/jnpaDIgitalTwin/laptopStraight.svg"
-    alt="Laptop"
-    width={600}
-    height={400}
-    className="h-auto w-[1000px] h-[634px]"
-  />
-</div>
-
+        <Image
+          src="/jnpaDIgitalTwin/laptopStraight.svg"
+          alt="Laptop"
+          width={600}
+          height={400}
+          className="h-auto w-[1000px] h-[634px]"
+        />
+      </div>
 
       {/* ─── Module Features ─── */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-24 pb-32">
@@ -277,49 +279,52 @@ const DigitalTwin = () => {
 
       {/* ─── Tracking Tech Section ─── */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
-        <ProjectShowcase data={{ highlight: TRACKING_TECH_HIGHLIGHT }} embedded />
+        <ProjectShowcase
+          data={{ highlight: TRACKING_TECH_HIGHLIGHT }}
+          embedded
+        />
       </div>
-{/* ─── Technology Stack Section ─── */}
-<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
-  <div className="flex justify-center mb-16">
-    <div className="px-8 py-3 bg-[#F3F4F6] rounded-full">
-      <span className="text-[#1B1B1B] text-[18px] font-medium font-['Exo_2']">
-        {digitalTwinData.technologyStack.heading}
-      </span>
-    </div>
-  </div>
-
-  <div className="relative h-[360px]">
-    <Image
-      src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
-      alt="Technology Flow"
-      fill
-      className="object-contain"
-    />
-
-    {digitalTwinData.technologyStack.items.map((item, index) => {
-      const positions = [
-        "absolute left-[20px] top-[70px] text-center max-w-[180px]",
-        "absolute left-[250px] bottom-[10px] text-center max-w-[250px]",
-        "absolute left-1/2 top-[70px] -translate-x-1/2 text-center max-w-[340px]",
-        "absolute right-[260px] bottom-[10px] text-center max-w-[300px]",
-        "absolute right-[20px] top-[70px] text-center max-w-[240px]",
-      ];
-
-      return (
-        <div key={item.id} className={positions[index]}>
-          <h4 className="text-[#1B1B1B] text-[32px] font-medium font-['Exo_2'] leading-tight mb-3">
-            {item.title || item.icon}
-          </h4>
-
-          <p className="text-[#808080] text-[20px] leading-7 font-['Exo_2']">
-            {item.description}
-          </p>
+      {/* ─── Technology Stack Section ─── */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+        <div className="flex justify-center mb-16">
+          <div className="px-8 py-3 bg-[#F3F4F6] rounded-full">
+            <span className="text-[#1B1B1B] text-[18px] font-medium font-['Exo_2']">
+              {digitalTwinData.technologyStack.heading}
+            </span>
+          </div>
         </div>
-      );
-    })}
-  </div>
-</div>
+
+        <div className="relative h-[360px]">
+          <Image
+            src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
+            alt="Technology Flow"
+            fill
+            className="object-contain"
+          />
+
+          {digitalTwinData.technologyStack.items.map((item, index) => {
+            const positions = [
+              "absolute left-[20px] top-[70px] text-center max-w-[180px]",
+              "absolute left-[250px] bottom-[10px] text-center max-w-[250px]",
+              "absolute left-1/2 top-[70px] -translate-x-1/2 text-center max-w-[340px]",
+              "absolute right-[260px] bottom-[10px] text-center max-w-[300px]",
+              "absolute right-[20px] top-[70px] text-center max-w-[240px]",
+            ];
+
+            return (
+              <div key={item.id} className={positions[index]}>
+                <h4 className="text-[#1B1B1B] text-[32px] font-medium font-['Exo_2'] leading-tight mb-3">
+                  {item.title || item.icon}
+                </h4>
+
+                <p className="text-[#808080] text-[20px] leading-7 font-['Exo_2']">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
 
       <ProjectCTA data={WANT_TO_TRACK_PORTS_CTA} />
     </section>
