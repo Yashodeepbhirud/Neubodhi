@@ -188,7 +188,7 @@ const DigitalTwin = () => {
         </div>
       </div>
 
-      <div className="mt-[119px]  flex justify-center">
+      <div className="mt-20 flex justify-center">
   <Image
     src="/jnpaDIgitalTwin/laptopStraight.svg"
     alt="Laptop"
