@@ -92,7 +92,7 @@ export default function ContactForm({
       ) : isLight ? (
         <>
           <div className="self-stretch flex flex-col justify-center items-start gap-4">
-            <h1 className={clsx("self-stretch text-zinc-900 text-5xl font-normal font-['Orbitron']", titleClassName)}>
+            <h1 className={clsx("self-stretch text-zinc-900 text-3xl lg:text-5xl font-normal font-['Orbitron']", titleClassName)}>
               {title}
             </h1>
             {description && (

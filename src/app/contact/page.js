@@ -8,10 +8,10 @@ export default function ContactPage() {
 
   <main className="w-full bg-[#F7F7FB] overflow-hidden">
     <section className="w-full px-4 sm:px-6 md:px-10 lg:pl-20 lg:pr-0 py-16 lg:py-24">
-      <div className="inline-flex justify-start items-center gap-[201px]">
+      <div className="flex-col lg:flex-row inline-flex justify-start items-center gap-8 lg:gap-[201px]">
 
         {/* LEFT FORM or SUCCESS */}
-        <div className="w-[800px] inline-flex flex-col justify-start items-start gap-10">
+        <div className="w-full lg:w-[800px] inline-flex flex-col justify-start items-center lg:items-start gap-6 lg:gap-10">
           <ContactForm
             variant="light"
             title="Let's Build The Future Together!"
@@ -22,7 +22,7 @@ export default function ContactPage() {
         </div>
 
         {/* RIGHT IMAGE */}
-        <div className="relative w-[859px] h-[593px] rounded-[72px] overflow-hidden shrink-0">
+        <div className="hidden lg:block relative w-full lg:w-[859px] h-[300px] lg:h-[593px] rounded-3xl lg:rounded-[72px] overflow-hidden shrink-0">
           <Image
             src="/Rectangle 53.svg"
             alt="Handshake"
