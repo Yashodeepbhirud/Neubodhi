@@ -3,51 +3,76 @@ import Image from "next/image";
 import Link from "next/link";
 
 const SECTION_DESCRIPTION_CLASS =
-  "text-neutral-500 text-lg lg:text-xl leading-8 text-justify w-full";
+  "w-full text-left text-justify text-neutral-500 text-lg lg:text-xl leading-8";
 
-const CAPABILITY_ITEM_STYLE = {
-  card: "items-center w-full max-w-[1400px]",
-  heading: "justify-center",
-  title: "text-center",
-  description: SECTION_DESCRIPTION_CLASS,
-};
+const MODULE_DESCRIPTION_CLASS =
+  "w-full text-left text-justify text-neutral-500 text-xl font-light font-['Exo_2'] leading-8";
 
 function CapabilityCard({ item }) {
-  const style = CAPABILITY_ITEM_STYLE;
-
   return (
-    <div className={`flex flex-col gap-4 ${style.card}`}>
-      <div className={`flex items-center gap-4 w-full ${style.heading}`}>
-        <div className="size-6 shrink-0 flex items-center justify-center">
+    <article className="flex w-full min-w-0 flex-col gap-4">
+      <header className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
+        <div className="col-start-2 flex max-w-full flex-col items-center gap-3">
+          <div className="size-6 shrink-0 flex items-center justify-center">
+            <Image
+              src={`/jnpaDIgitalTwin/${item.icon}.svg`}
+              alt=""
+              width={24}
+              height={24}
+              className="h-6 w-6 object-contain"
+            />
+          </div>
+          <h3 className="text-center text-black text-xl font-medium font-['Exo_2'] leading-snug">
+            {item.title}
+          </h3>
+        </div>
+      </header>
+      <p className={SECTION_DESCRIPTION_CLASS}>{item.description}</p>
+    </article>
+  );
+}
+
+const MODULE_CARD_POSITION = {
+  left: "lg:max-w-[520px]",
+  right: "lg:ml-auto lg:max-w-[520px]",
+  center: "mx-auto max-w-[520px]",
+};
+
+function ModuleCard({ item, align = "center" }) {
+  return (
+    <article
+      className={`flex w-full min-w-0 flex-col gap-6 ${MODULE_CARD_POSITION[align]}`}
+    >
+      <header className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
+        <div className="col-start-2 flex max-w-full flex-col items-center gap-4">
           <Image
             src={`/jnpaDIgitalTwin/${item.icon}.svg`}
             alt={item.title}
-            width={48}
-            height={48}
-            className="object-contain"
+            width={72}
+            height={72}
+            className="h-[72px] w-[72px] object-contain"
           />
+          <h3 className="text-center text-[32px] font-normal font-['Exo_2'] leading-snug text-zinc-900">
+            {item.title}
+          </h3>
         </div>
-        <h3
-          className={`text-black text-xl font-medium font-['Exo_2'] leading-snug ${style.title}`}
-        >
-          {item.title}
-        </h3>
-      </div>
-      <p className={style.description}>{item.description}</p>
-    </div>
+      </header>
+      <p className={MODULE_DESCRIPTION_CLASS}>{item.description}</p>
+    </article>
   );
 }
 
 const DigitalTwin = () => {
-  const capabilityColumns = [
-    {
-      align: "left",
-      items: digitalTwinData.capabilities.items.slice(0, 4),
-    },
-    {
-      align: "right",
-      items: digitalTwinData.capabilities.items.slice(4, 8),
-    },
+  const capabilityItems = digitalTwinData.capabilities.items;
+  const capabilityRows = Array.from({ length: 4 }, (_, index) => ({
+    left: capabilityItems[index],
+    right: capabilityItems[index + 4],
+  }));
+
+  const moduleItems = digitalTwinData.modules.items;
+  const moduleRows = [
+    { left: moduleItems[0], right: moduleItems[1] },
+    { left: moduleItems[2], right: moduleItems[3] },
   ];
 
   return (
@@ -131,17 +156,16 @@ const DigitalTwin = () => {
           </div>
         </div>
 
-        {/* Capabilities — 2 columns × 4 items vertically */}
+        {/* Capabilities — 4 rows; left/right items share the same row baseline */}
         <div className="mt-16 pb-20">
-          <div className="flex flex-col lg:flex-row lg:justify-between gap-y-16 lg:gap-y-0 lg:gap-x-16 xl:gap-x-32">
-            {capabilityColumns.map((column) => (
+          <div className="flex flex-col gap-y-16 lg:gap-y-20">
+            {capabilityRows.map((row, index) => (
               <div
-                key={column.align}
-                className="w-full flex flex-col gap-y-16 lg:w-[calc(50%-2rem)] lg:max-w-[1400px]"
+                key={index}
+                className="grid grid-cols-1 items-start gap-y-16 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-32 [&>article]:min-w-0"
               >
-                {column.items.map((item) => (
-                  <CapabilityCard key={item.id} item={item} />
-                ))}
+                <CapabilityCard item={row.left} />
+                <CapabilityCard item={row.right} />
               </div>
             ))}
           </div>
@@ -232,58 +256,24 @@ const DigitalTwin = () => {
 </div>
 
 
-{/* ─── Module Features ─── */}
-<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-24 pb-32">
-  {/* First Row */}
-  <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-24 gap-x-40">
-    {digitalTwinData.modules.items.slice(0, 4).map((item) => (
-      <div
-        key={item.id}
-        className="flex flex-col items-center text-center"
-      >
-        <Image
-          src={`/jnpaDIgitalTwin/${item.icon}.svg`}
-          alt={item.title}
-          width={72}
-          height={72}
-          className="mb-6 object-contain"
-        />
+      {/* ─── Module Features ─── */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-24 pb-32">
+        <div className="flex flex-col gap-y-24 lg:gap-y-28">
+          {moduleRows.map((row, index) => (
+            <div
+              key={index}
+              className="grid grid-cols-1 items-start gap-y-24 lg:grid-cols-2 lg:gap-x-40 lg:gap-y-0 [&>article]:min-w-0"
+            >
+              <ModuleCard item={row.left} align="left" />
+              <ModuleCard item={row.right} align="right" />
+            </div>
+          ))}
+        </div>
 
-        <h3 className="text-[32px] font-normal font-['Exo_2'] text-zinc-900 mb-4">
-          {item.title}
-        </h3>
-
-        <p className="max-w-[520px] text-neutral-500 text-xl font-light font-['Exo_2'] leading-8">
-          {item.description}
-        </p>
+        <div className="mt-24 flex justify-center">
+          <ModuleCard item={moduleItems[4]} align="center" />
+        </div>
       </div>
-    ))}
-  </div>
-  <div className="mt-24 flex justify-center">
-    {digitalTwinData.modules.items.slice(4, 5).map((item) => (
-      <div
-        key={item.id}
-        className="flex flex-col items-center text-center"
-      >
-        <Image
-          src={`/jnpaDIgitalTwin/${item.icon}.svg`}
-          alt={item.title}
-          width={72}
-          height={72}
-          className="mb-6 object-contain"
-        />
-
-        <h3 className="text-[32px] font-normal font-['Exo_2'] text-zinc-900 mb-4">
-          {item.title}
-        </h3>
-
-        <p className="max-w-[520px] text-neutral-500 text-xl font-light font-['Exo_2'] leading-8">
-          {item.description}
-        </p>
-      </div>
-    ))}
-  </div>
-</div>
 
 {/* ─── Tracking Tech Section ─── */}
 <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
