@@ -116,26 +116,27 @@ const DigitalTwin = () => {
       </div>
 
       {/* ─── Key Platform Highlights ─── */}
-      <div className="mt-[79px] relative w-full bg-[#1B1B1B] overflow-hidden">
-        {/* gradient SVG */}
-        <Image
-          src={`/jnpaDIgitalTwin/${digitalTwinData.keyPlatformHighlights.gradientImage}`}
-          alt=""
-          width={1447}
-          height={515}
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[90.18deg] mix-blend-color-dodge blur-lg pointer-events-none"
-        />
-
+      <div
+        className="mt-[80px] relative w-full bg-[#1B1B1B] overflow-hidden h-[755px]"
+        style={{
+          backgroundImage: "url('/jnpaDIgitalTwin/jnpaLinearGredient.svg')",
+          backgroundSize: "100% auto",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        {/* Dark overlay to reduce background opacity */}
+        <div className="absolute inset-0 bg-black/40" />
+      
         {/* Content */}
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 py-24 lg:py-32">
-          <div className="flex flex-col lg:flex-row justify-between items-start gap-20 lg:gap-56">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 h-full flex items-center">
+          <div className="flex flex-col lg:flex-row justify-between items-center gap-20 lg:gap-56 w-full">
             {/*  heading + subtitle */}
             <div className="w-full lg:w-[522px] flex flex-col gap-4 shrink-0">
               <h2 className="w-full lg:w-96 text-slate-50 text-3xl lg:text-4xl font-normal font-['Orbitron'] leading-[60px]">
                 {digitalTwinData.keyPlatformHighlights.heading}
               </h2>
-              <p className="text-violet-100 text-xl lg:text-2xl font-extralight font-['Exo_2'] leading-9">
+              <p className="self-stretch justify-center text-violet-100 text-2xl font-extralight font-['Exo_2'] leading-9">
                 {digitalTwinData.keyPlatformHighlights.subheading}
               </p>
             </div>
@@ -146,10 +147,10 @@ const DigitalTwin = () => {
                 (stat, index) => (
                   <div
                     key={stat.id}
-                    className={`w-60 h-64 px-6 py-8 rounded-[32px] inline-flex flex-col justify-center items-start gap-2.5
-                    ${index === 1 ? "bg-indigo-700" : "bg-slate-50"}`}
+                    className={`w-60 h-64 px-6 py-14 rounded-[32px] inline-flex flex-col justify-center items-start gap-2.5
+                    ${index === 1 ? "bg-[#484AB8]" : "bg-slate-50"}`}
                   >
-                    <div className="w-48 flex flex-col justify-start items-start gap-4">
+                    <div className="w-48 flex flex-col justify-center items-start gap-4">
                       <div
                         className={`self-stretch h-14 font-semibold font-['Orbitron'] leading-9
                         ${stat.id === 4 ? "text-5xl" : "text-6xl"}
@@ -158,7 +159,7 @@ const DigitalTwin = () => {
                         {stat.value}
                       </div>
                       <div
-                        className={`self-stretch text-xl font-light font-['Exo_2'] leading-8
+                        className={`self-stretch text-2xl font-light font-['Exo_2'] leading-8
                         ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
                       >
                         {stat.description}
@@ -172,17 +173,19 @@ const DigitalTwin = () => {
         </div>
       </div>
       {/* ─── Core System Modules ─── */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20">
-        <h2 className="text-center text-zinc-900 text-5xl lg:text-7xl font-normal font-['Orbitron'] leading-[100.80px]">
-          CORE SYSTEM MODULES
-        </h2>
-        <Image
-          src="/jnpaDIgitalTwin/VectorLine.svg"
-          alt="divider"
-          width={1021}
-          height={42}
-          className="w-full h-auto"
-        />
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20 flex flex-col items-center">
+        <div className="w-fit flex flex-col items-center">
+          <h2 className="text-center text-zinc-900 text-5xl lg:text-7xl font-normal font-['Orbitron'] leading-[100.80px]">
+            CORE SYSTEM MODULES
+          </h2>
+          <Image
+            src="/jnpaDIgitalTwin/VectorLine.svg"
+            alt="divider"
+            width={1021}
+            height={42}
+            className="w-full h-auto"
+          />
+        </div>
       </div>
 
       <div className="mt-[119px]  flex justify-center">
