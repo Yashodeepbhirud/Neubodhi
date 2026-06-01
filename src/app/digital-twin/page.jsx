@@ -70,7 +70,7 @@ const DigitalTwin = () => {
             <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">?</span>
           </h2>
           <div className="w-8 h-[2px] bg-zinc-900 mx-auto mt-[1] mb-8" />
-          <p className="text-neutral-500 text-base lg:text-lg leading-8 max-w-[1000px] mx-auto mt[28]">
+          <p className="text-neutral-500 text-lg lg:text-xl leading-8 text-justify w-full max-w-[1400px]">
             {digitalTwinData.section.description}
           </p>
         </div>
@@ -86,7 +86,7 @@ const DigitalTwin = () => {
 
         {/* Capabilities Grid */}
         <div className="max-w-[1200px] mx-auto mt-16 pb-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-28">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-28 ">
             {digitalTwinData.capabilities.items.map((item) => (
               <div key={item.id} className="flex flex-col gap-4">
                 {/* Icon + Title */}
@@ -106,7 +106,7 @@ const DigitalTwin = () => {
                 </div>
 
                 {/* Description below */}
-                <p className="text-center text-zinc-500 text-xl font-light font-['Exo_2']">
+                <p className="text-center text-zinc-500 text-xl font-light font-['Exo_2'] text-justify">
                   {item.description}
                 </p>
               </div>
