@@ -18,7 +18,7 @@ const about = {
   },
 
   culture: {
-    backgroundImage: "/Office.png",
+    backgroundImage: "/office.png",
     quote:
       "\"A culture built on engineering rigor and research integrity.\"",
     stat: "30+ experts across multiple domains",
@@ -32,21 +32,21 @@ const about = {
       {
         name: "Mr. Kiran Jadhav",
         role: "CMD at Accurate Group",
-        image: "/images/Kiran Sir.png",
+        image: "/images/kiran-jadhav.png",
         quote:
           "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
       },
       {
         name: "Mr. Dharmesh Gala",
         role: "Director of AI & Robotics",
-        image: "/images/Dharmesh Sir.png",
+        image: "/images/dharmesh-gala.png",
         quote:
           "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
       },
       {
         name: "Mr. Sarvesh Devi",
         role: "Vice President",
-        image: "/images/Sarvesh Sir.png",
+        image: "/images/sarvesh-devi.png",
         quote:
           "Forefront of Neubodhi's growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
       },
@@ -57,7 +57,7 @@ const about = {
     title: "We're waiting to serve you soon!",
     description:
       "Whether you're exploring advanced AI solutions, autonomous systems, or custom engineering applications, we'd be glad to connect.",
-    buttonText: "Connect Now →",
+    buttonText: "Connect Now ",
     video: "/videos/aboutlast.mp4",
     maskImage: "/aboutlast.svg",
     logo: "/images/neubodhi-logo1.png",

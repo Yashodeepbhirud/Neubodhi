@@ -24,7 +24,7 @@ export default function ContactPage() {
         {/* RIGHT IMAGE */}
         <div className="hidden lg:block relative w-full lg:w-[652px] h-[200px] lg:h-[593px] rounded-3xl lg:rounded-[72px] overflow-hidden shrink-0">
           <Image
-            src="/Rectangle 53.svg"
+            src="/rectangle53.svg"
             alt="Handshake"
             fill
             priority

@@ -226,7 +226,7 @@ export default function ContactForm({
                 `}
               >
                 <Image
-                  src="/icons/Back button.svg"
+                  src="/icons/back-button.svg"
                   alt="Hover SVG"
                   width={24}
                   height={24}

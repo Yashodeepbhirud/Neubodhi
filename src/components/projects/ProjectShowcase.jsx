@@ -3,14 +3,21 @@ import Image from "next/image";
 export default function ProjectShowcase({ data }) {
   if (!data || !data.heading) return null;
 
-  const { heading, pathImage, centerImage, leftFeatures, rightFeatures, highlight } = data;
+  const {
+    heading,
+    pathImage,
+    centerImage,
+    leftFeatures,
+    rightFeatures,
+    highlight,
+  } = data;
 
   return (
     <section
       className="w-full bg-[#F7F8FC] overflow-hidden py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-20"
       aria-label="Project showcase section"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* HEADING */}
         <div className="text-center mb-6 sm:mb-16 lg:mb-20">
           <h2 className="text-3xl sm:text-5xl md:text-7xl font-['Orbitron'] text-neutral-400">
@@ -44,7 +51,8 @@ export default function ProjectShowcase({ data }) {
         )}
 
         {/* CONTENT GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-0">
+        <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-10 lg:gap-62">
+          {" "}
           {/* LEFT FEATURES */}
           <div className="order-2 lg:order-1 space-y-6 sm:space-y-20 text-left max-w-xs mx-auto lg:mx-0">
             {leftFeatures.map((item, index) => (
@@ -59,9 +67,8 @@ export default function ProjectShowcase({ data }) {
               </div>
             ))}
           </div>
-
           {/* CENTER IMAGE */}
-          <div className="order-1 lg:order-2 flex justify-center w-full lg:w-[700px] h-auto lg:h-[600px] mx-auto lg:-ml-[90px]">
+          <div className="order-1 lg:order-2 flex justify-center w-full lg:w-[700px] h-auto lg:h-[600px] mx-auto lg:-ml-[140px]">
             <Image
               src={centerImage}
               alt="Project showcase"
@@ -71,9 +78,9 @@ export default function ProjectShowcase({ data }) {
               priority
             />
           </div>
-
           {/* RIGHT FEATURES */}
-          <div className="order-3 space-y-6 sm:space-y-20 text-left lg:text-right max-w-xs mx-auto lg:ml-auto">
+          <div className="order-3 space-y-6 sm:space-y-20 text-left lg:text-right max-w-xs mx-auto">
+            {" "}
             {rightFeatures.map((item, index) => (
               <div key={index}>
                 <h4 className="text-zinc-900 text-base sm:text-xl lg:text-2xl font-semibold font-['Exo_2']">
@@ -91,28 +98,37 @@ export default function ProjectShowcase({ data }) {
         {/* HIGHLIGHT BANNER */}
         {highlight && (
           <div className="mt-20">
-            <div
-              className="relative h-[420px] rounded-[48px] overflow-hidden"
-              style={{
-                backgroundImage: `url('${highlight.backgroundImage}')`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            >
-              <div className="hidden sm:block absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
+            <div className="relative h-[360px] sm:h-[460px] lg:h-[560px] overflow-hidden rounded-[48px]">
+              {/* Background Image */}
+              <Image
+                src={highlight.backgroundImage}
+                alt="highlight"
+                fill
+                priority
+                className="object-cover object-[center_35%]"
+              />
 
-              <div className="relative z-10 h-full flex flex-col justify-center items-center px-12 max-w-md mx-auto text-center">
-                <span className="mb-4 rounded-3xl bg-violet-50 px-4 py-3 text-sm text-zinc-900 font-['Exo_2']">
-                  {highlight.tag}
-                </span>
+              {/* Overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
 
-                <h3 className="text-slate-50 text-xl sm:text-3xl font-semibold font-['Exo_2']">
-                  {highlight.title}
-                </h3>
+              {/* Content */}
+              <div className="relative z-20 flex h-full items-center px-6 sm:px-12 lg:px-16">
+                <div className="max-w-md text-left">
+                  {/* Tag */}
+                  <span className="inline-flex items-center rounded-full bg-violet-50 px-4 py-2 text-xs sm:text-sm font-medium text-zinc-900 font-['Exo_2']">
+                    {highlight.tag}
+                  </span>
 
-                <p className="mt-4 text-slate-50 text-base font-light font-['Exo_2']">
-                  {highlight.description}
-                </p>
+                  {/* Title */}
+                  <h3 className="mt-5 text-2xl font-semibold leading-tight text-white font-['Exo_2'] sm:text-3xl lg:text-4xl">
+                    {highlight.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="mt-4 text-sm leading-relaxed text-white/90 font-light font-['Exo_2'] sm:text-base">
+                    {highlight.description}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
