@@ -299,7 +299,7 @@ const DigitalTwin = () => {
             src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
             alt="Technology Flow"
             fill
-            className="object-contain"
+            className="object-contain mt-16"
           />
 
           {digitalTwinData.technologyStack.items.map((item, index) => {
