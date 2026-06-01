@@ -35,37 +35,51 @@ export default function ProjectFeatures({ data }) {
 
         {/* Right Cards */}
         <div className="grid grid-cols-2 gap-5 sm:gap-10 mx-auto lg:mx-0 lg:ml-20">
-          {data.cards.map((card, index) => (
-            <div
-              key={index}
-              className={`w-full max-w-60 rounded-[32px] px-6 py-6 sm:py-10 flex flex-col gap-2.5 shadow-xl min-h-60
+          {data.cards.map((card, index) => {
+            const valueParts = card.value.split(" ");
+            const hasUnit = valueParts.length > 1;
+            const mainValue = valueParts[0];
+            const unit = valueParts[1];
+
+            return (
+              <div
+                key={index}
+                className={`w-full rounded-[32px] px-10 py-12 sm:py-16 flex flex-col gap-6 shadow-xl min-h-80 justify-center
                 ${
                   card.variant === "primary" ? "bg-indigo-600" : "bg-slate-50"
                 }`}
-            >
-              <h3
-                className={`text-4xl sm:text-5xl lg:text-6xl font-['Orbitron'] leading-9
+              >
+                <h3
+                  className={`font-['Orbitron'] leading-tight
                   ${
                     card.variant === "primary"
                       ? "text-slate-50"
                       : "text-zinc-900"
                   }`}
-              >
-                {card.value}
-              </h3>
+                >
+                  <span className="text-4xl sm:text-5xl lg:text-7xl font-bold whitespace-nowrap">
+                    {mainValue}
+                  </span>
+                  {hasUnit && (
+                    <span className="text-xl sm:text-2xl lg:text-4xl font-bold ml-2 align-super whitespace-nowrap">
+                      {unit}
+                    </span>
+                  )}
+                </h3>
 
-              <p
-                className={`text-base lg:text-xl font-light font-['Exo_2'] leading-8
+                <p
+                  className={`text-base sm:text-lg lg:text-xl font-light font-['Exo_2'] leading-relaxed
                   ${
                     card.variant === "primary"
                       ? "text-slate-50"
                       : "text-neutral-900"
                   }`}
-              >
-                {card.text}
-              </p>
-            </div>
-          ))}
+                >
+                  {card.text}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
