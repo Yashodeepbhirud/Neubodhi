@@ -1,5 +1,6 @@
 import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
+import Link from "next/link";
 
 const DigitalTwin = () => {
   return (
@@ -13,30 +14,50 @@ const DigitalTwin = () => {
         className="pb-16"
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-          {/* Top Row */}
-          <div className="pt-16 flex justify-between items-center">
-            <h2 className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron']">
-              {digitalTwinData.title}
-            </h2>
-            <span className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron']">
-              {digitalTwinData.year}
-            </span>
+          {/* ─── Back Button ─── */}
+          <div className="pt-6 lg:pt-[38px] lg:ml-[-19] pr-12">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 p-3 bg-slate-50/20 rounded-xl hover:bg-slate-50/40 transition-colors"
+            >
+              <Image
+                src="/jnpaDIgitalTwin/arrow.svg"
+                alt="Back"
+                width={18}
+                height={18}
+              />
+              <span className="text-zinc-900 text-base font-medium font-['Exo_2']">
+                Back
+              </span>
+            </Link>
           </div>
 
-          {/* Hero Section */}
-          <div className="relative mt-6">
-            <h1 className="text-center text-zinc-900 text-[70px] sm:text-[100px] lg:text-[170px] font-bold font-['Orbitron'] leading-none">
-              MONITORING
-            </h1>
-            <div className="flex justify-center -mt-4 lg:-mt-8">
-              <Image
-                src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
-                alt="Digital Twin Dashboard"
-                width={1100}
-                height={650}
-                priority
-                className="w-[1292px] h-[969px]  h-auto object-contain"
-              />
+          <div className="flex flex-col">
+            {/* Top Row */}
+            <div className="pt-8 flex items-center">
+              <h2 className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron'] lg:ml-[75px]">
+                {digitalTwinData.title}
+              </h2>
+              <span className="ml-auto text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron']">
+                {digitalTwinData.year}
+              </span>
+            </div>
+
+            {/* Hero Section */}
+            <div className="relative mt-9px ">
+              <h1 className="text-center text-zinc-900 text-[70px] sm:text-[100px] lg:text-[170px] font-bold font-['Orbitron'] leading-none p">
+                MONITORING 
+              </h1>
+              <div className="flex justify-center -mt-4 lg:-mt-8">
+                <Image
+                  src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
+                  alt="Digital Twin Dashboard"
+                  width={1100}
+                  height={650}
+                  priority
+                  className="w-[1292px] h-[969px]  h-auto object-contain"
+                />
+              </div>
             </div>
           </div>
         </div>
