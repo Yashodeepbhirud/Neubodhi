@@ -63,18 +63,20 @@ const DigitalTwin = () => {
       {/*  What is Digital Twin + Capabilities  */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* What is Digital Twin */}
-          <div className="max-w-[1100px] mx-auto text-center mt-20">
-          <h2 className="text-[28px] lg:text-[42px] font-['Orbitron'] text-zinc-900">
-            {digitalTwinData.section.heading}
+          <div className="self-stretch h-16 text-center justify-center mt-20">
+          <h2>
+            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">What is a </span>
+            <span className="text-zinc-900 text-4xl font-semibold font-['Orbitron'] leading-[67px]">DIGITAL TWIN</span>
+            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">?</span>
           </h2>
-          <div className="w-8 h-[2px] bg-zinc-900 mx-auto mt-3 mb-8" />
-          <p className="text-neutral-500 text-base lg:text-lg leading-8 max-w-[1000px] mx-auto">
+          <div className="w-8 h-[2px] bg-zinc-900 mx-auto mt-[1] mb-8" />
+          <p className="text-neutral-500 text-base lg:text-lg leading-8 max-w-[1000px] mx-auto mt[28]">
             {digitalTwinData.section.description}
           </p>
         </div>
 
         {/* Core Capabilities Badge */}
-        <div className="flex justify-center mt-12">
+        <div className="flex justify-center mt-40">
           <div className="p-4 bg-violet-50 rounded-3xl inline-flex justify-center items-center gap-2.5">
             <span className="text-zinc-900 text-sm font-normal font-['Exo_2']">
               {digitalTwinData.capabilities.title}
@@ -88,8 +90,8 @@ const DigitalTwin = () => {
             {digitalTwinData.capabilities.items.map((item) => (
               <div key={item.id} className="flex flex-col gap-4">
                 {/* Icon + Title */}
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 shrink-0 flex items-center justify-center">
+                <div className="flex items-center justify-center gap-4">
+                  <div className="size-6 shrink-0 flex items-center justify-center">
                     <Image
                       src={`/jnpaDIgitalTwin/${item.icon}.svg`}
                       alt={item.title}
@@ -98,13 +100,13 @@ const DigitalTwin = () => {
                       className="object-contain"
                     />
                   </div>
-                  <h3 className="text-[22px] font-semibold text-zinc-800 font-['Exo_2']">
+                  <h3 className="text-center justify-center text-black text-xl font-medium font-['Exo_2']">
                     {item.title}
                   </h3>
                 </div>
 
                 {/* Description below */}
-                <p className="text-zinc-500 text-xl font-light font-['Exo_2']">
+                <p className="text-center text-zinc-500 text-xl font-light font-['Exo_2']">
                   {item.description}
                 </p>
               </div>
