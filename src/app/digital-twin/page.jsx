@@ -156,8 +156,8 @@ const DigitalTwin = () => {
             </Link>
           </div>
 
-          {/* Hero — MONITORING behind, laptop centered on top (same stack as ModuleCard header) */}
-          <div className="relative mt-8 min-h-[400px] overflow-hidden pb-4 sm:min-h-[480px] lg:min-h-[560px] lg:pt-4">
+          {/* Hero — MONITORING behind, laptop overlapping (position via margin only) */}
+          <div className="relative mt-8 min-h-[400px] overflow-hidden pb-0 sm:min-h-[480px] lg:min-h-[540px] lg:pt-4">
             <div className="relative z-[1] mx-auto w-full max-w-[min(100%,1200px)]">
               <div className="mb-1 flex justify-between gap-6 px-1 sm:mb-2">
                 <h2 className="whitespace-nowrap text-xl font-normal font-['Orbitron'] text-zinc-900 sm:text-2xl lg:text-3xl">
@@ -170,18 +170,16 @@ const DigitalTwin = () => {
               <h1 className="text-center text-[70px] font-bold font-['Orbitron'] leading-[0.92] tracking-tight text-zinc-900 sm:text-[100px] lg:text-[170px]">
                 MONITORING
               </h1>
-            </div>
 
-            <div className="relative z-10 -mt-[7rem] flex justify-center sm:-mt-[9rem] lg:-mt-[13rem] lg:translate-y-6">
-              <div className="grid w-full max-w-[min(95vw,1100px)] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end">
-                <div className="col-start-2 flex w-full justify-center">
+              <div className="relative z-10 -mt-[7rem] flex justify-center sm:-mt-[9rem] lg:-mt-[14rem]">
+                <div className="flex -translate-x-29 w-full max-w-[1100px] justify-start mt-26">
                   <Image
                     src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                     alt="Digital Twin Dashboard"
                     width={1100}
                     height={650}
                     priority
-                    className="h-auto w-full max-w-[1100px] object-contain"
+                    className="h-auto w-full max-w-[1100px] object-contain -mb-14 sm:-mb-16 lg:-mb-24"
                   />
                 </div>
               </div>
