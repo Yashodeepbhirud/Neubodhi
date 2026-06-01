@@ -3,7 +3,7 @@ import GrowthSection from "@/components/home/GrowthSection";
 import ISACASection from "@/components/home/ISACASection";
 import ConnectSection from "@/components/home/ConnectSection";
 
-export default function HomePage() {
+export default function home() {
   return (
     <div className="overflow-x-hidden">
       <HomeSections />

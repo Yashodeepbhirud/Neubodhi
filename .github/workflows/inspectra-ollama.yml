@@ -24,7 +24,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install inspectra
+      - run: pip install inspectra --upgrade
+
+      - run: ollama serve &
+        continue-on-error: true
+
+      - run: sleep 3
 
       - run: |
           inspectra review \
@@ -35,3 +40,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
