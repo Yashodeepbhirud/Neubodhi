@@ -57,7 +57,7 @@ const about = {
     title: "We're waiting to serve you soon!",
     description:
       "Whether you're exploring advanced AI solutions, autonomous systems, or custom engineering applications, we'd be glad to connect.",
-    buttonText: "Connect Now →",
+    buttonText: "Connect Now ",
     video: "/videos/aboutlast.mp4",
     maskImage: "/aboutlast.svg",
     logo: "/images/neubodhi-logo1.png",

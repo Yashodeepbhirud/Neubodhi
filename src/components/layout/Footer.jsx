@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="w-full pt-8 sm:pt-14 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-10">
-      <div className="flex flex-col md:flex-row md:justify-between gap-10 ">
+      <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left block */}
         <div className="max-w-xs flex flex-col gap-2 sm:gap-6">
           <div className="flex items-center gap-1 shrink-0">
@@ -77,37 +77,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/careers">Careers</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col md:block">
-            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
-              Product
-            </p>
-            <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>
-                <Link href="/products/features">Features</Link>
-              </li>
-              <li>
-                <Link href="/products/helpdesk">Help desk</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col md:block">
-            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
-              Services
-            </p>
-            <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>
-                <Link href="/services/robotics">Robotics</Link>
-              </li>
-              <li>
-                <Link href="/services/digital">Digital</Link>
-              </li>
-              <li>
-                <Link href="/services/mechanical">Mechanical</Link>
               </li>
             </ul>
           </div>
