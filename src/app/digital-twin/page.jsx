@@ -164,7 +164,7 @@ const DigitalTwin = () => {
                   {digitalTwinData.title}
                 </h2>
               </div>
-              <h1 className="text-center text-[70px] font-bold font-['Orbitron'] leading-[0.92] tracking-tight text-zinc-900 sm:text-[100px] lg:text-[170px]">
+              <h1 className="bg-gradient-to-r from-[#1B1B1B] to-[#5A5C9D] bg-clip-text text-center text-[70px] font-bold font-['Orbitron'] leading-[0.92] tracking-tight text-transparent sm:text-[100px] lg:text-[170px]">
                 MONITORING
               </h1>
 
