@@ -166,11 +166,11 @@ export default function ConnectSection() {
 
             <span 
             className={`
-              absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
+              absolute right-2 w-12 h-12 rounded-lg flex items-center justify-center
               transition-all duration-500 ease-in-out
               ${
                 isActive
-                  ? "bg-white text-black group-hover:w-125 group-hover:rounded-2xl"
+                  ? "bg-white text-black group-hover:w-145 group-hover:rounded-2xl"
                   : "bg-[#B5B5B5] text-[#777]"
                 }
             `}

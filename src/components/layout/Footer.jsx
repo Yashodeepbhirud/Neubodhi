@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="w-full pt-8 sm:pt-14 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-10">
-      <div className="flex flex-col md:flex-row md:justify-between gap-10 ">
+      <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left block */}
         <div className="max-w-xs flex flex-col gap-2 sm:gap-6">
           <div className="flex items-center gap-1 shrink-0">
