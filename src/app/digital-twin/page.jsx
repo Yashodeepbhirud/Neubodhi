@@ -228,6 +228,123 @@ const DigitalTwin = () => {
     ))}
   </div>
 </div>
+
+{/* ─── Tracking Tech Section ─── */}
+<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+  <div className="relative overflow-hidden rounded-[48px]">
+    {/* Background Image */}
+    <Image
+      src="/jnpaDIgitalTwin/jnptTracking.svg"
+      alt="Tracking Tech"
+      width={1380}
+      height={500}
+      className="w-full h-auto object-cover"
+    />
+
+    {/* Light Overlay for Better Text Visibility */}
+    <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
+
+    {/* Content */}
+    <div className="absolute left-[80px] top-1/2 -translate-y-1/2 z-10 max-w-[500px]">
+      {/* Badge */}
+      <div className="inline-flex items-center px-6 py-3 bg-white rounded-full shadow-lg mb-8">
+        <span className="text-[#1B1B1B] text-sm font-medium font-['Exo_2']">
+          Tech Integration
+        </span>
+      </div>
+
+      {/* Heading */}
+      <h3 className="text-white text-[56px] font-semibold font-['Exo_2'] leading-tight mb-6 drop-shadow-lg">
+        Tracking Tech
+      </h3>
+
+      {/* Description */}
+      <p className="text-white text-[20px] font-normal font-['Exo_2'] leading-8 drop-shadow-md">
+        The JNPA Digital Twin combines operational systems and simulated live
+        data to deliver a unified, scalable, and intelligent real-time port
+        view.
+      </p>
+    </div>
+  </div>
+</div>
+{/* ─── Technology Stack Section ─── */}
+<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+  <div className="flex justify-center mb-16">
+    <div className="px-8 py-3 bg-[#F3F4F6] rounded-full">
+      <span className="text-[#1B1B1B] text-[18px] font-medium font-['Exo_2']">
+        {digitalTwinData.technologyStack.heading}
+      </span>
+    </div>
+  </div>
+
+  <div className="relative h-[360px]">
+    <Image
+      src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
+      alt="Technology Flow"
+      fill
+      className="object-contain"
+    />
+
+    {digitalTwinData.technologyStack.items.map((item, index) => {
+      const positions = [
+        "absolute left-[20px] top-[70px] text-center max-w-[180px]",
+        "absolute left-[250px] bottom-[10px] text-center max-w-[250px]",
+        "absolute left-1/2 top-[70px] -translate-x-1/2 text-center max-w-[340px]",
+        "absolute right-[260px] bottom-[10px] text-center max-w-[300px]",
+        "absolute right-[20px] top-[70px] text-center max-w-[240px]",
+      ];
+
+      return (
+        <div key={item.id} className={positions[index]}>
+          <h4 className="text-[#1B1B1B] text-[32px] font-medium font-['Exo_2'] leading-tight mb-3">
+            {item.title || item.icon}
+          </h4>
+
+          <p className="text-[#808080] text-[20px] leading-7 font-['Exo_2']">
+            {item.description}
+          </p>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+{/* ─── Tracking Tech Section ─── */}
+<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+  <div className="relative overflow-hidden rounded-[48px]">
+    {/* Background Image */}
+    <Image
+      src="/jnpaDIgitalTwin/jnptTracking.svg"
+      alt="Tracking Tech"
+      width={1380}
+      height={500}
+      className="w-full h-auto object-cover"
+    />
+
+    {/* Light Overlay for Better Text Visibility */}
+    <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
+
+    {/* Content */}
+    <div className="absolute left-[80px] top-1/2 -translate-y-1/2 z-10 max-w-[500px]">
+      {/* Badge */}
+      <div className="inline-flex items-center px-6 py-3 bg-white rounded-full shadow-lg mb-8">
+        <span className="text-[#1B1B1B] text-sm font-medium font-['Exo_2']">
+          Tech Integration
+        </span>
+      </div>
+
+      {/* Heading */}
+      <h3 className="text-white text-[56px] font-semibold font-['Exo_2'] leading-tight mb-6 drop-shadow-lg">
+      Want To Track Ports?
+      </h3>
+
+      {/* Description */}
+      <p className="text-white text-[20px] font-normal font-['Exo_2'] leading-8 drop-shadow-md">
+The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.
+      </p>
+    </div>
+  </div>
+</div>
     </section>
   );
 };

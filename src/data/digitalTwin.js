@@ -111,6 +111,36 @@ modules: {
   ],
 },
 
+technologyStack: {
+  heading: "How did we built it?",
+  items: [
+    {
+      id: 1,
+      title: "Three.js",
+      description: "For rendering and 3d environment",
+    },
+    {
+      id: 2,
+      title: "WebGL",
+      description: "Browser-based graphics rendering",
+    },
+    {
+      id: 3,
+      title: "Deterministic Simulation Engine",
+      description: "State-based logic for entity movement",
+    },
+    {
+      id: 4,
+      icon: "REST / WebSocket",
+      description: "Live data feed integration layer",
+    },
+    {
+      id: 5,
+      title: "GIS Mapping Layer",
+      description: "Geospatial coordinate mapping",
+    },
+  ],
+},
 
   keyPlatformHighlights: {
     heading: "Key Platform Highlights",
