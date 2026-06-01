@@ -92,11 +92,11 @@ export default function ContactForm({
       ) : isLight ? (
         <>
           <div className="self-stretch flex flex-col justify-center items-start gap-4">
-            <h1 className={clsx("self-stretch text-zinc-900 text-3xl lg:text-5xl font-normal font-['Orbitron']", titleClassName)}>
-              {title}
-            </h1>
+<h1 className={clsx("self-stretch text-zinc-900 text-3xl lg:text-5xl font-normal font-['Orbitron'] whitespace-pre-line", titleClassName)}>
+  {title}
+</h1>
             {description && (
-              <p className={clsx("w-96 text-neutral-400 text-base font-light font-['Exo_2'] leading-5", descriptionClassName)}>
+              <p className={clsx("self-stretch text-neutral-400 text-base font-light font-['Exo_2'] leading-5", descriptionClassName)}>
                 {description}
               </p>
             )}
@@ -143,11 +143,11 @@ export default function ContactForm({
             <button
               type="submit"
               disabled={!isActive || loading}
-              className={`self-stretch p-4 relative rounded-xl inline-flex justify-start items-center gap-2.5 ${
+              className={`self-stretch p-5 relative rounded-xl inline-flex justify-start items-center gap-2.5 ${
                 isActive ? "bg-indigo-700" : "bg-neutral-400"
               } disabled:cursor-not-allowed`}
             >
-              <span className="text-neutral-200 text-base font-semibold font-['Exo_2']">
+              <span className="text-neutral-200 text-lg font-semibold font-['Exo_2']">
                 {loading ? "Sending..." : buttonText}
               </span>
               <div className="size-9 p-1.5 bg-slate-50 rounded-lg flex items-center justify-center ml-auto">
