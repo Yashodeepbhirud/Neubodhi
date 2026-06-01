@@ -2,7 +2,54 @@ import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
 import Link from "next/link";
 
+const SECTION_DESCRIPTION_CLASS =
+  "text-neutral-500 text-lg lg:text-xl leading-8 text-justify w-full";
+
+const CAPABILITY_ITEM_STYLE = {
+  card: "items-center w-full max-w-[1400px]",
+  heading: "justify-center",
+  title: "text-center",
+  description: SECTION_DESCRIPTION_CLASS,
+};
+
+function CapabilityCard({ item }) {
+  const style = CAPABILITY_ITEM_STYLE;
+
+  return (
+    <div className={`flex flex-col gap-4 ${style.card}`}>
+      <div className={`flex items-center gap-4 w-full ${style.heading}`}>
+        <div className="size-6 shrink-0 flex items-center justify-center">
+          <Image
+            src={`/jnpaDIgitalTwin/${item.icon}.svg`}
+            alt={item.title}
+            width={48}
+            height={48}
+            className="object-contain"
+          />
+        </div>
+        <h3
+          className={`text-black text-xl font-medium font-['Exo_2'] leading-snug ${style.title}`}
+        >
+          {item.title}
+        </h3>
+      </div>
+      <p className={style.description}>{item.description}</p>
+    </div>
+  );
+}
+
 const DigitalTwin = () => {
+  const capabilityColumns = [
+    {
+      align: "left",
+      items: digitalTwinData.capabilities.items.slice(0, 4),
+    },
+    {
+      align: "right",
+      items: digitalTwinData.capabilities.items.slice(4, 8),
+    },
+  ];
+
   return (
     <section className="w-full min-h-screen overflow-hidden">
       {/* ─── Hero  */}
@@ -70,7 +117,7 @@ const DigitalTwin = () => {
             <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">?</span>
           </h2>
           <div className="w-8 h-[2px] bg-zinc-900 mx-auto mt-[1] mb-8" />
-          <p className="text-neutral-500 text-lg lg:text-xl leading-8 text-justify w-full max-w-[1400px]">
+          <p className={`${SECTION_DESCRIPTION_CLASS} max-w-[1400px]`}>
             {digitalTwinData.section.description}
           </p>
         </div>
@@ -84,31 +131,17 @@ const DigitalTwin = () => {
           </div>
         </div>
 
-        {/* Capabilities Grid */}
-        <div className="max-w-[1200px] mx-auto mt-16 pb-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-28 ">
-            {digitalTwinData.capabilities.items.map((item) => (
-              <div key={item.id} className="flex flex-col gap-4">
-                {/* Icon + Title */}
-                <div className="flex items-center justify-center gap-4">
-                  <div className="size-6 shrink-0 flex items-center justify-center">
-                    <Image
-                      src={`/jnpaDIgitalTwin/${item.icon}.svg`}
-                      alt={item.title}
-                      width={48}
-                      height={48}
-                      className="object-contain"
-                    />
-                  </div>
-                  <h3 className="text-center justify-center text-black text-xl font-medium font-['Exo_2']">
-                    {item.title}
-                  </h3>
-                </div>
-
-                {/* Description below */}
-                <p className="text-center text-zinc-500 text-xl font-light font-['Exo_2'] text-justify">
-                  {item.description}
-                </p>
+        {/* Capabilities — 2 columns × 4 items vertically */}
+        <div className="mt-16 pb-20">
+          <div className="flex flex-col lg:flex-row lg:justify-between gap-y-16 lg:gap-y-0 lg:gap-x-16 xl:gap-x-32">
+            {capabilityColumns.map((column) => (
+              <div
+                key={column.align}
+                className="w-full flex flex-col gap-y-16 lg:w-[calc(50%-2rem)] lg:max-w-[1400px]"
+              >
+                {column.items.map((item) => (
+                  <CapabilityCard key={item.id} item={item} />
+                ))}
               </div>
             ))}
           </div>
