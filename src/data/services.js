@@ -1,220 +1,184 @@
 const services = [
   {
-    slug: "digital",
-    title: "Digital Engineering",
-    description: "AI, software, and digital platform development services.",
-
-    seo: {
-      title: "Neubodhi - Digital Engineering Services",
-      updatedAt: "Dec 2025",
-    },
-
-    hero: {
-      title: "Digital Engineering Services",
-      subtitle: "AI, Software & Platform Development",
-      updatedAt: "Dec 2025",
-    },
-
-    introduction: {
-      highlight:
-        "Building intelligent digital systems—from AI and machine learning to web and mobile platforms.",
-      description:
-        "Our digital engineering team specializes in designing and developing cutting-edge AI systems, software platforms, and digital solutions tailored to complex real-world challenges.",
-    },
-
-    sections: [
-      {
-        title: "AI & Machine Learning",
-        description:
-          "Custom AI solutions for prediction, automation, and intelligent decision-making.",
-        items: [
-          "Computer vision systems for object detection and tracking",
-          "Time-series forecasting and predictive analytics",
-          "Natural language processing and semantic understanding",
-          "Reinforcement learning for autonomous optimization",
-        ],
-      },
-      {
-        title: "Software Development",
-        description:
-          "Full-stack development for web, mobile, and cloud platforms.",
-        items: [
-          "Scalable backend architectures and APIs",
-          "Real-time data processing systems",
-          "Mobile app development (iOS & Android)",
-          "Cloud infrastructure and DevOps",
-        ],
-      },
-      {
-        title: "Data Systems",
-        description:
-          "Building robust data pipelines and analytics infrastructure.",
-        items: [
-          "Data collection and integration",
-          "Data warehousing and lake architecture",
-          "ETL pipelines and data processing",
-          "Analytics dashboards and visualization",
-        ],
-      },
-    ],
-
-    capabilities: [
-      "Machine Learning Model Development",
-      "Real-time Processing Systems",
-      "Full-stack Web Applications",
-      "Cloud & Infrastructure",
-      "Data Engineering",
-    ],
-  },
-
-  {
-    slug: "mechanical",
-    title: "Mechanical Engineering",
-    description:
-      "Advanced mechanical design, simulation, and manufacturing services.",
-
-    seo: {
-      title: "Neubodhi - Mechanical Engineering Services",
-      updatedAt: "Dec 2025",
-    },
-
-    hero: {
-      title: "Mechanical Engineering Services",
-      subtitle: "Design, Simulation & Manufacturing",
-      updatedAt: "Dec 2025",
-    },
-
-    introduction: {
-      highlight:
-        "From concept to deployment—mechanical systems engineered for reliability, performance, and innovation.",
-      description:
-        "Our mechanical engineering team designs and develops high-performance mechanical systems, platforms, and components for autonomous vehicles, industrial applications, and custom engineering projects.",
-    },
-
-    sections: [
-      {
-        title: "System Design & Development",
-        description:
-          "Complete mechanical design from concept to prototype and production.",
-        items: [
-          "Autonomous vehicle chassis and suspension design",
-          "Robotic arm and gripper systems",
-          "Maritime vessel hull and structure design",
-          "Custom mechanical assemblies and mechanisms",
-        ],
-      },
-      {
-        title: "Simulation & Analysis",
-        description: "Advanced CAE for optimization and validation.",
-        items: [
-          "FEA (Finite Element Analysis) for structural integrity",
-          "CFD (Computational Fluid Dynamics) for hydrodynamics",
-          "Motion and dynamics simulation",
-          "Thermal analysis and management",
-        ],
-      },
-      {
-        title: "Manufacturing & Prototyping",
-        description:
-          "From design to physical product—rapid and precision manufacturing.",
-        items: [
-          "CNC machining and fabrication",
-          "3D printing and rapid prototyping",
-          "Composite material work",
-          "Assembly and integration",
-        ],
-      },
-    ],
-
-    capabilities: [
-      "CAD & 3D Modeling",
-      "FEA & CFD Simulation",
-      "Prototyping & Manufacturing",
-      "Materials Engineering",
-      "Integration & Testing",
-    ],
-  },
-
-  {
     slug: "robotics",
-    title: "Robotics & Autonomy",
+    title: "Robotics Services",
     description:
       "Intelligent robotic systems and autonomous platform development.",
-
     seo: {
-      title: "Neubodhi - Robotics & Autonomy Services",
+      title: "Neubodhi - Robotics Services",
       updatedAt: "Dec 2025",
     },
-
     hero: {
-      title: "Robotics & Autonomy Services",
-      subtitle: "Intelligent Systems & Autonomous Platforms",
+      title: "Robotics Systems Engineering",
+      subtitle:
+        "Designing intelligent, reliable robotic systems built for real-world deployment.",
+      background: "/images/bg3.svg",
       updatedAt: "Dec 2025",
     },
-
     introduction: {
-      highlight:
-        "Building the next generation of autonomous systems—from perception to decision-making to control.",
       description:
-        "Our robotics and autonomy team develops end-to-end autonomous solutions, including perception systems, navigation algorithms, control software, and hardware integration for real-world deployment.",
+        "At NeuBodhi, we engineer robotic systems that integrate hardware, software, and intelligence into a single, reliable platform. Our robotics work focuses on precision control, sensor integration, and real-time performance in demanding environments.",
+      highlight:
+        "We treat robotics as a system-level challenge—not isolated components. Every design decision is driven by reliability, safety, and operational context.",
     },
-
-    sections: [
-      {
-        title: "Autonomous Navigation",
-        description:
-          "Intelligent navigation systems for complex environments.",
-        items: [
-          "GPS and IMU-based localization",
-          "Vision-based navigation and mapping",
-          "Path planning and optimization algorithms",
-          "Obstacle detection and avoidance",
-          "Waypoint management and autopilot systems",
-        ],
-      },
-      {
-        title: "Perception & Sensing",
-        description: "Advanced sensor fusion and AI-powered perception.",
-        items: [
-          "LiDAR and camera integration",
-          "Real-time object detection and tracking",
-          "Semantic scene understanding",
-          "Environmental mapping and SLAM",
-          "Multi-sensor data fusion",
-        ],
-      },
-      {
-        title: "Control & Actuation",
-        description: "Robust control systems and hardware integration.",
-        items: [
-          "Motor control and drive systems",
-          "Feedback control and stabilization",
-          "Hardware-software integration",
-          "Real-time OS and embedded systems",
-          "Safety-critical system design",
-        ],
-      },
-      {
-        title: "Testing & Deployment",
-        description:
-          "Comprehensive validation and real-world deployment support.",
-        items: [
-          "Simulation and virtual testing environments",
-          "Field testing and performance validation",
-          "Safety certification and compliance",
-          "Operational support and monitoring",
-        ],
-      },
-    ],
-
     capabilities: [
-      "Autonomous Navigation Systems",
-      "Perception & Sensor Fusion",
-      "Real-time Control Software",
-      "Hardware Integration",
-      "Safety-Critical Systems",
-      "Field Deployment & Support",
+      "Robotic system architecture & integration",
+      "Embedded controllers and real-time firmware",
+      "Sensor integration (vision, IMU, encoders, etc.)",
+      "Actuation control and motion control",
+      "Autonomous and semi-autonomous behavior",
+      "Diagnostics and system health monitoring",
     ],
+    applications: [
+      {
+        title: "Autonomous and unmanned platforms",
+        image: "/images/robotics-1.png",
+        alt: "Autonomous and unmanned platforms",
+      },
+      {
+        title: "Industrial automation systems",
+        image: "/images/robotics-2.png",
+        alt: "Industrial automation systems",
+      },
+      {
+        title: "Research and prototype platforms",
+        image: "/images/robotics-3.png",
+        alt: "Research and prototype platforms",
+      },
+      {
+        title: "Marine and defense robotics",
+        image: "/images/robotics-4.png",
+        alt: "Marine and defense robotics",
+      },
+    ],
+    cta: {
+      title: "Connect With Us!",
+      subtitle: "Discuss a Robotics requirement",
+      buttonText: "Connect Us",
+      buttonLink: "/contact",
+    },
+  },
+  {
+    slug: "digital",
+    title: "Digital Services",
+    description: "AI, software, and digital platform development services.",
+    seo: {
+      title: "Neubodhi - Digital Services",
+      updatedAt: "Dec 2025",
+    },
+    hero: {
+      title: "Digital & AI Services",
+      subtitle:
+        "Building intelligence that enables systems to sense, decide, and adapt.",
+      background: "/images/bg4.png",
+      updatedAt: "Dec 2025",
+    },
+    introduction: {
+      description:
+        "We develop digital systems that bring intelligence to engineering platforms. From AI models to control software and telemetry dashboards, our digital work focuses on real-time decision-making and long-term system insight.",
+      highlight:
+        "Our digital systems are built for reliability, interpretability, and integration with physical hardware—not isolated cloud-only solutions.",
+    },
+    capabilities: [
+      "AI & machine learning model development",
+      "Web application design & development",
+      "System monitoring and reporting tools",
+      "Mobile-responsive website development",
+      "API integration and backend services",
+      "Visualization dashboards and monitoring tools",
+    ],
+    applications: [
+      {
+        title: "Web platforms and portals",
+        image: "/images/digital-1.png",
+        alt: "Web platforms and portals",
+      },
+      {
+        title: "Internal tools and admin panels",
+        image: "/images/digital-2.png",
+        alt: "Internal tools and admin panels",
+      },
+      {
+        title: "Monitoring and reporting dashboards",
+        image: "/images/digital-3.png",
+        alt: "Monitoring and reporting dashboards",
+      },
+      {
+        title: "Data visualization interfaces",
+        image: "/images/digital-4.png",
+        alt: "Data visualization interfaces",
+      },
+      {
+        title: "Product websites and digital ecosystems",
+        image: "/images/digital-5.png",
+        alt: "Product websites and digital ecosystems",
+      },
+    ],
+    cta: {
+      title: "Connect With Us!",
+      subtitle: "Discuss a AI requirement",
+      buttonText: "Connect Us",
+      buttonLink: "/contact",
+    },
+  },
+  {
+    slug: "mechanical",
+    title: "Mechanical Services",
+    description:
+      "Advanced mechanical design, simulation, and manufacturing services.",
+    seo: {
+      title: "Neubodhi - Mechanical Services",
+      updatedAt: "Dec 2025",
+    },
+    hero: {
+      title: "Mechanical Systems & Design",
+      subtitle:
+        "Engineering robust mechanical systems that support intelligent platforms.",
+      background: "/images/bg5.svg",
+      updatedAt: "Dec 2025",
+    },
+    introduction: {
+      description:
+        "We design mechanical systems that form the physical backbone of intelligent platforms. Our work emphasizes structural integrity, environmental resilience, and seamless integration with electronics and control systems.",
+      highlight:
+        "Mechanical design at NeuBodhi is tightly coupled with electronics, control, and real-world operating conditions—ensuring systems perform reliably beyond simulations.",
+    },
+    capabilities: [
+      "Mechanical system design & integration",
+      "Structural analysis and load analysis",
+      "Enclosure and chassis design for scalability",
+      "Environmental and corrosion considerations",
+      "Vibration and shock resilience products",
+      "Design for manufacturability and expansion",
+    ],
+    applications: [
+      {
+        title: "Autonomous and electric vessels",
+        image: "/images/robotics-1.png",
+        alt: "Autonomous and electric vessels",
+      },
+      {
+        title: "Robotic platforms and enclosures",
+        image: "/images/robotics-2.png",
+        alt: "Robotic platforms and enclosures",
+      },
+      {
+        title: "Industrial and field-deployed systems",
+        image: "/images/mech-3.png",
+        alt: "Industrial and field-deployed systems",
+      },
+      {
+        title: "Custom engineering prototypes",
+        image: "/images/mech-4.png",
+        alt: "Custom engineering prototypes",
+      },
+    ],
+    cta: {
+      title: "Connect With Us!",
+      subtitle: "Discuss a Mechanical requirement",
+      buttonText: "Connect Us",
+      buttonLink: "/contact",
+    },
   },
 ];
 

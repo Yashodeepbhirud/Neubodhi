@@ -23,7 +23,7 @@ export default function ISACASection() {
 
             {/* Video */}
             <video
-              src="/videos/ISACA PROJECT DEMO VIDEO.mp4"
+              src="/videos/isaca-project-demo-video.mp4"
               autoPlay
               muted
               loop
@@ -35,7 +35,7 @@ export default function ISACASection() {
             <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
 
               <Image
-              src="/icons/Hover-button.svg"
+              src="/icons/hover-button.svg"
               alt="Hover SVG"
               width={40}
               height={40}
