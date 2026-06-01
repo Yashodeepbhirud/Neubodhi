@@ -70,47 +70,16 @@ export default function Footer() {
             </p>
             <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
               <li>
-                <Link href="/about">About us</Link>
+                <Link href="/about">About</Link>
               </li>
               <li>
-                <Link href="/contact">Contact us</Link>
+                <Link href="/contact">Contact</Link>
               </li>
               <li>
                 <Link href="/careers">Careers</Link>
               </li>
             </ul>
           </div>
-
-          <div className="flex flex-col md:block">
-            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
-              Product
-            </p>
-            <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>
-                <Link href="/products/features">Features</Link>
-              </li>
-              {/* <li>
-                <Link href="/products/helpdesk">Help desk</Link>
-              </li> */}
-            </ul>
-          </div>
-
-          {/* <div className="flex flex-col md:block">
-            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
-              Services
-            </p>
-            <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
-              <li>
-                <Link href="/services/robotics">Robotics</Link>
-              </li>
-              <li>
-                <Link href="/services/digital">Digital</Link>
-              </li>
-              <li>
-                <Link href="/services/mechanical">Mechanical</Link>
-              </li>
-            </ul>
-          </div> */}
 
           <div className="flex flex-col md:block">
             <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
