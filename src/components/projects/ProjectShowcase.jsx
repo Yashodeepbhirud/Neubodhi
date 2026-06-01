@@ -1,16 +1,54 @@
 import Image from "next/image";
 
-export default function ProjectShowcase({ data }) {
-  if (!data || !data.heading) return null;
+function HighlightBanner({ highlight, className = "" }) {
+  return (
+    <div className={className}>
+      <div className="relative h-[360px] sm:h-[460px] lg:h-[560px] overflow-hidden rounded-[48px]">
+        <Image
+          src={highlight.backgroundImage}
+          alt=""
+          fill
+          priority
+          className="object-cover object-[center_35%]"
+        />
+
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
+
+        <div className="relative z-20 flex h-full items-center px-6 sm:px-12 lg:px-16">
+          <div className="max-w-md text-left">
+            <span className="inline-flex items-center rounded-full bg-violet-50 px-4 py-2 text-xs font-medium text-zinc-900 font-['Exo_2'] sm:text-sm">
+              {highlight.tag}
+            </span>
+
+            <h3 className="mt-5 text-2xl font-semibold leading-tight text-white font-['Exo_2'] sm:text-3xl lg:text-4xl">
+              {highlight.title}
+            </h3>
+
+            <p className="mt-4 text-sm font-light leading-relaxed text-white/90 font-['Exo_2'] sm:text-base">
+              {highlight.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectShowcase({ data, embedded = false }) {
+  if (!data?.highlight && !data?.heading) return null;
 
   const {
     heading,
     pathImage,
     centerImage,
-    leftFeatures,
-    rightFeatures,
+    leftFeatures = [],
+    rightFeatures = [],
     highlight,
   } = data;
+
+  if (!heading && highlight) {
+    return <HighlightBanner highlight={highlight} className={embedded ? "" : "mt-20"} />;
+  }
 
   return (
     <section
@@ -95,44 +133,7 @@ export default function ProjectShowcase({ data }) {
           </div>
         </div>
 
-        {/* HIGHLIGHT BANNER */}
-        {highlight && (
-          <div className="mt-20">
-            <div className="relative h-[360px] sm:h-[460px] lg:h-[560px] overflow-hidden rounded-[48px]">
-              {/* Background Image */}
-              <Image
-                src={highlight.backgroundImage}
-                alt="highlight"
-                fill
-                priority
-                className="object-cover object-[center_35%]"
-              />
-
-              {/* Overlay */}
-              <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
-
-              {/* Content */}
-              <div className="relative z-20 flex h-full items-center px-6 sm:px-12 lg:px-16">
-                <div className="max-w-md text-left">
-                  {/* Tag */}
-                  <span className="inline-flex items-center rounded-full bg-violet-50 px-4 py-2 text-xs sm:text-sm font-medium text-zinc-900 font-['Exo_2']">
-                    {highlight.tag}
-                  </span>
-
-                  {/* Title */}
-                  <h3 className="mt-5 text-2xl font-semibold leading-tight text-white font-['Exo_2'] sm:text-3xl lg:text-4xl">
-                    {highlight.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="mt-4 text-sm leading-relaxed text-white/90 font-light font-['Exo_2'] sm:text-base">
-                    {highlight.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        {highlight && <HighlightBanner highlight={highlight} className="mt-20" />}
       </div>
     </section>
   );

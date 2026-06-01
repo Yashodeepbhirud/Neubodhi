@@ -19,17 +19,18 @@ export default function ProjectCTA({ data }) {
 
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-black/70 rounded-[72px]" />
 
-          {/* Foreground Image */}
-          <div className="hidden sm:block absolute bottom-[-60px] z-10">
-            <Image
-              src={data.foregroundImage}
-              alt={data.title}
-              width={620}
-              height={360}
-              className="object-contain"
-              priority
-            />
-          </div>
+          {data.foregroundImage && (
+            <div className="hidden sm:block absolute bottom-[-60px] z-10">
+              <Image
+                src={data.foregroundImage}
+                alt={data.title}
+                width={620}
+                height={360}
+                className="object-contain"
+                priority
+              />
+            </div>
+          )}
 
           {/* Content */}
           <div className="absolute right-6 sm:right-16 top-1/2 -translate-y-1/2 max-w-md text-white z-20 text-center sm:text-right">

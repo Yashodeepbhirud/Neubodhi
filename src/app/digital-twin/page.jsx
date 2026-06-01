@@ -1,6 +1,25 @@
+import ProjectCTA from "@/components/projects/ProjectCTA";
+import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
 import Link from "next/link";
+
+const TRACKING_TECH_HIGHLIGHT = {
+  tag: "Tech Integration",
+  title: "Tracking Tech",
+  description:
+    "The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.",
+  backgroundImage: "/jnpaDIgitalTwin/jnptTracking.svg",
+};
+
+const WANT_TO_TRACK_PORTS_CTA = {
+  backgroundImage: "/jnpaDIgitalTwin/Rectangle43.png",
+  title: "Want To Track Ports?",
+  description:
+    "Built for port operators, planners, and maritime logistics teams",
+  buttonText: "Connect Now",
+  buttonLink: "/contact",
+};
 
 const SECTION_DESCRIPTION_CLASS =
   "w-full text-left text-justify text-neutral-500 text-lg lg:text-xl leading-8";
@@ -275,44 +294,10 @@ const DigitalTwin = () => {
         </div>
       </div>
 
-{/* ─── Tracking Tech Section ─── */}
-<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
-  <div className="relative overflow-hidden rounded-[48px]">
-    {/* Background Image */}
-    <Image
-      src="/jnpaDIgitalTwin/jnptTracking.svg"
-      alt="Tracking Tech"
-      width={1380}
-      height={500}
-      className="w-full h-auto object-cover"
-    />
-
-    {/* Light Overlay for Better Text Visibility */}
-    <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
-
-    {/* Content */}
-    <div className="absolute left-[80px] top-1/2 -translate-y-1/2 z-10 max-w-[500px]">
-      {/* Badge */}
-      <div className="inline-flex items-center px-6 py-3 bg-white rounded-full shadow-lg mb-8">
-        <span className="text-[#1B1B1B] text-sm font-medium font-['Exo_2']">
-          Tech Integration
-        </span>
+      {/* ─── Tracking Tech Section ─── */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+        <ProjectShowcase data={{ highlight: TRACKING_TECH_HIGHLIGHT }} embedded />
       </div>
-
-      {/* Heading */}
-      <h3 className="text-white text-[56px] font-semibold font-['Exo_2'] leading-tight mb-6 drop-shadow-lg">
-        Tracking Tech
-      </h3>
-
-      {/* Description */}
-      <p className="text-white text-[20px] font-normal font-['Exo_2'] leading-8 drop-shadow-md">
-        The JNPA Digital Twin combines operational systems and simulated live
-        data to deliver a unified, scalable, and intelligent real-time port
-        view.
-      </p>
-    </div>
-  </div>
-</div>
 {/* ─── Technology Stack Section ─── */}
 <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
   <div className="flex justify-center mb-16">
@@ -355,42 +340,7 @@ const DigitalTwin = () => {
   </div>
 </div>
 
-{/* ─── Tracking Tech Section ─── */}
-<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
-  <div className="relative overflow-hidden rounded-[48px]">
-    {/* Background Image */}
-    <Image
-      src="/jnpaDIgitalTwin/jnptTracking.svg"
-      alt="Tracking Tech"
-      width={1380}
-      height={500}
-      className="w-full h-auto object-cover"
-    />
-
-    {/* Light Overlay for Better Text Visibility */}
-    <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
-
-    {/* Content */}
-    <div className="absolute left-[80px] top-1/2 -translate-y-1/2 z-10 max-w-[500px]">
-      {/* Badge */}
-      <div className="inline-flex items-center px-6 py-3 bg-white rounded-full shadow-lg mb-8">
-        <span className="text-[#1B1B1B] text-sm font-medium font-['Exo_2']">
-          Tech Integration
-        </span>
-      </div>
-
-      {/* Heading */}
-      <h3 className="text-white text-[56px] font-semibold font-['Exo_2'] leading-tight mb-6 drop-shadow-lg">
-      Want To Track Ports?
-      </h3>
-
-      {/* Description */}
-      <p className="text-white text-[20px] font-normal font-['Exo_2'] leading-8 drop-shadow-md">
-The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.
-      </p>
-    </div>
-  </div>
-</div>
+      <ProjectCTA data={WANT_TO_TRACK_PORTS_CTA} />
     </section>
   );
 };
