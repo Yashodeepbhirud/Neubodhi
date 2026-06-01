@@ -1,4 +1,5 @@
 import ProjectCTA from "@/components/projects/ProjectCTA";
+import ProjectFeatures from "@/components/projects/ProjectFeatures";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
@@ -10,6 +11,37 @@ const TRACKING_TECH_HIGHLIGHT = {
   description:
     "The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.",
   backgroundImage: "/jnpaDIgitalTwin/jnptTracking.svg",
+};
+
+const KEY_PLATFORM_FEATURES = {
+  layout: "platformHighlights",
+  heading: "Key Platform Highlights",
+  description:
+    "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
+  backgroundImage: "/jnpaDIgitalTwin/jnpaLinearGredient.svg",
+  cards: [
+    {
+      value: "6+",
+      text: "Core entity types tracked (Ships, Trucks, Cranes, Road. Gate, Rail)",
+      variant: "secondary",
+    },
+    {
+      value: "360°",
+      text: "Complete port operational visibility",
+      variant: "primary",
+    },
+    {
+      value: "1",
+      text: "Unified 3D operational port view",
+      variant: "secondary",
+    },
+    {
+      value: "24 / 7",
+      text: "Continuous port monitoring capability",
+      variant: "secondary",
+      valueClassName: "text-5xl",
+    },
+  ],
 };
 
 const WANT_TO_TRACK_PORTS_CTA = {
@@ -30,21 +62,19 @@ const MODULE_DESCRIPTION_CLASS =
 function CapabilityCard({ item }) {
   return (
     <article className="flex w-full min-w-0 flex-col gap-4">
-      <header className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-        <div className="col-start-2 flex max-w-full flex-col items-center gap-3">
-          <div className="size-6 shrink-0 flex items-center justify-center">
-            <Image
-              src={`/jnpaDIgitalTwin/${item.icon}.svg`}
-              alt=""
-              width={24}
-              height={24}
-              className="h-6 w-6 object-contain"
-            />
-          </div>
-          <h3 className="text-center text-black text-xl font-medium font-['Exo_2'] leading-snug">
-            {item.title}
-          </h3>
+      <header className="flex w-full flex-col items-center gap-3">
+        <div className="size-6 shrink-0 flex items-center justify-center">
+          <Image
+            src={`/jnpaDIgitalTwin/${item.icon}.svg`}
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 object-contain"
+          />
         </div>
+        <h3 className="w-full text-center text-black text-xl font-medium font-['Exo_2'] leading-snug">
+          {item.title}
+        </h3>
       </header>
       <p className={SECTION_DESCRIPTION_CLASS}>{item.description}</p>
     </article>
@@ -102,49 +132,58 @@ const DigitalTwin = () => {
           background:
             "linear-gradient(180deg, #F8F8FF 0%, rgba(223, 235, 255, 0.5) 50%, #DAE5FF 100%)",
         }}
-        className=""
+        className="overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           {/* ─── Back Button ─── */}
-          <div className="pt-6 lg:pt-[38px] lg:ml-[-19] pr-12">
+          <div className="pt-6 lg:pt-[38px] lg:ml-[-19px] pr-12">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 p-3 bg-slate-50/20 rounded-xl hover:bg-slate-50/40 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-50/20 p-3 transition-colors hover:bg-slate-50/40"
             >
-              <Image
-                src="/jnpaDIgitalTwin/arrow.svg"
-                alt="Back"
-                width={18}
-                height={18}
-              />
-              <span className="text-zinc-900 text-base font-medium font-['Exo_2']">
+              <div className="relative size-4 overflow-hidden">
+                <Image
+                  src="/jnpaDIgitalTwin/arrow.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 object-contain"
+                />
+              </div>
+              <span className="text-center text-base font-medium font-['Exo_2'] text-zinc-900">
                 Back
               </span>
             </Link>
           </div>
 
-          <div className="flex flex-col">
-            {/* Top Row */}
-            <div className="pt-8 flex items-center">
-              <h2 className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron'] lg:ml-[75px]">
-                {digitalTwinData.title}
-              </h2>
+          {/* Hero — MONITORING behind, laptop centered on top (same stack as ModuleCard header) */}
+          <div className="relative mt-8 min-h-[400px] overflow-hidden pb-4 sm:min-h-[480px] lg:min-h-[560px] lg:pt-4">
+            <div className="relative z-[1] mx-auto w-full max-w-[min(100%,1200px)]">
+              <div className="mb-1 flex justify-between gap-6 px-1 sm:mb-2">
+                <h2 className="whitespace-nowrap text-xl font-normal font-['Orbitron'] text-zinc-900 sm:text-2xl lg:text-3xl">
+                  {digitalTwinData.title}
+                </h2>
+                <span className="whitespace-nowrap text-xl font-normal font-['Orbitron'] text-zinc-900 sm:text-2xl lg:text-3xl">
+                  {digitalTwinData.year}
+                </span>
+              </div>
+              <h1 className="text-center text-[70px] font-bold font-['Orbitron'] leading-[0.92] tracking-tight text-zinc-900 sm:text-[100px] lg:text-[170px]">
+                MONITORING
+              </h1>
             </div>
 
-            {/* Hero Section */}
-            <div className="relative mt-9px ">
-              <h1 className="text-center text-zinc-900 text-[70px] sm:text-[100px] lg:text-[170px] font-bold font-['Orbitron'] leading-none p">
-                MONITORING 
-              </h1>
-              <div className="flex justify-center -mt-24 lg:-mt-36">
-                <Image
-                  src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
-                  alt="Digital Twin Dashboard"
-                  width={1100}
-                  height={650}
-                  priority
-                  className="w-[1292px] h-[969px]  h-auto object-contain"
-                />
+            <div className="relative z-10 -mt-[7rem] flex justify-center sm:-mt-[9rem] lg:-mt-[13rem] lg:translate-y-6">
+              <div className="grid w-full max-w-[min(95vw,1100px)] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end">
+                <div className="col-start-2 flex w-full justify-center">
+                  <Image
+                    src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
+                    alt="Digital Twin Dashboard"
+                    width={1100}
+                    height={650}
+                    priority
+                    className="h-auto w-full max-w-[1100px] object-contain"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -191,63 +230,7 @@ const DigitalTwin = () => {
         </div>
       </div>
 
-      {/* ─── Key Platform Highlights ─── */}
-      <div
-        className="mt-[80px] relative w-full bg-[#1B1B1B] overflow-hidden h-[755px]"
-        style={{
-          backgroundImage: "url('/jnpaDIgitalTwin/jnpaLinearGredient.svg')",
-          backgroundSize: "100% auto",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      >
-        {/* Dark overlay to reduce background opacity */}
-        <div className="absolute inset-0 bg-black/40" />
-      
-        {/* Content */}
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 h-full flex items-center">
-          <div className="flex flex-col lg:flex-row justify-between items-center gap-20 lg:gap-56 w-full">
-            {/*  heading + subtitle */}
-            <div className="w-full lg:w-[522px] flex flex-col gap-4 shrink-0">
-              <h2 className="w-full lg:w-96 text-slate-50 text-3xl lg:text-4xl font-normal font-['Orbitron'] leading-[60px]">
-                {digitalTwinData.keyPlatformHighlights.heading}
-              </h2>
-              <p className="self-stretch justify-center text-violet-100 text-2xl font-extralight font-['Exo_2'] leading-9">
-                {digitalTwinData.keyPlatformHighlights.subheading}
-              </p>
-            </div>
-
-            {/* stat cards */}
-            <div className="flex flex-wrap gap-12 justify-start items-start">
-              {digitalTwinData.keyPlatformHighlights.stats.map(
-                (stat, index) => (
-                  <div
-                    key={stat.id}
-                    className={`w-60 h-64 px-6 py-14 rounded-[32px] inline-flex flex-col justify-center items-start gap-2.5
-                    ${index === 1 ? "bg-[#484AB8]" : "bg-slate-50"}`}
-                  >
-                    <div className="w-48 flex flex-col justify-center items-start gap-4">
-                      <div
-                        className={`self-stretch h-14 font-semibold font-['Orbitron'] leading-9
-                        ${stat.id === 4 ? "text-5xl" : "text-6xl"}
-                        ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
-                      >
-                        {stat.value}
-                      </div>
-                      <div
-                        className={`self-stretch text-2xl font-light font-['Exo_2'] leading-8
-                        ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
-                      >
-                        {stat.description}
-                      </div>
-                    </div>
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+      <ProjectFeatures data={KEY_PLATFORM_FEATURES} />
       {/* ─── Core System Modules ─── */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20 flex flex-col items-center">
         <div className="w-fit flex flex-col items-center">

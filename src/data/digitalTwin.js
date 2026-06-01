@@ -142,32 +142,4 @@ technologyStack: {
   ],
 },
 
-  keyPlatformHighlights: {
-    heading: "Key Platform Highlights",
-    subheading:
-      "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
-    gradientImage: "jnpaLinearGredient.svg",
-    stats: [
-      {
-        id: 1,
-        value: "6+",
-        description: "Core entity types tracked (Ships, Trucks, Cranes, Road. Gate, Rail)",
-      },
-      {
-        id: 2,
-        value: "360°",
-        description: "Complete port operational visibility",
-      },
-      {
-        id: 3,
-        value: "1",
-        description: "Unified 3D operational port view",
-      },
-      {
-        id: 4,
-        value: "24 / 7",
-        description: "Continuous port monitoring capability",
-      },
-    ],
-  },
 };
