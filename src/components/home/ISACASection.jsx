@@ -23,7 +23,7 @@ export default function ISACASection() {
 
             {/* Video */}
             <video
-              src="/videos/isaca project demo video.mp4"
+              src="/videos/isaca-project-demo-video.mp4"
               autoPlay
               muted
               loop
