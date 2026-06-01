@@ -14,6 +14,7 @@ export default function ContactForm({
   successDescription = "Our team will get back to you shortly.",
   textareaPlaceholder = "Enter Message",
   textareaRows = 3,
+  showMessageField = true,
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,7 +24,7 @@ export default function ContactForm({
   const [submitted, setSubmitted] = useState(false);
 
   const isActive =
-    name.trim() && email.trim() && subject.trim() && message.trim();
+    name.trim() && email.trim() && subject.trim() && (showMessageField ? message.trim() : true);
 
   const isLight = variant === "light";
 
@@ -68,18 +69,18 @@ export default function ContactForm({
     }
   };
 
-  const inputClass = `w-full bg-transparent border-b py-3 text-[14px] outline-none focus:outline-none focus:ring-0 ${
-    isLight
-      ? isActive
-        ? "border-[#4B4ACF]"
-        : "border-[#E0E0E0]"
-      : "border-[#3A3A3A] text-white placeholder:text-[#7A7A7A]"
-  }`;
+  const inputClass = isLight
+    ? "self-stretch h-12 p-4 border-b border-violet-100 placeholder:text-neutral-400 text-zinc-900 text-base font-normal font-['Exo_2'] outline-none focus:outline-none focus:ring-0"
+    : "w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] text-[14px] outline-none focus:outline-none focus:ring-0";
+
+  const textareaClass = isLight
+    ? "self-stretch h-24 p-4 border-b border-violet-100 placeholder:text-neutral-400 text-zinc-900 text-base font-normal font-['Exo_2'] resize-none outline-none focus:outline-none focus:ring-0"
+    : "w-full bg-transparent border-b border-[#3A3A3A] py-3 text-white placeholder:text-[#7A7A7A] text-[14px] resize-none outline-none focus:outline-none focus:ring-0";
 
   return (
     <>
       {submitted ? (
-        <div className={`space-y-4 ${isLight ? "max-w-[420px]" : "max-w-[520px]"}`}>
+        <div className={`space-y-4 ${isLight ? "" : "max-w-[520px]"}`}>
           <div className={`font-normal font-['Orbitron'] ${isLight ? "self-stretch text-zinc-900 text-5xl" : "text-white text-4xl"}`}>
             {successTitle}
           </div>
@@ -87,21 +88,90 @@ export default function ContactForm({
             {successDescription}
           </div>
         </div>
+      ) : isLight ? (
+        <>
+          <div className="self-stretch flex flex-col justify-center items-start gap-4">
+            <h1 className={titleClassName || "self-stretch text-zinc-900 text-5xl font-normal font-['Orbitron']"}>
+              {title}
+            </h1>
+            {description && (
+              <p className={descriptionClassName || "w-96 text-neutral-400 text-base font-light font-['Exo_2'] leading-5"}>
+                {description}
+              </p>
+            )}
+          </div>
+
+          <form onSubmit={handleSubmit} className="self-stretch flex flex-col gap-8">
+            <div className="self-stretch flex flex-col gap-4">
+              <input
+                placeholder="Your Name*"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className={inputClass}
+              />
+
+              <input
+                placeholder="Your Email*"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={inputClass}
+                type="email"
+                required
+                autoComplete="email"
+              />
+
+              <input
+                placeholder="Subject*"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className={inputClass}
+                required
+              />
+
+              {showMessageField && (
+                <textarea
+                  placeholder="Your Message*"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className={textareaClass}
+                  required
+                />
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={!isActive || loading}
+              className={`self-stretch p-4 relative rounded-xl inline-flex justify-start items-center gap-2.5 ${
+                isActive ? "bg-indigo-700" : "bg-neutral-400"
+              } disabled:cursor-not-allowed`}
+            >
+              <span className="text-neutral-200 text-base font-semibold font-['Exo_2']">
+                {loading ? "Sending..." : buttonText}
+              </span>
+              <div className="size-9 p-1.5 bg-slate-50 rounded-lg flex items-center justify-center ml-auto">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#18181B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            </button>
+          </form>
+        </>
       ) : (
         <>
           {title && (
-            <h1 className={titleClassName || (isLight ? "font-['Orbitron'] text-[32px] lg:text-[48px] leading-[1.15] text-[#1B1B1B] mb-4 lg:mb-5" : "")}>
+            <h1 className={titleClassName || ""}>
               {title}
             </h1>
           )}
 
           {description && (
-            <p className={descriptionClassName || (isLight ? "text-[#9A9A9A] text-[14px] lg:text-[16px] mb-10 lg:mb-14 max-w-[420px]" : "")}>
+            <p className={descriptionClassName || ""}>
               {description}
             </p>
           )}
 
-          <form onSubmit={handleSubmit} className={`space-y-8 ${isLight ? "lg:space-y-10 max-w-[420px]" : ""}`}>
+          <form onSubmit={handleSubmit} className="space-y-8">
             <input
               placeholder="Your Name"
               value={name}
@@ -114,7 +184,6 @@ export default function ContactForm({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={inputClass}
-              {...(isLight ? { type: "email", required: true, autoComplete: "email" } : {})}
             />
 
             <input
@@ -122,17 +191,17 @@ export default function ContactForm({
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               className={inputClass}
-              {...(isLight ? { required: true } : {})}
             />
 
-            <textarea
-              placeholder={textareaPlaceholder}
-              rows={textareaRows}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className={`${inputClass} resize-none`}
-              {...(isLight ? { required: true } : {})}
-            />
+            {showMessageField && (
+              <textarea
+                placeholder={textareaPlaceholder}
+                rows={textareaRows}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className={`${inputClass} resize-none`}
+              />
+            )}
 
             <button
               type="submit"
@@ -152,7 +221,7 @@ export default function ContactForm({
                 className={`
                   absolute right-2 w-12 h-12 rounded-xl flex items-center justify-center
                   transition-all duration-500 ease-in-out
-                  ${isActive ? `bg-white text-black ${isLight ? "group-hover:w-100" : "group-hover:w-125"} group-hover:rounded-2xl` : "bg-[#B5B5B5] text-[#777]"}
+                  ${isActive ? "bg-white text-black group-hover:w-125 group-hover:rounded-2xl" : "bg-[#B5B5B5] text-[#777]"}
                 `}
               >
                 <Image
