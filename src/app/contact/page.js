@@ -7,7 +7,7 @@ export default function ContactPage() {
   return (
 
   <main className="w-full bg-[#F7F7FB] overflow-hidden">
-    <section className="w-full px-4 sm:px-6 md:px-10 lg:pl-20 lg:pr-0 pt-16 lg:pt-[102px] pb-16 lg:pb-24">
+    <section className="w-full px-4 sm:px-6 md:px-10 lg:pl-20 lg:pr-0 pt-[102px] pb-16 lg:pb-24 ">
       <div className="flex-col lg:flex-row inline-flex justify-start items-center gap-8 lg:gap-[210px]">
 
         {/* LEFT FORM or SUCCESS */}
