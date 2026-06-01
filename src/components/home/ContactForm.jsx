@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import clsx from "clsx";
 
 export default function ContactForm({
   variant = "dark",
@@ -91,11 +92,11 @@ export default function ContactForm({
       ) : isLight ? (
         <>
           <div className="self-stretch flex flex-col justify-center items-start gap-4">
-            <h1 className={titleClassName || "self-stretch text-zinc-900 text-5xl font-normal font-['Orbitron']"}>
+            <h1 className={clsx("self-stretch text-zinc-900 text-5xl font-normal font-['Orbitron']", titleClassName)}>
               {title}
             </h1>
             {description && (
-              <p className={descriptionClassName || "w-96 text-neutral-400 text-base font-light font-['Exo_2'] leading-5"}>
+              <p className={clsx("w-96 text-neutral-400 text-base font-light font-['Exo_2'] leading-5", descriptionClassName)}>
                 {description}
               </p>
             )}
@@ -160,13 +161,13 @@ export default function ContactForm({
       ) : (
         <>
           {title && (
-            <h1 className={titleClassName || ""}>
+            <h1 className={clsx(titleClassName)}>
               {title}
             </h1>
           )}
 
           {description && (
-            <p className={descriptionClassName || ""}>
+            <p className={clsx(descriptionClassName)}>
               {description}
             </p>
           )}
