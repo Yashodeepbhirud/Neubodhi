@@ -1,12 +1,55 @@
 
 export const digitalTwinData = {
   title: "Digital Twin",
-  year: "2026",
   heroImage: "digitalTwin.svg",
   section: {
-    heading: "What is a DIGITAL TWIN?",
     description:
       "JNPA Digital Twin is a browser-based 3D platform that provides a real-time operational view of the Jawaharlal Nehru Port. It visualizes key port assets—including terminals, vessels, cranes, trucks, gates, roads, and rail links—in a single interactive environment, enabling stakeholders to monitor operations, track movement, and identify congestion efficiently.",
+  },
+  trackingTechHighlight: {
+    tag: "Tech Integration",
+    title: "Tracking Tech",
+    description:
+      "The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.",
+    backgroundImage: "/jnpaDIgitalTwin/jnptTracking.svg",
+  },
+  keyPlatformFeatures: {
+    layout: "platformHighlights",
+    heading: "Key Platform Highlights",
+    description:
+      "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
+    backgroundImage: "/jnpaDIgitalTwin/jnpaLinearGredient.svg",
+    cards: [
+      {
+        value: "6+",
+        text: "Core entity types tracked (Ships, Trucks, Cranes, Road. Gate, Rail)",
+        variant: "secondary",
+      },
+      {
+        value: "360°",
+        text: "Complete port operational visibility",
+        variant: "primary",
+      },
+      {
+        value: "1",
+        text: "Unified 3D operational port view",
+        variant: "secondary",
+      },
+      {
+        value: "24 / 7",
+        text: "Continuous port monitoring capability",
+        variant: "secondary",
+        valueClassName: "text-5xl",
+      },
+    ],
+  },
+  wantToTrackPortsCta: {
+    backgroundImage: "/jnpaDIgitalTwin/Rectangle43.png",
+    title: "Want To Track Ports?",
+    description:
+      "Built for port operators, planners, and maritime logistics teams",
+    buttonText: "Connect Now",
+    buttonLink: "/contact",
   },
   capabilities: {
     title: "Core Capabilities",
@@ -70,9 +113,8 @@ export const digitalTwinData = {
     ],
   },
 
-modules: {
-  heading: "Digital Twin Modules",
-  items: [
+  modules: {
+    items: [
     {
       id: 1,
       icon: "vesselTrackingModel",
@@ -108,12 +150,11 @@ modules: {
       description:
         "Handles operational incidents such as gate closure, inter-terminal transfers, ITHRO alerts, FOIS exceptions, and operator notifications. It shows how one disruption can trigger a visible chain reaction across port operations.",
     },
-  ],
-},
-
-technologyStack: {
-  heading: "How did we built it?",
-  items: [
+    ],
+  },
+  technologyStack: {
+    heading: "How did we built it?",
+    items: [
     {
       id: 1,
       title: "Three.js",
@@ -139,7 +180,6 @@ technologyStack: {
       title: "GIS Mapping Layer",
       description: "Geospatial coordinate mapping",
     },
-  ],
-},
-
+    ],
+  },
 };

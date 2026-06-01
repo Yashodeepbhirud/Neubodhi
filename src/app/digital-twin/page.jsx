@@ -5,54 +5,6 @@ import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
 import Link from "next/link";
 
-const TRACKING_TECH_HIGHLIGHT = {
-  tag: "Tech Integration",
-  title: "Tracking Tech",
-  description:
-    "The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.",
-  backgroundImage: "/jnpaDIgitalTwin/jnptTracking.svg",
-};
-
-const KEY_PLATFORM_FEATURES = {
-  layout: "platformHighlights",
-  heading: "Key Platform Highlights",
-  description:
-    "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
-  backgroundImage: "/jnpaDIgitalTwin/jnpaLinearGredient.svg",
-  cards: [
-    {
-      value: "6+",
-      text: "Core entity types tracked (Ships, Trucks, Cranes, Road. Gate, Rail)",
-      variant: "secondary",
-    },
-    {
-      value: "360°",
-      text: "Complete port operational visibility",
-      variant: "primary",
-    },
-    {
-      value: "1",
-      text: "Unified 3D operational port view",
-      variant: "secondary",
-    },
-    {
-      value: "24 / 7",
-      text: "Continuous port monitoring capability",
-      variant: "secondary",
-      valueClassName: "text-5xl",
-    },
-  ],
-};
-
-const WANT_TO_TRACK_PORTS_CTA = {
-  backgroundImage: "/jnpaDIgitalTwin/Rectangle43.png",
-  title: "Want To Track Ports?",
-  description:
-    "Built for port operators, planners, and maritime logistics teams",
-  buttonText: "Connect Now",
-  buttonLink: "/contact",
-};
-
 const SECTION_DESCRIPTION_CLASS =
   "w-full text-left text-justify text-neutral-500 text-lg lg:text-xl leading-8";
 
@@ -231,7 +183,7 @@ const DigitalTwin = () => {
         </div>
       </div>
 
-      <ProjectFeatures data={KEY_PLATFORM_FEATURES} />
+      <ProjectFeatures data={digitalTwinData.keyPlatformFeatures} />
       {/* ─── Core System Modules ─── */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20 flex flex-col items-center">
         <div className="w-fit flex flex-col items-center">
@@ -280,7 +232,7 @@ const DigitalTwin = () => {
       {/* ─── Tracking Tech Section ─── */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
         <ProjectShowcase
-          data={{ highlight: TRACKING_TECH_HIGHLIGHT }}
+          data={{ highlight: digitalTwinData.trackingTechHighlight }}
           embedded
         />
       </div>
@@ -326,7 +278,7 @@ const DigitalTwin = () => {
         </div>
       </div>
 
-      <ProjectCTA data={WANT_TO_TRACK_PORTS_CTA} />
+      <ProjectCTA data={digitalTwinData.wantToTrackPortsCta} />
     </section>
   );
 };
