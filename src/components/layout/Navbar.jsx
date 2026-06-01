@@ -96,7 +96,7 @@ export default function Navbar() {
                   </span>{" "}
                 </button>
 
-                <div className="absolute left-0 top-full z-9999 mt-2 min-w-[220px] opacity-0 invisible transition-all duration-200 group-hover:opacity-100 group-hover:visible bg-[#F3F3FF] rounded-lg border border-zinc-200">
+                <div className="absolute left-0 top-full z-9999 mt-2 min-w-[150px] overflow-hidden rounded-lg border border-zinc-200 bg-[#F3F3FF] opacity-0 invisible transition-all duration-200 group-hover:visible group-hover:opacity-100">
                   {" "}
                   {item.submenu.map((subItem) => (
                     <ServiceMenuItem key={subItem.href} item={subItem} />
@@ -124,30 +124,47 @@ export default function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
         >
-          {mobileOpen ? "✕" : "☰"}
+          ☰
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="sm:hidden absolute right-4 top-[62px] w-64 bg-[#F8F8FF] rounded-lg shadow-lg py-4 z-50">
-          <div className="flex flex-col gap-3 text-right px-4">
+        <div className="sm:hidden absolute right-4 top-[62px] w-[150px] bg-[#F3F3FF] rounded-2xl shadow-lg py-3 z-50">
+          <div className="flex justify-end px-4 pb-2">
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="text-xl text-zinc-900"
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
+          </div>
+          <div className="flex flex-col gap-2 px-4 text-right">
             {navItems.map((item) =>
               item.submenu ? (
-                <div key={item.name} className="space-y-2">
+                <div key={item.name} className="flex flex-col items-end">
                   <button
                     type="button"
                     onClick={() => setMobileServicesOpen((prev) => !prev)}
-                    className={`w-full text-right text-base font-normal font-exo2 transition-colors ${
+                    className={`flex w-full items-center justify-end gap-2 text-right text-[15px] font-normal font-exo2 transition-colors ${
                       item.submenu.some((sub) => isActive(sub.href))
                         ? "text-zinc-900"
-                        : "text-neutral-400 hover:text-zinc-900"
+                        : "text-neutral-500 hover:text-zinc-900"
                     }`}
                   >
-                    {item.name}
+                    <span>{item.name}</span>
+
+                    <span
+                      className={`transition-transform duration-300 ${
+                        mobileServicesOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      ▼
+                    </span>
                   </button>
 
                   {mobileServicesOpen && (
-                    <div className="space-y-1 pr-3">
+                    <div className="mt-2 flex flex-col items-end space-y-1">
                       {item.submenu.map((subItem) => (
                         <Link
                           key={subItem.href}
@@ -156,12 +173,9 @@ export default function Navbar() {
                             setMobileOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="flex items-center gap-3 px-3 py-2 text-base font-normal font-exo2 text-zinc-900 transition-colors hover:text-black"
+                          className="py-2 text-right text-[14px] font-normal font-exo2 text-zinc-900 transition-colors hover:text-black"
                         >
-                          <span className="inline-flex h-5 w-5 items-center justify-center text-slate-700">
-                            {subItem.icon}
-                          </span>
-                          <span>{subItem.name}</span>
+                          {subItem.name}
                         </Link>
                       ))}
                     </div>
@@ -175,10 +189,10 @@ export default function Navbar() {
                     setMobileOpen(false);
                     setMobileServicesOpen(false);
                   }}
-                  className={`text-base font-normal font-exo2 transition-colors ${
+                  className={`py-2 text-right text-[15px] font-normal font-exo2 transition-colors ${
                     isActive(item.href)
                       ? "text-zinc-900"
-                      : "text-neutral-400 hover:text-zinc-900"
+                      : "text-neutral-500 hover:text-zinc-900"
                   }`}
                 >
                   {item.name}

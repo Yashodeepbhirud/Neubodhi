@@ -67,7 +67,7 @@ const services = [
       updatedAt: "Dec 2025",
     },
     hero: {
-      title: "AI Services",
+      title: "Digital & AI Services",
       subtitle:
         "Building intelligence that enables systems to sense, decide, and adapt.",
       background: "/images/bg4.png",
@@ -75,16 +75,17 @@ const services = [
     },
     introduction: {
       description:
-        "We develop digital systems that bring intelligence to engineering platforms, from AI models to control software and telemetry dashboards.",
+        "We develop digital systems that bring intelligence to engineering platforms. From AI models to control software and telemetry dashboards, our digital work focuses on real-time decision-making and long-term system insight.",
       highlight:
-        "Our digital systems are built for reliability, interpretability, and integration with physical hardware.",
+        "Our digital systems are built for reliability, interpretability, and integration with physical hardware—not isolated cloud-only solutions.",
     },
     capabilities: [
-      "AI and machine learning model development",
-      "Web and mobile platform engineering",
-      "System monitoring and reporting",
+      "AI & machine learning model development",
+      "Web application design & development",
+      "System monitoring and reporting tools",
+      "Mobile-responsive website development",
       "API integration and backend services",
-      "Visualization and dashboard design",
+      "Visualization dashboards and monitoring tools",
     ],
     applications: [
       {
@@ -115,7 +116,7 @@ const services = [
     ],
     cta: {
       title: "Connect With Us!",
-      subtitle: "Discuss a Digital requirement",
+      subtitle: "Discuss a AI requirement",
       buttonText: "Connect Us",
       buttonLink: "/contact",
     },
@@ -138,16 +139,17 @@ const services = [
     },
     introduction: {
       description:
-        "We design mechanical systems that form the physical backbone of intelligent platforms, with structural integrity and environmental resilience.",
+        "We design mechanical systems that form the physical backbone of intelligent platforms. Our work emphasizes structural integrity, environmental resilience, and seamless integration with electronics and control systems.",
       highlight:
-        "Mechanical design at NeuBodhi is tightly coupled with electronics, control, and real-world operating conditions.",
+        "Mechanical design at NeuBodhi is tightly coupled with electronics, control, and real-world operating conditions—ensuring systems perform reliably beyond simulations.",
     },
     capabilities: [
-      "Mechanical system design and integration",
-      "Structural analysis and load management",
-      "Chassis and enclosure engineering",
-      "Environmental resilience and corrosion control",
-      "Design for manufacturability and scalability",
+      "Mechanical system design & integration",
+      "Structural analysis and load analysis",
+      "Enclosure and chassis design for scalability",
+      "Environmental and corrosion considerations",
+      "Vibration and shock resilience products",
+      "Design for manufacturability and expansion",
     ],
     applications: [
       {

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "@/data";
+import ServiceBanner from "@/components/services/ServiceBanner";
 
 export async function generateStaticParams() {
   return services.map((service) => ({
@@ -36,43 +37,13 @@ export default async function ServiceDetailsPage({ params }) {
   return (
     <main className="w-full overflow-hidden bg-[#F7F8FB]">
       {/* HERO SECTION */}
-      <section className="w-full pt-10 lg:pt-14 pb-10 lg:pb-16">
-        <div
-          className="relative w-[96%] xl:w-[92%] 2xl:w-[92%] mx-auto min-h-[300px] sm:min-h-[360px] lg:min-h-[420px] overflow-hidden rounded-[40px] sm:rounded-[56px] lg:rounded-[72px] flex items-center justify-center px-6 sm:px-10 py-12 text-center"
-          style={{
-            backgroundImage: service.hero.background
-              ? `url(${service.hero.background})`
-              : "none",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          <div className="absolute inset-0 bg-black/35" />
-
-          <div className="relative z-10 flex flex-col items-center">
-            <h1 className="mb-4 text-4xl sm:text-5xl lg:text-6xl font-normal text-white font-['Orbitron']">
-              {service.hero.title}
-            </h1>
-
-            <p className="mb-8 max-w-3xl text-16px sm:text-lg leading-7 text-white font-light font-['Exo_2']">
-              {service.hero.subtitle}
-            </p>
-
-            <Link href={service.cta.buttonLink}>
-              <button className="group relative flex w-fit items-center justify-center rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] px-6 py-4 text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] transition-all duration-300 hover:bg-gray-900">
-                <span className="pr-6 text-xl transition-all duration-300 group-hover:-translate-x-3 group-hover:opacity-0">
-                  {service.cta.buttonText}
-                </span>
-
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xl transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-                  ➜
-                </span>
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceBanner
+        title={service.hero.title}
+        subtitle={service.hero.subtitle}
+        buttonText={service.cta.buttonText}
+        buttonLink={service.cta.buttonLink}
+        background={service.hero.background}
+      />
 
       <section className="w-full py-12">
         <div className="w-[96%] xl:w-[92%] 2xl:w-[92%] mx-auto">
@@ -128,86 +99,48 @@ export default async function ServiceDetailsPage({ params }) {
         </div>
       </section>
 
-     {/* APPLICATIONS */}
-<section className="w-full py-12">
-  <div className="w-[96%] xl:w-[92%] mx-auto">
-    
-    <div className="mb-10 text-center">
-      <h2 className="text-[40px] sm:text-[52px] lg:text-[64px] font-normal leading-[120%] text-[#1B1B1B] font-['Orbitron']">
-        Applications
-      </h2>
-    </div>
-
-    <div className="flex flex-wrap justify-center gap-6">
-      
-      {service.applications.map((item) => (
-        
-        <div
-          key={item.title}
-          className="w-full sm:w-[48%] lg:w-[31.5%]"
-        >
-          
-          <div className="flex flex-col items-center text-center">
-            
-            <div className="relative h-[220px] sm:h-[260px] lg:h-[320px] w-full overflow-hidden rounded-[32px] sm:rounded-[40px] lg:rounded-[48px]">
-              
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                className="object-cover"
-              />
-            </div>
-
-            <p className="mt-5 text-[16px] sm:text-[18px] font-light leading-[150%] text-zinc-900 font-['Exo_2']">
-              {item.title}
-            </p>
-
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-      {/* CTA */}
-      <section className="w-full pt-12 pb-20 lg:pb-24">
-        <div
-          className="relative w-[96%] xl:w-[92%] 2xl:w-[92%] mx-auto min-h-[280px] sm:min-h-[340px] lg:min-h-[420px] overflow-hidden rounded-[40px] sm:rounded-[56px] lg:rounded-[72px] flex items-center justify-center px-6 sm:px-10 py-12 text-center"
-          style={{
-            backgroundImage: service.hero.background
-              ? `url(${service.hero.background})`
-              : "none",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          <div className="absolute inset-0 bg-black/40" />
-
-          <div className="relative z-10 flex flex-col items-center text-slate-50">
-            <h2 className="mb-4 text-4xl sm:text-5xl lg:text-6xl font-normal font-['Orbitron']">
-              {service.cta.title}
+      {/* APPLICATIONS */}
+      <section className="w-full py-12">
+        <div className="w-[96%] xl:w-[92%] mx-auto">
+          <div className="mb-10 text-center">
+            <h2 className="text-[40px] sm:text-[52px] lg:text-[64px] font-normal leading-[120%] text-[#1B1B1B] font-['Orbitron']">
+              Applications
             </h2>
+          </div>
 
-            <p className="mb-8 max-w-2xl text-base sm:text-lg leading-6 font-light font-['Exo_2']">
-              {service.cta.subtitle}
-            </p>
+          <div className="flex flex-wrap justify-center gap-6">
+            {service.applications.map((item) => (
+              <div key={item.title} className="w-full sm:w-[48%] lg:w-[31.5%]">
+                <div className="flex flex-col items-center text-center">
+                  <div className="relative h-[220px] sm:h-[260px] lg:h-[320px] w-full overflow-hidden rounded-[32px] sm:rounded-[40px] lg:rounded-[48px]">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
 
-            <Link href={service.cta.buttonLink}>
-              <button className="group relative flex w-fit items-center justify-center rounded-xl border-2 border-white bg-white/10 px-6 py-4 text-white shadow-[4px_4px_10px_rgba(255,255,255,0.15)] transition-all duration-300 hover:bg-white/20">
-                <span className="pr-6 text-xl transition-all duration-300 group-hover:-translate-x-3 group-hover:opacity-0">
-                  {service.cta.buttonText}
-                </span>
-
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xl transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-                  ➜
-                </span>
-              </button>
-            </Link>
+                  <p className="mt-5 text-[16px] sm:text-[18px] font-light leading-[150%] text-zinc-900 font-['Exo_2']">
+                    {item.title}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* CTA */}
+      <ServiceBanner
+        title={service.cta.title}
+        subtitle={service.cta.subtitle}
+        buttonText={service.cta.buttonText}
+        buttonLink={service.cta.buttonLink}
+        background={service.hero.background}
+        overlay="bg-black/40"
+        height="lg:min-h-[420px]"
+      />
     </main>
   );
 }
