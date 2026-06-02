@@ -210,10 +210,12 @@ export default function AboutPage() {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-sm text-[#4B4B4B] leading-relaxed">
-                    &ldquo;{leader.mobileQuote || leader.quote}&rdquo;
-                  </p>
-                </div>
+      <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-linear-to-t from-black/70 to-transparent">
+        <p className="text-white text-[14px] font-medium">
+          {leader.name}
+        </p>
+      </div>
+    </div>
 
                 {/* DESKTOP CARD */}
                 <div className="hidden lg:block">
@@ -261,23 +263,24 @@ export default function AboutPage() {
                           className="object-cover"
                         />
 
-                        <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-b from-zinc-900/20 to-zinc-900 h-20">
-                          <p className="text-slate-50 text-xl font-light font-['Exo_2'] leading-6 text-center">
-                            {leader.name}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-linear-to-b from-zinc-900/20 to-zinc-900 h-20">
+            <p className="text-slate-50 text-xl font-light font-['Exo_2'] leading-6 text-center">
+              {leader.name}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA SECTION */}
-      <section className="w-full px-4 lg:px-20 pb-10 lg:pb-28">
+      <section className="w-full lg:px-20 pb-10 lg:pb-28">
         <div
           className=" items-start
       relative 
@@ -290,8 +293,7 @@ export default function AboutPage() {
       rounded-[40px] lg:rounded-[56px]
       overflow-hidden
       grid grid-cols-1 lg:grid-cols-2
-      items-center
-      p-6 sm:p-8 lg:p-12
+      p-6 sm:p-10 lg:p-14
     "
         >
           <div className="z-10 max-w-md mx-auto lg:mx-0 text-center lg:text-left">

@@ -206,7 +206,7 @@ const projects = [
     slug: "surveillance-ai",
 
     heroSection: {
-      heroImage: "/images/surveillance.mp4",
+      heroImage: "/images/main-psim-screen.png",
       heroTitle: "SURVEILLANCE AI",
       heroSubtitle: "Smart Monitoring System",
       title: "Surveillance AI",
