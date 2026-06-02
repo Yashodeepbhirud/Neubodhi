@@ -118,7 +118,7 @@ const DigitalTwin = () => {
               <h1 className="text-center text-zinc-900 text-[clamp(2.5rem,12vw,10.625rem)] font-bold font-['Orbitron'] leading-[0.95] shrink-0">
                 MONITORING
               </h1>
-              <div className="flex items-end justify-center -mt-6 sm:-mt-12 md:-mt-16 lg:-ml-80 lg:-mt-24">
+              <div className="flex items-end justify-center -mt-8 sm:-mt-14 md:-mt-18 lg:-ml-80 lg:-mt-26">
                 <Image
                   src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                   alt="Digital Twin Dashboard"
