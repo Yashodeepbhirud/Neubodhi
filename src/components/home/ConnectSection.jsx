@@ -2,7 +2,7 @@
 
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import Image from "next/image";
-import ContactForm from "@/components/home/ContactForm";
+import ContactForm from "@/components/contact/ContactForm";
 
 export default function ConnectSection() {
   return (
@@ -45,7 +45,7 @@ export default function ConnectSection() {
       </div>
 
       {/* ===== LOWER MAIN BOX === */}
-      <div className="max-w-full mx-auto px-6 lg:px-20 pb-18 grid grid-cols-1 lg:grid-cols-2 lg:gap-80 gap-10">
+      <div className="mx-auto grid w-full max-w-8xl grid-cols-1 gap-10 px-4 pb-18 sm:px-6 md:px-20 lg:grid-cols-2 lg:gap-12 xl:gap-16">
 
         {/* LEFT CONTENT */}
         <div className="hidden sm:block">

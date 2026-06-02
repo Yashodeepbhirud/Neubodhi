@@ -1,87 +1,190 @@
 import {
+  BRAND_ACCENT,
+  buildEmailBodyContent,
   buildEmailFooter,
   buildEmailHeader,
   buildEmailLayout,
+  DEFAULT_SITE_URL,
+  DIVIDER_COLOR,
+  MUTED_COLOR,
   TEXT_COLOR,
 } from "@/lib/email/layout";
-import { escapeHtml } from "@/lib/email/utils";
+import { escapeHtml, normalizeHeaderValue } from "@/lib/email/utils";
 
-const SUCCESS_GREEN = "#1F7A3A";
+/** Internal notification — visible in the team inbox. */
+export function buildContactAdminEmailSubject({ name, subject }) {
+  const safeName = normalizeHeaderValue(name);
+  const safeSubject = normalizeHeaderValue(subject);
+  return `[Neubodhi Contact] ${safeSubject} — ${safeName}`;
+}
 
-export function buildContactSubmissionEmailHtml({ name, email, subject, message }) {
+/** Auto-reply to the person who submitted the form. */
+export function buildContactAckEmailSubject({ subject }) {
+  const safeSubject = normalizeHeaderValue(subject);
+  return `[Neubodhi] We received your message: ${safeSubject}`;
+}
+
+function buildFieldRow(label, valueHtml, { isLast = false } = {}) {
+  const border = isLast ? "none" : `1px solid ${DIVIDER_COLOR}`;
+
+  return `
+    <tr>
+      <td class="field-label" width="112" valign="top" style="width:112px;padding:14px 16px 14px 0;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:${MUTED_COLOR};border-bottom:${border};">
+        ${escapeHtml(label)}
+      </td>
+      <td class="field-value" valign="top" style="padding:14px 0;font-size:16px;line-height:1.65;color:${TEXT_COLOR};border-bottom:${border};">
+        ${valueHtml}
+      </td>
+    </tr>
+  `;
+}
+
+function buildContactDetailsTable({ name, email, message }) {
+  const safeEmail = escapeHtml(email);
+  const messageHtml = escapeHtml(message).replace(/\n/g, "<br />");
+
+  return `
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;margin:28px 0 0 0;">
+      ${buildFieldRow("Name", escapeHtml(name))}
+      ${buildFieldRow(
+        "Email",
+        `<a href="mailto:${safeEmail}" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:500;word-break:break-all;">${safeEmail}</a>`,
+      )}
+      ${buildFieldRow(
+        "Message",
+        `<span style="white-space:pre-wrap;word-break:break-word;">${messageHtml}</span>`,
+        { isLast: true },
+      )}
+    </table>
+  `;
+}
+
+function formatSubmittedAt() {
+  try {
+    return new Intl.DateTimeFormat("en-IN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Kolkata",
+    }).format(new Date());
+  } catch {
+    return new Date().toISOString();
+  }
+}
+
+export function buildContactSubmissionEmailHtml({
+  name,
+  email,
+  subject: _subject,
+  message,
+}) {
+  const submittedAt = formatSubmittedAt();
+  const siteUrl = escapeHtml(DEFAULT_SITE_URL);
+
+  const inner = `
+    <h1 class="headline" style="font-size:26px;line-height:1.3;font-weight:700;color:${TEXT_COLOR};margin:0 0 12px 0;">
+      Hello Team,
+    </h1>
+    <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 12px 0;">
+      Someone submitted the contact form on
+      <a href="${siteUrl}" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">Neubodhi</a>.
+      Use <strong>Reply</strong> to respond directly to them.
+    </p>
+    <p class="copy-muted" style="font-size:14px;line-height:1.6;color:${MUTED_COLOR};margin:0;">
+      ${escapeHtml(submittedAt)} (IST)
+    </p>
+    ${buildContactDetailsTable({ name, email, message })}
+    <p class="copy-muted" style="font-size:14px;line-height:1.6;color:${MUTED_COLOR};margin:28px 0 0 0;">
+      Please review and respond when you can.
+    </p>
+  `;
+
   return buildEmailLayout({
     pageTitle: "New Contact Form Submission",
     headerHtml: buildEmailHeader({
       title: "New Contact Form Submission",
     }),
-    bodyHtml: `
-      <div style="font-size:20px;line-height:1.4;font-weight:700;color:${TEXT_COLOR};margin-bottom:16px;">Hello Team,</div>
-      <div style="font-size:16px;line-height:1.85;color:${TEXT_COLOR};margin-bottom:24px;max-width:560px;">
-        <p style="margin:0 0 12px 0;">${escapeHtml(name)} has submitted the contact form on the Neubodhi website.</p>
-        <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">
-
-          <tr>
-            <td style="padding:6px 0;font-size:16px;font-weight:700;color:${TEXT_COLOR};vertical-align:top;">${escapeHtml(message)}</td>
-          </tr>
-        </table>
-      </div>
-      <div style="margin-top:24px;font-size:15px;line-height:1.85;color:${TEXT_COLOR};">
-        Please check the details above and respond to the user at your earliest convenience.
-      </div>
-    `,
-    footerHtml: buildEmailFooter(),
+    bodyHtml: buildEmailBodyContent(inner),
+    footerHtml: buildEmailFooter(DEFAULT_SITE_URL),
   });
 }
 
-export function buildContactSubmissionEmailText({ name, email, subject, message }) {
-  return `New Contact Form Submission
+export function buildContactSubmissionEmailText({
+  name,
+  email,
+  subject,
+  message,
+}) {
+  const submittedAt = formatSubmittedAt();
+
+  return `${buildContactAdminEmailSubject({ name, subject })}
 
 Hello Team,
 
-A new user has submitted the contact form on the Neubodhi website.
+Someone submitted the contact form on ${DEFAULT_SITE_URL}.
+${submittedAt} (IST)
 
 Name: ${name}
 Email: ${email}
+
+Message:
 ${message}
 
-Please check the details above and respond to the user at your earliest convenience.`;
+---
+Please review and respond when you can.`;
 }
 
-export function buildContactAcknowledgementEmailHtml({ name }) {
+export function buildContactAcknowledgementEmailHtml({
+  name,
+  subject: _subject,
+  message,
+}) {
+  const messageHtml = escapeHtml(message).replace(/\n/g, "<br />");
+
+  const inner = `
+    <h1 class="headline" style="font-size:26px;line-height:1.3;font-weight:700;color:${TEXT_COLOR};margin:0 0 16px 0;">
+      Hello ${escapeHtml(name)},
+    </h1>
+    <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 14px 0;">
+      Thank you for contacting <strong>Neubodhi</strong>. We have received your message and our team will review it shortly.
+    </p>
+    <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 28px 0;">
+      We will reply shortly. If your request is urgent, reply to this email.
+    </p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-top:1px solid ${DIVIDER_COLOR};">
+      <tr>
+        <td style="padding:22px 0 0 0;font-size:15px;line-height:1.75;color:${TEXT_COLOR};white-space:pre-wrap;word-break:break-word;">
+          ${messageHtml}
+        </td>
+      </tr>
+    </table>
+    <p style="margin:32px 0 0 0;font-size:15px;line-height:1.6;color:${TEXT_COLOR};">
+      Best regards,<br />
+      <strong style="font-size:16px;">Neubodhi Team</strong>
+    </p>
+  `;
+
   return buildEmailLayout({
     pageTitle: "We Received Your Message",
     headerHtml: buildEmailHeader({
       title: "Thank You for Reaching Out",
     }),
-    bodyHtml: `
-      <div style="text-align:center;margin-bottom:24px;">
-        <div style="width:82px;height:82px;border-radius:999px;border:2px solid ${SUCCESS_GREEN};background-color:${SUCCESS_GREEN};color:#FFFFFF;display:inline-block;text-align:center;line-height:78px;font-size:48px;font-weight:700;margin-bottom:18px;">&#10003;</div>
-        <div style="font-size:30px;line-height:1.2;font-weight:700;color:${TEXT_COLOR};margin-bottom:12px;">Hello ${escapeHtml(name)},</div>
-        <div style="font-size:16px;line-height:1.85;color:${TEXT_COLOR};max-width:520px;margin:0 auto;">
-          Thank you for contacting Neubodhi. We have successfully received your message and our team will review it shortly.
-        </div>
-        <div style="margin-top:18px;font-size:16px;line-height:1.85;color:${TEXT_COLOR};max-width:520px;margin-left:auto;margin-right:auto;">
-          We appreciate your interest and will get back to you as soon as possible.
-        </div>
-      </div>
-      <div style="margin-top:28px;text-align:center;font-size:16px;line-height:1.8;color:${TEXT_COLOR};">
-        Best Regards
-      </div>
-      <div style="margin-top:4px;text-align:center;font-size:18px;line-height:1.4;font-weight:700;color:${TEXT_COLOR};">
-        Neubodhi Team
-      </div>
-    `,
-    footerHtml: buildEmailFooter(),
+    bodyHtml: buildEmailBodyContent(inner),
+    footerHtml: buildEmailFooter(DEFAULT_SITE_URL),
   });
 }
 
-export function buildContactAcknowledgementEmailText({ name }) {
-  return `Hello ${name},
+export function buildContactAcknowledgementEmailText({ name, subject, message }) {
+  return `${buildContactAckEmailSubject({ subject })}
 
-Thank you for contacting Neubodhi. We have successfully received your message and our team will review it shortly.
+Hello ${name},
 
-We appreciate your interest and will get back to you as soon as possible.
+Thank you for contacting Neubodhi. We have received your message and our team will review it shortly.
 
-Best Regards,
+We will reply shortly. If your request is urgent, reply to this email.
+
+Your message:
+${message}
+
+Best regards,
 Neubodhi Team`;
 }

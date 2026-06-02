@@ -1,12 +1,13 @@
 import {
+  buildContactAckEmailSubject,
   buildContactAcknowledgementEmailHtml,
   buildContactAcknowledgementEmailText,
+  buildContactAdminEmailSubject,
   buildContactSubmissionEmailHtml,
   buildContactSubmissionEmailText,
 } from "@/lib/email/contact-templates";
 import { loadLogoAttachment } from "@/lib/email/logo-attachment";
 import { getSmtpTransporter } from "@/lib/email/smtp-transporter";
-import { normalizeHeaderValue } from "@/lib/email/utils";
 
 export async function sendContactEmails({
   senderEmail,
@@ -18,14 +19,15 @@ export async function sendContactEmails({
 }) {
   const logoAttachment = await loadLogoAttachment();
   const transporter = getSmtpTransporter();
-  const headerSubject = normalizeHeaderValue(subject);
   const mailAttachments = [logoAttachment];
+  const adminSubject = buildContactAdminEmailSubject({ name, subject });
+  const ackSubject = buildContactAckEmailSubject({ subject });
 
   const submissionMail = transporter.sendMail({
     from: `"Neubodhi Contact" <${senderEmail}>`,
     to: adminRecipients,
     replyTo: email,
-    subject: `Neubodhi | ${headerSubject}`,
+    subject: adminSubject,
     html: buildContactSubmissionEmailHtml({ name, email, subject, message }),
     text: buildContactSubmissionEmailText({ name, email, subject, message }),
     attachments: mailAttachments,
@@ -35,9 +37,13 @@ export async function sendContactEmails({
     from: `"Neubodhi Team" <${senderEmail}>`,
     to: email,
     replyTo: senderEmail,
-    subject: "We received your message - Neubodhi",
-    html: buildContactAcknowledgementEmailHtml({ name }),
-    text: buildContactAcknowledgementEmailText({ name }),
+    subject: ackSubject,
+    html: buildContactAcknowledgementEmailHtml({
+      name,
+      subject,
+      message,
+    }),
+    text: buildContactAcknowledgementEmailText({ name, subject, message }),
     attachments: mailAttachments,
   });
 
@@ -46,11 +52,22 @@ export async function sendContactEmails({
     acknowledgementMail,
   ]);
 
-  if (results[0].status === "rejected") {
-    throw results[0].reason;
-  }
+  const failures = results
+    .map((result, index) =>
+      result.status === "rejected"
+        ? { index, reason: result.reason }
+        : null,
+    )
+    .filter(Boolean);
 
-  if (results[1].status === "rejected") {
-    console.error("CONTACT ACK EMAIL ERROR:", results[1].reason);
+  if (failures.length > 0) {
+    const label =
+      failures.length === 2
+        ? "admin notification and acknowledgement"
+        : failures[0].index === 0
+          ? "admin notification"
+          : "acknowledgement";
+    console.error(`CONTACT EMAIL ERROR (${label}):`, failures);
+    throw failures[0].reason;
   }
 }
