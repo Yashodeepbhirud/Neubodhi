@@ -299,7 +299,7 @@ const DigitalTwin = () => {
         <div className="flex flex-col gap-8 sm:gap-10 lg:hidden">
           {digitalTwinData.technologyStack.items.map((item) => (
             <article key={item.id} className="px-2 text-center">
-              <h4 className="mb-2 text-xl font-medium leading-tight text-[#1B1B1B] font-['Exo_2'] sm:mb-3 sm:text-2xl">
+              <h4 className="mb-2 text-xl font-medium leading-tight text-[#1B1B1B] font-['Exo_2'] sm:mb-3 sm:text-2xl text-zinc-900">
                 {item.title || item.icon}
               </h4>
               <p className="text-base leading-7 text-[#808080] font-['Exo_2'] sm:text-lg">
@@ -309,12 +309,13 @@ const DigitalTwin = () => {
           ))}
         </div>
 
-        <div className="relative hidden h-[360px] -mt-12 lg:block">
+        <div className="relative hidden h-[360px] -mt-20 lg:block">
           <Image
             src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
             alt="Technology Flow"
-            fill
-            className="object-contain translate-y-18"
+            width={1095}
+            height={171.5}
+            className="object-contain translate-y-40  translate-x-30 "
           />
 
           {digitalTwinData.technologyStack.items.map((item, index) => {
