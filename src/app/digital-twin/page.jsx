@@ -1,12 +1,8 @@
 import ProjectCTA from "@/components/projects/ProjectCTA";
-import ProjectFeatures from "@/components/projects/ProjectFeatures";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import { digitalTwinData } from "@/data/digitalTwin";
 import Image from "next/image";
 import Link from "next/link";
-
-const SECTION_DESCRIPTION_CLASS =
-  "w-full text-left text-justify text-neutral-500 text-lg lg:text-xl leading-8";
 
 const MODULE_DESCRIPTION_CLASS =
   "self-stretch text-center justify-center text-zinc-500 text-base font-light font-['Exo_2']";
@@ -25,11 +21,11 @@ function CapabilityCard({ item }) {
               className="h-6 w-6 object-contain"
             />
           </div>
-          <h3 className="text-center text-black text-xl font-medium font-['Exo_2'] leading-snug">
+          <h3 className="text-center text-black text-lg font-medium font-['Exo_2'] leading-snug sm:text-xl">
             {item.title}
           </h3>
         </header>
-        <p className="self-stretch text-center justify-center text-zinc-500 text-xl font-light font-['Exo_2']">
+        <p className="self-stretch text-center justify-center text-zinc-500 text-base font-light font-['Exo_2'] sm:text-lg lg:text-xl">
           {item.description}
         </p>
       </div>
@@ -55,9 +51,9 @@ function ModuleCard({ item, align = "center" }) {
             alt={item.title}
             width={72}
             height={72}
-            className="h-[72px] w-[72px] object-contain"
+            className="h-14 w-14 object-contain sm:h-[72px] sm:w-[72px]"
           />
-          <h3 className="self-stretch text-center justify-start text-black text-2xl font-normal font-['Exo_2']">
+          <h3 className="self-stretch text-center justify-start text-black text-xl font-normal font-['Exo_2'] sm:text-2xl">
             {item.title}
           </h3>
         </div>
@@ -92,7 +88,7 @@ const DigitalTwin = () => {
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col flex-1 w-full">
           {/* ─── Back Button ─── */}
-          <div className="pt-6 lg:pt-[38px] lg:ml-[-19] pr-12 shrink-0">
+          <div className="pt-4 sm:pt-6 lg:pt-[38px] lg:ml-[-19] shrink-0">
             <Link
               href="/projects"
               className="inline-flex items-center gap-2 p-3 bg-slate-50/20 rounded-xl hover:bg-slate-50/40 transition-colors"
@@ -111,18 +107,18 @@ const DigitalTwin = () => {
 
           <div className="flex flex-col flex-1 min-h-0">
             {/* Top Row */}
-            <div className="pt-6 sm:pt-8 flex items-center shrink-0">
-              <h2 className="text-zinc-900 text-2xl lg:text-3xl font-normal font-['Orbitron'] lg:ml-[75px]">
+            <div className="pt-4 sm:pt-8 flex items-center shrink-0">
+              <h2 className="text-zinc-900 text-xl font-normal font-['Orbitron'] sm:text-2xl lg:ml-[75px] lg:text-3xl">
                 {digitalTwinData.title}
               </h2>
             </div>
 
             {/* Hero Section */}
             <div className="relative flex flex-1 flex-col justify-center min-h-0 pb-6 lg:pb-10">
-              <h1 className="text-center text-zinc-900 text-[70px] sm:text-[100px] lg:text-[170px] font-bold font-['Orbitron'] leading-none shrink-0">
+              <h1 className="text-center text-zinc-900 text-[clamp(2.5rem,12vw,10.625rem)] font-bold font-['Orbitron'] leading-[0.95] shrink-0">
                 MONITORING
               </h1>
-              <div className="flex flex-1 items-end justify-center -mt-12 sm:-mt-16 lg:-mt-24 min-h-0 lg:-ml-80"  >
+              <div className="flex flex-1 items-end justify-center -mt-6 min-h-0 sm:-mt-12 md:-mt-16 lg:-ml-80 lg:-mt-24">
                 <Image
                   src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                   alt="Digital Twin Dashboard"
@@ -140,27 +136,27 @@ const DigitalTwin = () => {
       {/*  What is Digital Twin + Capabilities  */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* What is Digital Twin */}
-          <div className="self-stretch h-16 text-center justify-center mt-20">
-          <h2>
-            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">
+          <div className="self-stretch text-center justify-center mt-12 sm:mt-16 lg:mt-20">
+          <h2 className="text-2xl leading-tight sm:text-3xl lg:text-4xl lg:leading-[67px]">
+            <span className="text-zinc-900 font-normal font-['Orbitron']">
               What is a{" "}
             </span>
-            <span className="text-zinc-900 text-4xl font-semibold font-['Orbitron'] leading-[67px]">
+            <span className="text-zinc-900 font-semibold font-['Orbitron']">
               DIGITAL TWIN
             </span>
-            <span className="text-zinc-900 text-4xl font-normal font-['Orbitron'] leading-[67px]">
+            <span className="text-zinc-900 font-normal font-['Orbitron']">
               ?
             </span>
           </h2>
-          <div className="mx-auto mb-8 mt-[1] h-1 w-5 rounded-[40px] bg-zinc-900" />
-          <p className="self-stretch text-center justify-center text-zinc-500 text-xl font-light font-['Exo_2'] leading-10 tracking-wide">
+          <div className="mx-auto mb-6 mt-3 h-1 w-5 rounded-[40px] bg-zinc-900 sm:mb-8" />
+          <p className="self-stretch text-center justify-center text-zinc-500 text-base font-light font-['Exo_2'] leading-8 tracking-wide sm:text-lg lg:text-xl lg:leading-10">
             {digitalTwinData.section.description}
           </p>
         </div>
 
         {/* Core Capabilities Badge */}
-        <div className="flex justify-center mt-40">
-          <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-4 mt-10">
+        <div className="flex justify-center mt-16 sm:mt-24 lg:mt-40">
+          <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-3 sm:p-4 sm:mt-6 lg:mt-10">
             <div className="justify-center text-zinc-900 text-sm font-normal font-['Exo_2']">
               {digitalTwinData.capabilities.title}
             </div>
@@ -168,12 +164,12 @@ const DigitalTwin = () => {
         </div>
 
         {/* Capabilities — 4 rows; left/right items share the same row baseline */}
-        <div className="mt-16 pb-20">
-          <div className="flex flex-col gap-y-16 lg:gap-y-20">
+        <div className="mt-10 pb-12 sm:mt-16 sm:pb-20">
+          <div className="flex flex-col gap-y-10 sm:gap-y-16 lg:gap-y-20">
             {capabilityRows.map((row, index) => (
               <div
                 key={index}
-                className="grid grid-cols-1 items-start gap-y-16 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-32 [&>article]:min-w-0"
+                className="grid grid-cols-1 items-start gap-y-10 sm:gap-y-16 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-32 [&>article]:min-w-0"
               >
                 <CapabilityCard item={row.left} />
                 <CapabilityCard item={row.right} />
@@ -185,49 +181,45 @@ const DigitalTwin = () => {
 
       {/* ─── Key Platform Highlights ─── */}
       <div
-        className="mt-[80px] relative w-full bg-[#1B1B1B] overflow-hidden h-[755px]"
+        className="relative mt-12 w-full overflow-hidden bg-[#1B1B1B] py-14 sm:mt-16 sm:py-16 lg:mt-[80px] lg:py-0 lg:h-[755px]"
         style={{
           backgroundImage: "url('/jnpaDIgitalTwin/jnpaLinearGredient.svg')",
-          backgroundSize: "100% auto",
+          backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
         }}
       >
-        {/* Dark overlay to reduce background opacity */}
         <div className="absolute inset-0 bg-black/40" />
-      
-        {/* Content */}
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 h-full flex items-center">
-          <div className="flex flex-col lg:flex-row justify-between items-center gap-20 lg:gap-56 w-full">
-            {/*  heading + subtitle */}
-            <div className="w-full lg:w-[522px] flex flex-col gap-4 shrink-0">
-              <h2 className="w-full lg:w-96 text-slate-50 text-3xl lg:text-4xl font-normal font-['Orbitron'] leading-[60px]">
+
+        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-center px-6 lg:px-12">
+          <div className="flex w-full flex-col items-center justify-between gap-10 lg:flex-row lg:items-center lg:gap-56">
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:gap-4 lg:w-[522px]">
+              <h2 className="w-full text-center text-2xl font-normal leading-tight text-slate-50 font-['Orbitron'] sm:text-3xl lg:w-96 lg:text-left lg:text-4xl lg:leading-[60px]">
                 {digitalTwinData.keyPlatformFeatures.heading}
               </h2>
-              <div className="relative -left-[4px] self-stretch text-start justify-center text-violet-100/70 text-2xl font-extralight font-['Exo_2'] leading-9 tracking-wide">
+              <p className="self-stretch text-center text-base font-extralight leading-7 tracking-wide text-violet-100/70 font-['Exo_2'] sm:text-lg lg:text-left lg:text-2xl lg:leading-9">
                 {digitalTwinData.keyPlatformFeatures.description}
-              </div>
+              </p>
             </div>
 
-            {/* stat cards */}
-            <div className="flex flex-wrap gap-12 justify-start items-start">
+            <div className="grid w-full max-w-md grid-cols-1 gap-4 sm:max-w-none sm:grid-cols-2 sm:gap-6 lg:flex lg:flex-wrap lg:justify-start lg:gap-12">
               {digitalTwinData.keyPlatformFeatures.cards.map(
                 (stat, index) => (
                   <div
                     key={index}
-                    className={`w-60 h-64 px-6 py-14 rounded-[32px] inline-flex flex-col justify-center items-start gap-2.5
+                    className={`flex min-h-[200px] w-full flex-col justify-center gap-2.5 rounded-[24px] px-5 py-8 sm:min-h-0 sm:w-60 sm:rounded-[32px] sm:px-6 sm:py-14
                     ${stat.variant === "primary" ? "bg-[#484AB8]" : "bg-slate-50"}`}
                   >
-                    <div className="w-48 flex flex-col justify-center items-start gap-4">
+                    <div className="flex w-full flex-col justify-center gap-3 sm:w-48 sm:gap-4">
                       <div
-                        className={`self-stretch h-14 font-semibold font-['Orbitron'] leading-9
-                        ${stat.valueClassName ?? "text-6xl"}
+                        className={`font-semibold font-['Orbitron'] leading-tight sm:leading-9
+                        ${stat.valueClassName ?? "text-4xl sm:text-6xl"}
                         ${stat.variant === "primary" ? "text-slate-50" : "text-zinc-900"}`}
                       >
                         {stat.value}
                       </div>
                       <div
-                        className={`self-stretch text-2xl font-light font-['Exo_2'] leading-8
+                        className={`text-lg font-light leading-7 font-['Exo_2'] sm:text-2xl sm:leading-8
                         ${stat.variant === "primary" ? "text-slate-50" : "text-zinc-900"}`}
                       >
                         {stat.text}
@@ -241,9 +233,9 @@ const DigitalTwin = () => {
         </div>
       </div>
       {/* ─── Core System Modules ─── */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20 flex flex-col items-center">
-        <div className="w-fit flex flex-col items-center">
-          <h2 className="text-center text-zinc-900 text-5xl lg:text-7xl font-normal font-['Orbitron'] leading-[100.80px]">
+      <div className="mx-auto mt-12 flex max-w-[1440px] flex-col items-center px-6 sm:mt-16 lg:mt-20 lg:px-12">
+        <div className="flex w-full flex-col items-center">
+          <h2 className="text-center text-3xl font-normal leading-tight text-zinc-900 font-['Orbitron'] sm:text-4xl md:text-5xl lg:text-7xl lg:leading-[100.80px]">
             CORE SYSTEM MODULES
           </h2>
           <Image
@@ -256,24 +248,24 @@ const DigitalTwin = () => {
         </div>
       </div>
 
-      <div className="mt-20 flex justify-center">
-  <Image
-    src="/jnpaDIgitalTwin/laptopStraight.svg"
-    alt="Laptop"
-    width={600}
-    height={400}
-    className="h-auto w-[1000px] h-[634px]"
-  />
-</div>
+      <div className="mt-10 flex justify-center px-4 sm:mt-16 lg:mt-20">
+        <Image
+          src="/jnpaDIgitalTwin/laptopStraight.svg"
+          alt="Laptop"
+          width={1000}
+          height={634}
+          className="h-auto w-full max-w-[min(1000px,100%)]"
+        />
+      </div>
 
 
       {/* ─── Module Features ─── */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-24 pb-32">
-        <div className="flex flex-col gap-y-24 lg:gap-y-28">
+      <div className="mx-auto mt-12 max-w-[1440px] px-6 pb-16 sm:mt-16 sm:pb-24 lg:mt-24 lg:px-12 lg:pb-32">
+        <div className="flex flex-col gap-y-12 sm:gap-y-16 lg:gap-y-28">
           {moduleRows.map((row, index) => (
             <div
               key={index}
-              className="grid grid-cols-1 items-start gap-y-24 lg:grid-cols-2 lg:gap-x-40 lg:gap-y-0 [&>article]:min-w-0"
+              className="grid grid-cols-1 items-start gap-y-12 sm:gap-y-16 lg:grid-cols-2 lg:gap-x-40 lg:gap-y-0 [&>article]:min-w-0"
             >
               <ModuleCard item={row.left} align="left" />
               <ModuleCard item={row.right} align="right" />
@@ -281,62 +273,74 @@ const DigitalTwin = () => {
           ))}
         </div>
 
-        <div className="mt-24 flex justify-center">
+        <div className="mt-12 flex justify-center sm:mt-16 lg:mt-24">
           <ModuleCard item={moduleItems[4]} align="center" />
         </div>
       </div>
 
       {/* ─── Tracking Tech Section ─── */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 -mt-12 pb-32">
+      <div className="mx-auto max-w-[1440px] px-6 pb-12 sm:pb-20 lg:px-12 lg:pb-32">
         <ProjectShowcase
           data={{ highlight: digitalTwinData.trackingTechHighlight }}
           embedded
           highlightVariant="digitalTwin"
         />
       </div>
-{/* ─── Technology Stack Section ─── */}
-<div className="max-w-[1440px] mx-auto px-6 lg:px-12 -mt-12 pb-32">
-  <div className="flex justify-center mb-16">
-    <div className="px-8 py-3 bg-[#F3F4F6] rounded-full">
-      <span className="text-[#1B1B1B] text-[18px] font-medium font-['Exo_2']">
-        {digitalTwinData.technologyStack.heading}
-      </span>
-    </div>
-  </div>
-
-  <div className="relative -mt-12 h-[360px]">
-    <Image
-      src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
-      alt="Technology Flow"
-      fill
-      className="object-contain"
-    />
-
-    {digitalTwinData.technologyStack.items.map((item, index) => {
-      const positions = [
-        "absolute left-[20px] top-[70px] text-center max-w-[180px]",
-        "absolute left-[250px] bottom-[10px] text-center max-w-[250px]",
-        "absolute left-1/2 top-[70px] -translate-x-1/2 text-center max-w-[340px]",
-        "absolute right-[260px] bottom-[10px] text-center max-w-[300px]",
-        "absolute right-[20px] top-[70px] text-center max-w-[240px]",
-      ];
-
-      return (
-        <div key={item.id} className={positions[index]}>
-          <h4 className="text-[#1B1B1B] text-[32px] font-medium font-['Exo_2'] leading-tight mb-3">
-            {item.title || item.icon}
-          </h4>
-
-          <p className="text-[#808080] text-[20px] leading-7 font-['Exo_2']">
-            {item.description}
-          </p>
+      {/* ─── Technology Stack Section ─── */}
+      <div className="mx-auto max-w-[1440px] px-6 pb-12 sm:pb-20 lg:px-12 lg:pb-32">
+        <div className="mb-8 flex justify-center sm:mb-12 lg:mb-16">
+          <div className="rounded-full bg-[#F3F4F6] px-5 py-2.5 sm:px-8 sm:py-3">
+            <span className="text-center text-sm font-medium text-[#1B1B1B] font-['Exo_2'] sm:text-[18px]">
+              {digitalTwinData.technologyStack.heading}
+            </span>
+          </div>
         </div>
-      );
-    })}
-  </div>
-</div>
 
-      <div className="-mt-24">
+        <div className="flex flex-col gap-8 sm:gap-10 lg:hidden">
+          {digitalTwinData.technologyStack.items.map((item) => (
+            <article key={item.id} className="px-2 text-center">
+              <h4 className="mb-2 text-xl font-medium leading-tight text-[#1B1B1B] font-['Exo_2'] sm:mb-3 sm:text-2xl">
+                {item.title || item.icon}
+              </h4>
+              <p className="text-base leading-7 text-[#808080] font-['Exo_2'] sm:text-lg">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="relative hidden h-[360px] -mt-12 lg:block">
+          <Image
+            src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
+            alt="Technology Flow"
+            fill
+            className="object-contain translate-y-18"
+          />
+
+          {digitalTwinData.technologyStack.items.map((item, index) => {
+            const positions = [
+              "absolute left-[20px] top-[88px] text-center max-w-[180px]",
+              "absolute left-[250px] bottom-[-12px] text-center max-w-[250px]",
+              "absolute left-1/2 top-[88px] -translate-x-1/2 text-center max-w-[340px]",
+              "absolute right-[260px] bottom-[-12px] text-center max-w-[300px]",
+              "absolute right-[20px] top-[88px] text-center max-w-[240px]",
+            ];
+
+            return (
+              <div key={item.id} className={positions[index]}>
+                <h4 className="mb-3 text-[32px] font-medium leading-tight text-[#1B1B1B] font-['Exo_2']">
+                  {item.title || item.icon}
+                </h4>
+                <p className="text-[20px] leading-7 text-[#808080] font-['Exo_2']">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-4 sm:mt-0 lg:-mt-12">
         <ProjectCTA
           data={digitalTwinData.wantToTrackPortsCta}
           mutedDescription

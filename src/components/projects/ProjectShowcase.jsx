@@ -5,7 +5,7 @@ function HighlightBanner({ highlight, className = "", variant }) {
 
   return (
     <div className={className}>
-      <div className="relative h-[360px] sm:h-[460px] lg:h-[560px] overflow-hidden rounded-[48px]">
+      <div className="relative h-[280px] overflow-hidden rounded-3xl sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
         <Image
           src={highlight.backgroundImage}
           alt=""
@@ -20,17 +20,17 @@ function HighlightBanner({ highlight, className = "", variant }) {
           className={`relative z-20 flex h-full items-center px-6 sm:px-12 lg:px-16 ${isDigitalTwin ? "justify-start" : ""}`}
         >
           {isDigitalTwin ? (
-            <div className="inline-flex w-96 flex-col items-center justify-start gap-4">
-              <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-4">
-                <div className="justify-center text-zinc-900 text-sm font-normal font-['Exo_2']">
+            <div className="flex w-full max-w-md flex-col items-start justify-start gap-4 sm:max-w-lg lg:max-w-md">
+              <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-3 sm:p-4">
+                <div className="justify-center text-zinc-900 text-xs font-normal font-['Exo_2'] sm:text-sm">
                   {highlight.tag}
                 </div>
               </div>
-              <div className="flex flex-col items-center justify-start gap-4 self-stretch">
-                <div className="self-stretch text-center justify-center text-slate-50 text-3xl font-normal font-['Exo_2']">
+              <div className="flex flex-col items-start justify-start gap-3 self-stretch sm:gap-4">
+                <div className="self-stretch text-left text-slate-50 text-2xl font-normal font-['Exo_2'] sm:text-3xl">
                   {highlight.title}
                 </div>
-                <div className="w-96 text-center justify-center text-slate-50/70 text-base font-light font-['Exo_2']">
+                <div className="w-full max-w-sm text-left text-slate-50/70 text-sm font-light font-['Exo_2'] sm:max-w-md sm:text-base">
                   {highlight.description}
                 </div>
               </div>
