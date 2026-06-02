@@ -84,8 +84,11 @@ const DigitalTwin = () => {
           background:
             "linear-gradient(180deg, #F8F8FF 0%, rgba(223, 235, 255, 0.5) 50%, #DAE5FF 100%)",
         }}
-        className="min-h-[520px] sm:min-h-[560px] lg:min-h-[calc(100vh-100px)] flex flex-col"
+        className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[calc(100vh-100px)] flex flex-col"
       >
+        {/* Mask last ~14px of gradient background so it doesn’t show below the hero image */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[40px] bg-white" />
+
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col flex-1 w-full">
           {/* ─── Back Button ─── */}
           <div className="pt-4 sm:pt-6 lg:pt-[38px] lg:ml-[-19] shrink-0">
@@ -122,10 +125,10 @@ const DigitalTwin = () => {
                 <Image
                   src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                   alt="Digital Twin Dashboard"
-                  width={1170}
-                  height={800 }
+                  width={1320}
+                  height={920}
                   priority
-                  className="w-full max-w-[min(1292px,100%)] h-auto max-h-[42vh] sm:max-h-[48vh] lg:max-h-[58vh] object-contain object-bottom"
+                  className="w-full max-w-[min(1380px,100%)] h-auto max-h-[48vh] sm:max-h-[56vh] lg:max-h-[64vh] object-contain object-bottom"
                 />
               </div>
             </div>
@@ -155,7 +158,7 @@ const DigitalTwin = () => {
         </div>
 
         {/* Core Capabilities Badge */}
-        <div className="flex justify-center">
+        <div className="flex justify-center mt-16 sm:mt-24 lg:mt-40">
           <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-3 sm:p-4 sm:mt-6 lg:mt-10">
             <div className="justify-center text-zinc-900 text-sm font-normal font-['Exo_2']">
               {digitalTwinData.capabilities.title}
