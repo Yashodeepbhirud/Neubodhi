@@ -88,7 +88,7 @@ const DigitalTwin = () => {
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col w-full">
           {/* ─── Back Button ─── */}
-          <div className="pt-4 sm:pt-6 lg:pt-[38px] lg:ml-[-19] shrink-0">
+          <div className="pt-4 sm:pt-6 lg:pt-[38px] lg:ml-[-19] shrink-0 gap-38px">
             <Link
               href="/projects"
               className="inline-flex items-center gap-2 p-3 bg-slate-50/20 rounded-xl hover:bg-slate-50/40 transition-colors"
