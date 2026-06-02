@@ -33,6 +33,8 @@ const about = {
         name: "Mr. Kiran Jadhav",
         role: "CMD at Accurate Group",
         image: "/images/kiran-jadhav.png",
+        mobileQuote:
+          "Chairman & Managing Director of the Accurate Group",
         quote:
           "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
       },
@@ -40,6 +42,8 @@ const about = {
         name: "Mr. Dharmesh Gala",
         role: "Director of AI & Robotics",
         image: "/images/dharmesh-gala.png",
+        mobileQuote:
+          "Director at Neubodhi, driving the convergence of AI & Robotics",
         quote:
           "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
       },
@@ -47,6 +51,7 @@ const about = {
         name: "Mr. Sarvesh Devi",
         role: "Vice President",
         image: "/images/sarvesh-devi.png",
+        mobileQuote: "Vice President at Neubodhi driving excellence",
         quote:
           "Forefront of Neubodhi's growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
       },
