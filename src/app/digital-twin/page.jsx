@@ -202,7 +202,7 @@ const DigitalTwin = () => {
               </p>
             </div>
 
-            <div className="grid w-full max-w-md grid-cols-1 gap-4 sm:max-w-none sm:grid-cols-2 sm:gap-6 lg:flex lg:flex-wrap lg:justify-start lg:gap-12">
+            <div className="grid w-full max-w-md grid-cols-1 gap-4 sm:max-w-none sm:grid-cols-2 sm:gap-6 lg:flex lg:flex-wrap lg:justify-end lg:gap-12">
               {digitalTwinData.keyPlatformFeatures.cards.map(
                 (stat, index) => (
                   <div
