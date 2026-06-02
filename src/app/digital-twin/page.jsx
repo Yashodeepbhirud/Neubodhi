@@ -155,7 +155,7 @@ const DigitalTwin = () => {
         </div>
 
         {/* Core Capabilities Badge */}
-        <div className="flex justify-center mt-16 sm:mt-24 lg:mt-40">
+        <div className="flex justify-center">
           <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-3 sm:p-4 sm:mt-6 lg:mt-10">
             <div className="justify-center text-zinc-900 text-sm font-normal font-['Exo_2']">
               {digitalTwinData.capabilities.title}
