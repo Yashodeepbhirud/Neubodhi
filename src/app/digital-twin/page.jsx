@@ -94,7 +94,7 @@ const DigitalTwin = () => {
               className="inline-flex items-center gap-2 p-3 bg-slate-50/20 rounded-xl hover:bg-slate-50/40 transition-colors"
             >
               <Image
-                src="/jnpaDIgitalTwin/arrow.svg"
+                src="/jnpaDIgitalTwin/back-arrow-icon.svg"
                 alt="Back"
                 width={18}
                 height={18}
@@ -240,7 +240,7 @@ const DigitalTwin = () => {
     </h2>
 
     <Image
-      src="/jnpaDIgitalTwin/VectorLine.svg"
+      src="/jnpaDIgitalTwin/dotted-line-icon.svg"
       alt="divider"
       width={1000}
       height={42}
@@ -250,7 +250,7 @@ const DigitalTwin = () => {
 </div>
       <div className="mt-10 flex justify-center px-4 sm:mt-16 lg:mt-20">
         <Image
-          src="/jnpaDIgitalTwin/laptopStraight.svg"
+          src="/jnpaDIgitalTwin/digital-twin-view.png"
           alt="Laptop"
           width={1000}
           height={634}
@@ -311,7 +311,7 @@ const DigitalTwin = () => {
 
         <div className="relative hidden h-[360px] -mt-20 lg:block">
           <Image
-            src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
+            src="/jnpaDIgitalTwin/dotted-zigzag-line-icon.svg"
             alt="Technology Flow"
             width={1095}
             height={171.5}
