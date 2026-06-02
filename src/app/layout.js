@@ -22,8 +22,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
+        suppressHydrationWarning
         className={`${exo2.variable} ${orbitron.variable} antialiased bg-[#F8F8FF] overflow-x-hidden`}
       >
         <Navbar />

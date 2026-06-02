@@ -1,7 +1,7 @@
-import { after, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import { validateContactForm } from "@/lib/contact-form";
 import { getContactMailConfig } from "@/lib/email/contact-config";
 import { sendContactEmails } from "@/lib/email/send-contact-emails";
-import { isValidEmail, trimText } from "@/lib/email/utils";
 
 export const runtime = "nodejs";
 
@@ -12,24 +12,24 @@ export async function GET() {
 export async function POST(req) {
   try {
     const payload = await req.json();
-    const name = trimText(payload?.name);
-    const email = trimText(payload?.email);
-    const subject = trimText(payload?.subject);
-    const message = trimText(payload?.message);
+    const validation = validateContactForm({
+      name: payload?.name,
+      email: payload?.email,
+      subject: payload?.subject,
+      message: payload?.message,
+      requireMessage: true,
+    });
 
-    if (!name || !email || !subject || !message) {
+    if (!validation.valid) {
+      const firstError =
+        Object.values(validation.errors)[0] || "Please check your form fields.";
       return NextResponse.json(
-        { success: false, error: "All fields are required" },
-        { status: 400 }
+        { success: false, error: firstError, errors: validation.errors },
+        { status: 400 },
       );
     }
 
-    if (!isValidEmail(email)) {
-      return NextResponse.json(
-        { success: false, error: "Please enter a valid email address" },
-        { status: 400 }
-      );
-    }
+    const { name, email, subject, message } = validation.values;
 
     const mailConfig = getContactMailConfig();
     if (!mailConfig.ok) {
@@ -42,19 +42,13 @@ export async function POST(req) {
 
     const { senderEmail, adminRecipients } = mailConfig;
 
-    after(async () => {
-      try {
-        await sendContactEmails({
-          senderEmail,
-          adminRecipients,
-          name,
-          email,
-          subject,
-          message,
-        });
-      } catch (error) {
-        console.error("CONTACT BACKGROUND EMAIL ERROR:", error);
-      }
+    await sendContactEmails({
+      senderEmail,
+      adminRecipients,
+      name,
+      email,
+      subject,
+      message,
     });
 
     return NextResponse.json({ success: true }, { status: 200 });
