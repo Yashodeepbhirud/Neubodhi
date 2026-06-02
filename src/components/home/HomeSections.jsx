@@ -32,8 +32,7 @@ function AnimatedButton({ label, variant = "dark" }) {
 export default function HomeSections() {
   return (
     <div className="w-full overflow-hidden">
-      {/* HERO SECTION */}
-      
+      {/* HERO SECTION */} 
       <section className="relative w-full max-w-7xl min-h-[520px] sm:min-h-[560px] lg:min-h-[calc(100vh-100px)] pt-10 lg:pt-[60px] px-4 sm:px-6 lg:px-20 pb-10 lg:pb-16 ">
         {/* Spline 3D — right-aligned on desktop */}
         <iframe

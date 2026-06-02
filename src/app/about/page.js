@@ -204,7 +204,7 @@ export default function AboutPage() {
     </div>
 
     <p className="mt-3 text-[14px] text-[#4B4B4B] leading-relaxed max-w-[170px]">
-      &ldquo;{leader.quote}&rdquo;
+      &ldquo;{leader.mobileRole || leader.role}&rdquo;
     </p>
   </div>
 
