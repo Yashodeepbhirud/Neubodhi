@@ -84,12 +84,9 @@ const DigitalTwin = () => {
           background:
             "linear-gradient(180deg, #F8F8FF 0%, rgba(223, 235, 255, 0.5) 50%, #DAE5FF 100%)",
         }}
-        className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[calc(100vh-100px)] flex flex-col"
+        className="flex flex-col"
       >
-        {/* Mask last ~14px of gradient background so it doesn’t show below the hero image */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[40px] bg-white" />
-
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col flex-1 w-full">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col w-full">
           {/* ─── Back Button ─── */}
           <div className="pt-4 sm:pt-6 lg:pt-[38px] lg:ml-[-19] shrink-0">
             <Link
@@ -108,7 +105,7 @@ const DigitalTwin = () => {
             </Link>
           </div>
 
-          <div className="flex flex-col flex-1 min-h-0">
+          <div className="flex flex-col">
             {/* Top Row */}
             <div className="pt-4 sm:pt-8 flex items-center shrink-0">
               <h2 className="text-zinc-900 text-xl font-normal font-['Orbitron'] sm:text-2xl lg:ml-[75px] lg:text-3xl">
@@ -117,11 +114,11 @@ const DigitalTwin = () => {
             </div>
 
             {/* Hero Section */}
-            <div className="relative flex flex-1 flex-col justify-center min-h-0 pb-6 lg:pb-10">
+            <div className="flex flex-col justify-center">
               <h1 className="text-center text-zinc-900 text-[clamp(2.5rem,12vw,10.625rem)] font-bold font-['Orbitron'] leading-[0.95] shrink-0">
                 MONITORING
               </h1>
-              <div className="flex flex-1 items-end justify-center -mt-6 min-h-0 sm:-mt-12 md:-mt-16 lg:-ml-80 lg:-mt-24">
+              <div className="flex items-end justify-center -mt-6 sm:-mt-12 md:-mt-16 lg:-ml-80 lg:-mt-24">
                 <Image
                   src={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
                   alt="Digital Twin Dashboard"
