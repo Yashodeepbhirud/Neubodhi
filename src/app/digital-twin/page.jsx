@@ -207,7 +207,7 @@ const DigitalTwin = () => {
                 (stat, index) => (
                   <div
                     key={index}
-                    className={`flex min-h-[200px] w-full flex-col justify-center gap-2.5 rounded-[24px] px-5 py-8 sm:min-h-0 sm:w-60 sm:rounded-[32px] sm:px-6 sm:py-14
+                    className={`flex w-[238px] h-[272px] flex-col justify-center gap-2.5 rounded-[24px] px-5 py-8 sm:rounded-[32px] sm:px-6 sm:py-14
                     ${stat.variant === "primary" ? "bg-[#484AB8]" : "bg-slate-50"}`}
                   >
                     <div className="flex w-full flex-col justify-center gap-3 sm:w-48 sm:gap-4">
