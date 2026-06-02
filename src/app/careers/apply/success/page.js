@@ -33,6 +33,8 @@ export default function SuccessPage() {
           You will hear back from us soon if you get shortlisted!
         </p>
       </div>
-    </section>
+    </section>                  
+    
   );
 }
+ 
