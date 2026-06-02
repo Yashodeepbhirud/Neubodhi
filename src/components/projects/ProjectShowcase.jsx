@@ -21,16 +21,16 @@ function HighlightBanner({ highlight, className = "", variant }) {
         >
           {isDigitalTwin ? (
             <div className="flex w-full max-w-md flex-col items-start justify-start gap-4 sm:max-w-lg lg:max-w-md">
-              <div className="inline-flex items-center justify-center gap-2.5 rounded-3xl bg-violet-50 p-3 sm:p-4">
+              <div className="inline-flex items-center justify-center gap-2.5 rounded-[72px] bg-violet-50 p-3 sm:p-4 self-center">
                 <div className="justify-center text-zinc-900 text-xs font-normal font-['Exo_2'] sm:text-sm">
                   {highlight.tag}
                 </div>
               </div>
               <div className="flex flex-col items-start justify-start gap-3 self-stretch sm:gap-4">
-                <div className="self-stretch text-left text-slate-50 text-2xl font-normal font-['Exo_2'] sm:text-3xl">
+                <div className="self-stretch text-center text-slate-50 text-2xl font-normal font-['Exo_2'] sm:text-3xl">
                   {highlight.title}
                 </div>
-                <div className="w-full max-w-sm text-left text-slate-50/70 text-sm font-light font-['Exo_2'] sm:max-w-md sm:text-base">
+                <div className="w-full max-w-sm text-center text-slate-50/70 text-sm font-light font-['Exo_2'] sm:max-w-md sm:text-base">
                   {highlight.description}
                 </div>
               </div>
