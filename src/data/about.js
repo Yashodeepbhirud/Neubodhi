@@ -32,6 +32,7 @@ const about = {
       {
         name: "Mr. Kiran Jadhav",
         role: "CMD at Accurate Group",
+        mobileRole: "Chairman & Managing Director of the Accurate Group",
         image: "/images/kiran-jadhav.png",
         mobileQuote:
           "Chairman & Managing Director of the Accurate Group",
@@ -41,6 +42,7 @@ const about = {
       {
         name: "Mr. Dharmesh Gala",
         role: "Director of AI & Robotics",
+         mobileRole: "Director at NeuBodhi, driving the convergence of AI & Robotics",
         image: "/images/dharmesh-gala.png",
         mobileQuote:
           "Director at Neubodhi, driving the convergence of AI & Robotics",
@@ -50,6 +52,7 @@ const about = {
       {
         name: "Mr. Sarvesh Devi",
         role: "Vice President",
+        mobileRole: "Vice President at NeuBodhi driving excellence",
         image: "/images/sarvesh-devi.png",
         mobileQuote: "Vice President at Neubodhi driving excellence",
         quote:
