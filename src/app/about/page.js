@@ -171,7 +171,7 @@ export default function AboutPage() {
       </section>
 
       {/* LEADERS */}
-      <section className="w-full px-4 lg:px-20 py-[48px] lg:py-28 bg-[#FAFAFA]">
+      <section className="w-full px-4 lg:px-20 py-12 lg:py-28 bg-[#FAFAFA]">
         <div className="mx-auto max-w-8xl text-center">
           <h2 className="font-['Orbitron'] text-[32px] lg:text-[52px] mb-2 text-[#1B1B1B]">
             {leaders.title}
@@ -196,7 +196,7 @@ export default function AboutPage() {
         className="object-cover"
       />
 
-      <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/70 to-transparent">
+      <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-linear-to-t from-black/70 to-transparent">
         <p className="text-white text-[14px] font-medium">
           {leader.name}
         </p>
@@ -254,7 +254,7 @@ export default function AboutPage() {
             className="object-cover"
           />
 
-          <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-b from-zinc-900/20 to-zinc-900 h-20">
+          <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-linear-to-b from-zinc-900/20 to-zinc-900 h-20">
             <p className="text-slate-50 text-xl font-light font-['Exo_2'] leading-6 text-center">
               {leader.name}
             </p>
@@ -271,7 +271,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA SECTION */}
-      <section className="w-full lg:px-20 pb-[40px] lg:pb-28">
+      <section className="w-full lg:px-20 pb-10 lg:pb-28">
         <div
           className=" items-start
       relative 
@@ -282,7 +282,6 @@ export default function AboutPage() {
       lg:rounded-[72px]
       overflow-hidden
       grid grid-cols-1 lg:grid-cols-2
-      items-center
       p-6 sm:p-10 lg:p-14
     "
         >
