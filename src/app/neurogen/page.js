@@ -3,7 +3,6 @@ import Link from "next/link";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import CtaSection from "@/components/CtaSection";
 import ProjectFeatures from "@/components/projects/ProjectFeatures";
-import ProjectCTA from "@/components/projects/ProjectCTA";
 import {
   neurogenFlowSteps,
   neurogenKeyFunctionalities,
@@ -23,7 +22,7 @@ export default function NeurogenPage() {
       <section className="relative max-h-[380px] sm:max-h-[750px] w-full overflow-hidden bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#def2fb] to-100%">
         <Link
           href="/projects"
-          className="absolute left-4 top-[28px] z-20 flex items-center gap-2 rounded-xl bg-[rgba(245,248,255,0.2)] p-3 sm:left-20"
+          className="absolute left-4 top-[28px] z-20 flex items-center gap-2 rounded-xl bg-slate-50/20 p-3 sm:left-20"
         >
           <Image
             src="/images/neurogen/back-arrow.svg"
@@ -32,7 +31,7 @@ export default function NeurogenPage() {
             height={18}
             aria-hidden
           />
-          <span className="font-['Exo_2'] text-base font-medium text-[#1b1b1b]">
+          <span className="text-zinc-900 text-base font-medium font-['Exo_2']">
             Back
           </span>
         </Link>
@@ -191,37 +190,6 @@ export default function NeurogenPage() {
         <CtaSection />
       </div>
     </main>
-  );
-}
-
-function ProductStatCard({ value, valueSize, text, variant, py }) {
-  const isPrimary = variant === "primary";
-
-  return (
-    <div
-      className={`flex h-[272px] w-full max-w-[238px] flex-col justify-center rounded-[32px] px-6 ${
-        isPrimary ? "bg-[#484ab8] text-[#f8f8ff]" : "bg-[#f8f8ff] text-[#1b1b1b]"
-      }`}
-    >
-      <p
-        className={`font-['Orbitron'] leading-tight ${
-          valueSize === "title"
-            ? "text-[48px] leading-normal"
-            : valueSize === "statWide"
-              ? "text-[54px]"
-              : "text-[64px]"
-        }`}
-      >
-        {value}
-      </p>
-      <p
-        className={`mt-4 font-['Exo_2'] font-light leading-[1.4] ${
-          isPrimary ? "text-2xl leading-[30px]" : "text-xl sm:text-2xl sm:leading-[30px]"
-        }`}
-      >
-        {text}
-      </p>
-    </div>
   );
 }
 
