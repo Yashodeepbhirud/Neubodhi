@@ -9,7 +9,7 @@ const SECTION_DESCRIPTION_CLASS =
   "w-full text-left text-justify text-neutral-500 text-lg lg:text-xl leading-8";
 
 const MODULE_DESCRIPTION_CLASS =
-  "w-full text-left text-justify text-neutral-500 text-xl font-light font-['Exo_2'] leading-8";
+  "self-stretch text-center justify-center text-zinc-500 text-base font-light font-['Exo_2']";
 
 function CapabilityCard({ item }) {
   return (
@@ -57,7 +57,7 @@ function ModuleCard({ item, align = "center" }) {
             height={72}
             className="h-[72px] w-[72px] object-contain"
           />
-          <h3 className="text-center text-[32px] font-normal font-['Exo_2'] leading-snug text-zinc-900">
+          <h3 className="self-stretch text-center justify-start text-black text-2xl font-normal font-['Exo_2']">
             {item.title}
           </h3>
         </div>
@@ -287,14 +287,15 @@ const DigitalTwin = () => {
       </div>
 
       {/* ─── Tracking Tech Section ─── */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 -mt-12 pb-32">
         <ProjectShowcase
           data={{ highlight: digitalTwinData.trackingTechHighlight }}
           embedded
+          highlightVariant="digitalTwin"
         />
       </div>
 {/* ─── Technology Stack Section ─── */}
-<div className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-[80px] pb-32">
+<div className="max-w-[1440px] mx-auto px-6 lg:px-12 -mt-12 pb-32">
   <div className="flex justify-center mb-16">
     <div className="px-8 py-3 bg-[#F3F4F6] rounded-full">
       <span className="text-[#1B1B1B] text-[18px] font-medium font-['Exo_2']">
@@ -303,7 +304,7 @@ const DigitalTwin = () => {
     </div>
   </div>
 
-  <div className="relative h-[360px]">
+  <div className="relative -mt-12 h-[360px]">
     <Image
       src="/jnpaDIgitalTwin/dashedZigzagLine.svg"
       alt="Technology Flow"
@@ -335,7 +336,12 @@ const DigitalTwin = () => {
   </div>
 </div>
 
-      <ProjectCTA data={digitalTwinData.wantToTrackPortsCta} />
+      <div className="-mt-24">
+        <ProjectCTA
+          data={digitalTwinData.wantToTrackPortsCta}
+          mutedDescription
+        />
+      </div>
     </section>
   );
 };
