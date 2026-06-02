@@ -107,15 +107,15 @@ const DigitalTwin = () => {
 
           <div className="flex flex-col">
             {/* Top Row */}
-            <div className="pt-4 sm:pt-8 flex items-center shrink-0">
-              <h2 className="text-zinc-900 text-xl font-normal font-['Orbitron'] sm:text-2xl lg:ml-[75px] lg:text-3xl">
+            <div className="pt-4 sm:pt-8 flex items-center shrink-0 ">
+              <h2 className="text-zinc-900 text-xl font-normal font-['Orbitron'] sm:text-2xl lg:text-3xl lg:ml-[45px]">
                 {digitalTwinData.title}
               </h2>
             </div>
 
             {/* Hero Section */}
             <div className="flex flex-col justify-center">
-              <h1 className="text-center text-transparent bg-clip-text bg-gradient-to-r from-[#1B1B1B] to-[#5A5C9D] text-[clamp(2.5rem,12vw,10.625rem)] font-bold font-['Orbitron'] leading-[0.95] shrink-0">
+              <h1 className="text-center text-transparent bg-clip-text bg-gradient-to-r from-[#1B1B1B] to-[#5A5C9D] text-[clamp(2.5rem,12vw,10.625rem)] font-bold font-['Orbitron'] leading-[0.95] shrink-0 lg:mr-16 font-weight-700">
                 MONITORING
               </h1>
               <div className="flex items-end justify-center -mt-8 sm:-mt-14 md:-mt-18 lg:-ml-80 lg:-mt-26">
