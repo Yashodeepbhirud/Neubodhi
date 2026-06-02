@@ -1,0 +1,24 @@
+meta {
+  name: contact us
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/api/contact
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "vishal",
+    "email": "vishal.bhure@accurateic.com",
+    "subject": "test",
+    "message": "Hello, I would like to get in touch regarding your services."
+  }
+}
+
+settings {
+  encodeUrl: true
+}

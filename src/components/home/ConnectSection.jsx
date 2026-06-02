@@ -2,44 +2,9 @@
 
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import Image from "next/image";
-import { useState } from "react";
+import ContactForm from "@/components/contact/ContactForm";
 
 export default function ConnectSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const isActive = name.trim() && email.trim() && message.trim();
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!isActive) return;
-
-    try {
-      setLoading(true);
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        alert("Message sent successfully!");
-        setName("");
-        setEmail("");
-        setMessage("");
-      } else {
-        alert("Failed to send message");
-      }
-    } catch {
-      alert("Something went wrong!");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <section className="relative bg-[#1B1B1B] w-full overflow-hidden">
       {/* TOP TAG */}
@@ -54,31 +19,33 @@ export default function ConnectSection() {
         <TextRevealCard
           text="You got an idea"
           revealText={
-          <span className="flex items-center gap-2 justify-center">
-            We got the solution
-            <Image
-              src="/icons/idea.svg"
-              alt="Lightbulb"
-              width={34}
-              height={34}
-              className="inline-block"
-            />
-          </span>
+            <span className="flex items-center gap-2 justify-center">
+              We got the solution
+              <Image
+               src="/icons/idea.svg"
+                alt="Lightbulb"
+                width={34}
+                height={34}
+                className="inline-block"
+              />
+            </span>
           }
           className="hidden sm:block text-xl font-['Exo_2']"
         />
         <div className="sm:hidden flex flex-col items-center">
           <span className="text-neutral-400 text-2xl text-center font-normal font-['Orbitron'] leading-8">
-            You got an idea?<br/>
+            You got an idea?
+            <br />
           </span>
           <span className="text-slate-50 text-2xl text-center font-normal font-['Orbitron'] leading-8">
-            We got your solution<br/>
+            We got your solution
+            <br />
           </span>
         </div>
       </div>
 
       {/* ===== LOWER MAIN BOX === */}
-      <div className="max-w-full mx-auto px-6 lg:px-20 pb-18 grid grid-cols-1 lg:grid-cols-2 lg:gap-80 gap-10">
+      <div className="mx-auto grid w-full max-w-8xl grid-cols-1 gap-10 px-4 pb-18 sm:px-6 md:px-20 lg:grid-cols-2 lg:gap-12 xl:gap-16">
 
         {/* LEFT CONTENT */}
         <div className="hidden sm:block">
@@ -108,83 +75,16 @@ export default function ConnectSection() {
             ))}
           </ul>
         </div>
+          {/* RIGHT FORM */}
 
-        {/* RIGHT FORM */}
-        <form onSubmit={handleSubmit} className="space-y-8">
-          <input
-            placeholder="Your Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="
-              w-full bg-transparent border-b border-[#3A3A3A]
-              py-3 text-white placeholder:text-[#7A7A7A]
-              focus:outline-none
-            "
+        <div className="lg:flex lg:h-full lg:flex-col lg:justify-center">
+          <ContactForm
+            variant="dark"
+            buttonText="Let's Connect"
+            textareaPlaceholder="Enter Message"
+            textareaRows={3}
           />
-
-          <input
-            placeholder="Your Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="
-              w-full bg-transparent border-b border-[#3A3A3A]
-              py-3 text-white placeholder:text-[#7A7A7A]
-              focus:outline-none
-            "
-          />
-
-          <textarea
-            placeholder="Enter Message"
-            rows={3}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="
-              w-full bg-transparent border-b border-[#3A3A3A]
-              py-3 text-white placeholder:text-[#7A7A7A]
-              resize-none focus:outline-none
-            "
-          />
-
-          {/* BUTTON */}
-          <button
-            type="submit"
-            disabled={!isActive || loading}
-            className={`
-              group relative w-full h-16 overflow-hidden rounded-2xl
-              flex items-center justify-between px-6 font-['Exo_2']
-              transition-all duration-300
-              ${
-                isActive
-                  ? "bg-[#484AB8]"
-                  : "bg-[#6F6F6F] cursor-not-allowed"
-              }
-            `}
-          >
-            <span className="text-white font-semibold z-10">
-              {loading ? "Sending..." : "Lets Connect"}
-            </span>
-
-            <span 
-            className={`
-              absolute right-2 w-12 h-12 rounded-lg flex items-center justify-center
-              transition-all duration-500 ease-in-out
-              ${
-                isActive
-                  ? "bg-white text-black group-hover:w-145 group-hover:rounded-2xl"
-                  : "bg-[#B5B5B5] text-[#777]"
-                }
-            `}
-            >
-            <Image
-              src="/icons/back-button.svg"
-              alt="Hover SVG"
-              width={24}
-              height={24}
-              className={isActive ? "group-hover:-rotate-45" : ""}
-            />
-           </span>
-          </button>
-        </form>
+        </div>
       </div>
     </section>
   );

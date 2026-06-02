@@ -1,6 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# See https://help.github.com/articles/ignoring-files/
 
-# dependencies
+# --- Dependencies ---
 /node_modules
 /.pnp
 .pnp.*
@@ -10,37 +10,80 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# --- Next.js / build ---
 /.next/
 /out/
-
-# production
 /build
+/dist
+.turbo
+.swc/
 
-# misc
-.DS_Store
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
 *.pem
 
-# debug
+# --- Logs & debug ---
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
+.eslintcache
 
-# env files (can opt-in for committing if needed)
-.env*
+# --- Testing ---
+/coverage
+.nyc_output
+/playwright-report
+/test-results
 
-# vercel
-.vercel
-
-# typescript
+# --- TypeScript ---
 *.tsbuildinfo
 next-env.d.ts
-# user uploads (PII)
-/uploads/
 
-# Added by code-review-graph
+# --- Hosting ---
+.vercel
+
+# --- OS & editor noise ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Browser incomplete downloads
+*.crdownload
+
+# --- User uploads (PII — resumes, form attachments) ---
+/uploads/*
+!/uploads/resumes/
+/uploads/resumes/*
+!/uploads/resumes/.gitkeep
+
+# --- Local knowledge graph / code review cache ---
 .code-review-graph/
+graphify-out/
+
+# --- Personal IDE settings (do not commit) ---
+.idea/
+.vscode/
+.cursor/
+!.cursor/rules/
+!.cursor/rules/**
+
+# --- Local AI assistant config (machine-specific; often contains paths/tokens) ---
+.claude/
+.gemini/
+.kiro/
+.qoder/
+.mcp.json
+.opencode.json
+
+# Duplicated agent instruction files (canonical copy: AGENTS.md if needed)
+CLAUDE.md
+GEMINI.md
+QODER.md
+.cursorrules
+.windsurfrules
