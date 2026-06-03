@@ -109,34 +109,6 @@ export const ioclHowItWorks = {
   buttonLink: "/contact",
 };
 
-export const ioclUnifiedPipeline = {
-  title: "From Fragmented Checks To A Unified Pipeline",
-  description:
-    "The platform consolidates long-term data from a single actionable pipeline — surfacing clarity across multiple detection sites and helping teams prioritise meaningful LPG safety work.",
-  icon: "/icons/realtime.svg",
-  items: [
-    {
-      title: "Unified Incident Dashboard Pipeline",
-      description:
-        "All site data in one pane — no switching between tools or manual aggregation.",
-    },
-    {
-      title: "Real-time Logging",
-      description:
-        "Every event is timestamped and persisted the moment it occurs on any node.",
-    },
-    {
-      title: "Send Data To Partners / Tools",
-      description:
-        "Native integrations to push events directly into your existing safety management tools.",
-    },
-    {
-      title: "A Database For Your AI",
-      description:
-        "Structured event data ready for ML model training and predictive leak analysis.",
-    },
-  ],
-};
 
 export const ioclPlatformMetrics = {
   items: [

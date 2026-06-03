@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectCTA from "@/components/projects/ProjectCTA";
 import CapabilitiesSection from "@/components/projects/CapabilitiesSection";
-import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities, keycapabilities,getunifiedsection} from "@/data/iocl";
+import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities, keycapabilities,getunifiedsection, ioclPlatformMetrics} from "@/data/iocl";
 
 const IoclPage = () => {
   return (
@@ -156,6 +156,16 @@ const IoclPage = () => {
           capabilities={getunifiedsection}
         />
       </section>
+
+
+      <div className="flex flex-row justify-center gap-8">
+        {ioclPlatformMetrics.items.map((item, index) => (
+          <div key={index} className="flex flex-col items-center">
+            <span className="text-zinc-900 text-4xl font-semibold font-['Exo_2']">{item.value}</span>
+            <span className="text-neutral-400 text-sm font-normal font-['Exo_2']">{item.label}</span>
+          </div>
+        ))}
+      </div>
 
       <div className="mt-4 sm:mt-0 lg:-mt-12">
         <ProjectCTA
