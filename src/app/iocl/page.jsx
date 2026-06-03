@@ -115,23 +115,22 @@ const IoclPage = () => {
               {ioclProductHighlight.cards.map((stat, index) => (
                 <div
                   key={index}
-                  className={`flex w-full max-w-[280px] h-[200px] flex-col justify-center gap-2.5 rounded-[24px] px-5 py-8 sm:w-[238px] sm:h-[272px] sm:rounded-[32px] sm:px-6 sm:py-14
+                  className={`flex w-full max-w-[280px] min-h-[200px] flex-col justify-center gap-2.5 rounded-[24px] px-5 py-8 sm:w-[238px] sm:min-h-[272px] sm:rounded-[32px] sm:px-6 sm:py-14
                     ${index === 1 ? "bg-[#484AB8]" : "bg-slate-50"}`}
                 >
-                  <div className="flex w-full flex-col justify-center gap-3 sm:w-48 sm:gap-4">
+                  <div className="flex w-full min-w-0 flex-col justify-center gap-3 sm:gap-4">
                     <div
-                      className={`whitespace-nowrap font-semibold font-['Orbitron'] leading-tight sm:leading-9
-                        text-2xl sm:text-6xl
+                      className={`whitespace-nowrap font-semibold font-['Orbitron'] leading-tight text-2xl sm:text-3xl lg:text-4xl
                         ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
                     >
                       {stat.value}
                     </div>
-                    <div
-                      className={`text-lg font-light leading-7 font-['Exo_2'] sm:text-2xl sm:leading-8
+                    <p
+                      className={`break-words text-sm font-light leading-5 font-['Exo_2'] sm:text-base sm:leading-6 lg:text-lg lg:leading-7
                         ${index === 1 ? "text-slate-50" : "text-zinc-900"}`}
                     >
                       {stat.text}
-                    </div>
+                    </p>
                   </div>
                 </div>
               ))}
