@@ -35,7 +35,7 @@ function ServiceMenuItem({ item }) {
   return (
     <Link
       href={item.href}
-      className="flex items-center gap-3 px-3 py-2 text-sm text-zinc-900 transition-colors hover:bg-zinc-100 rounded hover:text-black"
+      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-900 transition-colors hover:bg-[#F1F1FA] hover:text-black"
     >
       <Image
         src={item.icon}
@@ -53,6 +53,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
 
   const isActive = (href) => {
     if (href === "/") {
@@ -62,8 +63,8 @@ export default function Navbar() {
   };
 
   return (
-  <nav className="w-full bg-transparent z-[60] relative">
-      <div className="mx-auto max-w-8xl flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 lg:gap-x-12">
+    <nav className="relative z-50 w-full bg-transparent">
+      <div className="mx-auto flex max-w-8xl items-center justify-between gap-x-4 px-4 py-6 sm:gap-x-6 sm:px-6 md:px-20 lg:gap-x-12">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
             src="/images/neubodhi-logo.png"
@@ -76,28 +77,43 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden sm:flex flex-row gap-4 sm:gap-6 text-sm sm:text-base">
+        <div className="hidden sm:flex flex-row items-center gap-4 sm:gap-6 lg:gap-7 text-sm sm:text-base">
           {navItems.map((item) =>
             item.submenu ? (
-              <div key={item.name} className="relative group">
+              <div
+                key={item.name}
+                className="relative"
+                onMouseEnter={() => setDesktopServicesOpen(true)}
+                onMouseLeave={() => setDesktopServicesOpen(false)}
+              >
                 <button
                   type="button"
                   aria-haspopup="menu"
-                  aria-expanded={item.submenu.some((sub) => isActive(sub.href))}
-                  className={`text-base font-normal font-exo2 inline-flex items-center gap-1 bg-transparent text-left ${
+                  aria-expanded={desktopServicesOpen}
+                  onFocus={() => setDesktopServicesOpen(true)}
+                  className={`inline-flex items-center gap-1 bg-transparent text-left text-base font-normal font-exo2 transition-colors ${
                     item.submenu.some((sub) => isActive(sub.href))
                       ? "text-zinc-900"
                       : "text-neutral-400 hover:text-zinc-900"
                   }`}
                 >
                   {item.name}
-                  <span className="text-sm transition-transform duration-300 group-hover:rotate-180">
+                  <span
+                    className={`text-sm transition-transform duration-300 ${
+                      desktopServicesOpen ? "rotate-180" : ""
+                    }`}
+                  >
                     ▾
-                  </span>{" "}
+                  </span>
                 </button>
 
-                <div className="absolute left-0 top-full z-9999 mt-2 min-w-[150px] overflow-hidden rounded-lg border border-zinc-200 bg-[#F3F3FF] opacity-0 invisible transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                  {" "}
+                <div
+                  className={`absolute left-0 top-full z-50 w-[164px] overflow-hidden rounded-xl bg-[#F8F8FF]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(18,18,28,0.08)] transition-all duration-200 ease-out ${
+                    desktopServicesOpen
+                      ? "translate-y-0 opacity-100 pointer-events-auto"
+                      : "-translate-y-1 opacity-0 pointer-events-none"
+                  }`}
+                >
                   {item.submenu.map((subItem) => (
                     <ServiceMenuItem key={subItem.href} item={subItem} />
                   ))}
@@ -107,7 +123,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-base font-normal font-exo2 ${
+                className={`text-base font-normal font-exo2 transition-colors ${
                   isActive(item.href)
                     ? "text-zinc-900"
                     : "text-neutral-400 hover:text-zinc-900"
@@ -145,15 +161,15 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="sm:hidden absolute right-4 top-[62px] w-[150px] bg-[#F3F3FF] rounded-2xl shadow-lg py-3 z-50">
-          <div className="flex flex-col gap-2 px-4 text-right">
+        <div className="sm:hidden absolute right-4 top-[62px] w-[200px] bg-[#F8F8FF] rounded-2xl py-3 z-50">
+          <div className="flex flex-col gap-1 px-4">
             {navItems.map((item) =>
               item.submenu ? (
-                <div key={item.name} className="flex flex-col items-end">
+                <div key={item.name} className="flex flex-col">
                   <button
                     type="button"
                     onClick={() => setMobileServicesOpen((prev) => !prev)}
-                    className={`flex w-full items-center justify-end gap-2 text-right text-[15px] font-normal font-exo2 transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-lg px-2 py-2 text-[15px] font-normal font-exo2 transition-colors ${
                       item.submenu.some((sub) => isActive(sub.href))
                         ? "text-zinc-900"
                         : "text-neutral-500 hover:text-zinc-900"
@@ -166,12 +182,18 @@ export default function Navbar() {
                         mobileServicesOpen ? "rotate-180" : ""
                       }`}
                     >
-                      ▼
+                      ▾
                     </span>
                   </button>
 
-                  {mobileServicesOpen && (
-                    <div className="mt-2 flex flex-col items-end space-y-1">
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ${
+                      mobileServicesOpen
+                        ? "max-h-40 opacity-100 mt-1"
+                        : "max-h-0 opacity-0"
+                    }`}
+                  >
+                    <div className="flex flex-col gap-1 pl-2">
                       {item.submenu.map((subItem) => (
                         <Link
                           key={subItem.href}
@@ -180,13 +202,19 @@ export default function Navbar() {
                             setMobileOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="py-2 text-right text-[14px] font-normal font-exo2 text-zinc-900 transition-colors hover:text-black"
+                          className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-exo2 text-zinc-900 transition-colors hover:bg-[#F1F1FA] hover:text-black"
                         >
+                          <Image
+                            src={subItem.icon}
+                            width={16}
+                            height={16}
+                            alt={`${subItem.name} icon`}
+                          />
                           {subItem.name}
                         </Link>
                       ))}
                     </div>
-                  )}
+                  </div>
                 </div>
               ) : (
                 <Link
@@ -196,7 +224,7 @@ export default function Navbar() {
                     setMobileOpen(false);
                     setMobileServicesOpen(false);
                   }}
-                  className={`py-2 text-right text-[15px] font-normal font-exo2 transition-colors ${
+                  className={`rounded-lg px-2 py-2 text-[15px] font-normal font-exo2 transition-colors ${
                     isActive(item.href)
                       ? "text-zinc-900"
                       : "text-neutral-500 hover:text-zinc-900"

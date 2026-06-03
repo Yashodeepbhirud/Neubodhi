@@ -6,12 +6,23 @@ export default function GrowthSection() {
     <section className="relative w-full bg-[#1B1B1B] py-14 sm:py-20 md:py-24 overflow-hidden">
       {/* BACKGROUND (FULL WIDTH) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        {/* Mobile Background */}
+  <div className="lg:hidden absolute inset-0 flex justify-center">
+    <Image
+      src="/rectangle23.svg"
+      alt="background glow"
+      width={1400}
+      height={1400}
+      className="absolute w-[960px] max-w-none bottom-168 rotate-94 translate-x-12 object-cover object-left-top opacity-[0.30]"
+    />
+  </div>
+
         <Image
           src="/rectangle21.svg"
           alt="background glow"
           width={960}
           height={990}
-          className="absolute  lg:-top-35 rotate-40 lg:-rotate-10 translate-x-6 object-cover object-left-top opacity-[0.38]"
+          className="hidden lg:block absolute lg:-top-35 rotate-40 lg:-rotate-10 translate-x-6 object-cover object-left-top opacity-[0.38]"
         />
         <Image
           src="/rectangle22.svg"

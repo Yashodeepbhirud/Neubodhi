@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "@/data";
 import ServiceBanner from "@/components/services/ServiceBanner";
@@ -34,6 +33,11 @@ export default async function ServiceDetailsPage({ params }) {
     notFound();
   }
 
+  const introCards = [
+    { title: "What We Do?", content: service.introduction.description },
+    { title: "How We Approach?", content: service.introduction.highlight },
+  ];
+
   return (
     <main className="w-full overflow-hidden bg-[#F7F8FB]">
       {/* HERO SECTION */}
@@ -45,42 +49,34 @@ export default async function ServiceDetailsPage({ params }) {
         background={service.hero.background}
       />
 
-      <section className="w-full py-12">
-        <div className="w-[96%] xl:w-[92%] 2xl:w-[92%] mx-auto">
+      <section className="w-full py-10 lg:py-14">
+        <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-[32px] sm:rounded-[40px] p-6 sm:p-8 text-center">
-              <div className="flex justify-center">
-                <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 text-sm font-light text-zinc-900 font-['Exo_2']">
-                  What We Do?
-                </h3>
-              </div>
+            {introCards.map((card) => (
+              <article
+                key={card.title}
+                className="rounded-[32px] sm:rounded-[40px] p-6 sm:p-8 text-center"
+              >
+                <div className="flex justify-center">
+                  <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 text-sm font-light text-zinc-900 font-['Exo_2']">
+                    {card.title}
+                  </h3>
+                </div>
 
-              <p className="text-[14px] font-light leading-[150%] tracking-[0%] text-center align-middle text-zinc-900 font-['Exo_2']">
-                {service.introduction.description}
-              </p>
-            </div>
-
-            <div className="rounded-[32px] sm:rounded-[40px] p-6 sm:p-8">
-              <div className="flex justify-center">
-                <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 text-sm font-light text-zinc-900 font-['Exo_2']">
-                  How We Approach?
-                </h3>
-              </div>
-
-              <p className="text-[14px] font-light leading-[150%] tracking-[0%] text-center align-middle text-zinc-900 font-['Exo_2']">
-                {service.introduction.highlight}
-              </p>
-            </div>
+                <p className="text-sm font-light leading-relaxed text-zinc-900 font-['Exo_2']">
+                  {card.content}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CAPABILITIES */}
-      <section className="w-full py-12">
-        <div className="w-[96%] xl:w-[92%] 2xl:w-[92%] mx-auto">
+      <section className="w-full py-10 lg:py-14">
+        <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
           <div className="rounded-[40px] sm:rounded-[56px] lg:rounded-[72px] bg-zinc-900 px-6 py-12 sm:px-10 sm:py-14 lg:py-16 min-h-[420px] sm:min-h-[480px] lg:min-h-[539px] flex flex-col justify-center text-center">
-            {" "}
-            <h2 className="mb-8 text-[40px] sm:text-[52px] lg:text-[64px] font-normal leading-[120%] tracking-[0%] text-slate-50 font-['Orbitron']">
+            <h2 className="mb-8 text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-slate-50 font-['Orbitron']">
               Key Capabilities
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -89,7 +85,7 @@ export default async function ServiceDetailsPage({ params }) {
                   key={capability}
                   className="flex min-h-[100px] sm:min-h-[112px] items-center justify-center rounded-[20px] sm:rounded-[24px] border border-slate-50 bg-zinc-950/70 p-5 sm:p-6"
                 >
-                  <p className="text-[20px] sm:text-[22px] font-light leading-[150%] tracking-[0%] text-center text-slate-50 font-['Exo_2']">
+                  <p className="text-lg sm:text-xl lg:text-2xl font-light leading-relaxed text-center text-slate-50 font-['Exo_2']">
                     {capability}
                   </p>
                 </div>
@@ -100,17 +96,27 @@ export default async function ServiceDetailsPage({ params }) {
       </section>
 
       {/* APPLICATIONS */}
-      <section className="w-full py-12">
-        <div className="w-[96%] xl:w-[92%] mx-auto">
+      <section className="w-full py-10 lg:py-14">
+        <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
           <div className="mb-10 text-center">
-            <h2 className="text-[40px] sm:text-[52px] lg:text-[64px] font-normal leading-[120%] text-[#1B1B1B] font-['Orbitron']">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-[#1B1B1B] font-['Orbitron']">
               Applications
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6">
-            {service.applications.map((item) => (
-              <div key={item.title} className="w-full sm:w-[48%] lg:w-[31.5%]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {service.applications.map((item, index) => {
+              const isLast = index === service.applications.length - 1;
+              const shouldCenterOnLg =
+                service.applications.length > 3 &&
+                service.applications.length % 3 === 1 &&
+                isLast;
+
+              return (
+              <article
+                key={item.title}
+                className={`w-full ${shouldCenterOnLg ? "lg:col-start-2" : ""}`}
+              >
                 <div className="flex flex-col items-center text-center">
                   <div className="relative h-[220px] sm:h-[260px] lg:h-[320px] w-full overflow-hidden rounded-[32px] sm:rounded-[40px] lg:rounded-[48px]">
                     <Image
@@ -121,12 +127,12 @@ export default async function ServiceDetailsPage({ params }) {
                     />
                   </div>
 
-                  <p className="mt-5 text-[16px] sm:text-[18px] font-light leading-[150%] text-zinc-900 font-['Exo_2']">
+                  <p className="mt-5 text-base sm:text-lg font-light leading-relaxed text-zinc-900 font-['Exo_2']">
                     {item.title}
                   </p>
                 </div>
-              </div>
-            ))}
+              </article>
+            )})}
           </div>
         </div>
       </section>
