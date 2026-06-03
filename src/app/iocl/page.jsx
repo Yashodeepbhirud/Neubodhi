@@ -43,10 +43,10 @@ const IoclPage = () => {
 
             <div className="order-2 relative mx-auto aspect-[4/3] w-full max-w-md sm:max-w-lg md:mx-0 md:max-w-none md:aspect-auto md:h-[340px] lg:h-[460px] xl:h-[520px]">
               <Image
-                src="/iocl/iocl-hero.png"
-                alt="IOCL hero dashboard"
+                src="/iocl/aldds-hero.png"
+                alt="aldds-hero-dashboard"
                 fill
-                className="object-contain object-center md:object-right"
+                className="object-contain object-center md:object-right -translate-x-30  translate-y-30"
                 priority
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
               />
@@ -57,11 +57,11 @@ const IoclPage = () => {
 
 
       
-      {/* What is iocl */}
+      {/* What is ALDDS */}
       <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
         <div className="mx-auto flex max-w-8xl flex-col items-center gap-2">
           <h2 className="text-center font-['Orbitron'] text-3xl text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
-            What is a <span className="font-semibold">IOCL</span>?
+            What is a <span className="font-semibold">ALDDS</span>?
           </h2>
           <div className="h-1 -mt-2 w-[22px] rounded-[40px] bg-[#1b1b1b]" />
           <p className="mt-6 text-center font-['Exo_2'] text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]">

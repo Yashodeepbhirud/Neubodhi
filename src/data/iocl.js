@@ -1,12 +1,12 @@
 export const ioclHero = {
   heading: "Data Collection & Leak Detection Platform",
-  title: "IOCL",
+  title: "ALDDS",
   description:
     "Enhancing LPG safety through intelligent post-filling inspection, acoustic leak detection, and real-time operational visibility",
 };
 
 export const ioclSection = {
-  title: "what is IOCL?",
+  title: "what is ALDDS?",
   icon: "/icons/dash-icon.svg",
   description:
     "An integrated software stack for LPG cylinder post-filling that fuses industrial vision with acoustic imaging on the production line — recording, synchronising, and reviewing multi-modal data while running real-time acoustic leak detection straight into a central operations dashboard.",
