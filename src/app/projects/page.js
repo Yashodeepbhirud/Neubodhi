@@ -25,7 +25,10 @@ export default function Projects() {
       {/* PROJECT CARDS (DYNAMIC) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4">
         {projects.map((project) => {
-          const href = project.slug === "surveillance-ai" ? "/psim" : `/projects/${project.slug}`;
+          const href =
+            project.slug === "surveillance-ai"
+              ? "/psim"
+              : `/projects/${project.slug}`;
           const hasVideo = Boolean(project.heroSection?.heroVideo);
           const hasImage = Boolean(project.heroSection?.heroImage);
 
@@ -63,15 +66,16 @@ export default function Projects() {
                   />
                 </div>
 
-              {/* TITLE OVERLAY */}
-              <div className="absolute bottom-4 left-4 text-white font-['Exo_2']">
-                <h3 className="text-lg font-bold">
-                  {project.heroSection?.heroTitle}
-                </h3>
+                {/* TITLE OVERLAY */}
+                <div className="absolute bottom-4 left-4 text-white font-['Exo_2']">
+                  <h3 className="text-lg font-bold">
+                    {project.heroSection?.heroTitle}
+                  </h3>
+                </div>
               </div>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
     </div>
   );
