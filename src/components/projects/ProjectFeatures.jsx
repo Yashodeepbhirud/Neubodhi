@@ -51,9 +51,9 @@ function FeatureStatCard({ card, layout = "default" }) {
           {mainValue}
         </span>
         {hasUnit && (
-          <span className="ml-2 align-super whitespace-nowrap text-xl font-bold sm:text-2xl lg:text-4xl">
-            {unit}
-          </span>
+         <span className="ml-1 align-super text-lg font-bold sm:text-xl lg:text-2xl">
+  {unit}
+</span>
         )}
       </h3>
 
