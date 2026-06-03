@@ -34,6 +34,7 @@ const ioclData={
     "productHighlight": {
       "title": "What We Brought To The Product?",
       "description": "A snapshot of the platform's existing leak detection range and its active real-time monitoring performance.",
+      "backgroundImage": "/iocl/stat-card-bg.svg",
       "stats": [
         {
           "value": "3",
