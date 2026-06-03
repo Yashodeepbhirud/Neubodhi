@@ -1,6 +1,8 @@
 export const ioclHero = {
   heading: "Data Collection & Leak Detection Platform",
   title: "IOCL",
+  description:
+    "Enhancing LPG safety through intelligent post-filling inspection, acoustic leak detection, and real-time operational visibility",
 };
 
 export const ioclSection = {

@@ -4,43 +4,53 @@ import ProjectCTA from "@/components/projects/ProjectCTA";
 import CapabilitiesSection, {
   CapabilityCard,
 } from "@/components/projects/CapabilitiesSection";
-import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities, keycapabilities,getunifiedsection, ioclPlatformMetrics} from "@/data/iocl";
+import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities, keycapabilities,getunifiedsection, ioclPlatformMetrics, ioclHero} from "@/data/iocl";
 
 const IoclPage = () => {
   return (
     <main className="w-full">
       {/* Hero */}
-      <section className="relative h-screen max-h-screen w-full overflow-hidden bg-gradient-to-b from-[rgba(248,248,255,1)] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[rgba(222,251,243,1)]">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center px-4 pb-4 pt-6 sm:px-0">
-          <Link
-            href="/projects"
-            className="mb-10 flex items-center gap-2 self-start rounded-xl bg-[rgba(245,248,255,0.2)] p-3"
-          >
-            <Image
-              src="/iocl/back-arrow-icon.svg"
-              alt=""
-              width={18}
-              height={18}
-              aria-hidden
-            />
-            <span className="font-['Exo_2'] text-base font-medium text-[#1b1b1b]">
-              Back
-            </span>
-          </Link>
-          <p className="text-center font-['Orbitron'] text-3xl text-[#1b1b1b] sm:text-[32px]">
-            Data Collection &amp; Leak Detection Platform
-          </p>
-          <h1 className="mt-4 bg-gradient-to-b from-[#1B1B1B] to-[#FF6A3D] bg-clip-text text-center font-['Orbitron'] text-9xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]">
-            IOCL
-          </h1>
-          <div className="relative mt-2 h-[480px] w-full max-w-[1040px] sm:h-[720px]">
-            <Image
-              src="/iocl/iocl-hero.png"
-              alt="IOCL hero dashboard"
-              fill
-              className="object-contain object-center -translate-y-28"
-              priority
-            />
+      <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#f8f8ff] via-[rgba(223,235,255,0.45)] to-white">
+        <Link
+          href="/projects"
+          className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-xl bg-[rgba(245,248,255,0.6)] p-2.5 sm:left-6 sm:top-6 sm:p-3 md:left-10 lg:left-20"
+        >
+          <Image
+            src="/iocl/back-arrow-icon.svg"
+            alt=""
+            width={18}
+            height={18}
+            aria-hidden
+          />
+          <span className="font-['Exo_2'] text-sm font-medium text-[#1b1b1b] sm:text-base">
+            Back
+          </span>
+        </Link>
+
+        <div className="mx-auto max-w-8xl px-4 pb-10 pt-16 sm:px-6 sm:pb-12 sm:pt-20 md:px-10 md:pb-14 md:pt-24 lg:px-20 lg:pb-16 lg:pt-28">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-16">
+            <div className="order-1 flex flex-col items-start text-left md:max-w-none">
+              <p className="font-['Orbitron'] text-lg font-medium leading-snug text-[#1b1b1b] sm:text-xl md:text-2xl lg:text-[32px] lg:leading-tight">
+                {ioclHero.heading}
+              </p>
+              <h1 className="mt-3 font-['Orbitron'] text-5xl font-bold leading-none text-[#1b1b1b] sm:mt-4 sm:text-6xl md:text-7xl lg:text-8xl xl:text-[120px] 2xl:text-[150px]">
+                {ioclHero.title}
+              </h1>
+              <p className="mt-4 max-w-xl font-['Exo_2'] text-sm font-light leading-relaxed text-[#808080] sm:mt-5 sm:text-base sm:leading-[1.6] md:mt-6 md:text-lg lg:max-w-lg">
+                {ioclHero.description}
+              </p>
+            </div>
+
+            <div className="order-2 relative mx-auto aspect-[4/3] w-full max-w-md sm:max-w-lg md:mx-0 md:max-w-none md:aspect-auto md:h-[340px] lg:h-[460px] xl:h-[520px]">
+              <Image
+                src="/iocl/iocl-hero.png"
+                alt="IOCL hero dashboard"
+                fill
+                className="object-contain object-center md:object-right"
+                priority
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+              />
+            </div>
           </div>
         </div>
       </section>
