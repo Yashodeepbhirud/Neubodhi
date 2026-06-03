@@ -4,6 +4,7 @@ import CapabilitiesSection from "@/components/projects/CapabilitiesSection";
 import CtaSection from "@/components/projects/CtaSection";
 import ProjectFeatures from "@/components/projects/ProjectFeatures";
 import FlowSection from "@/components/projects/FlowSection";
+import BackButton from "@/components/projects/BackButton";
 import {
   neurogenFlowSteps,
   neurogenKeyFunctionalities,
@@ -19,24 +20,13 @@ export const metadata = {
 export default function NeurogenPage() {
   return (
     <main className="w-full bg-[#f8f8ff] itemas-start">
+      {/* Back Button */}
+      <div className="lg:sticky lg:top-28 lg:z-50 px-4 sm:px-20">
+        <BackButton />
+      </div>
+
       {/* Hero */}
       <section className="relative max-h-[380px] sm:max-h-[750px] w-full overflow-hidden bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#def2fb] to-100%">
-        <Link
-          href="/projects"
-          className="absolute left-4 top-[28px] z-20 flex items-center gap-2 rounded-xl bg-slate-50/20 p-3 sm:left-20"
-        >
-          <Image
-            src="/images/neurogen/back-arrow.svg"
-            alt=""
-            width={18}
-            height={18}
-            aria-hidden
-          />
-          <span className="text-zinc-900 text-base font-medium font-['Exo_2']">
-            Back
-          </span>
-        </Link>
-
         <div className="relative mx-auto max-w-[1280px] px-4 pt-[106px] sm:px-0">
           <p className="text-center font-['Orbitron'] text-2xl font-normal text-[#1b1b1b] sm:text-[32px]">
             DATA EXTRACTOR
@@ -55,8 +45,6 @@ export default function NeurogenPage() {
               priority
             />
           </div>
-
-          
         </div>
       </section>
 
@@ -165,30 +153,6 @@ export default function NeurogenPage() {
     </main>
   );
 }
-
-// function FlowStep({ number, title, description }) {
-//   return (
-//     <div className="flex w-[200px] flex-col items-center text-center">
-//       <div className="relative size-14">
-//         <Image
-//           src="/images/neurogen/ellipse.svg"
-//           alt=""
-//           fill
-//           aria-hidden
-//         />
-//         <span className="absolute inset-0 flex items-center justify-center font-['Orbitron'] text-base font-semibold text-[#1b1b1b]">
-//           {number}
-//         </span>
-//       </div>
-//       <p className="mt-6 font-['Orbitron'] text-lg font-semibold text-[#f8f8ff]">
-//         {title}
-//       </p>
-//       <p className="mt-2 font-['Exo_2'] text-[13px] font-light leading-[1.45] text-[#b7b7b7]">
-//         {description}
-//       </p>
-//     </div>
-//   );
-// }
 
 function FunctionalityBlock({ label, title, items }) {
   return (

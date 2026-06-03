@@ -13,7 +13,7 @@ function FeatureStatCard({ card, layout = "default" }) {
       >
         <div className="flex w-48 flex-col items-start justify-center gap-4">
           <div
-            className={`h-14 self-stretch font-semibold font-['Orbitron'] leading-9 ${
+            className={`min-h-[56px] self-stretch font-semibold font-['Orbitron'] leading-9 whitespace-pre-line ${
               card.valueClassName ?? "text-6xl"
             } ${isLightText ? "text-slate-50" : "text-zinc-900"}`}
           >
@@ -38,7 +38,7 @@ function FeatureStatCard({ card, layout = "default" }) {
 
   return (
     <div
-      className={`flex w-full min-h-80 flex-col justify-center gap-6 rounded-[32px] px-10 py-12 shadow-xl sm:py-16 ${
+      className={`flex w-full min-h-20 flex-col justify-center gap-6 rounded-[32px] px-3 sm:px-10 py-8 sm:py-12 shadow-xl sm:py-16 ${
         isPrimary ? "bg-indigo-600" : "bg-slate-50"
       }`}
     >
@@ -92,7 +92,7 @@ export default function ProjectFeatures({ data }) {
               <h2 className="w-full text-3xl font-normal font-['Orbitron'] leading-[60px] text-slate-50 lg:w-96 lg:text-4xl">
                 {data.heading}
               </h2>
-              <p className="text-2xl font-extralight font-['Exo_2'] leading-9 text-violet-100">
+              <p className="text-2xl font-extralight font-['Exo_2'] sm:leading-9 text-violet-100">
                 {data.description}
               </p>
             </div>
@@ -123,7 +123,7 @@ export default function ProjectFeatures({ data }) {
           src={data.backgroundImage}
           alt=""
           fill
-          className="rotate-90 object-cover opacity-30 sm:rotate-6"
+          className="-rotate-180 object-cover opacity-20 sm:opacity-30 sm:rotate-6 "
           priority
         />
       </div>

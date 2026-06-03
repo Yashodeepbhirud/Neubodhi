@@ -6,6 +6,7 @@ import CtaSection from "@/components/projects/CtaSection";
 import { CapabilityCard } from "@/components/projects/CapabilitiesSection";
 import Feature from "@/components/projects/Feature";
 import FlowSection from "@/components/projects/FlowSection";
+import BackButton from "@/components/projects/BackButton";
 import {
   gbasApproachCards,
   gbasArchitectureSteps,
@@ -25,24 +26,13 @@ export default function GBASPage() {
 
   return (
     <main className="w-full bg-[#f8f8ff]">
+      {/* Back Button */}
+      <div className="relative px-4 sm:px-20 lg:sticky lg:top-29 lg:z-50">
+        <BackButton />
+      </div>
+
       {/* Hero */}
       <section className="relative  max-h-[560px] sm:max-h-[890px] w-full overflow-hidden bg-gradient-to-b from-[#f8f8ff] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#d4d4d4]">
-        <Link
-          href="/projects"
-          className="absolute left-4 top-[28px] z-20 flex items-center gap-2 rounded-xl bg-[rgba(245,248,255,0.2)] p-3 sm:left-20"
-        >
-          <Image
-            src="/images/neurogen/back-arrow.svg"
-            alt=""
-            width={18}
-            height={18}
-            aria-hidden
-          />
-          <span className="font-['Exo_2'] text-base font-medium text-[#1b1b1b]">
-            Back
-          </span>
-        </Link>
-
         <div className="mx-auto flex max-w-[1280px] flex-col items-center px-4 pb-4 pt-[106px] sm:px-0">
           <p className="text-center font-['Orbitron'] text-2xl text-[#1b1b1b] sm:text-[32px]">
             Ground Based Automation System
