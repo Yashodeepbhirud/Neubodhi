@@ -47,7 +47,7 @@ const IoclPage = () => {
 
 
       
-      {/* What is GBAS */}
+      {/* What is iocl */}
       <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
         <div className="mx-auto flex max-w-8xl flex-col items-center gap-2">
           <h2 className="text-center font-['Orbitron'] text-3xl text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
@@ -60,13 +60,27 @@ const IoclPage = () => {
       </section>
 
 
-  {/* Core Approach */}
-      <section className="flex flex-col items-center pt-20">
-        <CapabilitiesSection
-          tag="Core capabilites"
-          title="Unified LPG Leak Intelligence & Monitoring System"
-          capabilities={ioclCoreCapabilities}
-        />
+      {/* Core capabilities */}
+      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+        <div className="mx-auto flex max-w-8xl flex-col items-center gap-8">
+          <div className="rounded-[24px] bg-[#f3f3ff] p-4">
+            <p className="font-['Exo_2'] text-sm font-normal text-[#1b1b1b]">
+              Core capabilites
+            </p>
+          </div>
+
+          <div className="flex w-full flex-col items-center gap-6">
+            <h2 className="text-center font-['Orbitron'] text-[34px] font-medium leading-[50px] text-[#1b1b1b] sm:text-[40px]">
+              Unified LPG Leak Intelligence &amp; Monitoring System
+            </h2>
+          </div>
+
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
+            {ioclCoreCapabilities.map((item) => (
+              <CapabilityCard key={item.title} {...item} />
+            ))}
+          </div>
+        </div>
       </section>
 
 
