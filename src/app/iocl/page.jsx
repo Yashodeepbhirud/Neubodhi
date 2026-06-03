@@ -53,6 +53,7 @@ const IoclPage = () => {
           <h2 className="text-center font-['Orbitron'] text-3xl text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
             What is a <span className="font-semibold">IOCL</span>?
           </h2>
+          <div className="h-1 -mt-2 w-[22px] rounded-[40px] bg-[#1b1b1b]" />
           <p className="mt-6 text-center font-['Exo_2'] text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]">
     An integrated software stack for LPG cylinder post-filling that fuses industrial vision with acoustic imaging on the production line — recording, synchronising, and reviewing multi-modal data while running real-time acoustic leak detection straight into a central operations dashboard.
           </p>
