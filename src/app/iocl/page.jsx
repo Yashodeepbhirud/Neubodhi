@@ -207,12 +207,7 @@ const IoclPage = () => {
         </div>
       </section>
 
-      <div className="mt-4 sm:mt-0 lg:-mt-12">
-        <ProjectCTA
-          data={ioclHowItWorks}
-          mutedDescription
-        />
-      </div>
+      <ProjectCTA data={ioclHowItWorks} mutedDescription size="large" />
     </main>
   );
 };
