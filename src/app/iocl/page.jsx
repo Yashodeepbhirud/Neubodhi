@@ -5,9 +5,9 @@ import { ioclProductHighlight, ioclHowItWorks } from "@/data/iocl";
 
 const IoclPage = () => {
   return (
-    <main className="w-full bg-[#f8f8ff]">
+    <main className="w-full">
       {/* Hero */}
-      <section className="relative max-h-[560px] sm:max-h-[890px] w-full overflow-hidden bg-gradient-to-b from-[#f8f8ff] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#d4d4d4]">
+      <section className="relative max-h-[560px] sm:max-h-[890px] w-full overflow-hidden bg-gradient-to-b from-[rgba(248,248,255,1)] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[rgba(222,251,243,1)]">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center px-4 pb-4 pt-6 sm:px-0">
           <Link
             href="/projects"
@@ -27,7 +27,7 @@ const IoclPage = () => {
           <p className="text-center font-['Orbitron'] text-2xl text-[#1b1b1b] sm:text-[32px]">
             Data Collection &amp; Leak Detection Platform
           </p>
-          <h1 className="mt-4 bg-gradient-to-r from-[#1b1b1b] via-[#5d3535] via-[61.326%] to-[#898989] bg-clip-text text-center font-['Orbitron'] text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]">
+          <h1 className="mt-4 bg-gradient-to-b from-[#1B1B1B] to-[#FF6A3D] bg-clip-text text-center font-['Orbitron'] text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]">
             IOCL
           </h1>
           <div className="relative mt-2 h-[480px] w-full max-w-[1040px] sm:h-[720px]">
