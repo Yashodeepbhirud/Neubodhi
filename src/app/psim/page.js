@@ -372,12 +372,12 @@ export default function Page() {
 
                       {/* Plus / Close Icon */}
                       <div
-                        className={`relative flex h-11 w-11 items-center justify-center rounded-full transition-all duration-500 ${
+                        className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
                           isOpen ? "bg-transparent" : "bg-white"
                         }`}
                       >
                         <span
-                          className={`flex items-center justify-center text-[30px] leading-none transition-all duration-500 ${
+                          className={`absolute inset-0 flex items-center justify-center -translate-y-[2px] text-[26px] leading-none transition-all duration-500 ${
                             isOpen
                               ? "rotate-45 text-white"
                               : "rotate-0 text-[#1B1B1B]"
@@ -387,7 +387,6 @@ export default function Page() {
                         </span>
                       </div>
                     </button>
-
                     {/* Expand Content */}
                     <div
                       className={`grid transition-all duration-500 ease-in-out ${
