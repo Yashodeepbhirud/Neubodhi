@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectCTA from "@/components/projects/ProjectCTA";
 import CapabilitiesSection from "@/components/projects/CapabilitiesSection";
-import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities} from "@/data/iocl";
+import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities, keycapabilities,getunifiedsection} from "@/data/iocl";
 
 const IoclPage = () => {
   return (
@@ -122,7 +122,41 @@ const IoclPage = () => {
           </div>
         </div>
       </div>
-   
+        {/* Core Approach */}
+         <section className="pt-20">
+           <CapabilitiesSection
+             tag="Key Capabilities"
+             title="Build More Than Just A Recorder"
+             description="We integrated multi-camera pipelines, a recording controller with live status, and a React data viewer for synchronised visual and acoustic playback. Background workers and service scripts keep it reliable, while acoustic leak logic (ROI + dB bands) connects directly to a MongoDB-backed dashboard for notifications, trends, reports and operator settings.."
+             capabilities={keycapabilities}
+           />
+         </section>
+      <section className="flex flex-col items-center pt-20">
+        <h1 className="w-[900px] text-center text-zinc-900 text-6xl font-semibold font-['Exo_2'] leading-[76.80px]">
+          How Detection Actually Works & Data Capturing
+        </h1>
+        <p className="mt-4 text-center font-['Exo_2'] text-lg font-light leading-[1.6] text-[#808080]">
+          From Detection to Insight: How the System Captures, Processes, and Analyzes Critical Safety Data
+        </p>
+        <div className="relative mt-8 h-[480px] w-full max-w-[1040px] sm:h-[720px]">
+          <Image
+            src="/iocl/iocl-dashboard.png"
+            alt="IOCL dashboard"
+            fill
+            className="object-contain object-center"
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col items-center pt-20">
+        <CapabilitiesSection
+          tag="Key Capabilities"
+          title="From Fragmented Checks To  A Unified Pipeline"
+          description="The platform turns disconnected recording and review into a single, deployable system — surfacing leaks in real time and accumulating the data foundation for AI-driven inspection."
+          capabilities={getunifiedsection}
+        />
+      </section>
+
       <div className="mt-4 sm:mt-0 lg:-mt-12">
         <ProjectCTA
           data={ioclHowItWorks}

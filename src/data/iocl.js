@@ -30,26 +30,9 @@ export const ioclCoreCapabilities = [
   ]
 
 
-export const ioclProductHighlight = {
-  title: "What We Brought To The Product?",
-  description:
-    "A snapshot of the platform's existing leak detection range and its active real-time monitoring performance.",
-  backgroundImage: "/iocl/stat-card-bg.svg",
-  cards: [
-    { value: "3", text: "Camera sensors capturing the line" },
-    { value: "0–50%", text: "Hz acoustic band monitored" },
-    { value: "0–150+", text: "dB leak detection range" },
-    { value: "25+", text: "FPS live monitoring pipelines" },
-  ],
-};
+export const keycapabilities = [
 
-export const ioclBuildMoreThanRecorder = {
-  title: "Build More Than Just A Recorder",
-  description:
-    "We integrated multi-camera pipelines, a recording controller with live status, and a React data viewer for synchronised visual and acoustic playback. Background workers and service scripts keep it reliable, while acoustic leak logic (ROI + dB bands) connects directly to a MongoDB-backed dashboard for notifications, trends, reports and operator settings.",
-  icon: "/icons/realtime.svg",
-  items: [
-    {
+     {
       title: "Multi-Camera Data Recording",
       description:
         "Synchronised capture across three camera sensors — frames plus acoustic video and soundmaps — chunked and stored for review and training.",
@@ -69,8 +52,51 @@ export const ioclBuildMoreThanRecorder = {
       description:
         "Leak and anomaly events are pushed to the dashboard the moment they are detected, with imagery attached.",
     },
+  ]
+
+
+export const getunifiedsection = [
+
+     {
+      title: "Unified sensor-to-dashboard pipeline",
+      description:
+        "Manual recording, spreadsheets and ad-hoc video review collapse into one deployable system.",
+    },
+    {
+      title: "Real-time leak flagging",
+      description:
+        "Acoustic anomalies surface the moment they cross ROI and decibel thresholds — no waiting on spot checks.",
+    },
+    {
+      title: "Trend visibility across shifts",
+      description:
+        "Anomaly counters and reports roll up across today, this week and this month for supervisors.",
+    },
+    {
+      title: " A dataset foundation for AI",
+      description:
+        "Every validated event becomes labelled data for future visual-anomaly models.",
+    },
+  ]
+
+
+
+
+
+
+export const ioclProductHighlight = {
+  title: "What We Brought To The Product?",
+  description:
+    "A snapshot of the platform's existing leak detection range and its active real-time monitoring performance.",
+  backgroundImage: "/iocl/stat-card-bg.svg",
+  cards: [
+    { value: "3", text: "Camera sensors capturing the line" },
+    { value: "0–50%", text: "Hz acoustic band monitored" },
+    { value: "0–150+", text: "dB leak detection range" },
+    { value: "25+", text: "FPS live monitoring pipelines" },
   ],
 };
+
 
 export const ioclHowItWorks = {
   title: "Bring Intelligent Monitoring To Your Line",
