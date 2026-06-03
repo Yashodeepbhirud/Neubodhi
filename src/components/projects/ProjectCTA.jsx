@@ -18,6 +18,17 @@ export default function ProjectCTA({ data, mutedDescription = false }) {
           />
 
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-black/70 rounded-[72px]" />
+          {data.gradientimage && (
+            <div className="absolute right-0 top-0 h-full w-auto z-10">
+              <Image
+                src={data.gradientimage}
+                alt=""
+                width={400}
+                height={420}
+                className="h-full w-auto object-contain"
+              />
+            </div>
+          )}
 
           {data.foregroundImage && (
             <div className="hidden sm:block absolute bottom-[-60px] z-10">
