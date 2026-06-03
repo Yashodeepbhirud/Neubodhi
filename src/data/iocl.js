@@ -10,11 +10,8 @@ export const ioclSection = {
     "An integrated software stack for LPG cylinder post-filling that fuses industrial vision with acoustic imaging on the production line — recording, synchronising, and reviewing multi-modal data while running real-time acoustic leak detection straight into a central operations dashboard.",
 };
 
-export const ioclCoreCapabilities = {
-  title: "Core Capabilities",
-  subtitle: "Unified LPG Leak Intelligence & Monitoring System",
-  itemIcon: "/icons/squre-icon.svg",
-  items: [
+export const ioclCoreCapabilities = [
+
     {
       title: "Capture",
       description:
@@ -30,8 +27,8 @@ export const ioclCoreCapabilities = {
       description:
         "Monitor, review, and manage all operations through a centralised intelligence dashboard.",
     },
-  ],
-};
+  ]
+
 
 export const ioclProductHighlight = {
   title: "What We Brought To The Product?",

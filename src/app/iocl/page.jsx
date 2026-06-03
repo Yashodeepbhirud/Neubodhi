@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProjectCTA from "@/components/projects/ProjectCTA";
-import { ioclProductHighlight, ioclHowItWorks } from "@/data/iocl";
+import CapabilitiesSection from "@/components/projects/CapabilitiesSection";
+import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities} from "@/data/iocl";
 
 const IoclPage = () => {
   return (
     <main className="w-full">
       {/* Hero */}
-      <section className="relative max-h-[560px] sm:max-h-[890px] w-full overflow-hidden bg-gradient-to-b from-[rgba(248,248,255,1)] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[rgba(222,251,243,1)]">
+      <section className="relative h-screen max-h-screen w-full overflow-hidden bg-gradient-to-b from-[rgba(248,248,255,1)] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[rgba(222,251,243,1)]">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center px-4 pb-4 pt-6 sm:px-0">
           <Link
             href="/projects"
@@ -24,10 +25,10 @@ const IoclPage = () => {
               Back
             </span>
           </Link>
-          <p className="text-center font-['Orbitron'] text-2xl text-[#1b1b1b] sm:text-[32px]">
+          <p className="text-center font-['Orbitron'] text-3xl text-[#1b1b1b] sm:text-[32px]">
             Data Collection &amp; Leak Detection Platform
           </p>
-          <h1 className="mt-4 bg-gradient-to-b from-[#1B1B1B] to-[#FF6A3D] bg-clip-text text-center font-['Orbitron'] text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]">
+          <h1 className="mt-4 bg-gradient-to-b from-[#1B1B1B] to-[#FF6A3D] bg-clip-text text-center font-['Orbitron'] text-9xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]">
             IOCL
           </h1>
           <div className="relative mt-2 h-[480px] w-full max-w-[1040px] sm:h-[720px]">
@@ -41,6 +42,34 @@ const IoclPage = () => {
           </div>
         </div>
       </section>
+
+
+      
+      {/* What is GBAS */}
+      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+        <div className="mx-auto flex max-w-8xl flex-col items-center gap-2">
+          <h2 className="text-center font-['Orbitron'] text-3xl text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
+            What is a <span className="font-semibold">IOCL</span>?
+          </h2>
+          <p className="mt-6 text-center font-['Exo_2'] text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]">
+    An integrated software stack for LPG cylinder post-filling that fuses industrial vision with acoustic imaging on the production line — recording, synchronising, and reviewing multi-modal data while running real-time acoustic leak detection straight into a central operations dashboard.
+          </p>
+        </div>
+      </section>
+
+
+  {/* Core Approach */}
+      <section className="flex flex-col items-center pt-20">
+        <CapabilitiesSection
+          tag="Core capabilites"
+          title="Unified LPG Leak Intelligence & Monitoring System"
+          capabilities={ioclCoreCapabilities}
+        />
+      </section>
+
+
+
+
 
       {/* ─── Key Platform Highlights ─── */}
       <div
@@ -93,7 +122,7 @@ const IoclPage = () => {
           </div>
         </div>
       </div>
-
+   
       <div className="mt-4 sm:mt-0 lg:-mt-12">
         <ProjectCTA
           data={ioclHowItWorks}
