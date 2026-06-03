@@ -62,7 +62,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="w-full bg-transparent z-50 relative">
+  <nav className="w-full bg-transparent z-[60] relative">
       <div className="mx-auto max-w-8xl flex items-center justify-between px-4 sm:px-6 md:px-20 py-6 gap-x-4 sm:gap-x-6 lg:gap-x-12">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image

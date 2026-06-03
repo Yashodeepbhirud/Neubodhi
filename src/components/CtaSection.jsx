@@ -9,8 +9,8 @@ export default function CtaSection({
   buttonHref = "/contact",
 }) {
   return (
-    <section className="w-full px-4 sm:px-6 lg:px-20">
-      <div className="relative mx-auto h-96 sm:h-[470px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
+    <section className="w-full px-5 sm:px-10 lg:px-[80px]">
+      <div className="relative w-full h-96 sm:h-[470px] overflow-hidden rounded-[32px] sm:rounded-[72px] mx-auto">
         <Image
           src={backgroundImage}
           alt=""
@@ -20,19 +20,19 @@ export default function CtaSection({
         />
         <div className="absolute inset-y-0 right-0 w-full bg-gradient-to-r from-transparent via-[rgba(27,27,27,0.5)] to-[#1b1b1b] sm:w-[56%] lg:w-[720px]" />
 
-        <div className="absolute right-6 top-1/2 z-10 flex w-full max-w-[484px] -translate-y-1/2 flex-col items-end gap-8 sm:right-16">
-          <div className="text-right text-[#f8f8ff]">
-            <h3 className="font-['Exo_2'] text-2xl font-normal sm:text-[32px]">
+        <div className="absolute right-0 sm:right-16 top-1/2 z-10 flex w-full max-w-[484px] -translate-y-1/2 flex-col items-end gap-8 px-5 sm:px-0">
+          <div className="text-right text-[#f8f8ff] w-full break-words">
+            <h3 className="font-['Exo_2'] text-2xl font-normal sm:text-[32px] break-words">
               {title}
             </h3>
-            <p className="mt-4 font-['Exo_2'] text-base font-light leading-[1.5]">
+            <p className="mt-4 font-['Exo_2'] text-base font-light leading-[1.5] break-words">
               {description}
             </p>
           </div>
 
           <Link href={buttonHref}>
-            <button className="group relative flex items-center justify-center gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] px-6 py-4 text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] transition-all duration-300 hover:bg-gray-900">
-              <span className="pr-6 text-xl transition-all duration-300 group-hover:-translate-x-3 group-hover:opacity-0">
+            <button className="w-full sm:w-auto group relative flex items-center justify-center gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] px-6 py-4 text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] transition-all duration-300 hover:bg-gray-900">
+              <span className="pr-6 text-xl transition-all duration-300 group-hover:-translate-x-3 group-hover:opacity-0 whitespace-normal lg:whitespace-nowrap">
                 {buttonLabel}
               </span>
 

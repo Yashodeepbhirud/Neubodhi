@@ -42,23 +42,23 @@ export const nmesStats = {
   stats: [
     {
       value: "80%",
-      unit: "",
-      label: "Reduction in operating fuel cost during operations",
+      text: "Reduction in operating fuel cost during operations",
+      variant: "default",
     },
     {
       value: "0%",
-      unit: "",
-      label: "Operational carbon emission",
+      text: "Operational carbon emission",
+      variant: "primary",
     },
     {
-      value: "2",
-      unit: "kW+",
-      label: "Total solar charging capacity",
+      value: "2 kW+",
+      text: "Total solar charging capacity",
+      variant: "default",
     },
     {
-      value: "25",
-      unit: "kWh+",
-      label: "Total typical onboard battery capacity",
+      value: "25 kWh+",
+      text: "Total typical onboard battery capacity",
+      variant: "default",
     },
   ],
 };
@@ -200,22 +200,24 @@ export const nmesOutcomes = {
   title: "Measurable impact for operators",
   description:
     "By converting existing vessels instead of replacing them, operators cut running costs, eliminate direct emissions, and extend daily range — all while keeping their current boats in service.",
-  outcomes: [
-    {
-      title: "Up to 80% lower fuel costs",
-      description:
-        "Electric propulsion replaces volatile diesel and petrol spend.",
-    },
-    {
-      title: "Zero direct emissions",
-      description:
-        "Clean operation that meets tightening environmental rules.",
-    },
-    {
-      title: "Extended operating range",
-      description: "Solar harvesting and battery capacity enhance endurance.",
-    },
-  ],
+ outcomes: [
+  {
+    title: "Up to 80% lower fuel costs",
+    description: "Electric propulsion replaces volatile diesel and petrol spend.",
+  },
+  {
+    title: "Zero direct emissions",
+    description: "Clean operation that meets tightening environmental rules.",
+  },
+  {
+    title: "6–10 hr daily endurance",
+    description: "Solar-assisted range supports a full operating day.",
+  },
+  {
+    title: "Low-disruption adoption",
+    description: "Retrofit-ready architecture avoids full vessel replacement.",
+  },
+],
 };
 
 export const nmesStatement = {
