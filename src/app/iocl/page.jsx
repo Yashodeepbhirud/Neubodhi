@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProjectCTA from "@/components/projects/ProjectCTA";
-import CapabilitiesSection from "@/components/projects/CapabilitiesSection";
+import CapabilitiesSection, {
+  CapabilityCard,
+} from "@/components/projects/CapabilitiesSection";
 import { ioclProductHighlight, ioclHowItWorks ,ioclCoreCapabilities, keycapabilities,getunifiedsection, ioclPlatformMetrics} from "@/data/iocl";
 
 const IoclPage = () => {
@@ -148,24 +150,48 @@ const IoclPage = () => {
         </div>
       </section>
 
-      <section className="flex flex-col items-center pt-20">
-        <CapabilitiesSection
-          tag="Key Capabilities"
-          title="From Fragmented Checks To  A Unified Pipeline"
-          description="The platform turns disconnected recording and review into a single, deployable system — surfacing leaks in real time and accumulating the data foundation for AI-driven inspection."
-          capabilities={getunifiedsection}
-        />
+      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+        <div className="mx-auto flex max-w-8xl flex-col items-center gap-8">
+          <div className="rounded-[24px] bg-[#f3f3ff] p-4">
+            <p className="font-['Exo_2'] text-sm font-normal text-[#1b1b1b]">
+              Key Capabilities
+            </p>
+          </div>
+
+          <div className="flex w-full flex-col items-center gap-6">
+            <h2 className="text-center font-['Orbitron'] text-[34px] font-medium leading-[50px] text-[#1b1b1b] sm:text-[40px]">
+              From Fragmented Checks To A Unified Pipeline
+            </h2>
+            <div className="h-1 -mt-2 w-[22px] rounded-[40px] bg-[#1b1b1b]" />
+            <p className="max-w-full text-center font-['Exo_2'] text-lg font-light leading-[1.52] text-[#808080] sm:text-xl">
+              The platform turns disconnected recording and review into a single,
+              deployable system — surfacing leaks in real time and accumulating
+              the data foundation for AI-driven inspection.
+            </p>
+          </div>
+
+          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+            {getunifiedsection.map((item) => (
+              <CapabilityCard key={item.title} {...item} />
+            ))}
+          </div>
+        </div>
       </section>
 
-
-      <div className="flex flex-row justify-center gap-8">
-        {ioclPlatformMetrics.items.map((item, index) => (
-          <div key={index} className="flex flex-col items-center">
-            <span className="text-zinc-900 text-4xl font-semibold font-['Exo_2']">{item.value}</span>
-            <span className="text-neutral-400 text-sm font-normal font-['Exo_2']">{item.label}</span>
-          </div>
-        ))}
-      </div>
+      <section className="w-full px-4 py-12 sm:px-6 lg:px-20">
+        <div className="mx-auto grid max-w-8xl grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6">
+          {ioclPlatformMetrics.items.map((item, index) => (
+            <div key={index} className="flex flex-col items-center gap-1 text-center">
+              <span className="font-['Exo_2'] text-3xl font-semibold text-zinc-900 sm:text-4xl">
+                {item.value}
+              </span>
+              <span className="font-['Exo_2'] text-sm font-normal text-neutral-400">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="mt-4 sm:mt-0 lg:-mt-12">
         <ProjectCTA
