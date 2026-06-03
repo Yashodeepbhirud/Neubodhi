@@ -29,7 +29,7 @@ export default function ProjectFeatures({ data }) {
             {data.heading}
           </h2>
 
-          <p className="text-violet-100 text-sm sm:text-xl lg:text-2xl font-light font-['Exo_2'] leading-9">
+          <p className="text-violet-100 text-sm sm:text-xl lg:text-2xl font-light font-['Exo_2'] leading-6 sm:leading-9">
             {data.description}
           </p>
         </div>

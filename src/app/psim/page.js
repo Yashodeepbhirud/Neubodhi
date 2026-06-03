@@ -220,8 +220,8 @@ export default function Page() {
           {/* Heading */}
           <div className="flex flex-col items-center text-center">
             <h2 className="font-orbitron text-[26px] sm:text-[40px] lg:text-[54px] leading-[1.08] tracking-[-0.04em] text-[#1B1B1B]">
-              <span className="font-[200]">What is a</span>{" "}
-              <span className="font-[600]">Surveillance AI?</span>
+              <span className="font-extralight">What is a</span>{" "}
+              <span className="font-semibold">Surveillance AI?</span>
             </h2>
             <div className="mt-4 h-1 w-11 rounded-full bg-[#1B1B1B]" />
 
@@ -235,7 +235,7 @@ export default function Page() {
             <div className="flex flex-wrap font-['Exo_2'] justify-center items-center gap-3 sm:gap-4 mx-auto pb-1">
               {featureTabs.map((feature, index) => {
                 const icons = [
-                  "/icons/smart-portal-icon.png",
+                  "/icons/smart-portal-icon.svg",
                   "/icons/modules-icon.png",
                   "/icons/protection-icon.png",
                   "/icons/ai-icon.png",
@@ -272,25 +272,27 @@ export default function Page() {
               })}
             </div>
           </div>
-
           {/* Image Section */}
           <div className="relative mx-auto mt-10 sm:mt-14 max-w-[1240px]">
             {/* Glow */}
             <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] bg-[#6C5A9D]/5 blur-3xl" />
 
-            {/* Smooth swap wrapper */}
-            <div
-              key={activeFeature}
-              className="relative overflow-hidden rounded-[22px] sm:rounded-[34px]  transition-all duration-500 ease-in-out"
-            >
-              <Image
-                src={featureTabs[activeFeature].image}
-                alt={featureTabs[activeFeature].title}
-                width={1400}
-                height={900}
-                priority
-                className="w-full h-auto object-cover rounded-[22px] sm:rounded-[34px]"
-              />
+            {/* IMAGE WRAPPER (IMPORTANT FIX HERE) */}
+            <div className="relative w-full aspect-[16/9] overflow-hidden rounded-[22px] sm:rounded-[34px]">
+              {featureTabs.map((tab, index) => (
+                <Image
+                  key={tab.title}
+                  src={tab.image}
+                  alt={tab.title}
+                  fill
+                  priority={index === activeFeature}
+                  className={`object-cover rounded-[22px] sm:rounded-[34px] transition-opacity duration-700 ease-in-out ${
+                    activeFeature === index
+                      ? "opacity-100 z-20"
+                      : "opacity-0 z-0"
+                  }`}
+                />
+              ))}
             </div>
 
             {/* Description */}
@@ -428,7 +430,7 @@ export default function Page() {
 
           <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center">
             {/* Left floating pills */}
-            <div className="pointer-events-none absolute left-0 top-0 hidden h-full w-[260px] lg:block">
+            <div className="pointer-events-none absolute left-0 top-0 hidden lg:block lg:pointer-events-none h-full w-[260px]">
               {/* Pill 1 */}
               <div className="absolute -left-50 top-[-10%]">
                 <div className="flex items-center gap-4 rounded-full bg-white/95 px-7 py-4 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-md">
@@ -536,7 +538,7 @@ export default function Page() {
             </div>
 
             {/* Laptop */}
-            <div className="relative z-10 mt-8 sm:mt-0 w-full max-w-[340px] xs:max-w-[420px] sm:max-w-[700px] lg:max-w-[980px] translate-y-[2%] sm:translate-y-[4%] lg:translate-y-[13%]">
+            <div className="relative z-10 mt-8 sm:mt-0 w-full max-w-[90vw] sm:max-w-[700px] lg:max-w-[980px] translate-y-[22%] sm:translate-y-[8%] lg:translate-y-[16%]">
               {/* Outer Glow */}
               <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] bg-[#A855F7]/10 blur-3xl" />
 
