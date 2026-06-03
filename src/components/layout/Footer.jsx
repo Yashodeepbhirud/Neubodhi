@@ -3,10 +3,10 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full pt-8 sm:pt-14 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-10">
-      <div className="flex flex-col md:flex-row md:justify-between gap-10">
+    <footer className="w-full px-4 sm:px-6 lg:px-20 pt-10 sm:pt-14 lg:pt-20 pb-10">
+      <div className="mx-auto w-full max-w-8xl flex flex-col gap-10 md:flex-row md:justify-between">
         {/* Left block */}
-        <div className="max-w-xs flex flex-col gap-2 sm:gap-6">
+        <div className="max-w-xs flex flex-col gap-5">
           <div className="flex items-center gap-1 shrink-0">
             <Link href="/" className="flex items-center gap-2 shrink-0">
               <Image
@@ -21,25 +21,25 @@ export default function Footer() {
             </Link>
           </div>
 
-          <span className="block sm:hidden font-medium font-['Exo_2']">
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
-              target="_blank"
-              className="text-zinc-400 hover:underline font-bold"
-            >
-              sales@accurateic.in
-            </a>
-          </span>
-
-          <p className="hidden sm:block w-[234.753px] text-gray-600 text-[15px] font-normal leading-[26px] font-['Exo_2']">
+          <p className="text-gray-600 text-sm sm:text-[15px] font-normal leading-relaxed sm:leading-[26px] font-['Exo_2']">
             Engineering intelligent systems across AI, robotics, autonomy, and
             electric platforms for real-world deployment.
           </p>
 
-          <div className="hidden sm:flex gap-6">
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
+            target="_blank"
+            rel="noreferrer"
+            className="text-zinc-500 hover:text-zinc-700 text-sm sm:text-base font-semibold font-['Exo_2'] transition-colors"
+          >
+            sales@accurateic.in
+          </a>
+
+          <div className="flex items-center gap-5">
             <Link
               href="https://www.linkedin.com/company/accurate-industrial-controls-pvt-ltd/"
               target="_blank"
+              aria-label="Neubodhi on LinkedIn"
             >
               <Image
                 src="/icons/linkedin.svg"
@@ -50,7 +50,11 @@ export default function Footer() {
               />
             </Link>
 
-            <Link href="https://www.youtube.com/@NeuBodhi" target="_blank">
+            <Link
+              href="https://www.youtube.com/@NeuBodhi"
+              target="_blank"
+              aria-label="Neubodhi on YouTube"
+            >
               <Image
                 src="/icons/youtube.svg"
                 alt="Youtube"
@@ -63,34 +67,56 @@ export default function Footer() {
         </div>
 
         {/* Links */}
-        <div className="flex flex-wrap md:flex-nowrap gap-16 sm:gap-24 mt-0 md:mt-0">
-          <div className="flex flex-col md:block">
-            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
+        <div className="grid grid-cols-2 gap-y-6 gap-x-16 sm:gap-x-20 md:flex md:flex-nowrap md:gap-24">
+          <div>
+            <p className="mb-3 text-zinc-700 text-sm sm:text-base font-['Exo_2'] font-semibold sm:font-normal">
               Company
             </p>
-            <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
+            <ul className="space-y-3 text-zinc-900 text-sm sm:text-base font-normal font-['Exo_2']">
               <li>
-                <Link href="/about">About</Link>
+                <Link href="/about" className="hover:text-zinc-600 transition-colors">
+                  About
+                </Link>
               </li>
               <li>
-                <Link href="/contact">Contact</Link>
+                <Link
+                  href="/contact"
+                  className="hover:text-zinc-600 transition-colors"
+                >
+                  Contact
+                </Link>
               </li>
               <li>
-                <Link href="/careers">Careers</Link>
+                <Link
+                  href="/careers"
+                  className="hover:text-zinc-600 transition-colors"
+                >
+                  Careers
+                </Link>
               </li>
             </ul>
           </div>
 
-          <div className="flex flex-col md:block">
-            <p className="font-['Exo_2'] text-zinc-900 sm:text-gray-600 font-semibold sm:font-normal mb-3">
+          <div>
+            <p className="mb-3 text-zinc-700 text-sm sm:text-base font-['Exo_2'] font-semibold sm:font-normal">
               Legal
             </p>
-            <ul className="space-y-2 text-gray-900 text-base font-normal font-['Exo_2'] leading-10">
+            <ul className="space-y-3 text-zinc-900 text-sm sm:text-base font-normal font-['Exo_2']">
               <li>
-                <Link href="/legal/policies">Privacy Policy</Link>
+                <Link
+                  href="/legal/policies"
+                  className="hover:text-zinc-600 transition-colors"
+                >
+                  Privacy Policy
+                </Link>
               </li>
               <li>
-                <Link href="/legal/terms">Terms & Conditions</Link>
+                <Link
+                  href="/legal/terms"
+                  className="hover:text-zinc-600 transition-colors"
+                >
+                  Terms & Conditions
+                </Link>
               </li>
             </ul>
           </div>
