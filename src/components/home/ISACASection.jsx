@@ -7,18 +7,18 @@ export default function ISACASection() {
 
       {/* Heading */}
       <div className="text-center max-w-5xl mx-auto mb-12">
-        <p className="text-gray-400 text-xl sm:text-4xl font-semibold sm:font-medium font-['Exo_2'] mb-6 sm:whitespace-nowrap">
+        <p className="text-gray-400 text-xl sm:text-4xl font-semibold sm:font-medium font-body mb-6 sm:whitespace-nowrap">
           Intelligent Situational Awareness and Collision Avoidance
         </p>
 
-        <h2 className="text-3xl sm:text-5xl font-semibold sm:font-bold font-['Orbitron'] tracking-wide text-black">
+        <h2 className="text-3xl sm:text-5xl font-semibold sm:font-bold font-display tracking-wide text-black">
           ISACA
         </h2>
       </div>
 
       {/* Video Card */}
       <div className="flex justify-center">
-        <Link href="/projects/isaca">
+        <Link href="/products/isaca">
           <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] sm:rounded-[40px] overflow-hidden bg-black cursor-pointer">
 
             {/* Video */}
@@ -49,7 +49,7 @@ export default function ISACASection() {
 
       {/* Learn More Button */}
       <div className="flex justify-center mt-12">
-        <Link href="/projects/isaca">
+        <Link href="/products/isaca">
           <button className="group relative flex items-center justify-center px-6 py-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
 
             <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">

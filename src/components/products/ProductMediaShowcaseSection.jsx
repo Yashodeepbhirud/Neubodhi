@@ -1,0 +1,45 @@
+import Image from "next/image";
+
+export default function ProductMediaShowcaseSection({
+  eyebrow,
+  title,
+  image,
+  imageAlt,
+  caption,
+  shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
+  className = "w-full py-20",
+  imageClassName = "object-cover object-start",
+  imageSizes = "(max-width: 1011px) 100vw, 1011px",
+}) {
+  return (
+    <section className={className}>
+      <div className={`${shellClassName} flex flex-col items-center`}>
+        {eyebrow ? (
+          <p className="text-center font-body text-xl font-light leading-[1.45] text-[#808080]">
+            {eyebrow}
+          </p>
+        ) : null}
+
+        <h2 className="w-full max-w-[1011px] px-2 text-center font-display text-[26px] font-semibold leading-[1.15] text-[#1b1b1b] sm:px-0 sm:text-3xl md:text-4xl lg:text-[56px] lg:leading-[1.12]">
+          {title}
+        </h2>
+
+        <div className="relative mt-6 h-[220px] w-full max-w-[1011px] sm:mt-10 sm:h-[480px] lg:h-[600px]">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes={imageSizes}
+            className={imageClassName}
+          />
+        </div>
+
+        {caption ? (
+          <p className="mt-6 max-w-[1011px] text-center font-body text-lg font-light text-[#808080] lg:text-xl">
+            {caption}
+          </p>
+        ) : null}
+      </div>
+    </section>
+  );
+}

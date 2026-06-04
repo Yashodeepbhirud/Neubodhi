@@ -1,50 +1,35 @@
-import Link from "next/link";
-import { products } from "@/data";
+import { productCatalog } from "@/data/products/catalog";
+import ProductCard from "@/components/products/ProductCard";
+
+export const metadata = {
+  title: "Products | NeuBodhi",
+  description:
+    "Explore NeuBodhi intelligent products across autonomy, surveillance, digital twin, and industrial systems.",
+};
 
 export default function ProductsPage() {
   return (
-    <section className="bg-[#F7F8FB] min-h-screen">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-20 py-16">
-        {/* Header */}
-        <div className="mb-14 text-center">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold font-['Orbitron'] text-zinc-900">
-            Products
-          </h1>
+    <div className="relative flex w-full flex-col items-center gap-10 bg-[url(/images/grids.png)] bg-cover bg-center bg-no-repeat pb-14 pt-9">
+      <span
+        className="pointer-events-none absolute inset-0 -z-10 hidden select-none text-center font-display text-[100px] font-semibold leading-[0.25] tracking-[12px] text-[#F8F8FF] opacity-80 sm:block sm:text-[220px] sm:tracking-[24px] lg:text-[350px] lg:tracking-[48.5px] translate-y-108 lg:translate-y-90"
+        aria-hidden
+      >
+        PRODUCTS
+      </span>
 
-          <p className="mt-4 text-base sm:text-lg text-neutral-500 font-['Exo_2']">
-            Explore Neubodhi products, capabilities, support services and
-            resources.
-          </p>
-        </div>
-
-        {/* Product Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {products.map((product) => (
-            <Link
-              key={product.slug}
-              href={`/products/${product.slug}`}
-              className="group"
-            >
-              <div className="h-full rounded-3xl bg-white border border-zinc-200 p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                <h2 className="text-2xl font-semibold text-zinc-900 font-['Exo_2'] mb-3">
-                  {product.title}
-                </h2>
-
-                <p className="text-zinc-600 font-['Exo_2'] leading-relaxed">
-                  {product.description}
-                </p>
-
-                <div className="mt-6 flex items-center text-zinc-900 font-medium">
-                  View Details
-                  <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <div className="z-10 w-[320px] sm:w-[543px]">
+        <h1 className="heading-page mb-4 text-center">Our Products</h1>
+        <p className="text-lead text-center">
+          We build intelligent systems across robotics, AI, and digital
+          platforms.
+        </p>
       </div>
-    </section>
+
+      <div className="z-10 grid grid-cols-1 justify-items-center gap-10 px-4 sm:grid-cols-2 lg:grid-cols-3">
+        {productCatalog.map((product) => (
+          <ProductCard key={product.slug} product={product} />
+        ))}
+      </div>
+    </div>
   );
 }

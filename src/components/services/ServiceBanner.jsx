@@ -24,11 +24,11 @@ export default function ServiceBanner({
           <div className={`absolute inset-0 ${overlay}`} />
 
           <div className="relative z-10 flex w-full max-w-4xl flex-col items-center">
-            <h1 className="mb-3 text-2xl sm:text-4xl lg:text-5xl font-normal leading-tight text-[#F8F8FF] font-['Orbitron'] text-balance">
+            <h1 className="mb-3 text-2xl sm:text-4xl lg:text-5xl font-normal leading-tight text-[#F8F8FF] font-display text-balance">
               {title}
             </h1>
 
-            <p className="mb-6 max-w-3xl text-sm sm:text-base leading-relaxed text-[#F8F8FF] font-light font-['Exo_2']">
+            <p className="mb-6 max-w-3xl text-sm sm:text-base leading-relaxed text-[#F8F8FF] font-light font-body">
               {subtitle}
             </p>
 

@@ -1,0 +1,184 @@
+/**
+ * Neubodhi design tokens — typography, spacing, radii.
+ * Fonts: Orbitron (display) + Exo 2 (body) via next/font variables on <html>.
+ */
+
+@theme inline {
+  --font-family-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
+  /* Tailwind preflight / font-sans uses body font */
+  --font-sans: var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --space-page-x: 1.25rem;
+  --space-page-x-sm: 1.5rem;
+  --space-page-x-lg: 5rem;
+  --space-section-y: 3.5rem;
+  --space-section-y-lg: 5rem;
+
+  --radius-card: 1.5rem;
+  --radius-card-lg: 2.25rem;
+  --radius-pill: 9999px;
+  --radius-hero: 2.5rem;
+  --radius-hero-lg: 4.5rem;
+
+  --color-surface: #f8f8ff;
+  --color-surface-muted: #f7f8fb;
+  --color-ink: #1b1b1b;
+  --color-ink-muted: #6b6b6b;
+  --color-nav-muted: #a3a3a3;
+  --color-nav-hover: #18181b;
+  --color-dropdown: #f8f8ff;
+  --color-dropdown-hover: #f1f1fa;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-family-body);
+  }
+
+  body {
+    font-family: var(--font-family-body);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-family-display);
+    color: var(--color-ink);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-family-display);
+  }
+
+  .font-body {
+    font-family: var(--font-family-body);
+  }
+
+  .text-body-muted {
+    color: var(--color-ink-muted);
+  }
+
+  .text-nav {
+    font-family: var(--font-family-body);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .text-nav-muted {
+    color: var(--color-nav-muted);
+  }
+
+  .text-nav-active {
+    color: var(--color-nav-hover);
+  }
+
+  .heading-page {
+    font-family: var(--font-family-display);
+    font-size: clamp(var(--text-2xl), 4vw, var(--text-5xl));
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.15;
+  }
+
+  .heading-section {
+    font-family: var(--font-family-display);
+    font-size: clamp(var(--text-xl), 3vw, var(--text-3xl));
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+  }
+
+  .text-lead {
+    font-family: var(--font-family-body);
+    font-size: clamp(var(--text-sm), 2vw, var(--text-xl));
+    font-weight: var(--font-weight-light);
+    line-height: 1.75;
+    color: var(--color-nav-muted);
+  }
+
+  .page-container {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--space-page-x);
+  }
+
+  @media (min-width: 640px) {
+    .page-container {
+      padding-inline: var(--space-page-x-sm);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-container {
+      padding-inline: var(--space-page-x-lg);
+    }
+  }
+
+  .section-y {
+    padding-block: var(--space-section-y);
+  }
+
+  @media (min-width: 1024px) {
+    .section-y {
+      padding-block: var(--space-section-y-lg);
+    }
+  }
+
+  .rounded-card {
+    border-radius: var(--radius-card);
+  }
+
+  .rounded-card-lg {
+    border-radius: var(--radius-card-lg);
+  }
+
+  .rounded-hero {
+    border-radius: var(--radius-hero);
+  }
+
+  @media (min-width: 640px) {
+    .rounded-hero {
+      border-radius: var(--radius-hero-lg);
+    }
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .bg-surface-muted {
+    background-color: var(--color-surface-muted);
+  }
+}

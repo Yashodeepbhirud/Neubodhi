@@ -1,0 +1,95 @@
+import AlddsHeroSection from "@/components/products/aldds/AlddsHeroSection";
+import AlddsPlatformMetricsSection from "@/components/products/aldds/AlddsPlatformMetricsSection";
+import CapabilitiesSection from "@/components/products/CapabilitiesSection";
+import ProductMediaShowcaseSection from "@/components/products/ProductMediaShowcaseSection";
+import ProductWhatIsSection from "@/components/products/ProductWhatIsSection";
+import ProjectCTA from "@/components/products/ProjectCTA";
+import ProjectFeatures from "@/components/products/ProjectFeatures";
+import {
+  alddsCoreCapabilities,
+  alddsCta,
+  alddsHero,
+  alddsIntro,
+  alddsKeyCapabilities,
+  alddsPlatformMetrics,
+  alddsProductHighlight,
+  alddsShowcase,
+  alddsUnifiedCapabilities,
+} from "@/data/products/aldds";
+
+export const metadata = {
+  title: "ALDDS | NeuBodhi",
+  description:
+    "ALDDS is an integrated LPG post-filling platform combining industrial vision, acoustic leak detection, and real-time operations monitoring.",
+};
+
+const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
+
+export default function AlddsPage() {
+  return (
+    <main className="w-full overflow-x-hidden bg-[#f8f8ff]">
+      <AlddsHeroSection {...alddsHero} />
+
+      <ProductWhatIsSection
+        {...alddsIntro}
+        shellClassName={PAGE_SHELL}
+        className="w-full pt-10 sm:pt-16"
+        descriptionClassName="mt-6 px-2 text-center font-body text-base font-light leading-[1.6] text-[#808080] sm:px-0 sm:text-lg sm:leading-[1.6] lg:text-[21px]"
+      />
+
+      <CapabilitiesSection
+        tag="Core Capabilities"
+        title="Unified LPG Leak Intelligence & Monitoring System"
+        capabilities={alddsCoreCapabilities}
+        columns={3}
+        variant="filled"
+        splitRows={false}
+        sectionClassName={PAGE_SHELL}
+        className="pt-12 sm:pt-20"
+      />
+
+      <section className="dark-section pt-12 sm:pt-20">
+        <ProjectFeatures data={alddsProductHighlight} />
+      </section>
+
+      <CapabilitiesSection
+        tag="Key Capabilities"
+        title="Build More Than Just A Recorder"
+        description="We integrated multi-camera pipelines, a recording controller with live status, and a React data viewer for synchronised visual and acoustic playback. Background workers and service scripts keep it reliable, while acoustic leak logic (ROI + dB bands) connects directly to a MongoDB-backed dashboard for notifications, trends, reports and operator settings."
+        capabilities={alddsKeyCapabilities}
+        columns={2}
+        variant="filled"
+        splitRows={false}
+        sectionClassName={PAGE_SHELL}
+        className="pt-12 sm:pt-20"
+      />
+
+      <ProductMediaShowcaseSection
+        title={alddsShowcase.title}
+        image={alddsShowcase.image}
+        imageAlt={alddsShowcase.imageAlt}
+        caption={alddsShowcase.caption}
+        shellClassName={PAGE_SHELL}
+        className="w-full py-12 sm:py-20"
+        imageClassName="object-contain object-center"
+        imageSizes="(max-width: 1040px) 100vw, 1040px"
+      />
+
+      <CapabilitiesSection
+        tag="Key Capabilities"
+        title="From Fragmented Checks To A Unified Pipeline"
+        description="The platform turns disconnected recording and review into a single, deployable system — surfacing leaks in real time and accumulating the data foundation for AI-driven inspection."
+        capabilities={alddsUnifiedCapabilities}
+        columns={2}
+        variant="filled"
+        splitRows={false}
+        sectionClassName={PAGE_SHELL}
+        className="pt-12 sm:pt-20"
+      />
+
+      <AlddsPlatformMetricsSection items={alddsPlatformMetrics.items} />
+
+      <ProjectCTA data={alddsCta} size="large" />
+    </main>
+  );
+}

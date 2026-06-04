@@ -22,10 +22,10 @@ export default function CtaSection({
 
         <div className="absolute right-0 sm:right-16 top-1/2 z-10 flex w-full max-w-[484px] -translate-y-1/2 flex-col items-end gap-8 px-5 sm:px-0">
           <div className="text-right text-[#f8f8ff] w-full break-words">
-            <h3 className="font-['Exo_2'] text-2xl font-normal sm:text-[32px] break-words">
+            <h3 className="font-body text-2xl font-normal sm:text-[32px] break-words">
               {title}
             </h3>
-            <p className="mt-4 font-['Exo_2'] text-base font-light leading-[1.5] break-words">
+            <p className="mt-4 font-body text-base font-light leading-[1.5] break-words">
               {description}
             </p>
           </div>
