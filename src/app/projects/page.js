@@ -24,13 +24,18 @@ export default function Projects() {
 
       {/* PROJECT CARDS (DYNAMIC) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4">
-        {projects.map((project) => {
-          const href =
-            project.slug === "surveillance-ai"
-              ? "/psim"
-              : `/projects/${project.slug}`;
-          const hasVideo = Boolean(project.heroSection?.heroVideo);
-          const hasImage = Boolean(project.heroSection?.heroImage);
+        {projects.map((project, index) => (
+          <Link key={index} href={`/projects/${project.slug}`}>
+            <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] overflow-hidden bg-black cursor-pointer">
+              {/* VIDEO */}
+              <video
+                src={project.heroSection?.heroVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
 
               {/* HOVER */}
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -52,6 +57,7 @@ export default function Projects() {
             </div>
           </Link>
         ))}
+
         <Link href="/neurogen">
   <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] overflow-hidden bg-black cursor-pointer">
     
@@ -83,16 +89,27 @@ export default function Projects() {
   </div>
 </Link>
 
-                {/* HOVER */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <Image
-                    src="/icons/hover-button.svg"
-                    alt="Hover"
-                    width={40}
-                    height={40}
-                    className="w-40 h-40"
-                  />
-                </div>
+<Link href="/gbas">
+  <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] overflow-hidden bg-black cursor-pointer">
+    
+    <video
+      src="/videos/gbas.mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+
+    <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <Image
+        src="/icons/hover-button.svg"
+        alt="Hover"
+        width={40}
+        height={40}
+        className="w-40 h-40"
+      />
+    </div>
 
     <div className="absolute bottom-4 left-4 text-white font-['Exo_2']">
       <h3 className="text-lg font-bold">
@@ -102,6 +119,7 @@ export default function Projects() {
 
   </div>
 </Link>
+
 <Link href="/retrofitting">
   <div className="group relative w-80 sm:w-[340px] md:w-[380px] aspect-3/4 rounded-[72px] overflow-hidden bg-black cursor-pointer">
     
@@ -132,7 +150,6 @@ export default function Projects() {
 
   </div>
 </Link>
-
       </div>
     </div>
   );
