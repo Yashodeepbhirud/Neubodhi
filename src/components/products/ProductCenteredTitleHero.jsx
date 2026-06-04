@@ -33,6 +33,7 @@ export default function ProductCenteredTitleHero({
   imageHeight,
   mediaVariant = "inline",
   mediaContainerClassName = `relative w-full max-w-[min(100%,1240px)] ${DEFAULT_BOTTOM_MEDIA_HEIGHT}`,
+  bottomMediaZClassName = "z-10",
 }) {
   const sectionMinHeight = sectionMinHeightClassName ?? PRODUCT_HERO_MIN_HEIGHT;
   const bottomAttached = mediaVariant === "bottom";
@@ -75,7 +76,7 @@ export default function ProductCenteredTitleHero({
       </div>
 
       {bottomAttached ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-center px-4 sm:px-6 md:px-20">
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 ${bottomMediaZClassName} flex items-end justify-center px-4 sm:px-6 md:px-20`}>
           <div className={mediaContainerClassName}>{imageNode}</div>
         </div>
       ) : null}

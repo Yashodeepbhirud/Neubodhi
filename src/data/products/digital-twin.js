@@ -153,32 +153,32 @@ export const digitalTwinData = {
     ],
   },
   technologyStack: {
-    heading: "How did we built it?",
+    heading: "What the platform can do?",
     items: [
     {
       id: 1,
-      title: "Three.js",
-      description: "For rendering and 3d environment",
+      title: "Live Port Visibility",
+      description: "See every vessel, truck, crane, and gate in one 3D view",
     },
     {
       id: 2,
-      title: "WebGL",
-      description: "Browser-based graphics rendering",
+      title: "Instant Congestion Detection",
+      description: "Spot bottlenecks at gates, roads, and terminals immediately",
     },
     {
       id: 3,
-      title: "Deterministic Simulation Engine",
-      description: "State-based logic for entity movement",
+      title: "Event Chain Awareness",
+      description: "Understand how one disruption cascades across operations",
     },
     {
       id: 4,
-      icon: "REST / WebSocket",
-      description: "Live data feed integration layer",
+      icon: "Scenario Planning",
+      description: "Simulate and prepare for disruptions before they happen",
     },
     {
       id: 5,
-      title: "GIS Mapping Layer",
-      description: "Geospatial coordinate mapping",
+      title: "Operator Control",
+      description: "Override, inspect, and intervene at any point in real time",
     },
     ],
   },
