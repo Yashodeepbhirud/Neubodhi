@@ -108,7 +108,9 @@ export const alddsProductHighlight = {
 };
 
 export const alddsShowcase = {
-  title: "How Detection Actually Works & Data Capturing",
+  title: "Automated Detection & Data Capture",
+  caption:
+  "From Detection to Insight: How the System Captures, Processes, and Analyzes Critical Safety Data",
   image: "/aldds/aldds-dashboard.png",
   imageAlt: "ALDDS operations dashboard",
   caption:
