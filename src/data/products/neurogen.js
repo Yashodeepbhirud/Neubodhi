@@ -82,7 +82,7 @@ export const neurogenFeaturesSection = {
 export const neurogenShowcaseSection = {
   eyebrow: "Track Genset Data",
   title: "Like Never Before",
-  image: "/images/neurogen/dashboard-laptop.png",
+  image: "/images/neurogen/dashboard.svg",
   imageAlt: "NeuroGen monitoring dashboard",
   caption:
     "NeuroGen monitoring dashboard — live genset telemetry, anomaly flags, and RUL estimates in one view",
@@ -158,7 +158,7 @@ export const neurogenKeyFunctionalities = [
 ];
 
 export const neurogenCtaSection = {
-  backgroundImage: "/images/neurogen/rectangle43.svg",
+  backgroundImage: "/images/neurogen/cta.svg",
   title: "Put NeuroGen On Your Genset",
   description:
     "Predictive maintenance, anomaly detection, and remaining-useful-life intelligence — reducing unplanned downtime from day one.",
