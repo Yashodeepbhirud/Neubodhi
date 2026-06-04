@@ -2,11 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function ProductCard({ product }) {
-  const { href, name, tagline, media } = product;
+  const { href, name, tagline, description, media } = product;
+  const bodyCopy = description ?? tagline;
+  const objectFit = media.fit === "contain" ? "object-contain" : "object-cover";
+  const mediaFrameClass =
+    media.fit === "contain"
+      ? "bg-gradient-to-b from-[#f8f8ff] via-[#eef2ff] to-[#e8ebf5]"
+      : "bg-black";
 
   return (
-    <Link href={href} className="group block">
-      <div className="relative aspect-3/4 w-80 overflow-hidden rounded-hero bg-black sm:w-[340px] md:w-[380px] cursor-pointer">
+    <Link href={href} className="group block w-full">
+      <div
+        className={`relative aspect-3/4 w-full overflow-hidden rounded-[40px] sm:rounded-hero ${mediaFrameClass}`}
+      >
         {media.type === "video" ? (
           <video
             src={media.src}
@@ -21,8 +29,8 @@ export default function ProductCard({ product }) {
             src={media.src}
             alt={name}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 320px, 380px"
+            className={`${objectFit} transition-transform duration-500 group-hover:scale-105${media.fit === "contain" ? " p-4 sm:p-6" : ""}`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
           />
         )}
 
@@ -35,13 +43,17 @@ export default function ProductCard({ product }) {
             className="h-40 w-40"
           />
         </div>
+      </div>
 
-        <div className="absolute bottom-4 left-4 font-body text-white">
-          <h3 className="text-lg font-bold tracking-wide">{name}</h3>
-          {tagline ? (
-            <p className="mt-1 text-sm font-light opacity-90">{tagline}</p>
-          ) : null}
-        </div>
+      <div className="mt-5 text-left sm:mt-6">
+        <h3 className="font-display text-xl font-bold uppercase tracking-wide text-[#1B1B1B] sm:text-xl md:text-2xl">
+          {name}
+        </h3>
+        {bodyCopy ? (
+          <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#969696] sm:text-sm md:text-base">
+            {bodyCopy}
+          </p>
+        ) : null}
       </div>
     </Link>
   );

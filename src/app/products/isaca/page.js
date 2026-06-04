@@ -1,7 +1,7 @@
 import isacaProduct from "@/data/products/isaca";
 import ProjectHeroSection from "@/components/products/ProjectHeroSection";
 import ProjectShowcase from "@/components/products/ProjectShowcase";
-import ProjectFeatures from "@/components/products/ProjectFeatures";
+import ProductKeyHighlightsSection from "@/components/products/ProductKeyHighlightsSection";
 import ProjectCapabilities from "@/components/products/ProjectCapabilities";
 import ProjectCTA from "@/components/products/ProjectCTA";
 
@@ -17,7 +17,9 @@ export default function IsacaProductPage() {
   return (
     <main>
       <ProjectHeroSection project={product} />
-      <ProjectFeatures data={product.featuresSection} />
+      <section className="dark-section pt-12 sm:pt-20">
+        <ProductKeyHighlightsSection data={product.featuresSection} />
+      </section>
       <ProjectShowcase data={product.showcaseSection} />
       <ProjectCapabilities data={product.capabilitiesSection} />
       <ProjectCTA data={product.ctaSection} />
