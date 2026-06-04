@@ -11,7 +11,7 @@ export default function ProductSectionBadge({ children, className = "" }) {
     <div
       className={[
         "inline-flex items-center justify-center rounded-full",
-        "bg-[#efeff5] px-6 py-3",
+        "bg-violet-50 px-6 py-4",
         "font-body text-[13px] font-medium leading-none text-[#5e5e66]",
         className,
       ]

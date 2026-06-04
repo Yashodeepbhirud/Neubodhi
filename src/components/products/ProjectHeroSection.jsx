@@ -1,6 +1,7 @@
 "use client";
 
 import { FeatureAccordion } from "@/components/products/FeatureAccordion";
+import SectionHeadingDivider from "@/components/products/SectionHeadingDivider";
 import {
   PRODUCT_HERO_BANNER_HEIGHT,
   PRODUCT_PAGE_SHELL,
@@ -24,7 +25,7 @@ export default function ProjectHeroSection({ project }) {
           playsInline
         />
 
-        <div className="relative z-10 flex h-full flex-col justify-end gap-4 p-5 sm:justify-between sm:gap-0 sm:p-10">
+        <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10">
           <div className="w-full">
             <h1 className="font-display text-4xl font-semibold tracking-widest text-neutral-50 sm:text-6xl sm:font-bold lg:text-[141px]">
               {hero.heroTitle}
@@ -34,31 +35,21 @@ export default function ProjectHeroSection({ project }) {
               {hero.heroSubtitle}
             </p>
           </div>
-
-          <div className="hidden items-center justify-center font-display text-white sm:flex sm:text-3xl">
-            <div className="flex flex-col items-center gap-2 text-slate-50">
-              <div className="flex h-8 w-5 justify-center rounded-full border-2 border-slate-50">
-                <span className="mt-2 h-2 w-1 animate-scroll-dot rounded-full bg-slate-50" />
-              </div>
-
-              <span className="font-body text-sm font-normal tracking-wide">
-                Scroll Down
-              </span>
-            </div>
-          </div>
         </div>
       </div>
 
       {/* CONTENT */}
       <div className="mx-auto max-w-8xl py-8 sm:py-16 lg:py-24">
-        <div className="mx-auto mb-6 max-w-[600px] text-center sm:mb-14 sm:mx-0 sm:text-left">
-          <h2 className="mb-4 font-display text-2xl font-normal text-zinc-900 sm:mb-6 sm:text-4xl">
+        <div className="mx-auto mb-6 flex max-w-[600px] flex-col items-center gap-4 text-center sm:mb-14 sm:mx-0 sm:items-start sm:gap-5 sm:text-left">
+          <h2 className="font-display text-2xl font-normal text-zinc-900 sm:text-4xl">
             What is <span className="font-bold">{hero.heroTitle1}</span>?
           </h2>
 
           <p className="font-body text-sm font-light leading-relaxed text-neutral-600 sm:text-xl">
             {hero.description}
           </p>
+
+          <SectionHeadingDivider />
         </div>
 
         {/* FEATURES ACCORDION + 3D */}

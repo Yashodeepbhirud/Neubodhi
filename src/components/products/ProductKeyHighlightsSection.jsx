@@ -80,9 +80,14 @@ function getBackgroundSrc(data) {
   );
 }
 
-function HighlightsStatGrid({ cards, size }) {
+function HighlightsStatGrid({ cards, size, gridClassName }) {
+  const gridLayout =
+    gridClassName ?? "grid-cols-2 grid-rows-2";
+
   return (
-    <div className="relative z-10 grid w-full grid-cols-2 grid-rows-2 items-stretch gap-4 overflow-visible max-lg:min-h-0 sm:gap-5 lg:gap-6 [&>*]:h-full [&>*]:min-h-[203px] [&>*]:overflow-visible">
+    <div
+      className={`relative z-10 grid w-full ${gridLayout} items-stretch gap-4 overflow-visible max-lg:min-h-0 sm:gap-5 lg:gap-6 [&>*]:h-full [&>*]:min-h-[203px] [&>*]:overflow-visible`}
+    >
       {cards.map((card, index) => (
         <FeatureStatCard key={card.text ?? index} card={card} size={size} />
       ))}
@@ -125,7 +130,11 @@ export default function ProductKeyHighlightsSection({
           </div>
 
           <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:mx-0 lg:w-[496px] lg:max-w-[496px]">
-            <HighlightsStatGrid cards={data.cards} size={preset.cardSize} />
+            <HighlightsStatGrid
+              cards={data.cards}
+              size={preset.cardSize}
+              gridClassName={data.cardGridClassName}
+            />
           </div>
         </div>
       </div>

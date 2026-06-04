@@ -3,48 +3,40 @@ import ProductSectionBadge from "@/components/products/ProductSectionBadge";
 
 function HighlightBanner({ highlight, className = "", variant }) {
   const isDigitalTwin = variant === "digitalTwin";
+  const titleClass = isDigitalTwin
+    ? "font-body text-[22px] font-normal leading-[1.25] text-slate-50 sm:text-3xl sm:font-normal lg:text-4xl"
+    : "font-body text-[22px] font-semibold leading-[1.25] text-white sm:text-2xl sm:font-semibold sm:leading-tight lg:text-4xl";
+  const descriptionClass = isDigitalTwin
+    ? "font-body text-sm font-light leading-relaxed text-slate-50/70 sm:text-base lg:text-lg lg:leading-7"
+    : "font-body text-sm font-light leading-relaxed text-white/90 sm:text-base";
 
   return (
     <div className={className}>
-      <div className="relative h-[240px] overflow-hidden rounded-3xl sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
+      <div className="relative min-h-[340px] w-full overflow-hidden rounded-[32px] sm:min-h-0 sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
         <Image
           src={highlight.backgroundImage}
           alt=""
           fill
           priority
-          className="object-cover object-[center_35%]"
+          className="object-cover object-center sm:object-[center_35%]"
+          sizes="(max-width: 1024px) 100vw, 1280px"
         />
 
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
-
         <div
-          className={`relative z-20 flex h-full items-center px-6 sm:px-12 lg:px-16 ${isDigitalTwin ? "justify-start" : ""}`}
-        >
-          {isDigitalTwin ? (
-            <div className="flex w-full max-w-md flex-col items-start gap-4 sm:max-w-lg lg:max-w-[480px]">
-              <ProductSectionBadge>{highlight.tag}</ProductSectionBadge>
-              <div className="flex flex-col items-start gap-3 sm:gap-4">
-                <h3 className="font-body text-2xl font-normal text-slate-50 sm:text-3xl lg:text-4xl">
-                  {highlight.title}
-                </h3>
-                <p className="max-w-md font-body text-sm font-light text-slate-50/70 sm:text-base lg:text-lg lg:leading-7">
-                  {highlight.description}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="max-w-md text-left">
-              <ProductSectionBadge>{highlight.tag}</ProductSectionBadge>
+          className="absolute inset-0 z-10 bg-black/45 sm:bg-gradient-to-r sm:from-black/70 sm:via-black/35 sm:to-transparent"
+          aria-hidden
+        />
 
-              <h3 className="mt-5 text-2xl font-semibold leading-tight text-white font-body sm:text-3xl lg:text-4xl">
-                {highlight.title}
-              </h3>
+        <div className="relative z-20 flex h-full w-full items-center justify-center px-4 py-8 sm:justify-start sm:px-8 sm:py-0 lg:px-10">
+          <div className="flex w-full max-w-[340px] flex-col items-center gap-3 text-center sm:max-w-md sm:gap-5 lg:max-w-[480px]">
+            <ProductSectionBadge>{highlight.tag}</ProductSectionBadge>
 
-              <p className="mt-4 text-sm font-light leading-relaxed text-white/90 font-body sm:text-base">
-                {highlight.description}
-              </p>
-            </div>
-          )}
+            <h3 className={titleClass}>{highlight.title}</h3>
+
+            <p className={`max-w-none sm:max-w-md ${descriptionClass}`}>
+              {highlight.description}
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -162,6 +154,7 @@ export default function ProjectShowcase({
           <HighlightBanner
             highlight={highlight}
             className="mt-10 sm:mt-14 lg:mt-20"
+            variant={highlightVariant}
           />
         )}
       </div>

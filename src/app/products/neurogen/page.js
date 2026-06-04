@@ -33,7 +33,7 @@ export default function NeurogenPage() {
         mediaVariant="bottom"
         sectionMinHeightClassName={PRODUCT_HERO_MIN_HEIGHT_TALL}
         titleClassName="mt-4 bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-center font-display text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]"
-        imageSrc="/images/neurogen/hero-laptop.png"
+        imageSrc="/images/neurogen/herolaptop.svg"
         imageAlt="NeuroGen dashboard on laptop"
         imageFill={false}
         imageWidth={1968}
@@ -42,7 +42,7 @@ export default function NeurogenPage() {
         imageSizes="(max-width: 768px) 100vw, 984px"
         mediaContainerClassName="relative w-full max-w-[984px]"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#def2fb] to-100%"
-        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pb-6 sm:px-0 sm:pb-8 pt-12 sm:pt-16 md:pt-20 lg:pt-24"
+        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pb-6 sm:px-0 sm:pb-0 pt-12 sm:pt-16 md:pt-20 lg:pt-24"
       />
 
       <ProductWhatIsSection
