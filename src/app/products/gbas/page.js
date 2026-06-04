@@ -17,6 +17,7 @@ import {
   gbasModules,
   gbasFeaturesSection,
 } from "@/data/products/gbas";
+import Image from "next/image";
 
 export const metadata = {
   title: "GBAS | NeuBodhi",
@@ -31,11 +32,15 @@ export default function GBASPage() {
       <ProductCenteredTitleHero
         eyebrow="Ground Based Automation System"
         title="GBAS"
+        mediaVariant="bottom"
+        sectionMinHeightClassName="min-h-[380px] sm:min-h-[620px] lg:min-h-[910px]"
+        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pb-6 sm:px-0 sm:pb-0 pt-12 sm:pt-16 md:pt-20 lg:pt-24"
         titleClassName="mt-4 bg-gradient-to-r from-[#1b1b1b] via-[#5d3535] via-[61.326%] to-[#898989] bg-clip-text text-center font-display text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]"
-        imageSrc="/images/boat3.svg"
+        imageSrc="/images/gbas/hero-laptop.svg"
         imageAlt="GBAS vehicle"
-        imageClassName="object-contain object-center -translate-y-12 sm:-translate-y-16 -rotate-2 sm:-rotate-6"
+        imageClassName="object-contain object-bottom"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#d4d4d4]"
+        mediaContainerClassName="relative w-full max-w-[1100px] h-[260px] sm:h-[440px] lg:h-[660px]"
       />
 
       {/* What is GBAS */}
@@ -100,45 +105,15 @@ export default function GBASPage() {
 
       {/* Image */}
       <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
-        <div className="mx-auto max-w-8xl overflow-hidden rounded-2xl border border-[#2a2c44] bg-[#0c0d18] shadow-[0px_18px_46px_-12px_rgba(13,13,26,0.25)]">
-          <div className="flex h-11 items-center justify-between bg-[#16182e] px-4">
-            <div className="flex items-center gap-3">
-              <span className="size-[10px] rounded-full bg-[#3fb37f]" />
-              <p className="font-body text-xs font-medium text-[#f8f8ff]">
-                GBAS · Perception View
-              </p>
-            </div>
-            <div className="hidden items-center gap-4 md:flex">
-              <LegendDot color="#7acb76" label="Drivable" />
-              <LegendDot color="#e0a21e" label="Caution" />
-              <LegendDot color="#d67f7f" label="Impassable" />
-              <LegendDot color="#3fb37f" label="LIVE" />
-            </div>
-          </div>
-          <div className="relative h-[540px] bg-[#0c0d18]">
-            <div className="absolute inset-[22px] rounded-lg border border-[#21243a] bg-[linear-gradient(180deg,#111328_0%,#0c0d18_100%)]" />
-            <div className="absolute inset-[34px] opacity-50 [background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:80px_80px]" />
-            <svg
-              className="absolute inset-[34px] h-[470px] w-[calc(100%-68px)]"
-              viewBox="0 0 1200 470"
-              preserveAspectRatio="none"
-            >
-              <polyline
-                points="60,390 260,240 430,200 630,290 860,120 1090,70"
-                fill="none"
-                stroke="#494db9"
-                strokeWidth="3"
-              />
-            </svg>
-            <div className="absolute left-[19%] top-[43%] size-3 rounded-full border-2 border-[#3fb37f] bg-[#0c0d18]" />
-            <div className="absolute left-[32%] top-[51%] size-3 rounded-full border-2 border-[#e0a21e] bg-[#0c0d18]" />
-            <div className="absolute left-[78%] top-[34%] size-3 rounded-full border-2 border-[#d67f7f] bg-[#0c0d18]" />
-            <div className="absolute left-[52%] top-[50%] size-6 rounded-full border border-[#8fa2ff] bg-transparent" />
-            <div className="absolute left-[calc(50%-0.5px)] top-[calc(50%-10px)] h-5 w-px bg-[#8fa2ff]" />
-            <div className="absolute left-[calc(50%-10px)] top-[calc(50%-0.5px)] h-px w-5 bg-[#8fa2ff]" />
-          </div>
+        <div className="relative mx-auto max-w-8xl h-72 sm:h-[760px] overflow-hidden rounded-[32px] sm:rounded-[72px]">
+          <Image
+        src="/images/gbas/gazebo-world.svg"
+        alt="GBAS Command & Control Dashboard"
+        fill
+        className="object-cover"
+      />
         </div>
-        <p className="mt-4 text-center font-body text-base font-light text-[#808080]">
+        <p className="mt-4 text-center font-['Exo_2'] text-base font-light text-[#808080]">
           Live perception view — terrain grid, drivable corridor, tracked
           obstacles, and a continuously re-planned path
         </p>
@@ -157,132 +132,18 @@ export default function GBASPage() {
 
       <FlowSection data={gbasArchitectureSection} /> 
 
-      {/* Command & Control dashboard (Figma GBAS · Command & Control) */}
-      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
-        <div className="mx-auto max-w-8xl overflow-hidden rounded-2xl border border-[#2a2c44] bg-[#0c0d18] shadow-[0px_18px_46px_-12px_rgba(13,13,26,0.25)]">
-          <div className="flex h-[50px] items-center justify-between bg-[#16182e] px-5">
-            <div className="flex items-center gap-3">
-              <span
-                className="size-2 shrink-0 rounded-full bg-[#484ab8]"
-                aria-hidden
-              />
-              <p className="font-body text-sm font-medium leading-none text-[#f8f8ff]">
-                GBAS · Command & Control
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#1b1d33] px-3 py-1">
-                <span
-                  className="size-1.5 shrink-0 rounded-full bg-[#3fb37f]"
-                  aria-hidden
-                />
-                <span className="font-body text-xs font-medium text-[#d9d9d9]">
-                  LIVE
-                </span>
-              </span>
-              <span className="rounded-xl bg-[#1b1d33] px-3 py-1 font-body text-xs font-medium text-[#d9d9d9]">
-                MISSION: PATROL-07
-              </span>
-            </div>
-          </div>
-
-          <div className="grid gap-4 p-5 lg:grid-cols-[520px_1fr]">
-            <div className="rounded-2xl bg-[#1b1d33] p-4">
-              <p className="font-body text-[11px] font-medium tracking-[0.22px] text-[#b7b7b7]">
-                TACTICAL MAP
-              </p>
-              <div className="relative mt-3 h-[470px] overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#111328_0%,#0c0d18_100%)]">
-                <div
-                  className="absolute inset-0 opacity-50 [background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:80px_80px]"
-                  aria-hidden
-                />
-                <svg
-                  className="absolute inset-0 h-full w-full"
-                  viewBox="0 0 520 470"
-                  preserveAspectRatio="none"
-                  aria-hidden
-                >
-                  <polyline
-                    points="40,380 120,280 210,240 300,300 390,180 480,120"
-                    fill="none"
-                    stroke="#494db9"
-                    strokeWidth="3"
-                  />
-                </svg>
-                <span className="absolute left-[23%] top-[58%] size-2.5 rounded-full bg-[#494db9]" />
-                <span className="absolute left-[40%] top-[51%] size-2.5 rounded-full bg-[#494db9]" />
-                <span className="absolute left-[57%] top-[64%] size-2.5 rounded-full bg-[#494db9]" />
-                <span className="absolute left-[75%] top-[38%] size-2.5 rounded-full bg-[#494db9]" />
-                <span className="absolute left-[92%] top-[26%] size-2.5 rounded-full bg-[#d67f7f]" />
-              </div>
-            </div>
-
-            <div className="grid gap-4">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <MetricCard label="SPEED" value="18" unit="km/h" />
-                <MetricCard label="HEADING" value="042" unit="°" unitInline />
-                <MetricCard label="SLOPE" value="12" unit="°" unitInline />
-                <MetricCard label="FREQUENCY" value="4.2" unit="Hz" accent />
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-2">
-                <InfoPanel
-                  title="OBSTACLE TRACKS"
-                  rows={[
-                    {
-                      label: "Vehicle",
-                      detail: "64 m - moving",
-                      color: "#3fb37f",
-                    },
-                    {
-                      label: "Person",
-                      detail: "22 m - tracking",
-                      color: "#484ab8",
-                    },
-                    { label: "Rock", detail: "impassable", color: "#d67f7f" },
-                  ]}
-                />
-                <InfoPanel
-                  title="SYSTEM HEALTH"
-                  variant="health"
-                  rows={[
-                    {
-                      label: "Perception",
-                      detail: "OK",
-                      color: "#3fb37f",
-                      statusColor: "#3fb37f",
-                    },
-                    {
-                      label: "Localization",
-                      detail: "OK",
-                      color: "#3fb37f",
-                      statusColor: "#3fb37f",
-                    },
-                    {
-                      label: "Comms Link",
-                      detail: "92%",
-                      color: "#e0a21e",
-                      statusColor: "#e0a21e",
-                    },
-                  ]}
-                />
-              </div>
-
-              <div className="rounded-2xl bg-[#1b1d33] p-4">
-                <p className="font-body text-[10px] font-medium tracking-[0.2px] text-[#969696]">
-                  MISSION PROGRESS
-                </p>
-                <div className="mt-3 h-2 rounded bg-[#0c0d18]">
-                  <div className="h-2 w-[57%] rounded bg-[#484ab8]" />
-                </div>
-                <p className="mt-2 text-right font-body text-xs font-semibold text-[#d9d9d9]">
-                  Checkpoint 4 / 7
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Image */}
+      <section className="w-full px-4 sm:px-6 lg:px-20 pt-20">
+  <div className="relative mx-auto h-72 sm:h-[780px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
+    
+      <Image
+        src="/images/gbas/real-world.svg"
+        alt="GBAS Command & Control Dashboard"
+        fill
+        className="object-cover"
+      />
+  </div>
+</section>
 
       {/* Core System Modules */}
       <CapabilitiesSection
