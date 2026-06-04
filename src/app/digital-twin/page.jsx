@@ -183,7 +183,7 @@ const DigitalTwin = () => {
       <div
         className="relative mt-12 w-full overflow-hidden bg-[#1B1B1B] py-14 sm:mt-16 sm:py-16 lg:mt-[80px] lg:py-0 lg:h-[755px]"
         style={{
-          backgroundImage: "url('/jnpaDIgitalTwin/jnpaLinearGredient.svg')",
+          backgroundImage: "url('/iocl/stat-card-bg.svg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

@@ -33,11 +33,8 @@ export default function FlowSection({
         <div className="w-full overflow-x-auto">
           <div className="relative min-w-[1280px] px-4">
 
-            {/* CONNECTOR LINES (same as your old UI) */}
-            <div className="absolute left-[134px] top-[27px] h-0.5 w-[222px] bg-[#3a3c96]" />
-            <div className="absolute left-[355px] top-[27px] h-0.5 w-[488px] bg-[#3a3c96]" />
-            <div className="absolute left-[668px] top-[27px] h-0.5 w-[264px] bg-[#3a3c96]" />
-            <div className="absolute left-[930px] top-[27px] h-0.5 w-[508px] bg-[#3a3c96]" />
+            {/* CONNECTOR LINES */}
+            <div className="absolute left-[120px] right-[120px] top-[27px] h-0.5 bg-[#3a3c96]" />
 
             {/* STEPS */}
             <div className="flex justify-between">
