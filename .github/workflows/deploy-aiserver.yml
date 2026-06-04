@@ -1,1 +1,79 @@
+name: Deploy to AI Server (192.168.10.61)
 
+on:
+  push:
+    branches:
+      - UAT
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, neubodhi-server ]
+    name: Deploy to 192.168.10.61
+
+    steps:
+      # 1️⃣ Checkout the repo
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2️⃣ Write .env file
+      - name: Create env file
+        run: |
+          echo "SMTP_HOST=${{ secrets.SMTP_HOST }}" > .env
+          echo "SMTP_PORT=${{ secrets.SMTP_PORT }}" >> .env
+          echo "SMTP_USER=${{ secrets.SMTP_USER }}" >> .env
+          echo "SMTP_PASS=${{ secrets.SMTP_PASS }}" >> .env
+          echo "HR_EMAIL=${{ secrets.HR_EMAIL }}" >> .env
+          echo "OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}" >> .env
+          echo "NODE_ENV=production" >> .env
+          echo "PORT=8090" >> .env
+          echo "HOSTNAME=0.0.0.0" >> .env
+          echo "✅ .env written"
+
+      # 3️⃣ Debug Workspace
+      - name: Debug Workspace
+        run: |
+          whoami
+          pwd
+          ls -lah
+          docker context ls
+          docker ps -a
+          docker images
+
+      # 4️⃣ Build Docker image
+      - name: Build Docker Image
+        run: |
+          docker build -t neubodhi:latest .
+          echo "✅ Docker image built"
+
+      # 5️⃣ Stop old container
+      - name: Stop Old Container
+        run: |
+          docker rm -f neubodhi || true
+          docker compose down --remove-orphans || true
+          echo "✅ Old container removed"
+
+      # 6️⃣ Start new container
+      - name: Start Container
+        run: |
+          docker run -d \
+            --name neubodhi \
+            --restart unless-stopped \
+            -p 8090:8090 \
+            --env-file .env \
+            neubodhi:latest
+          echo "✅ Container started"
+
+      # 7️⃣ Verify Deployment
+      - name: Verify Deployment
+        run: |
+          sleep 15
+          docker ps -a
+          docker logs neubodhi || true
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8090)
+          echo "Health: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "✅ App is up at http://192.168.10.41:8090"
+          else
+            echo "❌ App not responding. HTTP: $HTTP_STATUS"
+            exit 1
+          fi
