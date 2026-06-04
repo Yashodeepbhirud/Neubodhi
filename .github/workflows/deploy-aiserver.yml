@@ -3,7 +3,7 @@ name: Deploy to Neubodhi Server (192.168.10.61)
 on:
   push:
     branches:
-      - dev-Akash
+      - UAT
 
 jobs:
   deploy:
