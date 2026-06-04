@@ -14,6 +14,23 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async redirects() {
+    return [
+      { source: '/projects', destination: '/products', permanent: true },
+      { source: '/projects/:path*', destination: '/products/:path*', permanent: true },
+      { source: '/psim', destination: '/products/psim', permanent: true },
+      { source: '/digital-twin', destination: '/products/digital-twin', permanent: true },
+      { source: '/neurogen', destination: '/products/neurogen', permanent: true },
+      { source: '/gbas', destination: '/products/gbas', permanent: true },
+      { source: '/retrofitting', destination: '/products/retrofitting', permanent: true },
+      { source: '/iocl', destination: '/products/aldds', permanent: true },
+      { source: '/products/iocl', destination: '/products/aldds', permanent: true },
+      { source: '/products/features', destination: '/products', permanent: true },
+      { source: '/products/helpdesk', destination: '/products', permanent: true },
+      { source: '/products/pricing', destination: '/products', permanent: true },
+      { source: '/products/support', destination: '/products', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

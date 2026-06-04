@@ -25,7 +25,7 @@ const servicesMenu = [
 
 const navItems = [
   { name: "Home", href: "/" },
-  { name: "Projects", href: "/projects" },
+  { name: "Products", href: "/products" },
   { name: "Services", submenu: servicesMenu },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
@@ -72,7 +72,7 @@ export default function Navbar() {
             height={36}
             alt="Neubodhi Logo"
           />
-          <span className="text-[16px] text-zinc-900 font-light font-exo2 whitespace-nowrap">
+          <span className="font-body text-base font-light text-zinc-900 whitespace-nowrap">
             Neubodhi
           </span>
         </Link>
@@ -91,7 +91,7 @@ export default function Navbar() {
                   aria-haspopup="menu"
                   aria-expanded={desktopServicesOpen}
                   onFocus={() => setDesktopServicesOpen(true)}
-                  className={`inline-flex items-center gap-1 bg-transparent text-left text-base font-normal font-exo2 transition-colors ${
+                  className={`text-nav inline-flex items-center gap-1 bg-transparent text-left transition-colors ${
                     item.submenu.some((sub) => isActive(sub.href))
                       ? "text-zinc-900"
                       : "text-neutral-400 hover:text-zinc-900"
@@ -123,10 +123,10 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-base font-normal font-exo2 transition-colors ${
+                className={`text-nav transition-colors ${
                   isActive(item.href)
-                    ? "text-zinc-900"
-                    : "text-neutral-400 hover:text-zinc-900"
+                    ? "text-nav-active"
+                    : "text-nav-muted hover:text-nav-active"
                 }`}
               >
                 {item.name}
@@ -169,7 +169,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setMobileServicesOpen((prev) => !prev)}
-                    className={`flex w-full items-center justify-between rounded-lg px-2 py-2 text-[15px] font-normal font-exo2 transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-lg px-2 py-2 text-[15px] font-normal font-body transition-colors ${
                       item.submenu.some((sub) => isActive(sub.href))
                         ? "text-zinc-900"
                         : "text-neutral-500 hover:text-zinc-900"
@@ -202,7 +202,7 @@ export default function Navbar() {
                             setMobileOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-exo2 text-zinc-900 transition-colors hover:bg-[#F1F1FA] hover:text-black"
+                          className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-body text-zinc-900 transition-colors hover:bg-[#F1F1FA] hover:text-black"
                         >
                           <Image
                             src={subItem.icon}
@@ -224,7 +224,7 @@ export default function Navbar() {
                     setMobileOpen(false);
                     setMobileServicesOpen(false);
                   }}
-                  className={`rounded-lg px-2 py-2 text-[15px] font-normal font-exo2 transition-colors ${
+                  className={`rounded-lg px-2 py-2 text-[15px] font-normal font-body transition-colors ${
                     isActive(item.href)
                       ? "text-zinc-900"
                       : "text-neutral-500 hover:text-zinc-900"

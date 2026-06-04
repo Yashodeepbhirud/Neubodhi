@@ -58,12 +58,12 @@ export default async function ServiceDetailsPage({ params }) {
                 className="rounded-[32px] sm:rounded-[40px] p-6 sm:p-8 text-center"
               >
                 <div className="flex justify-center">
-                  <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 text-sm font-light text-zinc-900 font-['Exo_2']">
+                  <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 text-sm font-light text-zinc-900 font-body">
                     {card.title}
                   </h3>
                 </div>
 
-                <p className="text-sm font-light leading-relaxed text-zinc-900 font-['Exo_2']">
+                <p className="text-sm font-light leading-relaxed text-zinc-900 font-body">
                   {card.content}
                 </p>
               </article>
@@ -76,7 +76,7 @@ export default async function ServiceDetailsPage({ params }) {
       <section className="w-full py-10 lg:py-14">
         <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
           <div className="rounded-[40px] sm:rounded-[56px] lg:rounded-[72px] bg-zinc-900 px-6 py-12 sm:px-10 sm:py-14 lg:py-16 min-h-[420px] sm:min-h-[480px] lg:min-h-[539px] flex flex-col justify-center text-center">
-            <h2 className="mb-8 text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-slate-50 font-['Orbitron']">
+            <h2 className="mb-8 text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-slate-50 font-display">
               Key Capabilities
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,7 +85,7 @@ export default async function ServiceDetailsPage({ params }) {
                   key={capability}
                   className="flex min-h-[100px] sm:min-h-[112px] items-center justify-center rounded-[20px] sm:rounded-[24px] border border-slate-50 bg-zinc-950/70 p-5 sm:p-6"
                 >
-                  <p className="text-lg sm:text-xl lg:text-2xl font-light leading-relaxed text-center text-slate-50 font-['Exo_2']">
+                  <p className="text-lg sm:text-xl lg:text-2xl font-light leading-relaxed text-center text-slate-50 font-body">
                     {capability}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default async function ServiceDetailsPage({ params }) {
       <section className="w-full py-10 lg:py-14">
         <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
           <div className="mb-10 text-center">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-[#1B1B1B] font-['Orbitron']">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-[#1B1B1B] font-display">
               Applications
             </h2>
           </div>
@@ -127,7 +127,7 @@ export default async function ServiceDetailsPage({ params }) {
                     />
                   </div>
 
-                  <p className="mt-5 text-base sm:text-lg font-light leading-relaxed text-zinc-900 font-['Exo_2']">
+                  <p className="mt-5 text-base sm:text-lg font-light leading-relaxed text-zinc-900 font-body">
                     {item.title}
                   </p>
                 </div>

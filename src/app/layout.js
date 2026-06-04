@@ -6,13 +6,15 @@ import Footer from "@/components/layout/Footer";
 const exo2 = Exo_2({
   variable: "--font-exo2",
   subsets: ["latin"],
-  weight: ["300", "400"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
 });
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -22,10 +24,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${exo2.variable} ${orbitron.variable}`}
+    >
       <body
         suppressHydrationWarning
-        className={`${exo2.variable} ${orbitron.variable} antialiased bg-[#F8F8FF] overflow-x-hidden`}
+        className="font-body antialiased bg-surface overflow-x-hidden"
       >
         <Navbar />
 

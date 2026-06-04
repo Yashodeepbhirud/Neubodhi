@@ -1,6 +1,6 @@
 const jobs = [
   {
-    id: "hr-intern",
+    slug: "hr-intern",
     title: "HR Intern",
     department: "Human Resources",
     location: "Pune",
@@ -33,7 +33,7 @@ const jobs = [
     ],
   },
   {
-    id: "robotic-intern",
+    slug: "robotic-intern",
     title: "Robotic Intern",
     department: "Robotics & Automation",
     location: "Pune",
@@ -67,7 +67,7 @@ const jobs = [
     ],
   },
   {
-    id: "ai-intern",
+    slug: "ai-intern",
     title: "AI Intern",
     department: "Artificial Intelligence",
     location: "Pune",

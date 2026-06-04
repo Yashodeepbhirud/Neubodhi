@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="w-full px-4 sm:px-6 lg:px-20 pt-10 sm:pt-14 lg:pt-20 pb-10">
@@ -15,13 +17,13 @@ export default function Footer() {
                 height={36}
                 alt="Neubodhi Logo"
               />
-              <span className="text-zinc-900 text-base font-light font-['Exo_2'] whitespace-nowrap">
+              <span className="text-zinc-900 text-base font-light font-body whitespace-nowrap">
                 Neubodhi
               </span>
             </Link>
           </div>
 
-          <p className="text-gray-600 text-sm sm:text-[15px] font-normal leading-relaxed sm:leading-[26px] font-['Exo_2']">
+          <p className="text-gray-600 text-sm sm:text-[15px] font-normal leading-relaxed sm:leading-[26px] font-body">
             Engineering intelligent systems across AI, robotics, autonomy, and
             electric platforms for real-world deployment.
           </p>
@@ -30,7 +32,7 @@ export default function Footer() {
             href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
             target="_blank"
             rel="noreferrer"
-            className="text-zinc-500 hover:text-zinc-700 text-sm sm:text-base font-semibold font-['Exo_2'] transition-colors"
+            className="text-zinc-500 hover:text-zinc-700 text-sm sm:text-base font-semibold font-body transition-colors"
           >
             sales@accurateic.in
           </a>
@@ -69,10 +71,10 @@ export default function Footer() {
         {/* Links */}
         <div className="grid grid-cols-2 gap-y-6 gap-x-16 sm:gap-x-20 md:flex md:flex-nowrap md:gap-24">
           <div>
-            <p className="mb-3 text-zinc-700 text-sm sm:text-base font-['Exo_2'] font-semibold sm:font-normal">
+            <p className="mb-3 text-zinc-700 text-sm sm:text-base font-body font-semibold sm:font-normal">
               Company
             </p>
-            <ul className="space-y-3 text-zinc-900 text-sm sm:text-base font-normal font-['Exo_2']">
+            <ul className="space-y-3 text-zinc-900 text-sm sm:text-base font-normal font-body">
               <li>
                 <Link href="/about" className="hover:text-zinc-600 transition-colors">
                   About
@@ -98,10 +100,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-3 text-zinc-700 text-sm sm:text-base font-['Exo_2'] font-semibold sm:font-normal">
+            <p className="mb-3 text-zinc-700 text-sm sm:text-base font-body font-semibold sm:font-normal">
               Legal
             </p>
-            <ul className="space-y-3 text-zinc-900 text-sm sm:text-base font-normal font-['Exo_2']">
+            <ul className="space-y-3 text-zinc-900 text-sm sm:text-base font-normal font-body">
               <li>
                 <Link
                   href="/legal/policies"
@@ -122,6 +124,10 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <p className="mx-auto mt-10 w-full max-w-8xl border-t border-zinc-200 pt-6 text-center text-sm text-zinc-500 font-body">
+        &copy; {COPYRIGHT_YEAR} Neubodhi. All rights reserved.
+      </p>
     </footer>
   );
 }

@@ -37,3 +37,9 @@ export function getSmtpTransporter() {
 
   return cachedTransporter;
 }
+
+/** Verifies SMTP credentials before sending mail. */
+export async function verifySmtpConnection() {
+  const transporter = getSmtpTransporter();
+  await transporter.verify();
+}

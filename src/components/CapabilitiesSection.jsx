@@ -1,11 +1,11 @@
-import { neurogenCapabilities } from "@/data/neurogen";
+import { neurogenCapabilities } from "@/data/products/neurogen";
 
 export default function CapabilitiesSection() {
   return (
     <section className="w-full px-4 sm:px-6 lg:px-20">
       <div className="mx-auto flex max-w-8xl flex-col items-center gap-8">
         <div className="rounded-[24px] bg-[#f3f3ff] p-4">
-          <p className="font-['Exo_2'] text-sm font-normal text-[#1b1b1b]">
+          <p className="font-body text-sm font-normal text-[#1b1b1b]">
             Core Capabilities
           </p>
         </div>
@@ -33,10 +33,10 @@ function CapabilityCard({ title, description }) {
       <div className="flex size-[46px] items-center justify-center rounded-xl border border-[#dddef7] bg-[#f3f3ff]">
         <div className="size-[18px] rounded-[5px] bg-[#1b1b1b]" />
       </div>
-      <p className="font-['Exo_2'] text-[17px] font-medium leading-[1.2] text-[#1b1b1b]">
+      <p className="font-body text-[17px] font-medium leading-[1.2] text-[#1b1b1b]">
         {title}
       </p>
-      <p className="font-['Exo_2'] text-sm font-light leading-[1.45] text-[#808080]">
+      <p className="font-body text-sm font-light leading-[1.45] text-[#808080]">
         {description}
       </p>
     </div>
