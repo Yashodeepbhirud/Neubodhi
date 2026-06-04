@@ -6,11 +6,24 @@ export default function ProductMediaShowcaseSection({
   image,
   imageAlt,
   caption,
+  captionPosition = "below",
   shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
   className = "w-full py-20",
   imageClassName = "object-cover object-start",
   imageSizes = "(max-width: 1011px) 100vw, 1011px",
 }) {
+  const captionAbove = captionPosition === "above";
+
+  const captionNode = caption ? (
+    <p
+      className={`${
+        captionAbove ? "mt-4 sm:mt-6" : "mt-6"
+      } max-w-[1011px] text-center font-body text-lg font-light text-[#808080] lg:text-xl`}
+    >
+      {caption}
+    </p>
+  ) : null;
+
   return (
     <section className={className}>
       <div className={`${shellClassName} flex flex-col items-center`}>
@@ -34,11 +47,7 @@ export default function ProductMediaShowcaseSection({
           />
         </div>
 
-        {caption ? (
-          <p className="mt-6 max-w-[1011px] text-center font-body text-lg font-light text-[#808080] lg:text-xl">
-            {caption}
-          </p>
-        ) : null}
+        {captionAbove ? null : captionNode}
       </div>
     </section>
   );

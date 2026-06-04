@@ -25,16 +25,17 @@ export default function DigitalTwinPage() {
         eyebrow={digitalTwinData.title}
         title="MONITORING"
         mediaVariant="bottom"
-        sectionMinHeightClassName="min-h-[640px] sm:min-h-[720px] md:min-h-[800px] lg:min-h-[900px] xl:min-h-[940px]"
+        bottomMediaZClassName="z-30"
+        sectionMinHeightClassName="min-h-[480px] sm:min-h-[540px] md:min-h-[600px] lg:min-h-[700px] xl:min-h-[740px]"
         eyebrowClassName="w-full font-display text-xl font-normal text-[#1b1b1b] sm:text-2xl md:pl-12 lg:text-[32px]"
-        titleClassName="mt-2 w-full bg-gradient-to-r from-[#1b1b1b] to-[#5a5c9d] bg-clip-text text-center font-display text-[clamp(2.75rem,16cqi,10.625rem)] font-bold leading-[0.95] tracking-tight text-transparent"
+        titleClassName="mt-2 w-full md:pl-12 bg-gradient-to-r from-[#1b1b1b] to-[#5a5c9d] bg-clip-text text-left font-display text-[clamp(2.75rem,16cqi,10.625rem)] font-bold leading-[0.95] tracking-tight text-transparent"
         imageSrc={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
         imageAlt="JNPA Digital Twin monitoring dashboard"
-        imageClassName="object-contain object-bottom"
+        imageClassName="object-contain object-bottom -translate-x-30 "
         imageSizes="(max-width: 768px) 100vw, 1240px"
-        mediaContainerClassName="relative w-full max-w-[min(100%,1280px)] h-[min(56vw,380px)] sm:h-[min(50vw,500px)] md:h-[min(46vw,620px)] lg:h-[clamp(560px,70vh,800px)]"
+        mediaContainerClassName="relative w-full max-w-[min(100%,1280px)] h-[min(56vw,380px)] sm:h-[min(50vw,400px)] md:h-[min(46vw,620px)] lg:h-[clamp(560px,70vh,800px)]"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54%] to-[#dae5ff] to-100%"
-        contentClassName="@container relative flex w-full flex-col items-center pb-[min(50vw,300px)] sm:pb-[min(46vw,340px)] md:pb-[min(42vw,400px)] lg:pb-[clamp(480px,68vh,760px)] pt-12 sm:pt-16 md:pt-20 lg:pt-24"
+        contentClassName="@container relative flex w-full flex-col items-center pb-[min(42vw,180px)] sm:pb-[min(40vw,230px)] md:pb-[min(36vw,280px)] lg:pb-[clamp(320px,52vh,500px)] pt-12 sm:pt-16 md:pt-20 lg:pt-24"
       />
 
       <WhatIsSection
