@@ -30,11 +30,11 @@ export default function RetrofittingHeroSection({
             aria-hidden
           />
 
-          <div className="relative z-10 flex min-h-[inherit] flex-col items-center justify-center px-4 py-16 text-center sm:py-20 lg:py-28">
+          <div className="relative z-10 flex min-h-[inherit] flex-col items-center justify-start px-4 py-14 text-start sm:py-12 lg:py-18">
             <p className="font-display text-xl font-normal leading-none text-white sm:text-2xl lg:text-[32px]">
               {eyebrow}
             </p>
-            <h1 className="mt-3 max-w-[100vw] font-display text-[clamp(2.75rem,11vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.02em] text-white sm:mt-4 lg:whitespace-nowrap lg:text-[clamp(5rem,10vw,9.5rem)] xl:text-[10rem]">
+            <h1 className="mt-3 max-w-[100vw] font-display text-[clamp(2.1rem,9vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.02em] text-white sm:mt-4 lg:whitespace-nowrap lg:text-[clamp(5rem,10vw,9.5rem)] xl:text-[10rem]">
               {title}
             </h1>
           </div>
