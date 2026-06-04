@@ -57,7 +57,7 @@ export default function AlddsPage() {
         title="Build More Than Just A Recorder"
         description="We integrated multi-camera pipelines, a recording controller with live status, and a React data viewer for synchronised visual and acoustic playback. Background workers and service scripts keep it reliable, while acoustic leak logic (ROI + dB bands) connects directly to a MongoDB-backed dashboard for notifications, trends, reports and operator settings."
         capabilities={alddsKeyCapabilities}
-        columns={2}
+        columns={4}
         variant="filled"
         splitRows={false}
         sectionClassName={PAGE_SHELL}
@@ -69,6 +69,7 @@ export default function AlddsPage() {
         image={alddsShowcase.image}
         imageAlt={alddsShowcase.imageAlt}
         caption={alddsShowcase.caption}
+        captionPosition="above"
         shellClassName={PAGE_SHELL}
         className="w-full py-12 sm:py-20"
         imageClassName="object-contain object-center"
