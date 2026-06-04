@@ -70,7 +70,7 @@ export default function ProjectCTA({
               </div>
             </div>
           </div>
-
+{/* 
           {hasForeground ? (
             <div className="pointer-events-none absolute bottom-0 left-0 z-20 hidden sm:block sm:-bottom-12 sm:left-6 lg:-bottom-16 lg:left-10">
               <Image
@@ -82,7 +82,7 @@ export default function ProjectCTA({
                 priority
               />
             </div>
-          ) : null}
+          ) : null} */}
         </div>
       </div>
     </section>
