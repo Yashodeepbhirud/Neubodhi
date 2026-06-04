@@ -5,15 +5,15 @@ export const PRODUCT_PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-2
 export const PRODUCT_HERO_CONTENT_PT =
   "pt-12 sm:pt-16 md:pt-20 lg:pt-24";
 
-export const PRODUCT_HERO_CONTENT_PB = "pb-6 sm:pb-8";
+export const PRODUCT_HERO_CONTENT_PB = "pb-0 sm:pb-0";
 
 /** Unified hero band height across product pages (mobile → desktop). */
 export const PRODUCT_HERO_MIN_HEIGHT =
-  "min-h-[520px] sm:min-h-[580px] lg:min-h-[620px]";
+  "min-h-[520px] sm:min-h-[580px] lg:min-h-[0px]";
 
 /** Laptop / dashboard heroes with bottom-attached media (NeuroGen, etc.). */
 export const PRODUCT_HERO_MIN_HEIGHT_TALL =
-  "min-h-[600px] sm:min-h-[720px] lg:min-h-[920px]";
+  "min-h-[330px] sm:min-h-[720px] lg:min-h-[800px]";
 
 /** Full-bleed banner / video heroes use the same band height. */
 export const PRODUCT_HERO_BANNER_HEIGHT = PRODUCT_HERO_MIN_HEIGHT;

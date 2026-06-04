@@ -25,27 +25,6 @@
 }
 
 
-@keyframes scrollDot {
-  0% {
-    transform: translateY(0);
-    
-  }
-  50% {
-    transform: translateY(6px);
-    
-  }
-  100% {
-    transform: translateY(0);
-    
-  }
-}
-
-.animate-scroll-dot {
-  animation: scrollDot 1.0s ease-in-out infinite;
-}
-
-
-
 /*---break---*/
 
 @theme inline {

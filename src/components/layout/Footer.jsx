@@ -28,18 +28,18 @@ export default function Footer() {
             electric platforms for real-world deployment.
           </p>
 
-          <a
+          {/* <a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
             target="_blank"
             rel="noreferrer"
             className="text-zinc-500 hover:text-zinc-700 text-sm sm:text-base font-semibold font-body transition-colors"
           >
             sales@accurateic.in
-          </a>
+          </a> */}
 
           <div className="flex items-center gap-5">
             <Link
-              href="https://www.linkedin.com/company/accurate-industrial-controls-pvt-ltd/"
+              href="https://www.linkedin.com/company/neubodhi/"
               target="_blank"
               aria-label="Neubodhi on LinkedIn"
             >

@@ -68,7 +68,7 @@ export default function ProductCenteredTitleHero({
           <h1 className={titleClassName}>{title}</h1>
 
           {!bottomAttached ? (
-            <div className={`${PRODUCT_HERO_MEDIA_HEIGHT} mt-2 sm:mt-4`}>
+            <div className={`${mediaHeightClassName} mt-2 sm:mt-4`}>
               {imageNode}
             </div>
           ) : null}

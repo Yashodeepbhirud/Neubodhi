@@ -5,51 +5,127 @@ import {
   PRODUCT_PAGE_SHELL,
 } from "@/components/products/productHeroShared";
 
-/** Taller than default product heroes — laptop mockup is absolutely positioned. */
-const PSIM_HERO_MIN_HEIGHT =
-  "min-h-[680px] sm:min-h-[760px] md:min-h-[820px] lg:min-h-[900px] xl:min-h-[940px]";
-
 export default function PsimHeroSection({
   eyebrow = "Artificial Intelligence for",
   title = "SURVEILLANCE",
+  year ="" ,
   image = "/images/main-psim-screen.png",
   imageAlt = "Surveillance AI dashboard",
 }) {
   return (
     <section
-      className={`relative overflow-x-clip ${PSIM_HERO_MIN_HEIGHT} lg:overflow-visible`}
+      className="relative w-full overflow-hidden"
       style={{ background: PRODUCT_HERO_GRADIENT }}
     >
+      {/* ── Text block ─────────────────────────────────────────── */}
       <div
-        className={`relative z-20 ${PRODUCT_PAGE_SHELL} overflow-visible pb-[200px] sm:pb-[220px] md:pb-[240px] lg:pb-32 xl:pb-36 ${PRODUCT_HERO_CONTENT_PT}`}
+        className={`relative z-20 ${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} pb-8 sm:pb-10 md:pb-12`}
       >
-        <div className="relative w-full min-w-0 overflow-visible">
-          <p className="mb-3 font-display text-base font-normal leading-none tracking-[-0.01em] text-[#1b1b1b] sm:mb-4 sm:text-2xl lg:text-[32px]">
-            {eyebrow}
-          </p>
+        {/* Eyebrow */}
+        <p
+          className="
+            mb-2 sm:mb-3
+            font-display font-normal leading-none tracking-[-0.01em]
+            text-[#1b1b1b]
+            text-[clamp(0.875rem,3vw,2rem)]
+          "
+        >
+          {eyebrow}
+        </p>
 
-          <h1 className="w-fit max-w-[100vw] origin-left overflow-visible bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text font-display text-[clamp(1.375rem,6.5vw,2.125rem)] font-semibold leading-[0.92] tracking-[-0.03em] text-transparent sm:text-[clamp(1.875rem,6vw,2.75rem)] md:text-[clamp(2.25rem,5.5vw,3.5rem)] lg:scale-x-[1.15] lg:whitespace-nowrap lg:text-[130px] lg:leading-[0.8] lg:tracking-[-0.02em] xl:scale-x-[1.25] xl:text-[150px]">
-            {title}
-          </h1>
-        </div>
+        {/* Main heading — fluid, never overflows */}
+        <h1
+          className="
+            font-display font-semibold leading-none tracking-[-0.03em]
+            bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d]
+            bg-clip-text text-transparent
+            w-full
+          "
+          style={{
+            /*
+             * clamp(min, preferred, max)
+             * min  = fits a 320px screen (320 * ~0.135 ≈ 43px) — no overflow
+             * mid  = 13.5vw scales smoothly with viewport
+             * max  = caps at ~130px on very wide screens
+             * NO scale-x — that was the main overflow culprit
+             */
+            fontSize: "clamp(1.8rem, 12vw, 9.5rem)",
+            lineHeight: 0.9,
+          }}
+        >
+          {title}
+        </h1>
+
+        {/* Year badge */}
+        <p
+          className="
+            mt-3 sm:mt-4
+            font-display font-semibold tracking-[-0.02em]
+            text-[#1b1b1b]
+            text-[clamp(1.25rem,4.5vw,3rem)]
+          "
+        >
+          {year}
+        </p>
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 right-0 z-10">
-        <div className="pointer-events-auto relative">
-          <div
-            className="pointer-events-none absolute right-[18%] bottom-[18%] hidden h-36 w-36 rounded-full bg-[#6c5a9d]/20 blur-3xl sm:block lg:h-[260px] lg:w-[260px]"
-            aria-hidden
-          />
+      {/* ── Dashboard image ─────────────────────────────────────── */}
+      {/*
+       * Strategy: the image is in normal flow below the text on
+       * mobile/tablet, then absolutely positioned bottom-right on
+       * desktop (lg+) so the section expands to contain it without
+       * overflow.
+       */}
 
-          <Image
-            src={image}
-            alt={imageAlt}
-            width={1800}
-            height={1200}
-            priority
-            className="relative z-10 block h-auto w-[min(54vw,210px)] select-none object-contain object-bottom sm:w-[min(48vw,320px)] md:w-[min(44vw,420px)] lg:h-[clamp(560px,72vh,820px)] lg:w-auto lg:max-w-[1180px]"
-          />
-        </div>
+      {/* Mobile / tablet: normal flow, full-width */}
+      <div className="relative z-10 mt-4 w-full lg:hidden">
+        <Image
+          src={image}
+          alt={imageAlt}
+          width={1800}
+          height={1200}
+          priority
+          className="block h-auto w-full max-w-full object-contain object-bottom"
+        />
+      </div>
+
+      {/* Desktop (lg+): absolute bottom-right, clipped safely */}
+      <div
+        className="
+          hidden lg:block
+          relative z-10
+          /* 
+           * Give the section enough height so the absolutely-placed
+           * image doesn't escape — padding-bottom creates the room.
+           */
+          pb-[620px] xl:pb-[9000px] 2xl:pb-[570px]
+        "
+      >
+        {/* Purple glow behind image */}
+        <div
+          className="
+            pointer-events-none
+            absolute right-[18%] bottom-[12%]
+            h-[200px] w-[200px] xl:h-[300px] xl:w-[300px]
+            rounded-full bg-[#6c5a9d]/20 blur-3xl
+          "
+          aria-hidden
+        />
+
+        <Image
+          src={image}
+          alt={imageAlt}
+          width={1800}
+          height={1200}
+          priority
+          className="
+            absolute bottom-0 right-0
+            h-auto
+            w-[clamp(480px,58vw,900px)]
+            object-contain object-bottom
+            select-none
+          "
+        />
       </div>
     </section>
   );

@@ -1,55 +1,87 @@
+import isacaProduct from "./isaca";
+import { psimHeroSection } from "./psim";
+import { digitalTwinData } from "./digital-twin";
+import { nmesHero } from "./retrofitting";
+import { alddsHero } from "./aldds";
+
+/** @typedef {{ type: "image" | "video", src: string, fit?: "cover" | "contain" }} ProductListingMedia */
+
+/** @type {(src: string, fit?: "cover" | "contain") => ProductListingMedia} */
+const heroImage = (src, fit = "cover") => ({ type: "image", src, fit });
+
+/** @type {(src: string) => ProductListingMedia} */
+const heroVideo = (src) => ({ type: "video", src, fit: "cover" });
+
 /**
- * Product listing metadata only — each product page owns its own layout and content.
+ * Product listing metadata — each product page owns its own layout and content.
+ * Card media uses each product's hero image/video until dedicated listing assets are added.
  */
 export const productCatalog = [
   {
     slug: "isaca",
     name: "ISACA",
     tagline: "Autonomous Surface Vessel",
+    description:
+      "AI operational autonomous surface vessel that detects obstacles in its path with a collision avoidance system.",
     href: "/products/isaca",
-    media: { type: "video", src: "/videos/isaca-project-demo-video.mp4" },
+    media: heroVideo(isacaProduct.heroSection.heroVideo),
   },
   {
     slug: "psim",
     name: "PSIM",
     tagline: "Surveillance AI",
+    description:
+      "AI-powered industrial safety and surveillance platform for real-time monitoring and incident response.",
     href: "/products/psim",
-    media: { type: "image", src: "/images/main-psim-screen.png" },
+    media: heroImage(psimHeroSection.image),
   },
   {
     slug: "digital-twin",
     name: "Digital Twin",
     tagline: "Battery & energy intelligence",
+    description:
+      "Live digital twin platform for battery and energy systems with telemetry, analytics, and operational visibility.",
     href: "/products/digital-twin",
-    media: { type: "video", src: "/videos/battery.mp4" },
+    media: heroImage(
+      `/jnpaDIgitalTwin/${digitalTwinData.heroImage}`,
+      "contain",
+    ),
   },
   {
     slug: "neurogen",
     name: "Neurogen",
     tagline: "Neural systems platform",
+    description:
+      "Predictive maintenance and anomaly detection for generator sets with continuous telemetry and RUL intelligence.",
     href: "/products/neurogen",
-    media: { type: "video", src: "/videos/neurogen.mp4" },
+    media: heroImage("/images/neurogen/hero-laptop.png", "contain"),
   },
   {
     slug: "retrofitting",
     name: "Retrofitting",
     tagline: "Fleet modernization",
+    description:
+      "Integrated marine electrification platform combining electric propulsion, smart power management, and renewable energy harvesting.",
     href: "/products/retrofitting",
-    media: { type: "video", src: "/videos/retrofitting.mp4" },
+    media: heroImage(nmesHero.image),
   },
   {
     slug: "gbas",
     name: "GBAS",
     tagline: "Ground-based augmentation",
+    description:
+      "End-to-end ground autonomy platform combining perception, terrain assessment, route planning, and vehicle control.",
     href: "/products/gbas",
-    media: { type: "image", src: "/images/boat3.svg" },
+    media: heroImage("/images/boat3.svg", "contain"),
   },
   {
     slug: "aldds",
     name: "ALDDS",
     tagline: "LPG leak detection & monitoring",
+    description:
+      "Intelligent post-filling inspection with acoustic leak detection and real-time operational visibility for LPG safety.",
     href: "/products/aldds",
-    media: { type: "image", src: "/aldds/aldds-hero.png" },
+    media: heroImage(alddsHero.image),
   },
 ];
 
