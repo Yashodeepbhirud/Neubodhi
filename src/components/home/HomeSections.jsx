@@ -47,7 +47,7 @@ export default function HomeSections() {
         <div className="relative z-10 flex flex-col w-full max-w-[520px] items-center  lg:items-start text-center lg:text-start animate-slide-in-left">
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] rounded-full bg-[#185E9B] blur-[30px] sm:hidden -z-10" />
 
-          <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-['Orbitron'] mb-4 leading-tight sm:leading-18 lg:leading-20">
+          <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-display mb-4 leading-tight sm:leading-18 lg:leading-20">
             Artificial Intelligence & Robotics
             <span className="block lg:hidden">Services</span>
           </h1>
@@ -60,7 +60,7 @@ export default function HomeSections() {
           </div>
 
           <div className="flex flex-col  gap-4 w-full sm:w-auto items-center justify-center">
-  <Link href="/projects" className="w-full sm:w-auto flex justify-center">
+  <Link href="/products" className="w-full sm:w-auto flex justify-center">
     <AnimatedButton label="Explore Products" variant="dark" />
   </Link>
 
@@ -70,14 +70,14 @@ export default function HomeSections() {
 </div>
 
           <div className="hidden lg:block mt-10 lg:mt-[144px] w-full max-w-[580px] text-center lg:text-start">
-            <p className="text-zinc-900 text-base font-normal font-['Orbitron']  whitespace-nowrap">
+            <p className="text-zinc-900 text-base font-normal font-display  whitespace-nowrap">
               WE DON'T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3">
               {HERO_TAGS.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center justify-center rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 sm:px-4 sm:py-2 text-base sm:text-xs font-normal font-['Exo_2'] text-neutral-500 whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 sm:px-4 sm:py-2 text-base sm:text-xs font-normal font-body text-neutral-500 whitespace-nowrap"
                 >
                   {tag}
                 </span>
@@ -94,14 +94,14 @@ export default function HomeSections() {
 
       {/* WHO ARE WE SECTION */}
       <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-2 sm:pb-10 lg:pb-20 overflow-hidden">
-        <h2 className="text-center text-zinc-900 text-2xl sm:text-5xl font-bold font-['Orbitron'] mb-4 lg:mb-20">
+        <h2 className="text-center text-zinc-900 text-2xl sm:text-5xl font-bold font-display mb-4 lg:mb-20">
           Who are we?
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 xl:gap-20 items-start">
           {/* LEFT */}
           <div className="flex flex-col items-center lg:items-start lg:max-w-[640px] lg:pt-2 xl:pt-[39px]">
-            <p className="w-full mb-8 text-zinc-900 text-base sm:text-lg lg:text-xl text-center lg:text-start font-light font-['Exo_2'] leading-7 sm:leading-8">
+            <p className="w-full mb-8 text-zinc-900 text-base sm:text-lg lg:text-xl text-center lg:text-start font-light font-body leading-7 sm:leading-8">
               &ldquo;Neu (neural) + Bodhi (enlightenment) — intelligent systems,
               awakened.&rdquo; At NeuBodhi, we believe intelligence is the foundation
               of progress. By combining advanced artificial intelligence with
@@ -132,7 +132,7 @@ export default function HomeSections() {
             </div>
           </div>
 
-          <div className="block sm:hidden text-center text-neutral-400 text-base font-normal font-['Exo_2'] leading-6 mb-8">
+          <div className="block sm:hidden text-center text-neutral-400 text-base font-normal font-body leading-6 mb-8">
             We are your partners in:
           </div>
 
@@ -143,14 +143,14 @@ export default function HomeSections() {
                 key={item}
                 className="flex items-end gap-3 max-w-full justify-center lg:justify-start text-center lg:text-left"
               >
-                <div className="hidden lg:block w-10 text-right text-neutral-400 pb-1 text-base font-light font-['Exo_2']">
+                <div className="hidden lg:block w-10 text-right text-neutral-400 pb-1 text-base font-light font-body">
                   your
                 </div>
                 <div className="w-full max-w-full sm:max-w-[384px] ">
-                  <span className="text-zinc-900 text-4xl sm:text-5xl lg:text-6xl font-semibold sm:font-normal lg:font-normal font-['Orbitron'] tracking-wider">
+                  <span className="text-zinc-900 text-4xl sm:text-5xl lg:text-6xl font-semibold sm:font-normal lg:font-normal font-display tracking-wider">
                     {item}{" "}
                   </span>
-                  <span className="hidden lg:block text-neutral-400 text-3xl sm:text-5xl lg:text-6xl font-normal font-['Orbitron']">
+                  <span className="hidden lg:block text-neutral-400 text-3xl sm:text-5xl lg:text-6xl font-normal font-display">
                     Partners
                   </span>
                 </div>

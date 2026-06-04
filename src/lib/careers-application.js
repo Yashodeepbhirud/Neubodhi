@@ -8,6 +8,8 @@ export const ALLOWED_RESUME_MIME_TYPES = [
 
 export const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
 
+import { isValidEmail } from "@/lib/email/utils";
+
 export const CELEBRATE_ICON_SRC = "/icons/mingcute-celebrate-fill.svg";
 
 export function isValidUrl(value) {
@@ -53,6 +55,7 @@ export function validateResumeFile(file) {
 
 export function validateCareersApplication({
   fullName,
+  email,
   experience,
   githubPortfolio,
   currentCtc,
@@ -68,6 +71,13 @@ export function validateCareersApplication({
     errors.fullName = "Please enter at least 2 characters.";
   } else if (name.length > 100) {
     errors.fullName = "Name must be 100 characters or fewer.";
+  }
+
+  const emailValue = (email ?? "").trim();
+  if (!emailValue) {
+    errors.email = "Please enter your email.";
+  } else if (!isValidEmail(emailValue)) {
+    errors.email = "Please enter a valid email address.";
   }
 
   const exp = (experience ?? "").trim();

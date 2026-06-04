@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../styles/design-tokens.css";
 /*---break---*/
 @custom-variant dark (&:is(.dark *));
 
@@ -167,9 +168,6 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
 }
 
 
@@ -217,10 +215,11 @@ body,
   }
 }
 
+/* Legacy aliases (prefer font-display / font-body) */
 .font-orbitron {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-family-display);
 }
 
 .font-exo2 {
-  font-family: var(--font-exo2), sans-serif;
+  font-family: var(--font-family-body);
 }

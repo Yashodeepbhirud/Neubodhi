@@ -9,7 +9,7 @@ export default function ConnectSection() {
     <section className="relative bg-[#1B1B1B] w-full overflow-hidden">
       {/* TOP TAG */}
       <div className="text-center max-w-[760px] mx-auto pt-9 sm:pt-20">
-        <span className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-neutral-300 text-[14px] text-neutral-300 font-['Exo_2']">
+        <span className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-neutral-300 text-[14px] text-neutral-300 font-body">
           Connect with us today
         </span>
       </div>
@@ -30,14 +30,14 @@ export default function ConnectSection() {
               />
             </span>
           }
-          className="hidden sm:block text-xl font-['Exo_2']"
+          className="hidden sm:block text-xl font-body"
         />
         <div className="sm:hidden flex flex-col items-center">
-          <span className="text-neutral-400 text-2xl text-center font-normal font-['Orbitron'] leading-8">
+          <span className="text-neutral-400 text-2xl text-center font-normal font-display leading-8">
             You got an idea?
             <br />
           </span>
-          <span className="text-slate-50 text-2xl text-center font-normal font-['Orbitron'] leading-8">
+          <span className="text-slate-50 text-2xl text-center font-normal font-display leading-8">
             We got your solution
             <br />
           </span>
@@ -49,7 +49,7 @@ export default function ConnectSection() {
 
         {/* LEFT CONTENT */}
         <div className="hidden sm:block">
-          <h3 className="text-3xl md:text-4xl font-bold font-['Orbitron'] text-white mb-6">
+          <h3 className="text-3xl md:text-4xl font-bold font-display text-white mb-6">
             What you can expect <br /> working with us?
           </h3>
 
@@ -68,7 +68,7 @@ export default function ConnectSection() {
                   width={18}
                   height={18}
                 />
-                <span className="text-[#CFCFCF] text-[15px] font-['Exo_2']">
+                <span className="text-[#CFCFCF] text-[15px] font-body">
                   {item}
                 </span>
               </li>

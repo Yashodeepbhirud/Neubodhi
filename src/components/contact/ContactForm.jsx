@@ -17,19 +17,19 @@ const AUTOFILL_DARK =
 const VARIANT_STYLES = {
   light: {
     input:
-      `w-full border-0 border-b border-violet-100 bg-transparent p-4 font-exo2 text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700 ${AUTOFILL_LIGHT}`,
+      `w-full border-0 border-b border-violet-100 bg-transparent p-4 font-body text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700 ${AUTOFILL_LIGHT}`,
     inputError: "border-red-500 focus:border-red-500",
     textarea:
-      `w-full resize-none border-0 border-b border-violet-100 bg-transparent p-4 font-exo2 text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700 ${AUTOFILL_LIGHT}`,
-    title: "font-orbitron text-3xl font-normal text-zinc-900 lg:text-5xl",
-    description: "font-exo2 text-base font-light leading-5 text-neutral-400",
-    successTitle: "font-orbitron text-4xl font-normal text-zinc-900 lg:text-5xl",
-    successDescription: "font-exo2 text-base font-light leading-5 text-neutral-400",
+      `w-full resize-none border-0 border-b border-violet-100 bg-transparent p-4 font-body text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700 ${AUTOFILL_LIGHT}`,
+    title: "font-display text-3xl font-normal text-zinc-900 lg:text-5xl",
+    description: "font-body text-base font-light leading-5 text-neutral-400",
+    successTitle: "font-display text-4xl font-normal text-zinc-900 lg:text-5xl",
+    successDescription: "font-body text-base font-light leading-5 text-neutral-400",
     button:
       "relative flex w-full cursor-pointer items-center justify-start gap-2.5 rounded-xl p-5 disabled:cursor-not-allowed",
     buttonActive: "bg-indigo-700",
     buttonInactive: "bg-neutral-400",
-    buttonLabel: "font-exo2 text-lg font-semibold text-neutral-200",
+    buttonLabel: "font-body text-lg font-semibold text-neutral-200",
     buttonIconWrap:
       "ml-auto flex size-9 items-center justify-center rounded-lg bg-slate-50 p-1.5",
     formGap: "flex flex-col gap-8",
@@ -38,16 +38,16 @@ const VARIANT_STYLES = {
   },
   dark: {
     input:
-      `w-full border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-exo2 text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white ${AUTOFILL_DARK}`,
+      `w-full border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-body text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white ${AUTOFILL_DARK}`,
     inputError: "border-red-500 focus:border-red-500",
     textarea:
-      `w-full resize-none border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-exo2 text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white ${AUTOFILL_DARK}`,
-    title: "font-orbitron text-3xl font-bold text-white md:text-4xl",
-    description: "font-exo2 text-[#CFCFCF]",
-    successTitle: "font-orbitron text-4xl font-normal text-white",
-    successDescription: "font-exo2 text-base font-light text-neutral-400",
+      `w-full resize-none border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-body text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white ${AUTOFILL_DARK}`,
+    title: "font-display text-3xl font-bold text-white md:text-4xl",
+    description: "font-body text-[#CFCFCF]",
+    successTitle: "font-display text-4xl font-normal text-white",
+    successDescription: "font-body text-base font-light text-neutral-400",
     button:
-      "group relative flex h-16 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl px-6 font-exo2 transition-all duration-300 disabled:cursor-not-allowed",
+      "group relative flex h-16 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl px-6 font-body transition-all duration-300 disabled:cursor-not-allowed",
     buttonActive: "bg-[#484AB8]",
     buttonInactive: "bg-[#6F6F6F]",
     buttonLabel: "z-10 font-semibold text-white",
@@ -207,7 +207,7 @@ export default function ContactForm({
               aria-invalid={!!errors.name}
             />
             {errors.name && (
-              <p className="mt-1.5 font-exo2 text-sm text-red-500">{errors.name}</p>
+              <p className="mt-1.5 font-body text-sm text-red-500">{errors.name}</p>
             )}
           </div>
 
@@ -231,7 +231,7 @@ export default function ContactForm({
               aria-invalid={!!errors.email}
             />
             {errors.email && (
-              <p className="mt-1.5 font-exo2 text-sm text-red-500">{errors.email}</p>
+              <p className="mt-1.5 font-body text-sm text-red-500">{errors.email}</p>
             )}
           </div>
 
@@ -254,7 +254,7 @@ export default function ContactForm({
               aria-invalid={!!errors.subject}
             />
             {errors.subject && (
-              <p className="mt-1.5 font-exo2 text-sm text-red-500">
+              <p className="mt-1.5 font-body text-sm text-red-500">
                 {errors.subject}
               </p>
             )}
@@ -283,7 +283,7 @@ export default function ContactForm({
                 aria-invalid={!!errors.message}
               />
               {errors.message && (
-                <p className="mt-1.5 font-exo2 text-sm text-red-500">
+                <p className="mt-1.5 font-body text-sm text-red-500">
                   {errors.message}
                 </p>
               )}
@@ -294,7 +294,7 @@ export default function ContactForm({
         {submitError && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-exo2 text-sm text-red-600"
+            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-body text-sm text-red-600"
           >
             {submitError}
           </p>
