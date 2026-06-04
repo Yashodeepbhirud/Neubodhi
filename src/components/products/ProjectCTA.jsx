@@ -53,7 +53,7 @@ export default function ProjectCTA({
             ) : null}
 
             <div className="relative z-10 flex h-full min-h-[inherit] flex-col justify-end px-5 pb-8 pt-10 sm:justify-center sm:px-10 sm:py-10 lg:px-14">
-              <div className="ml-auto w-full max-w-[280px] text-right sm:max-w-[560px] lg:max-w-[680px]">
+              <div className="ml-auto w-full max-w-[280px] text-right sm:max-w-[560px] lg:max-w-[580px]">
                 <h3 className="font-body text-2xl font-semibold leading-snug text-white sm:text-2xl lg:text-[32px] lg:font-medium lg:whitespace-nowrap">
                   {data.title}
                 </h3>
@@ -70,7 +70,7 @@ export default function ProjectCTA({
               </div>
             </div>
           </div>
-
+{/* 
           {hasForeground ? (
             <div className="pointer-events-none absolute bottom-0 left-0 z-20 hidden sm:block sm:-bottom-12 sm:left-6 lg:-bottom-16 lg:left-10">
               <Image
@@ -82,7 +82,7 @@ export default function ProjectCTA({
                 priority
               />
             </div>
-          ) : null}
+          ) : null} */}
         </div>
       </div>
     </section>

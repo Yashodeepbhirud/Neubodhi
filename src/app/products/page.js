@@ -25,11 +25,16 @@ export default function ProductsPage() {
         </p>
       </div>
 
-      <div className="z-10 grid grid-cols-1 justify-items-center gap-10 px-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="z-10 grid w-full max-w-8xl grid-cols-1 justify-items-center gap-y-10 px-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:px-6 md:px-20 lg:gap-x-10 lg:gap-y-14">
         {productCatalog.map((product) => (
-          <ProductCard key={product.slug} product={product} />
+          <li
+            key={product.slug}
+            className="w-full max-w-[380px] sm:[&:nth-child(odd):last-child]:col-span-2 sm:[&:nth-child(odd):last-child]:justify-self-center"
+          >
+            <ProductCard product={product} />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

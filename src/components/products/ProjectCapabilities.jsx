@@ -78,28 +78,32 @@ export default function ProjectCapabilities({ data }) {
               </div>
             ))}
 
-            {/* RIGHT SIDE - Boat with Background (ISACA: hidden on mobile) */}
+            {/* RIGHT SIDE - Boat visual (optional background; ISACA: boat only) */}
             {topCards[0]?.boatImage && (
               <div
-                className={`relative h-[520px] w-full max-w-[700px] overflow-visible lg:mx-0 lg:w-[700px] ${data.hideTopVisualOnMobile ? "hidden lg:block" : ""}`}
+                className={`relative flex h-[520px] w-full max-w-[700px] items-center justify-center overflow-visible lg:mx-0 lg:w-[700px] ${data.hideTopVisualOnMobile ? "hidden lg:flex" : ""}`}
               >
-                {/* Background */}
-                <Image
-                  src={topCards[0].backgroundImage}
-                  alt="background"
-                  fill
-                  priority
-                  className="object-cover rounded-[72px]"
-                />
+                {topCards[0].backgroundImage ? (
+                  <Image
+                    src={topCards[0].backgroundImage}
+                    alt=""
+                    fill
+                    priority
+                    className="rounded-[72px] object-cover"
+                  />
+                ) : null}
 
-                {/* Boat */}
                 <Image
                   src={topCards[0].boatImage}
-                  alt="boat"
+                  alt="ISACA vessel"
                   width={1000}
                   height={812}
                   priority
-                  className="absolute z-20 max-w-none w-[150%] h-auto -left-68 top-50 -translate-y-1/2 object-contain"
+                  className={
+                    topCards[0].backgroundImage
+                      ? "absolute top-1/2 -left-68 z-20 h-auto w-[150%] max-w-none -translate-y-1/2 object-contain"
+                      : "relative z-10 h-auto w-full max-w-[620px] object-contain"
+                  }
                 />
               </div>
             )}
