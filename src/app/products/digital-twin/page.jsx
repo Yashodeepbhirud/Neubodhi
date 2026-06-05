@@ -28,20 +28,16 @@ export default function DigitalTwinPage() {
         mediaVariant="bottom"
         bottomMediaAlign="end"
         bottomMediaZClassName="z-30"
-        sectionMinHeightClassName="min-h-0 sm:min-h-[620px] md:min-h-[700px] lg:min-h-[820px] xl:min-h-[880px]"
-        eyebrowClassName="w-full px-4 font-display text-lg font-normal text-[#1b1b1b] sm:px-0 sm:text-2xl md:pl-12 lg:text-[32px]"
-        titleClassName="mt-1 w-full max-w-full px-4 sm:mt-2 sm:px-0 md:pl-12 bg-gradient-to-r from-[#1b1b1b] to-[#5a5c9d] bg-clip-text text-left font-display text-[clamp(1.75rem,8.8vw,10.625rem)] sm:text-[clamp(2.25rem,12cqi,10.625rem)] md:text-[clamp(2.75rem,16cqi,10.625rem)] font-bold leading-[0.95] tracking-tight text-transparent"
+        sectionMinHeightClassName="min-h-0"
+        eyebrowClassName="w-full font-display text-xl font-normal text-[#1b1b1b] sm:text-2xl md:pl-[35px] lg:text-[32px]"
+        titleClassName="mt-2 w-full md:pl-[35px] bg-gradient-to-r from-[#1b1b1b] to-[#5a5c9d] bg-clip-text text-left font-display text-[clamp(2.75rem,16cqi,10.625rem)] font-bold leading-[0.95] tracking-tight text-transparent"
         imageSrc={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
         imageAlt="JNPA Digital Twin monitoring dashboard"
-        imageFill={false}
-        imageWidth={4972}
-        imageHeight={2552}
-        imageClassName="mx-auto block h-auto w-[118%] max-w-none max-h-[min(48vw,190px)] origin-bottom scale-[1.05] sm:max-h-[min(48vw,280px)] sm:scale-100 sm:w-full sm:max-w-[min(100%,1380px)] md:mx-0 md:ml-auto md:mr-0 md:max-h-[min(62vw,780px)] lg:max-h-[min(82vh,960px)] xl:max-h-[min(88vh,1020px)] object-contain object-[center_bottom] md:object-[right_bottom]"
-        imageSizes="(max-width: 768px) 100vw, 1380px"
-        mediaContainerClassName="relative mx-auto w-full max-w-[min(100%,1380px)] overflow-visible md:mx-0 md:ml-auto md:mr-0 md:w-auto"
-        bottomMediaWrapperClassName="px-0 sm:px-6 md:px-20"
+        imageClassName="object-contain object-bottom -translate-x-30   scale-130"
+        imageSizes="(max-width: 768px) 100vw, 1240px "
+        mediaContainerClassName="relative w-full max-w-[min(100%,1280px)] h-[min(56vw,380px)] sm:h-[min(50vw,400px)] md:h-[min(46vw,620px)] lg:h-[clamp(560px,70vh,800px)] -translate-y-[min(12vw,60px)] sm:-translate-y-[min(11vw,64px)] md:-translate-y-[min(10vw,96px)] lg:-translate-y-[clamp(84px,7vh,124px)]"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54%] to-[#dae5ff] to-100%"
-        contentClassName="@container relative z-20 flex w-full flex-col items-start pb-2 sm:pb-[min(48vw,300px)] md:pb-[min(44vw,360px)] lg:pb-[clamp(420px,62vh,600px)] pt-8 sm:pt-16 md:pt-20 lg:pt-24"
+        contentClassName="@container relative flex w-full flex-col items-center pb-[min(48vw,352px)] sm:pb-[min(44vw,372px)] md:pb-[min(40vw,560px)] lg:pb-[clamp(524px,64vh,804px)] xl:pb-[clamp(564px,68vh,864px)] pt-12 sm:pt-16 md:pt-20 lg:pt-24 scale-110 origin-left"
       />
 
       <WhatIsSection
