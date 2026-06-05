@@ -26,45 +26,45 @@ export default function HomeSections() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-8xl px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:pointer-events-none lg:pt-[60px]">
-          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:min-h-[calc(100vh-200px)] lg:justify-between lg:pointer-events-auto animate-slide-in-left">
-          <div className="w-full">
-            <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
+          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:min-h-[calc(100vh-200px)] lg:pointer-events-auto animate-slide-in-left">
+            <div className="w-full shrink-0">
+              <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
 
-            <h1 className="mb-4 font-display text-5xl font-bold leading-tight text-zinc-900 sm:leading-18 lg:text-6xl lg:leading-20">
-              Artificial Intelligence & Robotics
-              <span className="block lg:hidden">Services</span>
-            </h1>
+              <h1 className="mb-4 font-display text-5xl font-bold leading-tight text-zinc-900 sm:leading-18 lg:text-6xl lg:leading-20">
+                Artificial Intelligence & Robotics
+                <span className="block lg:hidden">Services</span>
+              </h1>
 
-            <p className="mb-8 max-w-[385px] font-body text-base text-neutral-500 lg:text-xl">
-              NeuBodhi drives innovation in AI to solve complex engineering
-              challenges and advance technology.
-            </p>
+              <p className="mb-8 max-w-[385px] font-body text-base text-neutral-500 lg:text-xl">
+                NeuBodhi drives innovation in AI to solve complex engineering
+                challenges and advance technology.
+              </p>
 
-            <div className="flex w-full max-w-[13.5rem] flex-col gap-3 max-sm:mx-auto sm:inline-flex sm:w-auto sm:max-w-none sm:gap-4">
-              <ConnectCtaButton href="/products" label="Explore Products" />
-              <ConnectCtaButton
-                href="/about"
-                label="Know Us Better"
-                variant="light"
-              />
+              <div className="flex w-full max-w-[13.5rem] flex-col gap-3 max-sm:mx-auto sm:inline-flex sm:w-auto sm:max-w-none sm:gap-4">
+                <ConnectCtaButton href="/products" label="Explore Products" />
+                <ConnectCtaButton
+                  href="/about"
+                  label="Know Us Better"
+                  variant="light"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="mt-10 hidden w-full max-w-[580px] lg:mt-0 lg:block lg:pb-10">
-            <p className="font-display text-base font-normal whitespace-nowrap text-zinc-900">
-              WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
-            </p>
-            <div className="mt-4 flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-              {HERO_TAGS.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 font-body text-xs font-normal text-neutral-500 sm:px-4 sm:py-2 sm:text-base"
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="mt-10 hidden w-full max-w-[580px] shrink-0 lg:block lg:mt-auto lg:pt-16 lg:pb-12">
+              <p className="font-display text-base font-normal whitespace-nowrap text-zinc-900">
+                WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+                {HERO_TAGS.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 font-body text-xs font-normal text-neutral-500 sm:px-4 sm:py-2 sm:text-base"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
           </div>
         </div>
       </section>
