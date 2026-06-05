@@ -5,43 +5,40 @@ import Image from "next/image";
 import clsx from "clsx";
 import {
   isContactFormComplete,
+  sanitizeContactEmail,
+  sanitizeContactName,
   validateContactForm,
 } from "@/lib/contact-form";
-
-/** Neutralize Chrome/Safari autofill highlight so fields match transparent styling. */
-const AUTOFILL_LIGHT =
-  "[&:-webkit-autofill]:[-webkit-text-fill-color:#18181b] [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#f7f7fb] [&:-webkit-autofill]:transition-[background-color] [transition:background-color_9999s_ease-out_0s]";
-const AUTOFILL_DARK =
-  "[&:-webkit-autofill]:[-webkit-text-fill-color:#ffffff] [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#1b1b1b] [&:-webkit-autofill]:transition-[background-color] [transition:background-color_9999s_ease-out_0s]";
 
 const VARIANT_STYLES = {
   light: {
     input:
-      `w-full border-0 border-b border-violet-100 bg-transparent p-4 font-body text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700 ${AUTOFILL_LIGHT}`,
+      "contact-autofill-light w-full border-0 border-b border-violet-100 bg-transparent p-4 font-body text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700",
     inputError: "border-red-500 focus:border-red-500",
     textarea:
-      `w-full resize-none border-0 border-b border-violet-100 bg-transparent p-4 font-body text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700 ${AUTOFILL_LIGHT}`,
+      "contact-autofill-light w-full resize-none border-0 border-b border-violet-100 bg-transparent p-4 font-body text-base text-zinc-900 placeholder:text-neutral-400 outline-none focus:border-indigo-700",
     title: "font-display text-3xl font-normal text-zinc-900 lg:text-5xl",
     description: "font-body text-base font-light leading-5 text-neutral-400",
     successTitle: "font-display text-4xl font-normal text-zinc-900 lg:text-5xl",
     successDescription: "font-body text-base font-light leading-5 text-neutral-400",
     button:
-      "relative flex w-full cursor-pointer items-center justify-start gap-2.5 rounded-xl p-5 disabled:cursor-not-allowed",
-    buttonActive: "bg-indigo-700",
-    buttonInactive: "bg-neutral-400",
-    buttonLabel: "font-body text-lg font-semibold text-neutral-200",
-    buttonIconWrap:
-      "ml-auto flex size-9 items-center justify-center rounded-lg bg-slate-50 p-1.5",
+      "group relative flex h-16 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl px-6 font-body transition-all duration-300 disabled:cursor-not-allowed",
+    buttonActive: "bg-[#484AB8]",
+    buttonInactive: "bg-[#6F6F6F]",
+    buttonLabel: "z-10 font-semibold text-white",
     formGap: "flex flex-col gap-8",
     fieldsGap: "flex flex-col gap-4",
     headerGap: "flex flex-col gap-4",
+    surface: "",
+    submitError:
+      "rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-body text-sm text-red-600",
   },
   dark: {
     input:
-      `w-full border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-body text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white ${AUTOFILL_DARK}`,
+      "contact-autofill-dark w-full border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-body text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white",
     inputError: "border-red-500 focus:border-red-500",
     textarea:
-      `w-full resize-none border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-body text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white ${AUTOFILL_DARK}`,
+      "contact-autofill-dark w-full resize-none border-0 border-b border-[#3A3A3A] bg-transparent py-3 font-body text-sm text-white placeholder:text-[#7A7A7A] outline-none focus:border-white",
     title: "font-display text-3xl font-bold text-white md:text-4xl",
     description: "font-body text-[#CFCFCF]",
     successTitle: "font-display text-4xl font-normal text-white",
@@ -51,10 +48,12 @@ const VARIANT_STYLES = {
     buttonActive: "bg-[#484AB8]",
     buttonInactive: "bg-[#6F6F6F]",
     buttonLabel: "z-10 font-semibold text-white",
-    buttonIconWrap: "",
     formGap: "space-y-8",
     fieldsGap: "space-y-8",
     headerGap: "space-y-4",
+    surface: "bg-[#1B1B1B]",
+    submitError:
+      "rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 font-body text-sm text-red-400",
   },
 };
 
@@ -107,6 +106,26 @@ export default function ContactForm({
     });
   };
 
+  const validateField = (field) => {
+    const result = validateContactForm({
+      name,
+      email,
+      subject,
+      message,
+      requireMessage: showMessageField,
+    });
+
+    setErrors((prev) => {
+      const next = { ...prev };
+      if (result.errors[field]) {
+        next[field] = result.errors[field];
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
+  };
+
   const fieldClass = (field) =>
     clsx(styles.input, errors[field] && styles.inputError);
 
@@ -136,6 +155,9 @@ export default function ContactForm({
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok || !data.success) {
+        if (data.errors && typeof data.errors === "object") {
+          setErrors(data.errors);
+        }
         setSubmitError(data.error || "Failed to send message. Please try again.");
         return;
       }
@@ -156,7 +178,7 @@ export default function ContactForm({
 
   if (submitted) {
     return (
-      <div className={clsx("space-y-4", className)}>
+      <div className={clsx("space-y-4", styles.surface, className)}>
         <div className={styles.successTitle}>{successTitle}</div>
         <p className={styles.successDescription}>{successDescription}</p>
       </div>
@@ -164,7 +186,7 @@ export default function ContactForm({
   }
 
   return (
-    <div className={clsx("w-full", className)}>
+    <div className={clsx("w-full", styles.surface, className)}>
       {(title || description) && (
         <header className={clsx(styles.headerGap, isLight ? "mb-10" : "mb-8")}>
           {title && (
@@ -200,14 +222,22 @@ export default function ContactForm({
               placeholder={isLight ? "Your Name*" : "Your Name"}
               value={name}
               onChange={(e) => {
-                setName(e.target.value);
+                setName(sanitizeContactName(e.target.value));
                 clearFieldError("name");
               }}
+              onBlur={() => validateField("name")}
               className={fieldClass("name")}
               aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? "contact-name-error" : undefined}
             />
             {errors.name && (
-              <p className="mt-1.5 font-body text-sm text-red-500">{errors.name}</p>
+              <p
+                id="contact-name-error"
+                role="alert"
+                className="mt-1.5 font-body text-sm text-red-500"
+              >
+                {errors.name}
+              </p>
             )}
           </div>
 
@@ -224,14 +254,22 @@ export default function ContactForm({
               placeholder={isLight ? "Your Email*" : "Your Email"}
               value={email}
               onChange={(e) => {
-                setEmail(e.target.value);
+                setEmail(sanitizeContactEmail(e.target.value));
                 clearFieldError("email");
               }}
+              onBlur={() => validateField("email")}
               className={fieldClass("email")}
               aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "contact-email-error" : undefined}
             />
             {errors.email && (
-              <p className="mt-1.5 font-body text-sm text-red-500">{errors.email}</p>
+              <p
+                id="contact-email-error"
+                role="alert"
+                className="mt-1.5 font-body text-sm text-red-500"
+              >
+                {errors.email}
+              </p>
             )}
           </div>
 
@@ -250,11 +288,17 @@ export default function ContactForm({
                 setSubject(e.target.value);
                 clearFieldError("subject");
               }}
+              onBlur={() => validateField("subject")}
               className={fieldClass("subject")}
               aria-invalid={!!errors.subject}
+              aria-describedby={errors.subject ? "contact-subject-error" : undefined}
             />
             {errors.subject && (
-              <p className="mt-1.5 font-body text-sm text-red-500">
+              <p
+                id="contact-subject-error"
+                role="alert"
+                className="mt-1.5 font-body text-sm text-red-500"
+              >
                 {errors.subject}
               </p>
             )}
@@ -276,14 +320,20 @@ export default function ContactForm({
                   setMessage(e.target.value);
                   clearFieldError("message");
                 }}
+                onBlur={() => validateField("message")}
                 className={clsx(
                   styles.textarea,
                   errors.message && styles.inputError,
                 )}
                 aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "contact-message-error" : undefined}
               />
               {errors.message && (
-                <p className="mt-1.5 font-body text-sm text-red-500">
+                <p
+                  id="contact-message-error"
+                  role="alert"
+                  className="mt-1.5 font-body text-sm text-red-500"
+                >
                   {errors.message}
                 </p>
               )}
@@ -292,17 +342,14 @@ export default function ContactForm({
         </div>
 
         {submitError && (
-          <p
-            role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-body text-sm text-red-600"
-          >
+          <p role="alert" className={styles.submitError}>
             {submitError}
           </p>
         )}
 
         <button
           type="submit"
-          disabled={loading || !canSubmit}
+          disabled={loading}
           aria-busy={loading}
           className={clsx(
             styles.button,
@@ -315,49 +362,28 @@ export default function ContactForm({
           <span className={styles.buttonLabel}>
             {loading ? "Sending..." : buttonText}
           </span>
-          {isLight ? (
-            <span className={styles.buttonIconWrap}>
-              {loading ? (
-                <span
-                  className="inline-block size-4 animate-spin rounded-full border-2 border-zinc-800 border-t-transparent"
-                  aria-hidden
-                />
-              ) : (
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                  <path
-                    d="M1 7H13M13 7L7 1M13 7L7 13"
-                    stroke="#18181B"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              )}
-            </span>
-          ) : (
-            <span
-              className={clsx(
-                "absolute right-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black transition-all duration-500 ease-in-out group-hover:w-[calc(100%-1rem)] group-hover:rounded-2xl",
-                loading && "w-12 bg-[#E8E8E8] group-hover:w-12",
-                !loading && "group-hover:w-[calc(100%-1rem)]",
-              )}
-            >
-              {loading ? (
-                <span
-                  className="inline-block size-6 animate-spin rounded-full border-2 border-[#484AB8] border-t-transparent"
-                  aria-hidden
-                />
-              ) : (
-                <Image
-                  src="/icons/back-button.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="group-hover:-rotate-45"
-                />
-              )}
-            </span>
-          )}
+          <span
+            className={clsx(
+              "absolute right-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black transition-all duration-500 ease-in-out group-hover:w-[calc(100%-1rem)] group-hover:rounded-2xl",
+              loading && "w-12 bg-[#E8E8E8] group-hover:w-12",
+              !loading && "group-hover:w-[calc(100%-1rem)]",
+            )}
+          >
+            {loading ? (
+              <span
+                className="inline-block size-6 animate-spin rounded-full border-2 border-[#484AB8] border-t-transparent"
+                aria-hidden
+              />
+            ) : (
+              <Image
+                src="/icons/back-button.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="group-hover:-rotate-45"
+              />
+            )}
+          </span>
         </button>
       </form>
     </div>
