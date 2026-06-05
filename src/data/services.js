@@ -59,15 +59,15 @@ const services = [
     },
   },
   {
-    slug: "digital",
-    title: "Digital Services",
-    description: "AI, software, and digital platform development services.",
+    slug: "ai",
+    title: "AI Systems",
+    description: "AI, software, and AI platform development services.",
     seo: {
-      title: "NeuBodhi - Digital Services",
+      title: "NeuBodhi - AI Systems",
       updatedAt: "Dec 2025",
     },
     hero: {
-      title: "Digital & AI Services",
+      title: "AI Systems",
       subtitle:
         "Building intelligence that enables systems to sense, decide, and adapt.",
       background: "/images/bg4.png",

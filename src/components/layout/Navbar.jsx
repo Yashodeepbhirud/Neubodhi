@@ -3,26 +3,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { services } from "@/data";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const servicesMenu = [
-  {
-    name: "Robotics",
-    href: "/services/robotics",
-    icon: "/icons/robo-icon.svg",
-  },
-  {
-    name: "AI Services",
-    href: "/services/digital",
-    icon: "/icons/service-icon.svg",
-  },
-  {
-    name: "Mechanical",
-    href: "/services/mechanical",
-    icon: "/icons/mechanical-icon.svg",
-  },
-];
+const SERVICE_ICONS = {
+  robotics: "/icons/robo-icon.svg",
+  ai: "/icons/service-icon.svg",
+  mechanical: "/icons/mechanical-icon.svg",
+};
+
+const SERVICE_LABELS = {
+  robotics: "Robotics",
+  ai: "AI Services",
+  mechanical: "Mechanical",
+};
+
+const servicesMenu = services.map((service) => ({
+  name: SERVICE_LABELS[service.slug] ?? service.title,
+  href: `/services/${service.slug}`,
+  icon: SERVICE_ICONS[service.slug] ?? "/icons/service-icon.svg",
+}));
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -100,6 +101,12 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={() => setDesktopServicesOpen(true)}
                 onMouseLeave={() => setDesktopServicesOpen(false)}
+                onFocus={() => setDesktopServicesOpen(true)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setDesktopServicesOpen(false);
+                  }
+                }}
               >
                 <button
                   type="button"
@@ -117,15 +124,20 @@ export default function Navbar() {
                 </button>
 
                 <div
-                  className={`absolute left-0 top-full z-50 w-[164px] overflow-hidden rounded-xl bg-[#F8F8FF]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(18,18,28,0.08)] transition-all duration-200 ease-out ${
+                  className={`absolute left-0 top-full z-50 pt-2 transition-all duration-200 ease-out ${
                     desktopServicesOpen
                       ? "translate-y-0 opacity-100 pointer-events-auto"
                       : "-translate-y-1 opacity-0 pointer-events-none"
                   }`}
                 >
-                  {item.submenu.map((subItem) => (
-                    <ServiceMenuItem key={subItem.href} item={subItem} />
-                  ))}
+                  <div
+                    role="menu"
+                    className="min-w-[180px] overflow-hidden rounded-xl bg-[#F8F8FF]/95 p-1.5 backdrop-blur-sm shadow-[0_8px_24px_rgba(18,18,28,0.08)]"
+                  >
+                    {item.submenu.map((subItem) => (
+                      <ServiceMenuItem key={subItem.href} item={subItem} />
+                    ))}
+                  </div>
                 </div>
               </div>
             ) : (
@@ -194,7 +206,7 @@ export default function Navbar() {
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
                       mobileServicesOpen
-                        ? "max-h-40 opacity-100 mt-1"
+                        ? "mt-1 max-h-48 opacity-100"
                         : "max-h-0 opacity-0"
                     }`}
                   >
