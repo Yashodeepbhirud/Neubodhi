@@ -154,12 +154,12 @@ const services = [
     applications: [
       {
         title: "Autonomous and electric vessels",
-        image: "/images/robotics-1.png",
+        image: "/images/mech-1.png",
         alt: "Autonomous and electric vessels",
       },
       {
         title: "Robotic platforms and enclosures",
-        image: "/images/robotics-2.png",
+        image: "/images/mech-2.png",
         alt: "Robotic platforms and enclosures",
       },
       {

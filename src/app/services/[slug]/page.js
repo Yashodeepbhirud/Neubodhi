@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { services } from "@/data";
 import ServiceBanner from "@/components/services/ServiceBanner";
 
+function getApplicationCardWidthClass() {
+  return "w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]";
+}
+
 export async function generateStaticParams() {
   return services.map((service) => ({
     slug: service.slug,
@@ -104,21 +108,14 @@ export default async function ServiceDetailsPage({ params }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {service.applications.map((item, index) => {
-              const isLast = index === service.applications.length - 1;
-              const shouldCenterOnLg =
-                service.applications.length > 3 &&
-                service.applications.length % 3 === 1 &&
-                isLast;
-
-              return (
+          <div className="flex flex-wrap justify-center gap-6">
+            {service.applications.map((item) => (
               <article
                 key={item.title}
-                className={`w-full ${shouldCenterOnLg ? "lg:col-start-2" : ""}`}
+                className={getApplicationCardWidthClass()}
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="relative h-[220px] sm:h-[260px] lg:h-[320px] w-full overflow-hidden rounded-[32px] sm:rounded-[40px] lg:rounded-[48px]">
+                  <div className="relative h-[220px] w-full overflow-hidden rounded-[32px] sm:h-[260px] sm:rounded-[40px] lg:h-[320px] lg:rounded-[48px]">
                     <Image
                       src={item.image}
                       alt={item.alt}
@@ -127,12 +124,12 @@ export default async function ServiceDetailsPage({ params }) {
                     />
                   </div>
 
-                  <p className="mt-5 text-base sm:text-lg font-light leading-relaxed text-zinc-900 font-body">
+                  <p className="mt-5 font-body text-base font-light leading-relaxed text-zinc-900 sm:text-lg">
                     {item.title}
                   </p>
                 </div>
               </article>
-            )})}
+            ))}
           </div>
         </div>
       </section>
