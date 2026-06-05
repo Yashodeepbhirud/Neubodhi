@@ -63,7 +63,6 @@ const about = {
     buttonText: "Connect Now ",
     video: "/videos/aboutlast.mp4",
     maskImage: "/aboutlast.svg",
-    logo: "/images/neubodhi-logo1.png",
   },
 };
 

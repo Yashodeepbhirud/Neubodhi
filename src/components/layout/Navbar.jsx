@@ -2,26 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/ui/BrandLogo";
+import { services } from "@/data";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const servicesMenu = [
-  {
-    name: "Robotics",
-    href: "/services/robotics",
-    icon: "/icons/robo-icon.svg",
-  },
-  {
-    name: "AI Services",
-    href: "/services/digital",
-    icon: "/icons/service-icon.svg",
-  },
-  {
-    name: "Mechanical",
-    href: "/services/mechanical",
-    icon: "/icons/mechanical-icon.svg",
-  },
-];
+const SERVICE_ICONS = {
+  robotics: "/icons/robo-icon.svg",
+  ai: "/icons/service-icon.svg",
+  mechanical: "/icons/mechanical-icon.svg",
+};
+
+const SERVICE_LABELS = {
+  robotics: "Robotics",
+  ai: "AI",
+  mechanical: "Mechanical",
+};
+
+const servicesMenu = services.map((service) => ({
+  name: SERVICE_LABELS[service.slug] ?? service.title,
+  href: `/services/${service.slug}`,
+  icon: SERVICE_ICONS[service.slug] ?? "/icons/service-icon.svg",
+}));
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -82,26 +84,16 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="relative z-50 w-full bg-transparent">
-      <div className="mx-auto flex h-16 max-w-8xl items-center justify-between gap-x-4 px-4 sm:gap-x-6 sm:px-6 md:h-[4.5rem] md:px-20 lg:gap-x-10">
+    <nav className="relative z-50 w-full overflow-visible bg-transparent">
+      <div className="mx-auto flex min-h-[4.5rem] max-w-8xl items-center justify-between gap-x-4 px-4 sm:min-h-[5.5rem] sm:items-end sm:pb-2.5 sm:gap-x-6 sm:px-6 sm:h-[6.75rem] sm:pb-3 md:px-20 lg:gap-x-10">
         <Link
           href="/"
-          className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+          className="flex shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 sm:items-end"
         >
-          <Image
-            src="/images/neubodhi-logo.png"
-            width={48}
-            height={58}
-            alt=""
-            priority
-            className="h-14 w-auto shrink-0 sm:h-14"
-          />
-          <span className="translate-y-0.5 whitespace-nowrap font-body text-2xl font-normal leading-none tracking-tight text-zinc-900 sm:translate-y-1">
-            NeuBodhi
-          </span>
+          <BrandLogo priority className="h-14 w-auto sm:h-20 lg:h-22" />
         </Link>
 
-        <div className="hidden h-full items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
+        <div className="hidden self-stretch items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
           {navItems.map((item) =>
             item.submenu ? (
               <div
@@ -109,6 +101,12 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={() => setDesktopServicesOpen(true)}
                 onMouseLeave={() => setDesktopServicesOpen(false)}
+                onFocus={() => setDesktopServicesOpen(true)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setDesktopServicesOpen(false);
+                  }
+                }}
               >
                 <button
                   type="button"
@@ -126,15 +124,20 @@ export default function Navbar() {
                 </button>
 
                 <div
-                  className={`absolute left-0 top-full z-50 w-[164px] overflow-hidden rounded-xl bg-[#F8F8FF]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(18,18,28,0.08)] transition-all duration-200 ease-out ${
+                  className={`absolute left-0 top-full z-50 pt-2 transition-all duration-200 ease-out ${
                     desktopServicesOpen
                       ? "translate-y-0 opacity-100 pointer-events-auto"
                       : "-translate-y-1 opacity-0 pointer-events-none"
                   }`}
                 >
-                  {item.submenu.map((subItem) => (
-                    <ServiceMenuItem key={subItem.href} item={subItem} />
-                  ))}
+                  <div
+                    role="menu"
+                    className="min-w-[180px] overflow-hidden rounded-xl bg-[#F8F8FF]/95 p-1.5 backdrop-blur-sm shadow-[0_8px_24px_rgba(18,18,28,0.08)]"
+                  >
+                    {item.submenu.map((subItem) => (
+                      <ServiceMenuItem key={subItem.href} item={subItem} />
+                    ))}
+                  </div>
                 </div>
               </div>
             ) : (
@@ -155,7 +158,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="relative flex size-11 shrink-0 cursor-pointer flex-col items-end justify-center gap-1.5 rounded-md sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+          className="relative flex size-11 shrink-0 cursor-pointer flex-col items-end justify-center gap-1.5 self-center rounded-md sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
@@ -203,7 +206,7 @@ export default function Navbar() {
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
                       mobileServicesOpen
-                        ? "max-h-40 opacity-100 mt-1"
+                        ? "mt-1 max-h-48 opacity-100"
                         : "max-h-0 opacity-0"
                     }`}
                   >

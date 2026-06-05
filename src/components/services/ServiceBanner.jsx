@@ -7,13 +7,13 @@ export default function ServiceBanner({
   buttonLink,
   background,
   overlay = "bg-black/35",
-  height = "lg:min-h-[420px]",
+  height = "lg:min-h-[460px]",
 }) {
   return (
     <section className="w-full py-10 lg:py-14">
       <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
         <div
-          className={`relative min-h-[300px] sm:min-h-[340px] ${height} overflow-hidden rounded-[28px] sm:rounded-[40px] lg:rounded-[72px] px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-12 flex items-center justify-center text-center`}
+          className={`relative min-h-[340px] sm:min-h-[380px] ${height} overflow-hidden rounded-[28px] sm:rounded-[40px] lg:rounded-[72px] px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-12 flex items-center justify-center text-center`}
           style={{
             backgroundImage: background ? `url(${background})` : "none",
             backgroundSize: "cover",

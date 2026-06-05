@@ -33,7 +33,7 @@ export default function ProductMediaShowcaseSection({
           </p>
         ) : null}
 
-        <h2 className="w-full max-w-[1011px] px-2 text-center font-display text-[26px] font-semibold leading-[1.15] text-[#1b1b1b] sm:px-0 sm:text-3xl md:text-4xl lg:text-[56px] lg:leading-[1.12]">
+        <h2 className="w-full max-w-[1011px] px-2 text-center font-body text-3xl font-light leading-[1.15] text-[#1b1b1b] sm:px-0 sm:text-5xl md:text-7xl  lg:leading-[1.12]">
           {title}
         </h2>
 
