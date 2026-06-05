@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
   return (
     <Link href={href} className="group block w-full">
       <div
-        className={`relative aspect-3/4 w-full overflow-hidden rounded-[40px] sm:rounded-hero ${mediaFrameClass}`}
+        className={`relative aspect-3/4 w-full overflow-hidden rounded-[40px] sm:rounded-[72px] ${mediaFrameClass}`}
       >
         {media.type === "video" ? (
           <video
