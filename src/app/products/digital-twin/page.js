@@ -25,19 +25,20 @@ export default function DigitalTwinPage() {
       <ProductCenteredTitleHero
         eyebrow={digitalTwinData.title}
         title="MONITORING"
-        mediaVariant="bottom"
-        bottomMediaAlign="end"
-        bottomMediaZClassName="z-30"
+        mediaVariant="inline"
         sectionMinHeightClassName="min-h-0"
-        eyebrowClassName="w-full font-display text-xl font-normal text-[#1b1b1b] sm:text-2xl md:pl-[63px] lg:text-[32px]"
-        titleClassName="mt-2 w-full md:pl-[56px] bg-gradient-to-r from-[#1b1b1b] to-[#5a5c9d] bg-clip-text text-left font-display text-[clamp(2.75rem,15.4cqi,10.625rem)] font-bold leading-[0.95] tracking-tight text-transparent"
+        eyebrowClassName="w-full pl-[0.6cqw] text-left font-display text-[clamp(1.125rem,2.5cqw,32px)] font-normal text-[#1b1b1b]"
+        titleClassName="mt-[clamp(0.75rem,2cqw,1rem)] w-full whitespace-nowrap bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-left font-display text-[clamp(2.5rem,13.8cqw,174px)] font-bold leading-none text-transparent"
         imageSrc={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
         imageAlt="JNPA Digital Twin monitoring dashboard"
-        imageClassName="object-contain object-bottom -translate-x-30 -translate-y-14 scale-120"
-        imageSizes="(max-width: 768px) 100vw, 1240px "
-        mediaContainerClassName="relative w-full max-w-[min(100%,1280px)] h-[min(56vw,380px)] sm:h-[min(50vw,400px)] md:h-[min(46vw,620px)] lg:h-[clamp(560px,70vh,800px)]"
-        gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54%] to-[#dae5ff] to-100%"
-        contentClassName="@container relative flex w-full flex-col items-center pb-[min(43vw,332px)] sm:pb-[min(40vw,348px)] md:pb-[min(36vw,504px)] lg:pb-[clamp(470px,58vh,730px)] xl:pb-[clamp(510px,61vh,790px)] pt-12 sm:pt-16 md:pt-20 lg:pt-24 scale-110 origin-left"
+        imageFill={false}
+        imageWidth={1968}
+        imageHeight={1200}
+        imageClassName="mr-auto block h-auto w-full max-w-[min(100%,116cqw)] max-h-[clamp(180px,70cqw,880px)] object-contain object-bottom object-left"
+        imageSizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1480px"
+        mediaHeightClassName="relative z-10 mr-auto w-full max-w-[min(100%,116cqw)] !-mt-[clamp(2rem,11cqw,9rem)] -translate-x-[clamp(16px,9cqw,115px)]"
+        gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54.32%] to-[#dae5ff] to-100%"
+        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] translate-x-[clamp(4px,0.8cqw,10px)] flex-col items-start [container-type:inline-size] px-4 pb-0 sm:px-0 sm:pb-0 pt-[clamp(2.5rem,6cqw,5rem)]"
       />
 
       <WhatIsSection
