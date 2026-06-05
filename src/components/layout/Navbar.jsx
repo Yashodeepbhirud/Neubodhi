@@ -15,7 +15,7 @@ const SERVICE_ICONS = {
 
 const SERVICE_LABELS = {
   robotics: "Robotics",
-  ai: "AI Services",
+  ai: "AI",
   mechanical: "Mechanical",
 };
 
