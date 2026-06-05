@@ -110,11 +110,9 @@ export const alddsProductHighlight = {
 export const alddsShowcase = {
   title: "Automated Detection & Data Capture",
   caption:
-  "From Detection to Insight: How the System Captures, Processes, and Analyzes Critical Safety Data",
+    "From Detection to Insight: How the System Captures, Processes, and Analyzes Critical Safety Data",
   image: "/aldds/aldds-dashboard.png",
   imageAlt: "ALDDS operations dashboard",
-  caption:
-    "From Detection to Insight: How the System Captures, Processes, and Analyzes Critical Safety Data",
 };
 
 export const alddsCta = {
