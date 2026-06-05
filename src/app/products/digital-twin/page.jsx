@@ -25,13 +25,14 @@ export default function DigitalTwinPage() {
         eyebrow={digitalTwinData.title}
         title="MONITORING"
         mediaVariant="bottom"
+        bottomMediaAlign="end"
         bottomMediaZClassName="z-30"
         sectionMinHeightClassName="min-h-0"
         eyebrowClassName="w-full font-display text-xl font-normal text-[#1b1b1b] sm:text-2xl md:pl-[35px] lg:text-[32px]"
         titleClassName="mt-2 w-full md:pl-[35px] bg-gradient-to-r from-[#1b1b1b] to-[#5a5c9d] bg-clip-text text-left font-display text-[clamp(2.75rem,16cqi,10.625rem)] font-bold leading-[0.95] tracking-tight text-transparent"
         imageSrc={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
         imageAlt="JNPA Digital Twin monitoring dashboard"
-        imageClassName="object-contain object-bottom -translate-x-20 scale-130"
+        imageClassName="object-contain object-bottom -translate-x-30   scale-130"
         imageSizes="(max-width: 768px) 100vw, 1240px "
         mediaContainerClassName="relative w-full max-w-[min(100%,1280px)] h-[min(56vw,380px)] sm:h-[min(50vw,400px)] md:h-[min(46vw,620px)] lg:h-[clamp(560px,70vh,800px)] -translate-y-[min(12vw,60px)] sm:-translate-y-[min(11vw,64px)] md:-translate-y-[min(10vw,96px)] lg:-translate-y-[clamp(84px,7vh,124px)]"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54%] to-[#dae5ff] to-100%"
