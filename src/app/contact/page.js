@@ -15,7 +15,9 @@ export default function ContactPage() {
               variant="light"
               title="Let's Build The Future Together!"
               description="Looking to build intelligent, reliable engineering systems? Let's talk."
-              buttonText="Lets Connect"
+              buttonText="Let's Connect"
+              textareaPlaceholder="Enter Message"
+              textareaRows={3}
               showMessageField
             />
           </div>

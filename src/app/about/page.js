@@ -1,6 +1,6 @@
 import Image from "next/image";
 import about from "@/data/about";
-import Link from "next/link";
+import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
@@ -262,18 +262,7 @@ export default function AboutPage() {
               {cta.description}
             </p>
 
-            <Link
-              href="/contact"
-              className="group relative inline-flex items-center justify-center gap-2 rounded-xl border border-[#D9D9D9] bg-[#1B1B1B] px-5 py-3 text-zinc-200 transition-all duration-300"
-            >
-              <span className="pr-6 text-base transition-all duration-300 group-hover:-translate-x-3 group-hover:opacity-0 sm:text-lg">
-                {cta.buttonText}
-              </span>
-
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-base transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/4 sm:text-lg">
-                ➜
-              </span>
-            </Link>
+            <ConnectCtaButton href="/contact" label={cta.buttonText} />
           </div>
 
           <div className="relative hidden h-full min-h-[260px] w-full lg:block lg:min-h-0">
@@ -309,10 +298,10 @@ export default function AboutPage() {
                 src={cta.logo}
                 width={50}
                 height={20}
-                alt="Neubodhi Logo"
+                alt="NeuBodhi Logo"
               />
               <span className="font-body text-lg font-light text-white">
-                Neubodhi
+                NeuBodhi
               </span>
             </div>
           </div>

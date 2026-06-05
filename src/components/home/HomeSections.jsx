@@ -1,4 +1,4 @@
-import Link from "next/link";
+import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
 const HERO_TAGS = [
   "AI-FIRST PRODUCT",
@@ -8,26 +8,6 @@ const HERO_TAGS = [
 ];
 
 const PARTNER_ITEMS = ["Intelligence", "Robotics", "Business"];
-
-function AnimatedButton({ label, variant = "dark" }) {
-  const isDark = variant === "dark";
-  return (
-    <button
-      className={`group relative flex sm:w-auto min-w-[200px] items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9]  transition-all duration-300 ${
-        isDark
-          ? "bg-[#1B1B1B] text-zinc-300 hover:bg-gray-900 shadow-[4px_4px_10px_rgba(72,74,184,0.25)]"
-          : "bg-[#F8F8FF] text-zinc-900  border-dashed border-black"
-      }`}
-    >
-      <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
-        {label}
-      </span>
-      <span className="text-xl absolute top-1/2 -translate-y-1/2 right-4 transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-        ➜
-      </span>
-    </button>
-  );
-}
 
 export default function HomeSections() {
   return (
@@ -53,21 +33,25 @@ export default function HomeSections() {
           </h1>
 
           <div className="max-w-[385px] w-full">
-            <p className="text-neutral-400 text-base lg:text-xl mb-8">
+            <p className="text-neutral-500 text-base lg:text-xl mb-8">
               NeuBodhi drives innovation in AI to solve complex engineering
               challenges and advance technology.
             </p>
           </div>
 
-          <div className="flex flex-col  gap-4 w-full sm:w-auto items-center justify-center">
-  <Link href="/products" className="w-full sm:w-auto flex justify-center">
-    <AnimatedButton label="Explore Products" variant="dark" />
-  </Link>
-
-  <Link href="/about" className="w-full sm:w-auto flex justify-center">
-    <AnimatedButton label="Know Us Better" variant="light" />
-  </Link>
-</div>
+          <div className="flex w-full flex-col gap-4 sm:inline-flex sm:w-auto">
+            <ConnectCtaButton
+              href="/products"
+              label="Explore Products"
+              className="w-full sm:w-full"
+            />
+            <ConnectCtaButton
+              href="/about"
+              label="Know Us Better"
+              variant="light"
+              className="w-full sm:w-full"
+            />
+          </div>
 
           <div className="hidden lg:block mt-10 lg:mt-[144px] w-full max-w-[580px] text-center lg:text-start">
             <p className="text-zinc-900 text-base font-normal font-display  whitespace-nowrap">
@@ -118,17 +102,8 @@ export default function HomeSections() {
               </span>
             </p>
 
-            <div className="flex justify-start">
-              <Link href="/contact" className="hidden sm:block">
-                <button className="group order-3 relative flex items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
-                  <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
-                    Connect Now
-                  </span>
-                  <span className="text-xl absolute top-1/2 -translate-y-1/2 right-4 transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-                    ➜
-                  </span>
-                </button>
-              </Link>
+            <div className="hidden justify-start sm:flex">
+              <ConnectCtaButton href="/contact" />
             </div>
           </div>
 
@@ -158,16 +133,7 @@ export default function HomeSections() {
             ))}
           </div>
 
-          <Link href="/contact" className="flex sm:hidden justify-center mt-8">
-            <button className="group relative flex items-center justify-center p-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
-              <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
-                Connect Now
-              </span>
-              <span className="text-xl absolute top-1/2 -translate-y-1/2 right-4 transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-                ➜
-              </span>
-            </button>
-          </Link>
+          <ConnectCtaButton href="/contact" className="mt-8 flex justify-center sm:hidden" />
         </div>
       </section>
     </div>

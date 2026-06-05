@@ -7,11 +7,11 @@ export async function generateMetadata({ params }) {
   const job = getItemBySlug(slug, "careers");
 
   if (!job) {
-    return { title: "Careers | Neubodhi" };
+    return { title: "Careers | NeuBodhi" };
   }
 
   return {
-    title: `${job.title} | Careers | Neubodhi`,
+    title: `${job.title} | Careers | NeuBodhi`,
     description: job.description,
   };
 }

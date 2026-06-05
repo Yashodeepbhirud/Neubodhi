@@ -14,12 +14,12 @@ import { escapeHtml, normalizeHeaderValue } from "@/lib/email/utils";
 export function buildCareersAdminEmailSubject({ name, position }) {
   const safeName = normalizeHeaderValue(name);
   const safePosition = normalizeHeaderValue(position || "General application");
-  return `[Neubodhi Careers] ${safePosition} — ${safeName}`;
+  return `[NeuBodhi Careers] ${safePosition} — ${safeName}`;
 }
 
 export function buildCareersAckEmailSubject({ position }) {
   const safePosition = normalizeHeaderValue(position || "your application");
-  return `[Neubodhi] We received your application: ${safePosition}`;
+  return `[NeuBodhi] We received your application: ${safePosition}`;
 }
 
 function buildFieldRow(label, valueHtml, { isLast = false } = {}) {
@@ -109,7 +109,7 @@ export function buildCareersSubmissionEmailHtml(fields) {
     </h1>
     <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 12px 0;">
       A new job application was submitted on
-      <a href="${siteUrl}/careers" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">Neubodhi Careers</a>.
+      <a href="${siteUrl}/careers" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">NeuBodhi Careers</a>.
       The resume is attached. Use <strong>Reply</strong> to contact the applicant.
     </p>
     <p class="copy-muted" style="font-size:14px;line-height:1.6;color:${MUTED_COLOR};margin:0;">
@@ -172,7 +172,7 @@ export function buildCareersAcknowledgementEmailHtml({
       Hello ${escapeHtml(name)},
     </h1>
     <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 14px 0;">
-      Thank you for applying to <strong>Neubodhi</strong>. We have received your application for
+      Thank you for applying to <strong>NeuBodhi</strong>. We have received your application for
       <strong>${roleLabel}</strong> and our team will review it shortly.
     </p>
     <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 28px 0;">
@@ -180,7 +180,7 @@ export function buildCareersAcknowledgementEmailHtml({
     </p>
     <p style="margin:32px 0 0 0;font-size:15px;line-height:1.6;color:${TEXT_COLOR};">
       Best regards,<br />
-      <strong style="font-size:16px;">Neubodhi Team</strong>
+      <strong style="font-size:16px;">NeuBodhi Team</strong>
     </p>
   `;
 
@@ -199,10 +199,10 @@ export function buildCareersAcknowledgementEmailText({ name, position }) {
 
 Hello ${name},
 
-Thank you for applying to Neubodhi. We have received your application for ${position || "the role you applied for"} and our team will review it shortly.
+Thank you for applying to NeuBodhi. We have received your application for ${position || "the role you applied for"} and our team will review it shortly.
 
 If you are shortlisted, we will contact you by email.
 
 Best regards,
-Neubodhi Team`;
+NeuBodhi Team`;
 }

@@ -15,13 +15,13 @@ export default function AlddsHeroSection({
 
   return (
     <section
-      className="relative overflow-hidden min-h-0 sm:min-h-[520px] sm:max-h-[770px] w-full"
+      className="relative w-full sm:min-h-[460px] md:min-h-0 xl:min-h-0"
       style={{
         background:
           "linear-gradient(180deg, #F8F8FF 0%, #DFEBFF80 50%, #D3DAF5 100%)",
       }}
     >
-      <div className="mx-auto max-w-8xl px-4 pb-0 pt-20 sm:px-6 sm:pb-12 sm:pt-20 md:px-10 md:pb-14 md:pt-4 lg:px-20 lg:pb-16 lg:pt-8">
+      <div className="mx-auto max-w-8xl px-4 pb-0 pt-20 sm:px-6 sm:pb-4 sm:pt-20 md:px-10 md:pb-5 md:pt-4 lg:px-20 lg:pb-7 lg:pt-8">
         <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-2 md:gap-10 lg:gap-16">
           <div className="order-1 flex flex-col items-start text-left md:max-w-none">
             <p className="mt-0 font-['Orbitron'] text-lg font-medium leading-snug text-[#1b1b1b] sm:text-xl md:-mt-32 md:text-2xl lg:-mt-[300px] lg:text-[32px] lg:leading-tight">
@@ -37,12 +37,12 @@ export default function AlddsHeroSection({
             ) : null}
           </div>
 
-          <div className="order-2 relative mx-auto aspect-[16/10] w-full max-w-lg sm:max-w-2xl md:mx-0 md:max-w-none md:h-[650px] lg:h-[800px] xl:h-[900px]">
+          <div className="order-2 relative mx-auto aspect-[16/10] w-full max-w-lg sm:max-w-2xl md:mx-0 md:max-w-none md:h-[650px] xl:h-[750px]">
             <Image
               src={image}
               alt={imageAlt}
               fill
-              className="object-contain object-bottom md:object-right md:translate-y-7 md:-translate-x-45 md:scale-132"
+              className="object-contain object-bottom md:object-right md:translate-y-21 md:-translate-x-32 md:scale-160"
               priority
               sizes="(max-width: 40px) 100vw, (max-width: 1024px) 50vw, 600px"
             />

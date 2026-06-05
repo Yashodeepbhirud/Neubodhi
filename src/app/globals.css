@@ -202,3 +202,35 @@ body,
 .font-exo2 {
   font-family: var(--font-family-body);
 }
+
+/* Keep autofill fields visually identical to empty underline inputs (no filled box) */
+.contact-autofill-dark:-webkit-autofill,
+.contact-autofill-dark:-webkit-autofill:hover,
+.contact-autofill-dark:-webkit-autofill:focus,
+.contact-autofill-dark:-webkit-autofill:active,
+.contact-autofill-dark:-internal-autofill-selected {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  /* Delay Chrome's autofill bg so it never visibly applies */
+  transition: background-color 600000s ease-in-out 0s, color 600000s ease-in-out 0s;
+}
+
+.contact-autofill-light:-webkit-autofill,
+.contact-autofill-light:-webkit-autofill:hover,
+.contact-autofill-light:-webkit-autofill:focus,
+.contact-autofill-light:-webkit-autofill:active,
+.contact-autofill-light:-internal-autofill-selected {
+  -webkit-text-fill-color: #18181b !important;
+  caret-color: #18181b;
+  color: #18181b !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  transition: background-color 600000s ease-in-out 0s, color 600000s ease-in-out 0s;
+}

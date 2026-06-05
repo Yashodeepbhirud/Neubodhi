@@ -15,13 +15,13 @@ import { escapeHtml, normalizeHeaderValue } from "@/lib/email/utils";
 export function buildContactAdminEmailSubject({ name, subject }) {
   const safeName = normalizeHeaderValue(name);
   const safeSubject = normalizeHeaderValue(subject);
-  return `[Neubodhi Contact] ${safeSubject} — ${safeName}`;
+  return `[NeuBodhi Contact] ${safeSubject} — ${safeName}`;
 }
 
 /** Auto-reply to the person who submitted the form. */
 export function buildContactAckEmailSubject({ subject }) {
   const safeSubject = normalizeHeaderValue(subject);
-  return `[Neubodhi] We received your message: ${safeSubject}`;
+  return `[NeuBodhi] We received your message: ${safeSubject}`;
 }
 
 function buildFieldRow(label, valueHtml, { isLast = false } = {}) {
@@ -86,7 +86,7 @@ export function buildContactSubmissionEmailHtml({
     </h1>
     <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 12px 0;">
       Someone submitted the contact form on
-      <a href="${siteUrl}" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">Neubodhi</a>.
+      <a href="${siteUrl}" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">NeuBodhi</a>.
       Use <strong>Reply</strong> to respond directly to them.
     </p>
     <p class="copy-muted" style="font-size:14px;line-height:1.6;color:${MUTED_COLOR};margin:0;">
@@ -145,7 +145,7 @@ export function buildContactAcknowledgementEmailHtml({
       Hello ${escapeHtml(name)},
     </h1>
     <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 14px 0;">
-      Thank you for contacting <strong>Neubodhi</strong>. We have received your message and our team will review it shortly.
+      Thank you for contacting <strong>NeuBodhi</strong>. We have received your message and our team will review it shortly.
     </p>
     <p class="copy-lead" style="font-size:17px;line-height:1.75;color:${TEXT_COLOR};margin:0 0 28px 0;">
       We will reply shortly. If your request is urgent, reply to this email.
@@ -159,7 +159,7 @@ export function buildContactAcknowledgementEmailHtml({
     </table>
     <p style="margin:32px 0 0 0;font-size:15px;line-height:1.6;color:${TEXT_COLOR};">
       Best regards,<br />
-      <strong style="font-size:16px;">Neubodhi Team</strong>
+      <strong style="font-size:16px;">NeuBodhi Team</strong>
     </p>
   `;
 
@@ -178,7 +178,7 @@ export function buildContactAcknowledgementEmailText({ name, subject, message })
 
 Hello ${name},
 
-Thank you for contacting Neubodhi. We have received your message and our team will review it shortly.
+Thank you for contacting NeuBodhi. We have received your message and our team will review it shortly.
 
 We will reply shortly. If your request is urgent, reply to this email.
 
@@ -186,5 +186,5 @@ Your message:
 ${message}
 
 Best regards,
-Neubodhi Team`;
+NeuBodhi Team`;
 }

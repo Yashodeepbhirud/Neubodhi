@@ -13,7 +13,7 @@ const about = {
   mission: {
     title: "Our Mission",
     description:
-      "Neubodhi promotes innovation and research in the field of AI, leveraging it to solve complex engineering problems and advance technological solutions. We develop custom AI solutions that cater to the specific needs of engineering applications, providing tailored services to clients.",
+      "NeuBodhi promotes innovation and research in the field of AI, leveraging it to solve complex engineering problems and advance technological solutions. We develop custom AI solutions that cater to the specific needs of engineering applications, providing tailored services to clients.",
     video: "/videos/about1.mp4",
   },
 
@@ -27,7 +27,7 @@ const about = {
   leaders: {
     title: "Meet the Leaders",
     subtitle:
-      "At the heart of Neubodhi, we have souls which thrive at excellence",
+      "At the heart of NeuBodhi, we have souls which thrive at excellence",
     members: [
       {
         name: "Mr. Kiran Jadhav",
@@ -51,7 +51,7 @@ const about = {
         mobileRole: "Vice President at NeuBodhi driving excellence",
         image: "/images/sarvesh-devi.png",
         quote:
-          "Forefront of Neubodhi's growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
+          "Forefront of NeuBodhi's growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
       },
     ],
   },

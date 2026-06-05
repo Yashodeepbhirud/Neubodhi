@@ -35,7 +35,7 @@ const EMAIL_STYLES = `
   }
 `;
 
-function buildLogoImage(width = 148, alt = "Neubodhi") {
+function buildLogoImage(width = 148, alt = "NeuBodhi") {
   return `
     <img
       src="cid:${LOGO_CID}"
@@ -104,7 +104,7 @@ export function buildEmailFooter(siteUrl = DEFAULT_SITE_URL) {
         <td class="email-footer-cell" align="center">
           <span style="font-size:12px;line-height:1.7;color:${MUTED_COLOR};">
             &copy; ${COPYRIGHT_YEAR}
-            <a href="${safeUrl}" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">Neubodhi</a>.
+            <a href="${safeUrl}" style="color:${BRAND_ACCENT};text-decoration:none;font-weight:600;">NeuBodhi</a>.
             All rights reserved.
           </span>
         </td>

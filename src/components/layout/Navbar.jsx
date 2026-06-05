@@ -31,6 +31,25 @@ const navItems = [
   { name: "Contact", href: "/contact" },
 ];
 
+function NavChevron({ open }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      className={`size-4 shrink-0 transition-transform duration-200 ${
+        open ? "rotate-180" : ""
+      }`}
+    >
+      <path
+        fillRule="evenodd"
+        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
 function ServiceMenuItem({ item }) {
   return (
     <Link
@@ -64,20 +83,25 @@ export default function Navbar() {
 
   return (
     <nav className="relative z-50 w-full bg-transparent">
-      <div className="mx-auto flex max-w-8xl items-center justify-between gap-x-4 px-4 py-6 sm:gap-x-6 sm:px-6 md:px-20 lg:gap-x-12">
-        <Link href="/" className="flex items-center gap-2 shrink-0">
+      <div className="mx-auto flex h-16 max-w-8xl items-center justify-between gap-x-4 px-4 sm:gap-x-6 sm:px-6 md:h-[4.5rem] md:px-20 lg:gap-x-10">
+        <Link
+          href="/"
+          className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+        >
           <Image
             src="/images/neubodhi-logo.png"
-            width={30}
-            height={36}
-            alt="Neubodhi Logo"
+            width={48}
+            height={58}
+            alt=""
+            priority
+            className="h-14 w-auto shrink-0 sm:h-14"
           />
-          <span className="font-body text-base font-light text-zinc-900 whitespace-nowrap">
-            Neubodhi
+          <span className="translate-y-0.5 whitespace-nowrap font-body text-2xl font-normal leading-none tracking-tight text-zinc-900 sm:translate-y-1">
+            NeuBodhi
           </span>
         </Link>
 
-        <div className="hidden sm:flex flex-row items-center gap-4 sm:gap-6 lg:gap-7 text-sm sm:text-base">
+        <div className="hidden h-full items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
           {navItems.map((item) =>
             item.submenu ? (
               <div
@@ -91,20 +115,14 @@ export default function Navbar() {
                   aria-haspopup="menu"
                   aria-expanded={desktopServicesOpen}
                   onFocus={() => setDesktopServicesOpen(true)}
-                  className={`text-nav inline-flex items-center gap-1 bg-transparent text-left transition-colors ${
+                  className={`text-nav inline-flex min-h-11 cursor-pointer items-center gap-1.5 bg-transparent px-1 text-left transition-colors duration-200 ${
                     item.submenu.some((sub) => isActive(sub.href))
                       ? "text-zinc-900"
                       : "text-neutral-400 hover:text-zinc-900"
                   }`}
                 >
                   {item.name}
-                  <span
-                    className={`text-sm transition-transform duration-300 ${
-                      desktopServicesOpen ? "rotate-180" : ""
-                    }`}
-                  >
-                    ▾
-                  </span>
+                  <NavChevron open={desktopServicesOpen} />
                 </button>
 
                 <div
@@ -123,7 +141,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-nav transition-colors ${
+                className={`text-nav inline-flex min-h-11 cursor-pointer items-center px-1 transition-colors duration-200 ${
                   isActive(item.href)
                     ? "text-nav-active"
                     : "text-nav-muted hover:text-nav-active"
@@ -136,9 +154,11 @@ export default function Navbar() {
         </div>
 
         <button
-          className="sm:hidden relative flex h-8 w-8 flex-col items-end justify-center gap-1.5"
+          type="button"
+          className="relative flex size-11 shrink-0 cursor-pointer flex-col items-end justify-center gap-1.5 rounded-md sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           <span
             className={`block h-0.5 rounded-full bg-[#1B1B1B] transition-all duration-300 ${
@@ -161,7 +181,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="sm:hidden absolute right-4 top-[62px] w-[200px] bg-[#F8F8FF] rounded-2xl py-3 z-50">
+        <div className="absolute right-4 top-full z-50 mt-2 w-[200px] rounded-2xl bg-[#F8F8FF] py-3 shadow-[0_8px_24px_rgba(18,18,28,0.08)] sm:hidden">
           <div className="flex flex-col gap-1 px-4">
             {navItems.map((item) =>
               item.submenu ? (
@@ -177,13 +197,7 @@ export default function Navbar() {
                   >
                     <span>{item.name}</span>
 
-                    <span
-                      className={`transition-transform duration-300 ${
-                        mobileServicesOpen ? "rotate-180" : ""
-                      }`}
-                    >
-                      ▾
-                    </span>
+                    <NavChevron open={mobileServicesOpen} />
                   </button>
 
                   <div

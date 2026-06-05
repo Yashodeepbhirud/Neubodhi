@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "Neubodhi-api-testing",
+  "name": "NeuBodhi-api-testing",
   "type": "collection",
   "ignore": [
     "node_modules",

@@ -37,6 +37,8 @@ export default function ProductMediaShowcaseSection({
           {title}
         </h2>
 
+        {captionAbove ? captionNode : null}
+
         <div className="relative mt-6 h-[220px] w-full overflow-hidden max-w-[1140px] sm:mt-10 sm:h-[480px] lg:h-[600px] rounded-3xl">
           <Image
             src={image}
