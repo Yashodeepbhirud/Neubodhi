@@ -1,4 +1,4 @@
-name: Deploy to Neubodhi Server (192.168.10.61)
+name: Deploy to NeuBodhi Server (192.168.10.61)
 
 on:
   push:

@@ -24,7 +24,7 @@ export async function sendCareersEmails({
   const ackSubject = buildCareersAckEmailSubject({ position });
 
   const submissionMail = transporter.sendMail({
-    from: `"Neubodhi Careers" <${senderEmail}>`,
+    from: `"NeuBodhi Careers" <${senderEmail}>`,
     to: adminRecipients,
     replyTo: applicantEmail,
     subject: adminSubject,
@@ -34,7 +34,7 @@ export async function sendCareersEmails({
   });
 
   const acknowledgementMail = transporter.sendMail({
-    from: `"Neubodhi Team" <${senderEmail}>`,
+    from: `"NeuBodhi Team" <${senderEmail}>`,
     to: applicantEmail,
     replyTo: senderEmail,
     subject: ackSubject,

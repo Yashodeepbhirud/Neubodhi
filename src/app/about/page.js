@@ -309,10 +309,10 @@ export default function AboutPage() {
                 src={cta.logo}
                 width={50}
                 height={20}
-                alt="Neubodhi Logo"
+                alt="NeuBodhi Logo"
               />
               <span className="font-body text-lg font-light text-white">
-                Neubodhi
+                NeuBodhi
               </span>
             </div>
           </div>

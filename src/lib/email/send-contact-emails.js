@@ -24,7 +24,7 @@ export async function sendContactEmails({
   const ackSubject = buildContactAckEmailSubject({ subject });
 
   const submissionMail = transporter.sendMail({
-    from: `"Neubodhi Contact" <${senderEmail}>`,
+    from: `"NeuBodhi Contact" <${senderEmail}>`,
     to: adminRecipients,
     replyTo: email,
     subject: adminSubject,
@@ -34,7 +34,7 @@ export async function sendContactEmails({
   });
 
   const acknowledgementMail = transporter.sendMail({
-    from: `"Neubodhi Team" <${senderEmail}>`,
+    from: `"NeuBodhi Team" <${senderEmail}>`,
     to: email,
     replyTo: senderEmail,
     subject: ackSubject,

@@ -5,7 +5,7 @@ const services = [
     description:
       "Intelligent robotic systems and autonomous platform development.",
     seo: {
-      title: "Neubodhi - Robotics Services",
+      title: "NeuBodhi - Robotics Services",
       updatedAt: "Dec 2025",
     },
     hero: {
@@ -63,7 +63,7 @@ const services = [
     title: "Digital Services",
     description: "AI, software, and digital platform development services.",
     seo: {
-      title: "Neubodhi - Digital Services",
+      title: "NeuBodhi - Digital Services",
       updatedAt: "Dec 2025",
     },
     hero: {
@@ -127,7 +127,7 @@ const services = [
     description:
       "Advanced mechanical design, simulation, and manufacturing services.",
     seo: {
-      title: "Neubodhi - Mechanical Services",
+      title: "NeuBodhi - Mechanical Services",
       updatedAt: "Dec 2025",
     },
     hero: {

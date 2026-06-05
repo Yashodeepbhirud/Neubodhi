@@ -9,19 +9,21 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-8xl flex flex-col gap-10 md:flex-row md:justify-between">
         {/* Left block */}
         <div className="max-w-xs flex flex-col gap-5">
-          <div className="flex items-center gap-1 shrink-0">
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              <Image
-                src="/images/neubodhi-logo.png"
-                width={30}
-                height={36}
-                alt="Neubodhi Logo"
-              />
-              <span className="text-zinc-900 text-base font-light font-body whitespace-nowrap">
-                Neubodhi
-              </span>
-            </Link>
-          </div>
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+          >
+            <Image
+              src="/images/neubodhi-logo.png"
+              width={48}
+              height={58}
+              alt=""
+              className="h-14 w-auto shrink-0 sm:h-14"
+            />
+            <span className="translate-y-0.5 whitespace-nowrap font-body text-2xl font-normal leading-none tracking-tight text-zinc-900 sm:translate-y-1">
+              NeuBodhi
+            </span>
+          </Link>
 
           <p className="text-gray-600 text-sm sm:text-[15px] font-normal leading-relaxed sm:leading-[26px] font-body">
             Engineering intelligent systems across AI, robotics, autonomy, and
@@ -41,7 +43,7 @@ export default function Footer() {
             <Link
               href="https://www.linkedin.com/company/neubodhi/"
               target="_blank"
-              aria-label="Neubodhi on LinkedIn"
+              aria-label="NeuBodhi on LinkedIn"
             >
               <Image
                 src="/icons/linkedin.svg"
@@ -55,7 +57,7 @@ export default function Footer() {
             <Link
               href="https://www.youtube.com/@NeuBodhi"
               target="_blank"
-              aria-label="Neubodhi on YouTube"
+              aria-label="NeuBodhi on YouTube"
             >
               <Image
                 src="/icons/youtube.svg"
@@ -126,7 +128,7 @@ export default function Footer() {
       </div>
 
       <p className="mx-auto mt-10 w-full max-w-8xl border-t border-zinc-200 pt-6 text-center text-sm text-zinc-500 font-body">
-        &copy; {COPYRIGHT_YEAR} Neubodhi. All rights reserved.
+        &copy; {COPYRIGHT_YEAR} NeuBodhi. All rights reserved.
       </p>
     </footer>
   );

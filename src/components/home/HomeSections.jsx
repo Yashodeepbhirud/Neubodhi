@@ -53,7 +53,7 @@ export default function HomeSections() {
           </h1>
 
           <div className="max-w-[385px] w-full">
-            <p className="text-neutral-400 text-base lg:text-xl mb-8">
+            <p className="text-normal text-base lg:text-xl mb-8">
               NeuBodhi drives innovation in AI to solve complex engineering
               challenges and advance technology.
             </p>
