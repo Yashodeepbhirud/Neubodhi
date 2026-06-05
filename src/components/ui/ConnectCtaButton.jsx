@@ -10,6 +10,9 @@ export const CTA_BUTTON_DARK_CLASS =
 export const CTA_BUTTON_OUTLINE_CLASS =
   `${CTA_BUTTON_SIZE_CLASS} border border-white bg-transparent text-white shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-white/5`;
 
+export const CTA_BUTTON_OUTLINE_CLASS =
+  `${CTA_BUTTON_SIZE_CLASS} border border-white bg-transparent text-white shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-white/5`;
+
 export const CTA_BUTTON_LIGHT_CLASS =
   `${CTA_BUTTON_SIZE_CLASS} border-2 border-dashed border-black bg-[#F8F8FF] text-zinc-900`;
 
@@ -48,7 +51,7 @@ export function CtaAnimatedButtonFace({
         : CTA_BUTTON_DARK_CLASS;
 
   return (
-    <span className={clsx(buttonClass, className)}>
+    <span className={`${buttonClass} ${className}`.trim()}>
       <CtaButtonContent label={label} />
     </span>
   );

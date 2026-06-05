@@ -52,7 +52,7 @@ function FeaturesSectionBackgroundDesktop({ src }) {
       width={1100}
       height={1100}
       sizes="100vw"
-      className="h-full w-full -translate-y-5 rotate-6 object-cover opacity-[0.32]"
+      className="h-full w-full translate-y-22 rotate-4 object-cover opacity-[0.32]"
     />
   );
 }

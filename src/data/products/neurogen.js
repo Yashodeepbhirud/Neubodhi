@@ -6,8 +6,7 @@ export const neurogenCapabilities = [
   },
   {
     title: "Anomaly Detection",
-    description:
-      "Spot abnormal behavior in telemetry the moment it appears.",
+    description: "Spot abnormal behavior in telemetry the moment it appears.",
   },
   {
     title: "RUL Estimation",
@@ -16,18 +15,15 @@ export const neurogenCapabilities = [
   },
   {
     title: "Real-time Monitoring",
-    description:
-      "Track power output, voltages, and currents continuously.",
+    description: "Track power output, voltages, and currents continuously.",
   },
   {
     title: "Data Acquisition",
-    description:
-      "Ingest sensor and IoT telemetry from every connected genset.",
+    description: "Ingest sensor and IoT telemetry from every connected genset.",
   },
   {
     title: "Performance Analytics",
-    description:
-      "Turn raw signals into clear performance insight and trends.",
+    description: "Turn raw signals into clear performance insight and trends.",
   },
   {
     title: "Real-time Alerts",
@@ -36,8 +32,7 @@ export const neurogenCapabilities = [
   },
   {
     title: "Remote Monitoring",
-    description:
-      "Supervise distributed gensets from one cloud dashboard.",
+    description: "Supervise distributed gensets from one cloud dashboard.",
   },
 ];
 
@@ -69,6 +64,7 @@ export const neurogenIntroSection = {
   productName: "NeuroGen",
   description:
     "NeuroGen is an advanced platform for predictive maintenance, anomaly detection, and remaining useful life (RUL) estimation across generator sets. It continuously monitors key metrics — power output, line voltages, currents, and other telemetry — and uses IoT connectivity with advanced sensors to detect anomalies in real time, predict potential failures, and estimate equipment lifespan. An intuitive dashboard delivers real-time alerts and performance analytics, while cloud-based remote monitoring enables proactive maintenance scheduling that cuts unplanned downtime and boosts asset reliability.",
+  heroImage: "/images/neurogen/neurogen.svg",
 };
 
 export const neurogenFeaturesSection = {
