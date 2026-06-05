@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const CTA_BUTTON_SIZE_CLASS =
-  "group relative inline-flex h-14 min-h-11 w-full min-w-[15rem] cursor-pointer items-center justify-center rounded-xl px-6 py-4 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#484AB8]/40 focus-visible:ring-offset-2";
+  "group relative inline-flex h-14 min-h-11 w-full min-w-[10rem] cursor-pointer items-center justify-center rounded-xl px-6 py-4 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#484AB8]/40 focus-visible:ring-offset-2";
 
 export const CTA_BUTTON_DARK_CLASS =
   `${CTA_BUTTON_SIZE_CLASS} border-0 bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-[#1B1B1B]`;

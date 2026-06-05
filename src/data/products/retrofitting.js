@@ -260,7 +260,7 @@ export const nmesFuelChart = {
 export const nmesCta = {
   title: "Built For Clean Marine Operations",
   description:
-    "NMES enables commercial operators, ferry services, and maritime programs to electrify existing fleets without full replacement — cutting fuel spend, meeting emissions targets, and extending operational range with solar-assisted electric propulsion.",
+    "Commercial operators, tourism fleets, inland water transport, marina services, and sustainable maritime programs — NMES retrofits existing vessels for clean electric operation, no full replacement required.",
   backgroundImage: "/images/retrofitting/rectangle-43.svg",
   buttonText: "Connect Now",
   buttonLink: "/contact",

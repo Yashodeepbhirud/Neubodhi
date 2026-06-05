@@ -40,7 +40,7 @@ export default function RetrofittingPage() {
         productName={nmesIntro.headingBold}
         description={nmesIntro.body}
         shellClassName={PAGE_SHELL}
-        className="w-full pt-10 sm:pt-16"
+        className="w-full pt-10 sm:pt-20"
         descriptionClassName="mt-6 px-2 text-center font-body text-lg font-light leading-8 tracking-[0.02em] text-[#808080] sm:text-xl sm:leading-8"
       />
 
