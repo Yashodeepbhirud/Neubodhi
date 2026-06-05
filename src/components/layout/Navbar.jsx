@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
-import { services } from "@/data";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -85,12 +84,12 @@ export default function Navbar() {
 
   return (
     <nav className="relative z-50 w-full overflow-visible bg-transparent">
-      <div className="mx-auto flex min-h-[4.5rem] max-w-8xl items-center justify-between gap-x-4 px-4 sm:min-h-[5.5rem] sm:items-end sm:pb-2.5 sm:gap-x-6 sm:px-6 sm:h-[6.75rem] sm:pb-3 md:px-20 lg:gap-x-10">
+      <div className="mx-auto flex h-[5.5rem] max-w-8xl items-end justify-between gap-x-4 px-4 pb-2.5 sm:gap-x-6 sm:px-6 sm:h-[6.75rem] sm:pb-3 md:px-20 lg:gap-x-10">
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 sm:items-end"
+          className="flex shrink-0 items-end rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
         >
-          <BrandLogo priority className="h-14 w-auto sm:h-20 lg:h-22" />
+          <BrandLogo priority className="h-20 w-auto sm:h-22" />
         </Link>
 
         <div className="hidden self-stretch items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
