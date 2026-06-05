@@ -42,7 +42,7 @@ export default function AlddsHeroSection({
               src={image}
               alt={imageAlt}
               fill
-              className="object-contain object-bottom md:object-right md:translate-y-10 md:-translate-x-50 md:scale-125"
+              className="object-contain object-bottom md:object-right md:translate-y-7 md:-translate-x-45 md:scale-132"
               priority
               sizes="(max-width: 40px) 100vw, (max-width: 1024px) 50vw, 600px"
             />
