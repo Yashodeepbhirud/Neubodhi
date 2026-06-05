@@ -34,9 +34,15 @@ export default function ProductCenteredTitleHero({
   mediaVariant = "inline",
   mediaContainerClassName = `relative w-full max-w-[min(100%,1240px)] ${DEFAULT_BOTTOM_MEDIA_HEIGHT}`,
   bottomMediaZClassName = "z-10",
+  bottomMediaAlign = "center",
+  bottomMediaWrapperClassName = "px-4 sm:px-6 md:px-20",
 }) {
   const sectionMinHeight = sectionMinHeightClassName ?? PRODUCT_HERO_MIN_HEIGHT;
   const bottomAttached = mediaVariant === "bottom";
+  const bottomJustifyClassName =
+    bottomMediaAlign === "end"
+      ? "justify-center md:justify-end"
+      : "justify-center";
 
   const imageNode = imageFill ? (
     <Image
@@ -58,11 +64,19 @@ export default function ProductCenteredTitleHero({
     />
   );
 
+  const sectionLayoutClassName = bottomAttached
+    ? "flex flex-col md:block"
+    : "";
+
+  const bottomMediaLayoutClassName = bottomAttached
+    ? "relative mt-auto w-full shrink-0 md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
+    : "";
+
   return (
     <section
-      className={`relative w-full overflow-x-clip ${sectionMinHeight} ${gradientClassName} ${sectionClassName}`}
+      className={`relative w-full overflow-x-clip ${sectionLayoutClassName} ${sectionMinHeight} ${gradientClassName} ${sectionClassName}`}
     >
-      <div className={`relative z-20 ${PRODUCT_PAGE_SHELL}`}>
+      <div className={`relative z-20 shrink-0 ${PRODUCT_PAGE_SHELL}`}>
         <div className={contentClassName}>
           <p className={eyebrowClassName}>{eyebrow}</p>
           <h1 className={titleClassName}>{title}</h1>
@@ -76,8 +90,12 @@ export default function ProductCenteredTitleHero({
       </div>
 
       {bottomAttached ? (
-        <div className={`pointer-events-none absolute inset-x-0 bottom-0 ${bottomMediaZClassName} flex items-end justify-center px-4 sm:px-6 md:px-20`}>
-          <div className={mediaContainerClassName}>{imageNode}</div>
+        <div
+          className={`pointer-events-none ${bottomMediaLayoutClassName} ${bottomMediaZClassName} flex items-end pb-0 ${bottomMediaWrapperClassName} ${bottomJustifyClassName}`}
+        >
+          <div className={`${mediaContainerClassName} shrink-0 leading-none`}>
+            {imageNode}
+          </div>
         </div>
       ) : null}
     </section>

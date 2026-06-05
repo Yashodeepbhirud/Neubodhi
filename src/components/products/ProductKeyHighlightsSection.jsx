@@ -19,7 +19,7 @@ const LAYOUT_PRESETS = {
   },
   platformHighlights: {
     section:
-      "relative isolate mt-12 w-full overflow-x-hidden bg-[#1B1B1B] py-10 sm:mt-16 sm:py-16 lg:mt-20 lg:min-h-[640px] lg:py-12 xl:min-h-[755px]",
+      "relative isolate mt-12 w-full overflow-x-hidden bg-[#1B1B1B] py-10 sm:mt-16 sm:py-16 lg:mt-20 lg:py-20",
     description: `${DESCRIPTION_BASE} lg:text-violet-100/70`,
     rowGap: "lg:gap-16 xl:gap-24",
     cardSize: "platform",
