@@ -34,6 +34,7 @@ export default function ProductCenteredTitleHero({
   mediaVariant = "inline",
   mediaContainerClassName = `relative w-full max-w-[min(100%,1240px)] ${DEFAULT_BOTTOM_MEDIA_HEIGHT}`,
   bottomMediaZClassName = "z-10",
+  textBlockClassName = "",
 }) {
   const sectionMinHeight = sectionMinHeightClassName ?? PRODUCT_HERO_MIN_HEIGHT;
   const bottomAttached = mediaVariant === "bottom";
@@ -64,8 +65,17 @@ export default function ProductCenteredTitleHero({
     >
       <div className={`relative z-20 ${PRODUCT_PAGE_SHELL}`}>
         <div className={contentClassName}>
-          <p className={eyebrowClassName}>{eyebrow}</p>
-          <h1 className={titleClassName}>{title}</h1>
+          {textBlockClassName ? (
+            <div className={textBlockClassName}>
+              <p className={eyebrowClassName}>{eyebrow}</p>
+              <h1 className={titleClassName}>{title}</h1>
+            </div>
+          ) : (
+            <>
+              <p className={eyebrowClassName}>{eyebrow}</p>
+              <h1 className={titleClassName}>{title}</h1>
+            </>
+          )}
 
           {!bottomAttached ? (
             <div className={`${mediaHeightClassName} mt-2 sm:mt-4`}>
