@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -82,26 +83,16 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="relative z-50 w-full bg-transparent">
-      <div className="mx-auto flex h-16 max-w-8xl items-center justify-between gap-x-4 px-4 sm:gap-x-6 sm:px-6 md:h-[4.5rem] md:px-20 lg:gap-x-10">
+    <nav className="relative z-50 w-full overflow-visible bg-transparent">
+      <div className="mx-auto flex h-[5.5rem] max-w-8xl items-end justify-between gap-x-4 px-4 pb-2.5 sm:gap-x-6 sm:px-6 sm:h-[6.75rem] sm:pb-3 md:px-20 lg:gap-x-10">
         <Link
           href="/"
-          className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+          className="flex shrink-0 items-end rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
         >
-          <Image
-            src="/images/neubodhi-logo.png"
-            width={48}
-            height={58}
-            alt=""
-            priority
-            className="h-14 w-auto shrink-0 sm:h-14"
-          />
-          <span className="translate-y-0.5 whitespace-nowrap font-body text-2xl font-normal leading-none tracking-tight text-zinc-900 sm:translate-y-1">
-            NeuBodhi
-          </span>
+          <BrandLogo priority className="h-20 w-auto sm:h-22" />
         </Link>
 
-        <div className="hidden h-full items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
+        <div className="hidden self-stretch items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
           {navItems.map((item) =>
             item.submenu ? (
               <div
@@ -155,7 +146,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="relative flex size-11 shrink-0 cursor-pointer flex-col items-end justify-center gap-1.5 rounded-md sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+          className="relative flex size-11 shrink-0 cursor-pointer flex-col items-end justify-center gap-1.5 self-center rounded-md sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
