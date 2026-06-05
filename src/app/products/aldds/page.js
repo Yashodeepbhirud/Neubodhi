@@ -90,7 +90,7 @@ export default function AlddsPage() {
 
       <AlddsPlatformMetricsSection items={alddsPlatformMetrics.items} />
 
-      <ProjectCTA data={alddsCta} size="large" />
+      <ProjectCTA data={alddsCta} />
     </main>
   );
 }
