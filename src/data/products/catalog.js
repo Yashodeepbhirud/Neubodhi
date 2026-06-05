@@ -24,7 +24,7 @@ export const productCatalog = [
     description:
       "AI operational autonomous surface vessel that detects obstacles in its path with a collision avoidance system.",
     href: "/products/isaca",
-    media: heroVideo(isacaProduct.heroSection.heroVideo),
+    media: heroImage(isacaProduct.heroSection.heroImage),
   },
   {
     slug: "psim",
