@@ -70,7 +70,7 @@ export default function NeurogenPage() {
         shellClassName={PAGE_SHELL}
       />
 
-      <ProjectCTA data={neurogenCtaSection} />
+      <ProjectCTA data={neurogenCtaSection} size="large" />
     </main>
   );
 }

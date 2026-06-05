@@ -1,10 +1,7 @@
 import Image from "next/image";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
-export default function ProjectCTA({
-  data,
-  size = "default",
-}) {
+export default function ProjectCTA({ data, size = "default" }) {
   if (!data?.title) return null;
 
   const isLarge = size === "large";
@@ -12,7 +9,7 @@ export default function ProjectCTA({
     data.layout === "foreground" && Boolean(data.foregroundImage);
 
   const heightClass = isLarge
-    ? "min-h-[380px] sm:min-h-[400px] lg:min-h-[480px]"
+    ? "min-h-[480px] sm:min-h-[520px] lg:min-h-[600px]"
     : "min-h-[360px] sm:min-h-[360px] lg:min-h-[420px]";
 
   const buttonText = data.buttonText ?? "Connect Now";
@@ -70,7 +67,7 @@ export default function ProjectCTA({
               </div>
             </div>
           </div>
-{/* 
+          {/* 
           {hasForeground ? (
             <div className="pointer-events-none absolute bottom-0 left-0 z-20 hidden sm:block sm:-bottom-12 sm:left-6 lg:-bottom-16 lg:left-10">
               <Image
