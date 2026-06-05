@@ -33,23 +33,23 @@ export default function HomeSections() {
           </h1>
 
           <div className="max-w-[385px] w-full">
-            <p className="text-normal text-base lg:text-xl mb-8">
+            <p className="text-neutral-500 text-base lg:text-xl mb-8">
               NeuBodhi drives innovation in AI to solve complex engineering
               challenges and advance technology.
             </p>
           </div>
 
-          <div className="flex w-full flex-col items-center justify-center gap-4 sm:w-auto">
+          <div className="flex w-full flex-col gap-4 sm:inline-flex sm:w-auto">
             <ConnectCtaButton
               href="/products"
               label="Explore Products"
-              className="flex justify-center"
+              className="w-full sm:w-full"
             />
             <ConnectCtaButton
               href="/about"
               label="Know Us Better"
               variant="light"
-              className="flex justify-center"
+              className="w-full sm:w-full"
             />
           </div>
 
