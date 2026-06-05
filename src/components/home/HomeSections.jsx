@@ -20,7 +20,7 @@ export default function HomeSections() {
           frameBorder="0"
           allow="autoplay; fullscreen"
           title="NeuBodhi robot"
-          className="spline-bg  hidden lg:block lg:!inset-auto lg:!left-auto lg:!right-[-30%] lg:!top-[42%] lg:!-translate-y-1/2  lg:!h-[100%] lg:!max-h-[980px] z-0"
+          className="spline-bg  hidden lg:block lg:!inset-auto lg:!left-auto lg:!right-[-46%] lg:!top-[42%] lg:!-translate-y-1/2  lg:!h-[100%] lg:!max-h-[980px] z-0"
         />
 
         {/* Hero Content */}
@@ -70,7 +70,7 @@ export default function HomeSections() {
           </div>
         </div>
 
-        <div className="hidden lg:block absolute bottom-20 -right-95 w-[180px] h-[50px] bg-[#F8F8FF] z-[999] "/>
+        <div className="hidden lg:block absolute bottom-23 -right-148 w-[180px] h-[36px] bg-[#F8F8FF] z-[999] "/>
       </section>
 
       {/* SPACING */}

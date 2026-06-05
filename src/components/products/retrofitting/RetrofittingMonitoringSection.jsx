@@ -17,11 +17,11 @@ export default function RetrofittingMonitoringSection({
           </p>
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
+        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-5">
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="flex flex-col gap-2 rounded-2xl border border-[#e3e3e3] bg-surface px-4 py-5 sm:px-[18px] sm:py-[22px]"
+              className="flex flex-col gap-2 rounded-2xl border border-[#e3e3e3] bg-surface px-4 py-5 sm:px-[28px] sm:py-[22px]"
             >
               <div className="h-1 w-7 rounded-sm bg-[#1b1b1b]" />
               <p className="font-body text-base font-semibold leading-[1.2] text-[#1b1b1b]">

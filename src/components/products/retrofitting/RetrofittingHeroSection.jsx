@@ -11,10 +11,10 @@ export default function RetrofittingHeroSection({
   imageAlt = "Solar-equipped electric boat on open water",
 }) {
   return (
-    <section className="w-full bg-[#f8f8ff] pt-6 sm:pt-8">
+    <section className="w-full bg-gradient-to-b from-[#F8F8FF] from-0% via-[rgba(223, 235, 255, 0.50)] via-[54.327%] to-[#DEFBF3] to-100%pt-6 sm:pt-8">
       <div className={PRODUCT_PAGE_SHELL}>
         <div
-          className={`relative w-full overflow-hidden rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
+          className={`relative w-full overflow-hidden rounded-[40px] sm:rounded-[32px] lg:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
         >
           <Image
             src={image}

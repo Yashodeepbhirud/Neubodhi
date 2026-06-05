@@ -38,8 +38,7 @@ function FeaturesSectionBackgroundMobile({ src }) {
         alt=""
         width={1128}
         height={571}
-        sizes="100vw"
-        className="absolute inset-0 h-full w-full scale-[1.88] translate-x-8 translate-y-74 rotate-90 object-cover opacity-[0.38] mix-blend-color-dodge blur-[5px] md:translate-y-40"
+        className="absolute inset-0 h-[600px] w-[1500px] scale-200 translate-x-6 translate-y-0 rotate-90 object-contain md:translate-y-40 opacity-20"
       />
     </>
   );
@@ -50,10 +49,10 @@ function FeaturesSectionBackgroundDesktop({ src }) {
     <Image
       src={src}
       alt=""
-      width={1400}
-      height={1400}
+      width={1100}
+      height={1100}
       sizes="100vw"
-      className="h-full w-full translate-y-22 rotate-4 object-cover opacity-[0.32]"
+      className="h-full w-full -translate-y-5 rotate-6 object-cover opacity-[0.32]"
     />
   );
 }
