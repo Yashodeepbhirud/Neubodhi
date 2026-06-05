@@ -48,6 +48,16 @@
 }
 
 @layer base {
+  :root {
+    --nav-height: 4.5rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --nav-height: 6.75rem;
+    }
+  }
+
   html {
     font-family: var(--font-family-body);
   }

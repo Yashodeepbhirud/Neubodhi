@@ -7,76 +7,80 @@ const HERO_TAGS = [
   "ADVANCE RETROFITTING",
 ];
 
-const PARTNER_ITEMS = ["Intelligence", "Robotics", "Business"];
-
 export default function HomeSections() {
   return (
     <div className="w-full overflow-hidden">
-      {/* HERO SECTION */} 
-      <section className="relative w-full max-w-7xl min-h-[520px] sm:min-h-[560px] lg:min-h-[calc(100vh-100px)] pt-10 lg:pt-[60px] px-4 sm:px-6 lg:px-20 pb-10 lg:pb-16 ">
-        {/* Spline 3D — right-aligned on desktop */}
-        <iframe
-          src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
-          frameBorder="0"
-          allow="autoplay; fullscreen"
-          title="NeuBodhi robot"
-          className="spline-bg  hidden lg:block lg:!inset-auto lg:!left-auto lg:!right-[-46%] lg:!top-[42%] lg:!-translate-y-1/2  lg:!h-[100%] lg:!max-h-[980px] z-0"
-        />
+      {/* HERO SECTION — full-width shell; robot anchored to original max-w-7xl box */}
+      <section className="relative w-full min-h-[480px] sm:min-h-[520px] lg:min-h-[calc(100vh-140px)] lg:pb-0">
+        <div className="absolute inset-x-0 top-0 bottom-0 hidden lg:block">
+          <div className="relative mx-auto h-full w-full max-w-7xl overflow-visible">
+            <iframe
+              src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
+              frameBorder="0"
+              allow="autoplay; fullscreen"
+              title="NeuBodhi robot"
+              className="spline-bg z-0 lg:!inset-auto lg:!bottom-0 lg:!left-auto lg:!right-[-34%] lg:!top-auto lg:!block lg:!h-[112%] lg:!max-h-[1020px] lg:!translate-y-0"
+            />
+            <div className="pointer-events-none absolute bottom-23 -right-148 z-[999] h-9 w-[180px] bg-[#F8F8FF]" />
+          </div>
+        </div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[520px] flex-col items-center text-center lg:mx-0 lg:items-start lg:text-start animate-slide-in-left">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] rounded-full bg-[#185E9B] blur-[30px] sm:hidden -z-10" />
+        <div className="relative z-10 mx-auto w-full max-w-8xl px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:pointer-events-none lg:pt-[60px]">
+          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:min-h-[calc(100vh-200px)] lg:justify-between lg:pointer-events-auto animate-slide-in-left">
+          <div className="w-full">
+            <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
 
-          <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-display mb-4 leading-tight sm:leading-18 lg:leading-20">
-            Artificial Intelligence & Robotics
-            <span className="block lg:hidden">Services</span>
-          </h1>
+            <h1 className="mb-4 font-display text-5xl font-bold leading-tight text-zinc-900 sm:leading-18 lg:text-6xl lg:leading-20">
+              Artificial Intelligence & Robotics
+              <span className="block lg:hidden">Services</span>
+            </h1>
 
-          <div className="max-w-[385px] w-full">
-            <p className="text-neutral-500 text-base lg:text-xl mb-8">
+            <p className="mb-8 max-w-[385px] font-body text-base text-neutral-500 lg:text-xl">
               NeuBodhi drives innovation in AI to solve complex engineering
               challenges and advance technology.
             </p>
+
+            <div className="flex w-full max-w-[13.5rem] flex-col gap-3 max-sm:mx-auto sm:inline-flex sm:w-auto sm:max-w-none sm:gap-4">
+              <ConnectCtaButton href="/products" label="Explore Products" />
+              <ConnectCtaButton
+                href="/about"
+                label="Know Us Better"
+                variant="light"
+              />
+            </div>
           </div>
 
-          <div className="mx-auto flex w-full max-w-[13.5rem] flex-col gap-3 lg:mx-0 sm:inline-flex sm:w-auto sm:max-w-none sm:gap-4">
-            <ConnectCtaButton href="/products" label="Explore Products" />
-            <ConnectCtaButton href="/about" label="Know Us Better" variant="light" />
-          </div>
-
-          <div className="hidden lg:block mt-10 lg:mt-[144px] w-full max-w-[580px] text-center lg:text-start">
-            <p className="text-zinc-900 text-base font-normal font-display  whitespace-nowrap">
-              WE DON'T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
+          <div className="mt-10 hidden w-full max-w-[580px] lg:mt-0 lg:block lg:pb-10">
+            <p className="font-display text-base font-normal whitespace-nowrap text-zinc-900">
+              WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3">
+            <div className="mt-4 flex flex-wrap items-center justify-start gap-2 sm:gap-3">
               {HERO_TAGS.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center justify-center rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 sm:px-4 sm:py-2 text-base sm:text-xs font-normal font-body text-neutral-500 whitespace-nowrap"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 font-body text-xs font-normal text-neutral-500 sm:px-4 sm:py-2 sm:text-base"
                 >
                   {tag}
                 </span>
               ))}
             </div>
           </div>
+          </div>
         </div>
-
-        <div className="hidden lg:block absolute bottom-23 -right-148 w-[180px] h-[36px] bg-[#F8F8FF] z-[999] "/>
       </section>
 
       {/* SPACING */}
-      <div className="block w-full -mt-2 sm:mt-0 my-8 sm:my-[60px] lg:my-[60px] border lg:border-none bg-linear-to-r from-[#8789FD] to-[#E99C9C] blur-[1.50px]" />
+      <div className="my-8 block w-full border bg-linear-to-r from-[#8789FD] to-[#E99C9C] blur-[1.50px] sm:my-[60px] lg:my-[60px] lg:border-none" />
 
       {/* WHO ARE WE SECTION */}
-      <section className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-20 pb-2 sm:pb-10 lg:pb-20 overflow-hidden">
-        <h2 className="text-center text-zinc-900 text-2xl sm:text-5xl font-bold font-display mb-4 lg:mb-20">
+      <section className="mx-auto max-w-8xl overflow-hidden px-4 pb-2 sm:px-6 sm:pb-10 lg:px-20 lg:pb-20">
+        <h2 className="mb-4 text-center font-display text-2xl font-bold text-zinc-900 sm:text-5xl lg:mb-20">
           Who are we?
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 xl:gap-20 items-start">
-          {/* LEFT */}
-          <div className="flex flex-col items-center lg:items-start lg:max-w-[640px] lg:pt-2 xl:pt-[39px]">
-            <p className="w-full mb-8 text-zinc-900 text-base sm:text-lg lg:text-xl text-center lg:text-start font-light font-body leading-7 sm:leading-8">
+        <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+          <div className="flex flex-col items-center lg:max-w-[640px] lg:items-start lg:pt-2 xl:pt-[39px]">
+            <p className="mb-8 w-full text-center font-body text-base font-light leading-7 text-zinc-900 sm:text-lg sm:leading-8 lg:text-start lg:text-xl">
               &ldquo;Neu (neural) + Bodhi (enlightenment) — intelligent systems,
               awakened.&rdquo; At NeuBodhi, we believe intelligence is the foundation
               of progress. By combining advanced artificial intelligence with
@@ -98,25 +102,24 @@ export default function HomeSections() {
             </div>
           </div>
 
-          <div className="block sm:hidden text-center text-neutral-400 text-base font-normal font-body leading-6 mb-8">
+          <div className="mb-8 block text-center font-body text-base font-normal leading-6 text-neutral-400 sm:hidden">
             We are your partners in:
           </div>
 
-          {/* RIGHT */}
-          <div className="flex flex-col items-center lg:items-start gap-6 sm:gap-14 lg:gap-14 pl-0 lg:pl-54">
+          <div className="flex flex-col items-center gap-6 pl-0 sm:gap-14 lg:items-start lg:gap-14 lg:pl-54">
             {["Intelligence", "Robotics", "Business"].map((item) => (
               <div
                 key={item}
-                className="flex items-end gap-3 max-w-full justify-center lg:justify-start text-center lg:text-left"
+                className="flex max-w-full items-end justify-center gap-3 text-center lg:justify-start lg:text-left"
               >
-                <div className="hidden lg:block w-10 text-right text-neutral-400 pb-1 text-base font-light font-body">
+                <div className="hidden w-10 pb-1 text-right font-body text-base font-light text-neutral-400 lg:block">
                   your
                 </div>
-                <div className="w-full max-w-full sm:max-w-[384px] ">
-                  <span className="text-zinc-900 text-4xl sm:text-5xl lg:text-6xl font-semibold sm:font-normal lg:font-normal font-display tracking-wider">
+                <div className="w-full max-w-full sm:max-w-[384px]">
+                  <span className="font-display text-4xl font-semibold tracking-wider text-zinc-900 sm:text-5xl sm:font-normal lg:text-6xl lg:font-normal">
                     {item}{" "}
                   </span>
-                  <span className="hidden lg:block text-neutral-400 text-3xl sm:text-5xl lg:text-6xl font-normal font-display">
+                  <span className="hidden font-display text-3xl font-normal text-neutral-400 sm:text-5xl lg:block lg:text-6xl">
                     Partners
                   </span>
                 </div>
