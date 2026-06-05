@@ -29,12 +29,12 @@ export default function Footer() {
           </p>
 
           {/* <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@accurateic.in"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=sarvesh.devi@neubodhi.in"
             target="_blank"
             rel="noreferrer"
             className="text-zinc-500 hover:text-zinc-700 text-sm sm:text-base font-semibold font-body transition-colors"
           >
-            sales@accurateic.in
+            sarvesh.devi@neubodhi.in
           </a> */}
 
           <div className="flex items-center gap-5">

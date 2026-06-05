@@ -127,7 +127,7 @@ const legal = [
             text: "If you have questions about this Privacy Policy or how your information is handled, contact us at:",
           },
           {
-            email: "sales@accurateic.in",
+            email: "sarvesh.devi@neubodhi.in",
           },
         ],
       },
@@ -277,7 +277,7 @@ const legal = [
             text: "For questions regarding these Terms & Conditions, contact us at:",
           },
           {
-            email: "sales@accurateic.in",
+            email: "sarvesh.devi@neubodhi.in",
           },
         ],
       },

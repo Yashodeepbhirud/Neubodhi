@@ -18,6 +18,7 @@ export const metadata = {
     "JNPA Digital Twin is a browser-based 3D platform providing real-time operational visibility of Jawaharlal Nehru Port.",
 };
 
+
 export default function DigitalTwinPage() {
   return (
     <main className="w-full overflow-x-hidden bg-[#f8f8ff]">
