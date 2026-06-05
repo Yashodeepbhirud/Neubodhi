@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
 export default function ISACASection() {
   return (
@@ -48,20 +49,8 @@ export default function ISACASection() {
       </div>
 
       {/* Learn More Button */}
-      <div className="flex justify-center mt-12">
-        <Link href="/products/isaca">
-          <button className="group relative flex items-center justify-center px-6 py-4 gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] hover:bg-gray-900 transition-all duration-300">
-
-            <span className="text-xl pr-6 transition-all duration-300 group-hover:opacity-0 group-hover:-translate-x-3">
-              ISACA Details
-            </span>
-
-            <span className="text-xl absolute top-1/2 -translate-y-1/2 right-6 transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-              ➜
-            </span>
-
-          </button>
-        </Link>
+      <div className="mt-12 flex justify-center">
+        <ConnectCtaButton href="/products/isaca" label="ISACA Details" />
       </div>
 
     </section>

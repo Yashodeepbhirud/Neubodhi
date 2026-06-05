@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
 export default function CtaSection({
   title = "Put NeuroGen On Your Genset",
@@ -30,17 +30,7 @@ export default function CtaSection({
             </p>
           </div>
 
-          <Link href={buttonHref}>
-            <button className="w-full sm:w-auto group relative flex items-center justify-center gap-2 rounded-xl border-2 border-[#D9D9D9] bg-[#1B1B1B] px-6 py-4 text-zinc-300 shadow-[4px_4px_10px_rgba(72,74,184,0.25)] transition-all duration-300 hover:bg-gray-900">
-              <span className="pr-6 text-xl transition-all duration-300 group-hover:-translate-x-3 group-hover:opacity-0 whitespace-normal lg:whitespace-nowrap">
-                {buttonLabel}
-              </span>
-
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xl transition-all duration-300 group-hover:left-1/2 group-hover:-translate-x-1/2">
-                ➜
-              </span>
-            </button>
-          </Link>
+          <ConnectCtaButton href={buttonHref} label={buttonLabel} />
         </div>
       </div>
     </section>
