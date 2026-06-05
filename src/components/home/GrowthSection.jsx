@@ -13,7 +13,7 @@ export default function GrowthSection() {
       alt="background glow"
       width={1400}
       height={1400}
-      className="absolute w-[960px] max-w-none bottom-168 rotate-94 translate-x-12 object-cover object-left-top opacity-[0.30]"
+      className="absolute w-[960px] max-w-none bottom-168 rotate-92 translate-x-8 object-cover object-left-top opacity-[0.30]"
     />
   </div>
 

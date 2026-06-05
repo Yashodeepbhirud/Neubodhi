@@ -9,7 +9,7 @@ export const PRODUCT_HERO_CONTENT_PB = "pb-0 sm:pb-0";
 
 /** Unified hero band height across product pages (mobile → desktop). */
 export const PRODUCT_HERO_MIN_HEIGHT =
-  "min-h-[520px] sm:min-h-[580px] lg:min-h-[760px]";
+  "min-h-[300px] sm:min-h-[580px] lg:min-h-[760px]";
 
 /** Laptop / dashboard heroes with bottom-attached media (NeuroGen, etc.). */
 export const PRODUCT_HERO_MIN_HEIGHT_TALL =

@@ -85,7 +85,7 @@ export default function RetrofittingPage() {
         columns={3}
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pb-28"
+        className="pt-10 pb-4 sm:pt-8 sm:pb-24 lg:pb-10"
       />
 
       <RetrofittingMonitoringSection {...nmesMonitoring} />
