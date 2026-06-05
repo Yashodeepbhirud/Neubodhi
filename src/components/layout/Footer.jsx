@@ -14,7 +14,7 @@ export default function Footer() {
             href="/"
             className="flex shrink-0 items-end rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
           >
-            <BrandLogo className="h-20 w-auto sm:h-22" />
+            <BrandLogo className="h-14 w-auto sm:h-20 lg:h-22" />
           </Link>
 
           <p className="text-gray-600 text-sm sm:text-[15px] font-normal leading-relaxed sm:leading-[26px] font-body">

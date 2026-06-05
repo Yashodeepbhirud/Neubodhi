@@ -48,7 +48,7 @@ export default function NotFoundContent() {
           </p>
         </div>
 
-        <ConnectCtaButton href="/" label="Back To Home" className="w-full sm:w-auto" />
+        <ConnectCtaButton href="/" label="Back To Home" />
       </div>
     </section>
   );

@@ -24,7 +24,7 @@ export default function HomeSections() {
         />
 
         {/* Hero Content */}
-        <div className="relative z-10 flex flex-col w-full max-w-[520px] items-center  lg:items-start text-center lg:text-start animate-slide-in-left">
+        <div className="relative z-10 mx-auto flex w-full max-w-[520px] flex-col items-center text-center lg:mx-0 lg:items-start lg:text-start animate-slide-in-left">
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] rounded-full bg-[#185E9B] blur-[30px] sm:hidden -z-10" />
 
           <h1 className="text-zinc-900 text-5xl sm:text-5xl lg:text-6xl font-bold font-display mb-4 leading-tight sm:leading-18 lg:leading-20">
@@ -39,18 +39,9 @@ export default function HomeSections() {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-4 sm:inline-flex sm:w-auto">
-            <ConnectCtaButton
-              href="/products"
-              label="Explore Products"
-              className="w-full sm:w-full"
-            />
-            <ConnectCtaButton
-              href="/about"
-              label="Know Us Better"
-              variant="light"
-              className="w-full sm:w-full"
-            />
+          <div className="mx-auto flex w-full max-w-[13.5rem] flex-col gap-3 lg:mx-0 sm:inline-flex sm:w-auto sm:max-w-none sm:gap-4">
+            <ConnectCtaButton href="/products" label="Explore Products" />
+            <ConnectCtaButton href="/about" label="Know Us Better" variant="light" />
           </div>
 
           <div className="hidden lg:block mt-10 lg:mt-[144px] w-full max-w-[580px] text-center lg:text-start">
@@ -133,7 +124,7 @@ export default function HomeSections() {
             ))}
           </div>
 
-          <ConnectCtaButton href="/contact" className="mt-8 flex justify-center sm:hidden" />
+          <ConnectCtaButton href="/contact" className="mt-8 sm:hidden" />
         </div>
       </section>
     </div>

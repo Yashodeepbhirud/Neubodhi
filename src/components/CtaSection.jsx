@@ -30,7 +30,7 @@ export default function CtaSection({
             </p>
           </div>
 
-          <ConnectCtaButton href={buttonHref} label={buttonLabel} />
+          <ConnectCtaButton href={buttonHref} label={buttonLabel} align="end" />
         </div>
       </div>
     </section>

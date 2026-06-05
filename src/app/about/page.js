@@ -267,6 +267,8 @@ export default function AboutPage() {
               href="/contact"
               label={cta.buttonText.trim()}
               variant="outline"
+              align="start"
+              className="lg:mx-0"
             />
           </div>
 
