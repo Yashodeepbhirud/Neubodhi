@@ -1,5 +1,4 @@
 import ProductCenteredTitleHero from "@/components/products/ProductCenteredTitleHero";
-import { PRODUCT_HERO_MIN_HEIGHT_TALL } from "@/components/products/productHeroShared";
 import CapabilitiesSection from "@/components/products/CapabilitiesSection";
 import ProjectCTA from "@/components/products/ProjectCTA";
 import ProjectFeatures from "@/components/products/ProjectFeatures";
@@ -28,21 +27,23 @@ export default function NeurogenPage() {
   return (
     <main className="w-full bg-[#f8f8ff]">
       <ProductCenteredTitleHero
-        eyebrow="DATA EXTRACTOR"
+        eyebrow="Predictive Intelligence For"
         title="NEUROGEN"
-        mediaVariant="bottom"
-        sectionMinHeightClassName={PRODUCT_HERO_MIN_HEIGHT_TALL}
-        titleClassName="mt-4 bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-center font-display text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]"
+        eyebrowClassName="text-center font-display text-[min(2.5cqw,32px)] font-normal text-[#1b1b1b]"
+        sectionMinHeightClassName="min-h-0"
+        sectionClassName="[container-type:inline-size]"
+        titleClassName="mt-[clamp(0.75rem,2cqw,1rem)] bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-center font-display text-[min(13.8cqw,150px)] font-bold leading-none text-transparent"
         imageSrc="/images/neurogen/herolaptop.svg"
         imageAlt="NeuroGen dashboard on laptop"
         imageFill={false}
         imageWidth={1968}
         imageHeight={1200}
-        imageClassName="mx-auto block h-auto w-full max-w-[min(100%,984px)] max-h-[min(64vw,440px)] sm:max-h-[min(58vw,520px)] md:max-h-[min(52vw,580px)] lg:max-h-[min(68vh,620px)] object-contain object-bottom"
+        imageClassName="block h-auto w-full max-w-[min(100%,80cqw)] max-h-[min(47cqw,620px)] origin-bottom-left translate-x-[calc(2.5cqw-1.72cqw)] -translate-y-[6.45cqw] scale-[0.96] object-contain object-bottom"
         imageSizes="(max-width: 768px) 100vw, 984px"
-        mediaContainerClassName="relative w-full max-w-[984px]"
+        mediaSpacingClassName="mt-[clamp(0.25rem,1cqw,0.75rem)]"
+        mediaHeightClassName="relative mb-[-6.45cqw] w-full max-w-[min(100%,80cqw)] self-start ml-[calc(50%-39cqw)]"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#def2fb] to-100%"
-        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pb-6 sm:px-0 sm:pb-0 pt-12 sm:pt-16 md:pt-20 lg:pt-24"
+        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center [container-type:inline-size] px-0 pb-0 pt-[clamp(4.5rem,10cqw,8rem)]"
       />
 
       <ProductWhatIsSection

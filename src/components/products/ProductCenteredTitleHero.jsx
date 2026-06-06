@@ -34,6 +34,7 @@ export default function ProductCenteredTitleHero({
   mediaVariant = "inline",
   mediaContainerClassName = `relative w-full max-w-[min(100%,1240px)] ${DEFAULT_BOTTOM_MEDIA_HEIGHT}`,
   mediaHeightClassName = PRODUCT_HERO_MEDIA_HEIGHT,
+  mediaSpacingClassName = "mt-2 sm:mt-4",
   bottomMediaZClassName = "z-10",
   bottomMediaAlign = "center",
   bottomMediaWrapperClassName = "px-4 sm:px-6 md:px-20",
@@ -93,7 +94,7 @@ export default function ProductCenteredTitleHero({
           )}
 
           {!bottomAttached ? (
-            <div className={`${mediaHeightClassName} mt-2 sm:mt-4`}>
+            <div className={`${mediaHeightClassName} ${mediaSpacingClassName}`}>
               {imageNode}
             </div>
           ) : null}
