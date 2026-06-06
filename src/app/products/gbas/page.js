@@ -32,15 +32,17 @@ export default function GBASPage() {
       <ProductCenteredTitleHero
         eyebrow="Ground Based Automation System"
         title="GBAS"
-        mediaVariant="bottom"
-        sectionMinHeightClassName="min-h-[380px] sm:min-h-[620px] lg:min-h-[910px]"
-        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pb-6 sm:px-0 sm:pb-0 pt-12 sm:pt-16 md:pt-20 lg:pt-24"
-        titleClassName="mt-4 bg-gradient-to-r from-[#1b1b1b] via-[#5d3535] via-[61.326%] to-[#898989] bg-clip-text text-center font-display text-5xl font-bold leading-none text-transparent sm:text-8xl lg:text-[150px]"
+        eyebrowClassName="relative z-10 text-center font-display text-[min(2.5cqw,32px)] font-normal text-[#1b1b1b]"
+        sectionMinHeightClassName="min-h-0"
+        sectionClassName="[container-type:inline-size] overflow-hidden"
+        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center [container-type:inline-size] px-0 pb-0 pt-[clamp(2.25rem,7.5cqw,5.5rem)]"
+        titleClassName="relative z-10 mt-[min(calc(10.5cqw*0.107),1rem)] bg-gradient-to-r from-[#2d3447] to-[#4a4e85] bg-clip-text text-center font-display text-[min(10.5cqw,150px)] font-bold leading-none text-transparent"
         imageSrc="/images/gbas/hero-laptop.svg"
         imageAlt="GBAS vehicle"
         imageClassName="object-contain object-bottom"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#d4d4d4]"
-        mediaContainerClassName="relative w-full max-w-[1100px] h-[260px] sm:h-[440px] lg:h-[660px]"
+        mediaSpacingClassName="mt-0"
+        mediaHeightClassName="relative z-30 mx-auto w-full max-w-[min(calc(10.5cqw*7.27),1100px)] h-[min(calc(10.5cqw*4.4),660px)] -translate-y-[min(calc(10.5cqw*0.42),4rem)] mb-[calc(-1*min(calc(10.5cqw*0.42),4rem))] leading-[0]"
       />
 
       {/* What is GBAS */}
