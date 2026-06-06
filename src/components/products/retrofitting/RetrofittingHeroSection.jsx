@@ -11,7 +11,7 @@ export default function RetrofittingHeroSection({
   imageAlt = "Solar-equipped electric boat on open water",
 }) {
   return (
-    <section className="w-full bg-gradient-to-b from-[#F8F8FF] from-0% via-[rgba(223, 235, 255, 0.50)] via-[54.327%] to-[#DEFBF3] to-100%pt-6 pt-[32px] sm:pt-8">
+    <section className="w-full bg-gradient-to-b from-[#F8F8FF] from-0% via-[rgba(223, 235, 255, 0.50)] via-[54.327%] to-[#DEFBF3] to-100% pt-6 sm:pt-8">
       <div className={PRODUCT_PAGE_SHELL}>
         <div
           className={`relative w-full overflow-hidden rounded-[24px] sm:rounded-[32px] lg:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
@@ -34,7 +34,10 @@ export default function RetrofittingHeroSection({
             <p className="font-display text-xl font-normal leading-none text-white sm:text-2xl lg:text-[32px]">
               {eyebrow}
             </p>
-            <h1 className="mt-3 max-w-[100vw] font-display text-[clamp(2.1rem,9vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.02em] text-white sm:mt-4 lg:whitespace-nowrap lg:text-[clamp(5rem,10vw,9.5rem)] xl:text-[10rem]">
+            <h1
+              className="mt-3 sm:mt-4 w-full font-display font-bold leading-none tracking-[0.04em] text-white text-center whitespace-nowrap"
+              style={{ fontSize: "clamp(2rem, 8.5vw, 9.5rem)", lineHeight: 1 }}
+            >
               {title}
             </h1>
           </div>
