@@ -3,7 +3,7 @@ export const alddsHero = {
   title: "ALDDS",
   description:
     "Enhancing LPG safety through intelligent post-filling inspection, acoustic leak detection, and real-time operational visibility",
-  image: "/aldds/aldds.svg",
+  image: "/aldds/aldds-hero.png",
   imageAlt: "ALDDS platform dashboard on production hardware",
 };
 
@@ -90,14 +90,16 @@ export const alddsProductHighlight = {
       variant: "secondary",
     },
     {
-      value: "0–50%",
+      value: "0–50k",
       text: "Hz acoustic band monitored",
       variant: "primary",
+      wrapValue: false,
     },
     {
       value: "0–150+",
       text: "dB leak detection range",
       variant: "secondary",
+      wrapValue: false,
     },
     {
       value: "25+",

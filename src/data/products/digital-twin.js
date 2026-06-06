@@ -1,7 +1,7 @@
 
 export const digitalTwinData = {
   title: "Digital Twin",
-  heroImage: "digital-twin.svg",
+  heroImage: "digital-twin-hero.png",
   section: {
     description:
       "JNPA Digital Twin is a browser-based 3D platform that provides a real-time operational view of the Jawaharlal Nehru Port. It visualizes key port assets—including terminals, vessels, cranes, trucks, gates, roads, and rail links—in a single interactive environment, enabling stakeholders to monitor operations, track movement, and identify congestion efficiently.",

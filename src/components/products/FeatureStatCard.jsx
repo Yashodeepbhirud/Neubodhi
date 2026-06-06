@@ -34,13 +34,13 @@ export function isPrimaryCard(variant) {
  * lg+: 272px fixed height, content vertically centered.
  */
 const CARD_SHELL =
-  "box-border flex h-full min-h-[205px] w-full min-w-0 flex-col items-start justify-start overflow-visible rounded-[32px] p-6 lg:h-[272px] lg:min-h-[272px] lg:justify-center";
+  "box-border flex h-full min-h-[190px] w-full min-w-0 flex-col items-start justify-start overflow-visible rounded-[28px] p-5 sm:p-6 lg:h-[190px] lg:min-h-[190px] lg:justify-center";
 
 const CARD_BODY =
-  "flex h-full w-full min-w-0 flex-col items-start justify-start gap-3 sm:gap-4 lg:h-auto lg:gap-6";
+  "flex h-full w-full min-w-0 flex-col items-start justify-start gap-3 sm:gap-4 lg:h-auto lg:gap-4";
 
 const VALUE_SLOT =
-  "m-0 flex min-h-[36px] w-full min-w-0 shrink-0 items-baseline lg:min-h-[64px]";
+  "m-0 flex min-h-[36px] w-full min-w-0 shrink-0 items-baseline lg:min-h-[52px]";
 
 const VALUE_SLOT_MULTILINE =
   "m-0 flex w-full min-w-0 shrink-0 flex-col items-start justify-start gap-0 lg:min-h-0";
@@ -48,10 +48,10 @@ const VALUE_SLOT_MULTILINE =
 const VALUE_HEADING = "m-0 w-full min-w-0 shrink-0 leading-none";
 
 const VALUE_CLASS =
-  "font-display text-[34px] font-bold leading-none lg:text-[60px] lg:font-semibold lg:leading-none";
+  "font-display text-[34px] font-bold leading-none lg:text-[52px] lg:font-semibold lg:leading-none";
 
 const LABEL_CLASS =
-  "m-0 w-full font-body text-base font-light leading-normal lg:max-w-[190px] lg:text-2xl lg:leading-[30px]";
+  "m-0 w-full font-body text-base font-light leading-normal lg:max-w-[170px] lg:text-xl lg:leading-6";
 
 const UNIT_CLASS =
   "ml-1.5 shrink-0 font-display text-sm font-normal leading-none lg:ml-2 lg:text-xl lg:leading-none";

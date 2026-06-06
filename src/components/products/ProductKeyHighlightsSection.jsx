@@ -31,14 +31,15 @@ function FeaturesSectionBackgroundMobile({ src }) {
     <>
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-[#185E9B]/12 via-[#185E9B]/28 to-[#185E9B]/8 blur-2xl"
+        className="absolute inset-x-0 top-1/4 h-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.22)_0%,rgba(24,94,155,0.10)_38%,rgba(27,27,27,0)_72%)] blur-2xl"
       />
       <Image
         src={src}
         alt=""
         width={1128}
         height={571}
-        className="absolute inset-0 h-[600px] w-[1500px] scale-200 translate-x-6 translate-y-0 rotate-90 object-contain md:translate-y-40 opacity-20"
+        sizes="100vw"
+        className="absolute inset-0 h-full w-full scale-[1.55] translate-x-4 translate-y-32 rotate-90 object-cover opacity-20 mix-blend-color-dodge md:translate-y-24"
       />
     </>
   );
@@ -46,14 +47,20 @@ function FeaturesSectionBackgroundMobile({ src }) {
 
 function FeaturesSectionBackgroundDesktop({ src }) {
   return (
-    <Image
-      src={src}
-      alt=""
-      width={1100}
-      height={1100}
-      sizes="100vw"
-      className="h-full w-full translate-y-22 rotate-4 object-cover opacity-[0.32]"
-    />
+    <>
+      <div
+        aria-hidden
+        className="absolute left-[8%] top-1/2 h-[52%] w-[78%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.20)_0%,rgba(24,94,155,0.10)_36%,rgba(27,27,27,0)_72%)] blur-3xl"
+      />
+      <Image
+        src={src}
+        alt=""
+        width={1128}
+        height={571}
+        sizes="100vw"
+        className="absolute left-[2%] top-1/2 h-[58%] w-[86%] -translate-y-1/2 object-fill opacity-20 mix-blend-color-dodge"
+      />
+    </>
   );
 }
 
@@ -85,7 +92,7 @@ function HighlightsStatGrid({ cards, size, gridClassName }) {
 
   return (
     <div
-      className={`relative z-10 grid w-full ${gridLayout} items-stretch gap-4 overflow-visible max-lg:min-h-0 sm:gap-5 lg:gap-6 [&>*]:h-full [&>*]:min-h-[203px] [&>*]:overflow-visible`}
+      className={`relative z-10 grid w-full ${gridLayout} items-stretch gap-4 overflow-visible max-lg:min-h-0 sm:gap-5 lg:gap-8 [&>*]:h-full [&>*]:min-h-[190px] [&>*]:overflow-visible`}
     >
       {cards.map((card, index) => (
         <FeatureStatCard key={card.text ?? index} card={card} size={size} />
@@ -128,7 +135,7 @@ export default function ProductKeyHighlightsSection({
             ) : null}
           </div>
 
-          <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:mx-0 lg:w-[496px] lg:max-w-[496px]">
+          <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:mx-0 lg:w-[432px] lg:max-w-[432px] xl:w-[472px] xl:max-w-[472px]">
             <HighlightsStatGrid
               cards={data.cards}
               size={preset.cardSize}
