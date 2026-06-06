@@ -87,7 +87,7 @@ export default async function ServiceDetailsPage({ params }) {
               {service.capabilities.map((capability) => (
                 <div
                   key={capability}
-                  className="flex min-h-[100px] items-center justify-center rounded-[20px] border border-slate-50 bg-black/25 p-5 sm:min-h-[112px] sm:rounded-[24px] sm:p-6"
+                  className="flex min-h-[100px] items-center justify-center rounded-[20px] border border-slate-50  p-5 sm:min-h-[112px] sm:rounded-[24px] sm:p-6"
                 >
                   <p className="text-center font-body text-lg font-light leading-relaxed text-slate-50 sm:text-xl lg:text-2xl">
                     {capability}

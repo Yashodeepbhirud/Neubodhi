@@ -39,6 +39,7 @@ const legal = [
         title: "How We Use Your Information",
         blocks: [
           {
+            subtitle: "NeuBodhi uses collected information to:",
             list: [
               "Respond to technical, business, or collaboration inquiries",
               "Evaluate resumes and profiles for future engineering or research opportunities",
@@ -56,6 +57,7 @@ const legal = [
         title: "Use of Resume and Open Application Data",
         blocks: [
           {
+            subtitle: "Resumes and profiles submitted to NeuBodhi are:",
             list: [
               "Used only for internal evaluation of potential future opportunities",
               "Reviewed periodically by authorized team members",
@@ -71,7 +73,8 @@ const legal = [
         title: "Data Storage and Security",
         blocks: [
           {
-            text: "NeuBodhi follows industry-standard technical and organizational practices to protect personal data against unauthorized access, alteration, or loss. However, no digital transmission or storage method can be guaranteed to be completely secure.",
+            text:"NeuBodhi follows industry-standard technical and organizational practices to protect personal data against unauthorized access, alteration, or loss.",
+            text: "Given the nature of our work in AI and engineering systems, we place strong emphasis on secure handling of data. However, no digital transmission or storage method can be guaranteed to be completely secure.",
           },
         ],
       },
@@ -79,6 +82,7 @@ const legal = [
         title: "Cookies and Website Analytics",
         blocks: [
           {
+            subtitle: "Our website may use cookies or similar technologies to:",
             list: [
               "Understand user interaction patterns",
               "Improve website functionality and performance",
@@ -101,6 +105,7 @@ const legal = [
         title: "Your Rights and Choices",
         blocks: [
           {
+            subtitle: "You may request to:",
             list: [
               "Access the personal information we hold about you",
               "Correct or update your information",
