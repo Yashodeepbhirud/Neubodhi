@@ -25,14 +25,16 @@ export default function AlddsHeroSection({
       className="relative w-full overflow-hidden [container-type:inline-size]"
       style={{ background: ALDDS_HERO_GRADIENT }}
     >
-      <div className={`${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} pb-[6cqw]`}>
+      <div
+        className={`${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} pb-[calc(1.5cqw+2.5cqw-12px)]`}
+      >
         <div className="relative -mt-[clamp(2rem,5vw,5rem)] aspect-[1440/760] min-w-0 [container-type:inline-size]">
-          <div className="absolute left-0 top-[8cqw] z-10 flex w-[44cqw] flex-col items-start text-left">
-            <p className="font-display text-[2.65cqw] font-medium leading-snug text-[#1b1b1b]">
+          <div className="absolute left-0 top-[8cqw] z-10 flex w-[58cqw] flex-col items-start text-left">
+            <p className="whitespace-nowrap font-display text-[2.35cqw] font-medium leading-snug text-[#1b1b1b]">
               {eyebrow}
             </p>
             <h1
-              className="mt-[1cqw] bg-gradient-to-r from-[#1B1B1B] to-[#3D8EFF] bg-clip-text font-display font-bold leading-none text-transparent"
+              className="mt-[1cqw] bg-gradient-to-r from-[#202F44] to-[#2D4E7C] bg-clip-text font-display font-bold leading-none text-transparent"
               style={{
                 fontSize: "12cqw",
                 lineHeight: 0.95,
@@ -49,7 +51,7 @@ export default function AlddsHeroSection({
 
           <div
             className="absolute right-0 z-20 w-[72cqw] leading-none"
-            style={{ bottom: "-4cqw" }}
+            style={{ bottom: "-1.5cqw" }}
           >
             <Image
               src={image}
@@ -58,7 +60,7 @@ export default function AlddsHeroSection({
               height={1125}
               priority
               sizes="72vw"
-              className="block h-auto w-full translate-x-[3.2cqw] translate-y-[3cqw] object-contain object-bottom object-right"
+              className="block h-auto w-full translate-x-[3.2cqw] translate-y-[calc(2.5cqw-4px)] object-contain object-bottom object-right"
             />
           </div>
         </div>

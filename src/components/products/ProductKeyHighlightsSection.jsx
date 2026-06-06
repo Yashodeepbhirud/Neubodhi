@@ -31,7 +31,7 @@ function FeaturesSectionBackgroundMobile({ src }) {
     <>
       <div
         aria-hidden
-        className="absolute inset-x-0 top-1/4 h-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.35)_0%,rgba(24,94,155,0.18)_38%,rgba(27,27,27,0)_72%)] blur-2xl"
+        className="absolute inset-x-0 top-1/4 h-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.22)_0%,rgba(24,94,155,0.10)_38%,rgba(27,27,27,0)_72%)] blur-2xl"
       />
       <Image
         src={src}
@@ -39,7 +39,7 @@ function FeaturesSectionBackgroundMobile({ src }) {
         width={1128}
         height={571}
         sizes="100vw"
-        className="absolute inset-0 h-full w-full scale-[1.55] translate-x-4 translate-y-32 rotate-90 object-cover opacity-[0.28] mix-blend-color-dodge blur-[5px] md:translate-y-24"
+        className="absolute inset-0 h-full w-full scale-[1.55] translate-x-4 translate-y-32 rotate-90 object-cover opacity-20 mix-blend-color-dodge md:translate-y-24"
       />
     </>
   );
@@ -50,7 +50,7 @@ function FeaturesSectionBackgroundDesktop({ src }) {
     <>
       <div
         aria-hidden
-        className="absolute left-[8%] top-1/2 h-[52%] w-[78%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.45)_0%,rgba(24,94,155,0.24)_36%,rgba(27,27,27,0)_72%)] blur-3xl"
+        className="absolute left-[8%] top-1/2 h-[52%] w-[78%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.20)_0%,rgba(24,94,155,0.10)_36%,rgba(27,27,27,0)_72%)] blur-3xl"
       />
       <Image
         src={src}
@@ -58,7 +58,7 @@ function FeaturesSectionBackgroundDesktop({ src }) {
         width={1128}
         height={571}
         sizes="100vw"
-        className="absolute left-[2%] top-1/2 h-[58%] w-[86%] -translate-y-1/2 object-fill opacity-[0.34] mix-blend-color-dodge blur-[5px]"
+        className="absolute left-[2%] top-1/2 h-[58%] w-[86%] -translate-y-1/2 object-fill opacity-20 mix-blend-color-dodge"
       />
     </>
   );
