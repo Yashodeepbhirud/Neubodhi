@@ -9,10 +9,11 @@ const isacaProduct = {
     title: "ISACA",
     year: "2025",
     heroTitle1: "ISACA",
+    heroImage: "/images/isaca.svg",
     description:
       "The ISACA Autonomous Surface Vehicle (ASV) is a next-generation unmanned marine platform engineered to operate independently across a wide range of maritime missions.",
-    splineUrl:
-      "https://my.spline.design/iphone14procopy-qijzJmE1z29lTOuY7tAn5lpi/",
+    boatImage: "/images/boat3.svg",
+    boatImage5: "/images/boat5.svg",
     heroFeatures: [
       {
         title: "Autonomous Mission Execution",

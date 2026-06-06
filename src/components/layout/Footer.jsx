@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const COPYRIGHT_YEAR = new Date().getFullYear();
 
@@ -11,18 +12,9 @@ export default function Footer() {
         <div className="max-w-xs flex flex-col gap-5">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+            className="flex shrink-0 items-end rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
           >
-            <Image
-              src="/images/neubodhi-logo.png"
-              width={48}
-              height={58}
-              alt=""
-              className="h-14 w-auto shrink-0 sm:h-14"
-            />
-            <span className="translate-y-0.5 whitespace-nowrap font-body text-2xl font-normal leading-none tracking-tight text-zinc-900 sm:translate-y-1">
-              NeuBodhi
-            </span>
+            <BrandLogo className="h-20 w-auto sm:h-22" />
           </Link>
 
           <p className="text-gray-600 text-sm sm:text-[15px] font-normal leading-relaxed sm:leading-[26px] font-body">

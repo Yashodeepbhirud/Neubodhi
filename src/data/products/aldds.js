@@ -3,7 +3,7 @@ export const alddsHero = {
   title: "ALDDS",
   description:
     "Enhancing LPG safety through intelligent post-filling inspection, acoustic leak detection, and real-time operational visibility",
-  image: "/aldds/aldds-hero.png",
+  image: "/aldds/aldds.svg",
   imageAlt: "ALDDS platform dashboard on production hardware",
 };
 

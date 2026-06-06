@@ -3,7 +3,7 @@
 export const nmesHero = {
   eyebrow: "ELECTRIC BOAT",
   title: "RETROFITTING",
-  image: "/images/retrofitting/hero.svg",
+  image: "/images/retrofitting/retrofitting.svg",
   imageAlt: "Solar-equipped electric boat on open water",
 };
 
@@ -146,11 +146,11 @@ export const nmesStatement = {
   line1: "The Ultimate Marine Electrification &",
   line2: "Energy Management Design",
   gallery: [
-  {
-    src: "/images/retrofitting/merge.png", // your combined image
-    alt: "NMES retrofit system overview",
-  },
-],
+    {
+      src: "/images/retrofitting/merge.png", // your combined image
+      alt: "NMES retrofit system overview",
+    },
+  ],
 };
 
 export const nmesCoreModules = {
@@ -230,13 +230,11 @@ export const nmesOutcomes = {
     },
     {
       title: "Zero direct emissions",
-      description:
-        "Clean operation that meets tightening environmental rules.",
+      description: "Clean operation that meets tightening environmental rules.",
     },
     {
       title: "6–10 hr daily endurance",
-      description:
-        "Solar-assisted range supports a full operating day.",
+      description: "Solar-assisted range supports a full operating day.",
     },
     {
       title: "Low-disruption adoption",
@@ -260,7 +258,7 @@ export const nmesFuelChart = {
 export const nmesCta = {
   title: "Built For Clean Marine Operations",
   description:
-    "NMES enables commercial operators, ferry services, and maritime programs to electrify existing fleets without full replacement — cutting fuel spend, meeting emissions targets, and extending operational range with solar-assisted electric propulsion.",
+    "Commercial operators, tourism fleets, inland water transport, marina services, and sustainable maritime programs — NMES retrofits existing vessels for clean electric operation, no full replacement required.",
   backgroundImage: "/images/retrofitting/rectangle-43.svg",
   buttonText: "Connect Now",
   buttonLink: "/contact",

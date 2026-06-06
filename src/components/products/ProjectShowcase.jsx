@@ -23,7 +23,7 @@ function HighlightBanner({ highlight, className = "", variant }) {
         />
 
         <div
-          className="absolute inset-0 z-10 bg-black/45 sm:bg-gradient-to-r sm:from-black/70 sm:via-black/35 sm:to-transparent"
+          className="absolute inset-y-0 left-0 z-10 w-[72%] bg-gradient-to-r from-black/50 via-black/22 to-transparent sm:w-[58%] sm:from-black/48 sm:via-black/18 lg:w-[50%]"
           aria-hidden
         />
 

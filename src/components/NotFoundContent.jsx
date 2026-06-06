@@ -1,5 +1,5 @@
-import Image from "next/image";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 export default function NotFoundContent() {
   return (
@@ -21,13 +21,9 @@ export default function NotFoundContent() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[20rem] flex-col items-center justify-center gap-4 sm:max-w-[482px] sm:gap-6 md:gap-8">
         {/* Logo */}
-        <Image
-          src="/images/neubodhi-logo.png"
-          alt="NeuBodhi"
-          width={48}
-          height={58}
-          className="h-12 w-auto shrink-0 opacity-90 sm:h-[65px] sm:w-[54px]"
+        <BrandLogo
           priority
+          className="h-20 w-auto opacity-90 sm:h-22"
         />
 
         {/* Mobile / tablet: 404 in flow, above “Page not found!” */}
@@ -52,7 +48,7 @@ export default function NotFoundContent() {
           </p>
         </div>
 
-        <ConnectCtaButton href="/" label="Back To Home" className="w-full sm:w-auto" />
+        <ConnectCtaButton href="/" label="Back To Home" />
       </div>
     </section>
   );

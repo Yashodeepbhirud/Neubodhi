@@ -17,7 +17,7 @@ export default function RetrofittingStatementSection({
       : [];
 
   return (
-    <section className="w-full bg-[#f8f8ff] pt-12 pb-10 sm:pt-20 sm:pb-16">
+    <section className="w-full bg-[#f8f8ff] pt-12 pb-2 sm:pt-20 sm:pb-5">
       <div className={`${PAGE_SHELL} flex flex-col items-center gap-6 text-center sm:gap-8`}>
         
         {/* Heading */}
@@ -29,8 +29,8 @@ export default function RetrofittingStatementSection({
 
         {/* ✅ SINGLE IMAGE VIEW */}
         {images.length === 1 && (
-          <div className="mt-4 w-full max-w-7xl">
-            <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl">
+          <div className="w-full max-w-7xl">
+            <div className="relative w-full aspect-[16/7] overflow-hidden rounded-2xl">
               <Image
                 src={images[0].src}
                 alt={images[0].alt ?? imageAlt}
@@ -43,7 +43,7 @@ export default function RetrofittingStatementSection({
 
         {/* ✅ MULTIPLE IMAGES (only if >1) */}
         {images.length > 1 && (
-          <div className="mt-2 grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+          <div className=" grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
             {images.map((item, index) => (
               <div
                 key={item.src ?? index}

@@ -48,7 +48,7 @@ export default function RetrofittingOutcomesSection({
             {title}
           </h2>
 
-          <p className="w-full px-1 font-body text-[15px] font-light leading-[1.52] text-[#969696] sm:px-0 sm:text-base sm:text-lg">
+          <p className=" max-w-[980px] px-1 font-body text-[15px] font-light leading-[1.52] text-[#969696] sm:px-0 sm:text-base sm:text-lg">
             {description}
           </p>
         </div>

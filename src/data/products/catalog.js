@@ -3,6 +3,7 @@ import { psimHeroSection } from "./psim";
 import { digitalTwinData } from "./digital-twin";
 import { nmesHero } from "./retrofitting";
 import { alddsHero } from "./aldds";
+import { neurogenIntroSection } from "./neurogen";
 
 /** @typedef {{ type: "image" | "video", src: string, fit?: "cover" | "contain" }} ProductListingMedia */
 
@@ -24,7 +25,7 @@ export const productCatalog = [
     description:
       "AI operational autonomous surface vessel that detects obstacles in its path with a collision avoidance system.",
     href: "/products/isaca",
-    media: heroVideo(isacaProduct.heroSection.heroVideo),
+    media: heroImage(isacaProduct.heroSection.heroImage),
   },
   {
     slug: "psim",
@@ -42,10 +43,7 @@ export const productCatalog = [
     description:
       "Live digital twin platform for battery and energy systems with telemetry, analytics, and operational visibility.",
     href: "/products/digital-twin",
-    media: heroImage(
-      `/jnpaDIgitalTwin/${digitalTwinData.heroImage}`,
-      "contain",
-    ),
+    media: heroImage(`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`),
   },
   {
     slug: "neurogen",
@@ -54,7 +52,7 @@ export const productCatalog = [
     description:
       "Predictive maintenance and anomaly detection for generator sets with continuous telemetry and RUL intelligence.",
     href: "/products/neurogen",
-    media: heroImage("/images/neurogen/hero-laptop.png", "contain"),
+    media: heroImage(neurogenIntroSection.heroImage),
   },
   {
     slug: "retrofitting",
@@ -72,7 +70,7 @@ export const productCatalog = [
     description:
       "End-to-end ground autonomy platform combining perception, terrain assessment, route planning, and vehicle control.",
     href: "/products/gbas",
-    media: heroImage("/images/boat3.svg", "contain"),
+    media: heroImage("/images/gbas/gbas.svg"),
   },
   {
     slug: "aldds",

@@ -49,7 +49,7 @@ export default function ISACASection() {
       </div>
 
       {/* Learn More Button */}
-      <div className="mt-12 flex justify-center">
+      <div className="mt-12 flex justify-center px-4">
         <ConnectCtaButton href="/products/isaca" label="ISACA Details" />
       </div>
 

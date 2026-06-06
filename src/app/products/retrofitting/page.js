@@ -40,7 +40,7 @@ export default function RetrofittingPage() {
         productName={nmesIntro.headingBold}
         description={nmesIntro.body}
         shellClassName={PAGE_SHELL}
-        className="w-full pt-10 sm:pt-16"
+        className="w-full pt-10 sm:pt-20"
         descriptionClassName="mt-6 px-2 text-center font-body text-lg font-light leading-8 tracking-[0.02em] text-[#808080] sm:text-xl sm:leading-8"
       />
 
@@ -85,7 +85,7 @@ export default function RetrofittingPage() {
         columns={3}
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pb-28"
+        className="pt-10 pb-4 sm:pt-8 sm:pb-24 lg:pb-10"
       />
 
       <RetrofittingMonitoringSection {...nmesMonitoring} />

@@ -1,4 +1,4 @@
-name: Deploy to AI Server (192.168.10.41)
+name: Deploy to NeuBodhi Server (192.168.10.60)
 
 on:
   push:
@@ -7,8 +7,8 @@ on:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, ai_server]
-    name: Deploy to 192.168.10.41
+    runs-on: [self-hosted, neubodhi-server1]
+    name: Deploy to 192.168.10.60
 
     steps:
       # 1️⃣ Checkout the repo
@@ -25,7 +25,7 @@ jobs:
           echo "HR_EMAIL=${{ secrets.HR_EMAIL }}" >> .env
           echo "OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}" >> .env
           echo "NODE_ENV=production" >> .env
-          echo "PORT=8090" >> .env
+          echo "PORT=3000" >> .env
           echo "HOSTNAME=0.0.0.0" >> .env
           echo "✅ .env written"
 
@@ -58,7 +58,7 @@ jobs:
           docker run -d \
             --name neubodhi \
             --restart unless-stopped \
-            -p 8090:8090 \
+            --network host \
             --env-file .env \
             neubodhi:latest
           echo "✅ Container started"
@@ -69,10 +69,10 @@ jobs:
           sleep 15
           docker ps -a
           docker logs neubodhi || true
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8090)
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
           echo "Health: $HTTP_STATUS"
           if [ "$HTTP_STATUS" = "200" ]; then
-            echo "✅ App is up at http://192.168.10.41:8090"
+            echo "✅ App is up at http://192.168.10.60:3000"
           else
             echo "❌ App not responding. HTTP: $HTTP_STATUS"
             exit 1

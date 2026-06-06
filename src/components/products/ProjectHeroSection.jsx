@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FeatureAccordion } from "@/components/products/FeatureAccordion";
 import SectionHeadingDivider from "@/components/products/SectionHeadingDivider";
 import {
@@ -60,14 +61,15 @@ export default function ProjectHeroSection({ project }) {
             idPrefix="isaca-hero-feature"
           />
 
-          {hero.splineUrl ? (
-            <div className="hidden sm:flex w-full h-[420px] sm:h-[470px] overflow-hidden rounded-3xl border-neutral-300">
-              <iframe
-                src={hero.splineUrl}
-                className="w-full h-full translate-y-14 -translate-x-8"
-                frameBorder="0"
-                allow="autoplay; fullscreen"
-                title="Product 3D preview"
+          {hero.boatImage ? (
+            <div className="hidden h-[420px] w-full items-center justify-center overflow-hidden rounded-3xl sm:flex sm:h-[470px]">
+              <Image
+                src={hero.boatImage5}
+                alt="ISACA vessel"
+                width={1000}
+                height={812}
+                priority
+                className="h-full w-full object-contain"
               />
             </div>
           ) : null}

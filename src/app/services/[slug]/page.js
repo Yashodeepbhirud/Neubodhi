@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { services } from "@/data";
 import ServiceBanner from "@/components/services/ServiceBanner";
 
+function getApplicationCardWidthClass() {
+  return "w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]";
+}
+
 export async function generateStaticParams() {
   return services.map((service) => ({
     slug: service.slug,
@@ -49,21 +53,21 @@ export default async function ServiceDetailsPage({ params }) {
         background={service.hero.background}
       />
 
-      <section className="w-full py-10 lg:py-14">
+      <section className="w-full pt-4 pb-6 lg:pt-4 lg:pb-6">
         <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
           <div className="grid gap-6 lg:grid-cols-2">
             {introCards.map((card) => (
               <article
                 key={card.title}
-                className="rounded-[32px] sm:rounded-[40px] p-6 sm:p-8 text-center"
+                className="rounded-[32px] p-6 text-center sm:rounded-[40px] sm:p-8"
               >
                 <div className="flex justify-center">
-                  <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 text-sm font-light text-zinc-900 font-body">
+                  <h3 className="mb-4 inline-flex items-center rounded-3xl bg-[#F3F3FF] px-4 py-3 font-body text-sm font-light text-zinc-900">
                     {card.title}
                   </h3>
                 </div>
 
-                <p className="text-sm font-light leading-relaxed text-zinc-900 font-body">
+                <p className="font-body text-sm font-light leading-relaxed text-zinc-900">
                   {card.content}
                 </p>
               </article>
@@ -73,19 +77,19 @@ export default async function ServiceDetailsPage({ params }) {
       </section>
 
       {/* CAPABILITIES */}
-      <section className="w-full py-10 lg:py-14">
+      <section className="w-full pt-2 pb-6 sm:pb-8 lg:pb-10">
         <div className="mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-20">
-          <div className="rounded-[40px] sm:rounded-[56px] lg:rounded-[72px] bg-zinc-900 px-6 py-12 sm:px-10 sm:py-14 lg:py-16 min-h-[420px] sm:min-h-[480px] lg:min-h-[539px] flex flex-col justify-center text-center">
-            <h2 className="mb-8 text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.2] text-slate-50 font-display">
+          <div className="flex flex-col rounded-[40px] bg-[#1B1B1B] px-6 py-8 text-center sm:rounded-[56px] sm:px-10 sm:py-10 lg:rounded-[72px] lg:px-12 lg:py-12">
+            <h2 className="mb-10 font-display text-4xl font-normal leading-[1.2] text-slate-50 sm:mb-12 sm:text-5xl lg:text-6xl">
               Key Capabilities
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {service.capabilities.map((capability) => (
                 <div
                   key={capability}
-                  className="flex min-h-[100px] sm:min-h-[112px] items-center justify-center rounded-[20px] sm:rounded-[24px] border border-slate-50 bg-zinc-950/70 p-5 sm:p-6"
+                  className="flex min-h-[100px] items-center justify-center rounded-[20px] border border-slate-50 bg-black/25 p-5 sm:min-h-[112px] sm:rounded-[24px] sm:p-6"
                 >
-                  <p className="text-lg sm:text-xl lg:text-2xl font-light leading-relaxed text-center text-slate-50 font-body">
+                  <p className="text-center font-body text-lg font-light leading-relaxed text-slate-50 sm:text-xl lg:text-2xl">
                     {capability}
                   </p>
                 </div>
@@ -104,21 +108,14 @@ export default async function ServiceDetailsPage({ params }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {service.applications.map((item, index) => {
-              const isLast = index === service.applications.length - 1;
-              const shouldCenterOnLg =
-                service.applications.length > 3 &&
-                service.applications.length % 3 === 1 &&
-                isLast;
-
-              return (
+          <div className="flex flex-wrap justify-center gap-6">
+            {service.applications.map((item) => (
               <article
                 key={item.title}
-                className={`w-full ${shouldCenterOnLg ? "lg:col-start-2" : ""}`}
+                className={getApplicationCardWidthClass()}
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="relative h-[220px] sm:h-[260px] lg:h-[320px] w-full overflow-hidden rounded-[32px] sm:rounded-[40px] lg:rounded-[48px]">
+                  <div className="relative h-[220px] w-full overflow-hidden rounded-[32px] sm:h-[260px] sm:rounded-[40px] lg:h-[320px] lg:rounded-[48px]">
                     <Image
                       src={item.image}
                       alt={item.alt}
@@ -127,12 +124,12 @@ export default async function ServiceDetailsPage({ params }) {
                     />
                   </div>
 
-                  <p className="mt-5 text-base sm:text-lg font-light leading-relaxed text-zinc-900 font-body">
+                  <p className="mt-5 font-body text-base font-light leading-relaxed text-zinc-900 sm:text-lg">
                     {item.title}
                   </p>
                 </div>
               </article>
-            )})}
+            ))}
           </div>
         </div>
       </section>
@@ -145,7 +142,7 @@ export default async function ServiceDetailsPage({ params }) {
         buttonLink={service.cta.buttonLink}
         background={service.hero.background}
         overlay="bg-black/40"
-        height="lg:min-h-[420px]"
+        height="lg:min-h-[460px]"
       />
     </main>
   );
