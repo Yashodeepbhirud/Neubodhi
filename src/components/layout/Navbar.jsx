@@ -5,6 +5,7 @@ import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { services } from "@/data";
 
 const SERVICE_ICONS = {
   robotics: "/icons/robo-icon.svg",
