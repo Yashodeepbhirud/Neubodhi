@@ -176,13 +176,13 @@ export default function AboutPage() {
                     />
 
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2 py-2.5 sm:px-3 sm:py-3">
-                      <p className="text-[11px] font-medium leading-tight text-white sm:text-sm">
+                      <p className="font-body text-[11px] font-semibold leading-tight text-white sm:text-sm">
                         {leader.name}
                       </p>
                     </div>
                   </div>
 
-                  <p className="mt-2 px-0.5 text-[10px] font-medium leading-snug text-[#4B4B4B] sm:mt-3 sm:text-xs">
+                  <p className="mt-2 px-0.5 font-body text-[10px] font-normal leading-snug text-[#8A8A8A] sm:mt-3 sm:text-xs">
                     {leader.mobileRole || leader.role}
                   </p>
                 </div>
@@ -191,11 +191,11 @@ export default function AboutPage() {
                 <div className="hidden lg:block">
                   <div className="group relative h-[480px] w-[380px] overflow-hidden rounded-[40px]">
                     <div className="absolute inset-0 z-0 rounded-[32px] bg-[#F3F5FF] p-6 text-left">
-                      <h3 className="text-3xl font-semibold text-[#1B1B1B]">
+                      <h3 className="font-body text-2xl font-semibold leading-tight text-[#1B1B1B]">
                         {leader.name}
                       </h3>
 
-                      <p className="mt-1 text-2xl text-[#8A8A8A]">
+                      <p className="mt-1 font-body text-xl font-normal text-[#8A8A8A]">
                         {leader.role}
                       </p>
 
