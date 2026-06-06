@@ -1,7 +1,7 @@
 export const psimHeroSection = {
   eyebrow: "Artificial Intelligence for",
   title: "SECUREWATCH",
-  image: "/images/psim.svg",
+  image: "/images/herosection.png",
   imageAlt: "Surveillance AI dashboard",
 };
 

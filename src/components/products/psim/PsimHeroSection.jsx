@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
   PRODUCT_HERO_CONTENT_PT,
   PRODUCT_HERO_GRADIENT,
+  PRODUCT_HERO_MIN_HEIGHT_TALL,
   PRODUCT_PAGE_SHELL,
 } from "@/components/products/productHeroShared";
 
@@ -9,12 +10,12 @@ export default function PsimHeroSection({
   eyebrow = "Artificial Intelligence for",
   title = "SURVEILLANCE",
   year ="" ,
-  image = "/images/main-psim-screen.png",
+  image = "/images/hersection.png",
   imageAlt = "Surveillance AI dashboard",
 }) {
   return (
     <section
-      className="relative w-full overflow-hidden"
+      className={`relative w-full overflow-hidden ${PRODUCT_HERO_MIN_HEIGHT_TALL}`}
       style={{ background: PRODUCT_HERO_GRADIENT }}
     >
       {/* ── Text block ─────────────────────────────────────────── */}
@@ -23,50 +24,29 @@ export default function PsimHeroSection({
       >
         {/* Eyebrow */}
         <p
-          className="
-            mb-2 sm:mb-3
-            font-display font-normal leading-none tracking-[-0.01em]
-            text-[#1b1b1b]
-            text-[clamp(0.875rem,3vw,2rem)]
-          "
+          className="mx-auto mb-3 max-w-[min(100%,720px)] font-display font-normal leading-none tracking-[-0.01em] text-[#1b1b1b] text-xl sm:text-3xl text-center"
         >
           {eyebrow}
         </p>
 
-        {/* Main heading — fluid, never overflows */}
+        {/* Main heading */}
         <h1
-          className="
-            font-display font-semibold leading-none tracking-[-0.03em]
-            bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d]
-            bg-clip-text text-transparent
-            w-full
-          "
+          className="mx-auto max-w-[min(100%,1280px)] break-words whitespace-normal font-display font-semibold tracking-[-0.03em] text-center bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-transparent text-4xl
+    md:text-8xl
+    xl:text-9xl"
           style={{
-            /*
-             * clamp(min, preferred, max)
-             * min  = fits a 320px screen (320 * ~0.135 ≈ 43px) — no overflow
-             * mid  = 13.5vw scales smoothly with viewport
-             * max  = caps at ~130px on very wide screens
-             * NO scale-x — that was the main overflow culprit
-             */
-            fontSize: "clamp(1.8rem, 12vw, 9.5rem)",
-            lineHeight: 0.9,
+            lineHeight: 0.92,
           }}
         >
           {title}
         </h1>
 
         {/* Year badge */}
-        <p
-          className="
-            mt-3 sm:mt-4
-            font-display font-semibold tracking-[-0.02em]
-            text-[#1b1b1b]
-            text-[clamp(1.25rem,4.5vw,3rem)]
-          "
-        >
-          {year}
-        </p>
+        {year ? (
+          <p className="mx-auto mt-4 max-w-[min(100%,720px)] font-display font-semibold tracking-[-0.02em] text-[#1b1b1b] text-[clamp(1.25rem,4.5vw,3rem)] text-center">
+            {year}
+          </p>
+        ) : null}
       </div>
 
       {/* ── Dashboard image ─────────────────────────────────────── */}
@@ -77,55 +57,19 @@ export default function PsimHeroSection({
        * overflow.
        */}
 
-      {/* Mobile / tablet: normal flow, full-width */}
-      <div className="relative z-10 mt-4 w-full lg:hidden">
-        <Image
-          src={image}
-          alt={imageAlt}
-          width={1800}
-          height={1200}
-          priority
-          className="block h-auto w-full max-w-full object-contain object-bottom"
-        />
-      </div>
-
-      {/* Desktop (lg+): absolute bottom-right, clipped safely */}
-      <div
-        className="
-          hidden lg:block
-          relative z-10
-          /* 
-           * Give the section enough height so the absolutely-placed
-           * image doesn't escape — padding-bottom creates the room.
-           */
-          pb-[620px] xl:pb-[9000px] 2xl:pb-[570px]
-        "
-      >
-        {/* Purple glow behind image */}
-        <div
-          className="
-            pointer-events-none
-            absolute right-[18%] bottom-[12%]
-            h-[200px] w-[200px] xl:h-[300px] xl:w-[300px]
-            rounded-full bg-[#6c5a9d]/20 blur-3xl
-          "
-          aria-hidden
-        />
-
-        <Image
-          src={image}
-          alt={imageAlt}
-          width={1800}
-          height={1200}
-          priority
-          className="
-            absolute bottom-0 right-0
-            h-auto
-            w-[clamp(480px,58vw,900px)]
-            object-contain object-bottom
-            select-none
-          "
-        />
+      {/* ── Hero image ─────────────────────────────────────────── */}
+      <div className="relative z-10 mt-8 px-4 sm:px-6 lg:mt-12">
+        <div className="mx-auto w-full max-w-[1200px]">
+          <Image
+            src={image}
+            alt={imageAlt}
+            width={1800}
+            height={1200}
+            priority
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            className="block h-auto w-full object-contain object-bottom"
+          />
+        </div>
       </div>
     </section>
   );
