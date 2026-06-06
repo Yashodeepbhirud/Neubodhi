@@ -3,7 +3,7 @@
 export const nmesHero = {
   eyebrow: "ELECTRIC BOAT",
   title: "RETROFITTING",
-  image: "/images/retrofitting/hero.svg",
+  image: "/images/retrofitting/retrofitting.svg",
   imageAlt: "Solar-equipped electric boat on open water",
 };
 
@@ -146,11 +146,11 @@ export const nmesStatement = {
   line1: "The Ultimate Marine Electrification &",
   line2: "Energy Management Design",
   gallery: [
-  {
-    src: "/images/retrofitting/merge.png", // your combined image
-    alt: "NMES retrofit system overview",
-  },
-],
+    {
+      src: "/images/retrofitting/merge.png", // your combined image
+      alt: "NMES retrofit system overview",
+    },
+  ],
 };
 
 export const nmesCoreModules = {
@@ -230,13 +230,11 @@ export const nmesOutcomes = {
     },
     {
       title: "Zero direct emissions",
-      description:
-        "Clean operation that meets tightening environmental rules.",
+      description: "Clean operation that meets tightening environmental rules.",
     },
     {
       title: "6–10 hr daily endurance",
-      description:
-        "Solar-assisted range supports a full operating day.",
+      description: "Solar-assisted range supports a full operating day.",
     },
     {
       title: "Low-disruption adoption",
