@@ -21,7 +21,7 @@ export default function HomeSections() {
               title="NeuBodhi robot"
               className="spline-bg z-0 lg:!inset-auto lg:!bottom-0 lg:!left-auto lg:!right-[-34%] lg:!top-auto lg:!block lg:!h-[112%] lg:!max-h-[1020px] lg:!translate-y-0"
             />
-            <div className="pointer-events-none absolute bottom-23 -right-148 z-[999] h-9 w-[180px] bg-[#F8F8FF]" />
+            <div className="pointer-events-none absolute bottom-23 -right-138 z-[999] h-9 w-[180px] bg-[#F8F8FF]" />
           </div>
         </div>
 
