@@ -3,7 +3,7 @@
 export const nmesHero = {
   eyebrow: "ELECTRIC BOAT",
   title: "RETROFITTING",
-  image: "/images/retrofitting/retrofitting.svg",
+  image: "/images/retrofitting/hero.svg",
   imageAlt: "Solar-equipped electric boat on open water",
 };
 

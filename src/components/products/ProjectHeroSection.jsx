@@ -28,9 +28,22 @@ export default function ProjectHeroSection({ project }) {
 
         <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10">
           <div className="w-full">
-            <h1 className="font-display text-4xl font-semibold tracking-widest text-neutral-50 sm:text-6xl sm:font-bold lg:text-[141px]">
-              {hero.heroTitle}
-            </h1>
+            <h1
+  className="
+    w-full
+    whitespace-nowrap
+    font-display
+    font-bold
+    tracking-widest
+    text-neutral-50
+  "
+  style={{
+    fontSize: "clamp(2.5rem, 8vw, 8.8rem)",
+    lineHeight: 0.9,
+  }}
+>
+  {hero.heroTitle}
+</h1>
 
             <p className="mt-1 font-display text-base text-white sm:mt-2 sm:text-4xl">
               {hero.heroSubtitle}
