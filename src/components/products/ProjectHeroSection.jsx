@@ -12,7 +12,9 @@ export default function ProjectHeroSection({ project }) {
   const hero = project.heroSection;
 
   return (
-    <section className={`w-full overflow-hidden pt-6 sm:pt-8 ${PRODUCT_PAGE_SHELL}`}>
+    <section
+      className={`w-full overflow-hidden pt-6 sm:pt-8 ${PRODUCT_PAGE_SHELL}`}
+    >
       {/* HERO VIDEO BANNER */}
       <div
         className={`relative mx-auto max-w-8xl overflow-hidden rounded-[40px] sm:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
@@ -27,30 +29,15 @@ export default function ProjectHeroSection({ project }) {
         />
 
         <div className="relative z-10 flex h-full flex-col justify-end px-2 py-5 sm:px-4 sm:py-10">
-          <div className="w-full">
-            <h1
-  className="
-    w-full
-    whitespace-nowrap
-    font-display
-    font-bold
-    text-center
-    text-neutral-50
-    tracking-normal
-    sm:tracking-[0.08em]
-    lg:tracking-[0.1em]
-    text-[46px]
-    sm:text-[40px]
-    lg:text-[118px]
-    xl:text-[180px]
-  "
->
-  {hero.heroTitle}
-</h1>
-
-            <p className="mt-1 font-display text-base text-white sm:mt-2 sm:text-4xl">
-              {hero.heroSubtitle}
-            </p>
+          <div className="w-full flex justify-start">
+            <div className="flex flex-col items-start">
+              <h1 className="font-display font-bold text-neutral-50 leading-none tracking-normal sm:tracking-[0.08em] lg:tracking-[0.1em] text-left text-[36px] sm:text-[40px] lg:text-[118px] xl:text-[180px]">
+                {hero.heroTitle}
+              </h1>
+              <p className="mt-0 px-3 font-display text-base text-white leading-none text-left sm:text-2xl lg:text-4xl">
+                {hero.heroSubtitle}
+              </p>
+            </div>
           </div>
         </div>
       </div>
