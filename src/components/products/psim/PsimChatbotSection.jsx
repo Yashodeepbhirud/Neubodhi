@@ -75,7 +75,7 @@ export default function PsimChatbotSection({
                     ? "left-44 top-[-18%]"
                     : index === 1
                       ? "left-70 top-[38%]"
-                      : "left-52 bottom-[1%]"
+                      : "left-52 bottom-[7%]"
                 }`}
               >
                 <HighlightPill label={label} />
