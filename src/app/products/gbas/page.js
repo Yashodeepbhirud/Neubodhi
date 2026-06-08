@@ -30,7 +30,7 @@ export default function GBASPage() {
   return (
     <main className="w-full bg-[#f8f8ff]">
       <ProductCenteredTitleHero
-        eyebrow="Ground Based Ground Based Autonomous System System"
+        eyebrow="Ground Based Autonomous System"
         title="GBAS"
         eyebrowClassName="relative z-10 text-center font-display text-[min(2.5cqw,32px)] font-normal text-[#1b1b1b]"
         sectionMinHeightClassName="min-h-0"

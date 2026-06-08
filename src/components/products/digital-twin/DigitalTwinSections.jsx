@@ -97,7 +97,7 @@ export function DigitalTwinModuleCard({ item }) {
           {item.title}
         </h3>
       </header>
-      <p className="text-center font-body text-base font-light text-[#808080] sm:text-lg lg:leading-8">
+      <p className="text-center font-body text-base font-light text-[#808080] sm:text-lg">
         {item.description}
       </p>
     </article>
@@ -169,7 +169,7 @@ export function CoreSystemModulesSection({ items, shellClassName }) {
 
 export function TrackingTechSection({ highlight, shellClassName }) {
   return (
-    <section className="w-full -mt-8 pb-12 sm:-mt-12 sm:pb-20 lg:-mt-16 lg:pb-32">
+    <section className="w-full -mt-8 pb-12 sm:-mt-12 sm:pb-20 lg:-mt-16 lg:pb-20">
       <div className={`${shellClassName} w-full`}>
         <div className="relative h-[280px] w-full overflow-hidden rounded-3xl sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
           <Image
@@ -223,7 +223,7 @@ function TechStackZigzagLine({ className = "" }) {
   return (
     <svg
       className={`block w-full ${className}`.trim()}
-      viewBox="0 0 1096 173"
+      viewBox="0 0 1046 173"
       preserveAspectRatio="none"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
