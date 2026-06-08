@@ -62,7 +62,7 @@ const isacaProduct = {
       {
         title: "Environmental Compliance",
         description:
-          "Noise - Low Noise Level. Pollution Prevention - Zero Emission. Operating Range - 0°C to 55°C. Storage Range - 20°C to 70°C",
+          "Noise - Low Noise Level.\nPollution Prevention - Zero Emission.\nOperating Range - 0°C to 55°C.\nStorage Range - 20°C to 70°C",
       },
     ],
     rightFeatures: [
@@ -129,12 +129,12 @@ const isacaProduct = {
           {
             icon: "/icons/chip-fill.svg",
             label: "Thermal Sensor",
-            range: "Up to 2nm range",
+            range: "Up to 3km range",
           },
           {
             icon: "/icons/chip-fill.svg",
             label: "Radar Detection",
-            range: "Up to 5nm range",
+            range: "5nm+ range",
           },
         ],
       },
@@ -156,27 +156,27 @@ const isacaProduct = {
       },
     ],
     chargeCapacity: {
-      tag: "Charge Capacity",
+      tag: "Autonomous Navigation",
       title: "Last up to 46-55Km straight",
       description:
         "Fully electric propulsion for cleaner and noise-free operations",
     },
     bottom: [
       {
-        icon: "/icons/battery1.svg",
-        title: "3-4 Hrs",
-        description: "Takes time to fully charge the vessel",
+        icon: "/icons/engine1.svg",
+        title: "300 HP",
+        description: "Mercury OBM Combabilities",
       },
       {
-        icon: "/icons/battery2.svg",
+        icon: "/icons/engine2.svg",
         title: "BLDC",
         description:
           "The motor type we have integrated in the vessel with 20HP output",
       },
       {
-        icon: "/icons/battery3.svg",
-        title: "LiFePO4",
-        description: "batteries 144V (Propulsion battery) 48V (System Battery)",
+        icon: "/icons/speed.svg",
+        title: "20 Knots",
+        description: "Autonomous speed could reach up to ",
       },
     ],
   },
@@ -185,9 +185,9 @@ const isacaProduct = {
     layout: "foreground",
     backgroundImage: "/images/bg2.svg",
     foregroundImage: "/images/boat4.svg",
-    title: "Built for NAVY",
+    title: "Built for Maritime Operations",
     description:
-      "Designed to operate with uncompromising strength in the toughest maritime conditions",
+      "Enables autonomous maritime surveillance, monitoring, and vessel operations across coastal, inland, and offshore environments",
     buttonText: "Learn More",
     buttonLink: "/contact",
   },
