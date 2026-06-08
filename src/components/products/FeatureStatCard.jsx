@@ -34,7 +34,7 @@ export function isPrimaryCard(variant) {
  * lg+: 272px fixed height, content vertically centered.
  */
 const CARD_SHELL =
-  "box-border flex h-full min-h-[190px] w-full min-w-0 flex-col items-start justify-start overflow-visible rounded-[28px] p-5 sm:p-6 lg:h-[190px] lg:min-h-[190px] lg:justify-center";
+  "box-border flex h-full min-h-[190px] w-full min-w-0 flex-col items-start justify-start overflow-visible rounded-[28px] p-4 sm:min-h-[210px] sm:p-6 lg:h-[230px] lg:min-h-[230px] lg:justify-center";
 
 const CARD_BODY =
   "flex h-full w-full min-w-0 flex-col items-start justify-start gap-3 sm:gap-4 lg:h-auto lg:gap-4";
