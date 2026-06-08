@@ -85,12 +85,9 @@ export default function Navbar() {
 
   return (
     <nav className="relative z-50 w-full overflow-visible bg-transparent">
-      <div className="mx-auto flex h-[5.5rem] max-w-8xl items-end justify-between gap-x-4 px-4 pb-2.5 sm:gap-x-6 sm:px-6 sm:h-[6.75rem] sm:pb-3 md:px-20 lg:gap-x-10">
-        <Link
-          href="/"
-          className="flex shrink-0 items-end rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
-        >
-          <BrandLogo priority className="h-20 w-auto sm:h-22" />
+      <div className="mx-auto flex h-[5.5rem] max-w-8xl items-center sm:items-end justify-between gap-x-4 px-4 pb-2.5 sm:gap-x-6 sm:px-6 sm:h-[6.75rem] sm:pb-3 md:px-20 lg:gap-x-10">
+        <Link href="/" className="flex shrink-0 items-end rounded-md ...">
+          <BrandLogo priority className="h-16 w-auto sm:h-22" />
         </Link>
 
         <div className="hidden self-stretch items-center gap-5 sm:flex sm:gap-6 lg:gap-8">
