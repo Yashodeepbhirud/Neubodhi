@@ -7,41 +7,31 @@ const HEADING_CLASS =
   "font-display text-center text-2xl font-semibold leading-normal text-[#F8F8FF] lg:text-left lg:text-4xl lg:font-normal lg:leading-[60px]";
 
 const DESCRIPTION_BASE =
-  "text-center font-body text-sm font-light leading-6 text-[#F8F8FF]/90 lg:text-left lg:text-2xl lg:font-extralight lg:leading-9";
+  "text-center font-body text-sm font-light leading-6 text-[#F8F8FF]/90 lg:text-left lg:text-2xl lg:font-light lg:leading-9";
 
 const LAYOUT_PRESETS = {
   grid: {
     section:
       "relative isolate w-full overflow-x-hidden bg-[#1B1B1B] py-8 sm:py-16 lg:py-28",
     description: `${DESCRIPTION_BASE} lg:text-[#E9EAFF]`,
-    rowGap: "lg:gap-16 xl:gap-28",
+    rowGap: "lg:gap-14 xl:gap-16",
     cardSize: "grid",
   },
   platformHighlights: {
     section:
       "relative isolate mt-12 w-full overflow-x-hidden bg-[#1B1B1B] py-10 sm:mt-16 sm:py-16 lg:mt-20 lg:py-20",
     description: `${DESCRIPTION_BASE} lg:text-violet-100/70`,
-    rowGap: "lg:gap-16 xl:gap-24",
+    rowGap: "lg:gap-14 xl:gap-16",
     cardSize: "platform",
   },
 };
 
-function FeaturesSectionBackgroundMobile({ src }) {
+function FeaturesSectionBackgroundMobile() {
   return (
-    <>
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-1/4 h-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.22)_0%,rgba(24,94,155,0.10)_38%,rgba(27,27,27,0)_72%)] blur-2xl"
-      />
-      <Image
-        src={src}
-        alt=""
-        width={1128}
-        height={571}
-        sizes="100vw"
-        className="absolute inset-0 h-full w-full scale-[1.55] translate-x-4 translate-y-32 rotate-90 object-cover opacity-20 mix-blend-color-dodge md:translate-y-24"
-      />
-    </>
+    <div
+      aria-hidden
+      className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(24,94,155,0.26)_0%,rgba(24,94,155,0.14)_32%,rgba(90,90,90,0.07)_52%,rgba(27,27,27,0)_78%)]"
+    />
   );
 }
 
@@ -50,7 +40,7 @@ function FeaturesSectionBackgroundDesktop({ src }) {
     <>
       <div
         aria-hidden
-        className="absolute left-[8%] top-1/2 h-[52%] w-[78%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.20)_0%,rgba(24,94,155,0.10)_36%,rgba(27,27,27,0)_72%)] blur-3xl"
+        className="absolute left-[-4%] top-1/2 h-[58%] w-[108%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.20)_0%,rgba(24,94,155,0.10)_36%,rgba(27,27,27,0)_72%)] blur-3xl"
       />
       <Image
         src={src}
@@ -58,7 +48,7 @@ function FeaturesSectionBackgroundDesktop({ src }) {
         width={1128}
         height={571}
         sizes="100vw"
-        className="absolute left-[2%] top-1/2 h-[58%] w-[86%] -translate-y-1/2 object-fill opacity-20 mix-blend-color-dodge"
+        className="absolute left-[-6%] top-1/2 h-[64%] w-[112%] max-w-none -translate-y-1/2 object-fill opacity-20 mix-blend-color-dodge"
       />
     </>
   );
@@ -71,7 +61,7 @@ function FeaturesSectionBackground({ src = DEFAULT_BACKGROUND }) {
       aria-hidden
     >
       <div className="absolute inset-0 lg:hidden">
-        <FeaturesSectionBackgroundMobile src={src} />
+        <FeaturesSectionBackgroundMobile />
       </div>
       <div className="absolute inset-0 hidden lg:block">
         <FeaturesSectionBackgroundDesktop src={src} />
@@ -92,7 +82,7 @@ function HighlightsStatGrid({ cards, size, gridClassName }) {
 
   return (
     <div
-      className={`relative z-10 grid w-full ${gridLayout} items-stretch gap-4 overflow-visible max-lg:min-h-0 sm:gap-5 lg:gap-8 [&>*]:h-full [&>*]:min-h-[190px] [&>*]:overflow-visible`}
+      className={`relative z-10 grid w-full ${gridLayout} items-stretch gap-4 overflow-visible max-lg:min-h-0 sm:gap-5 lg:gap-8 [&>*]:h-full [&>*]:min-h-[190px] sm:[&>*]:min-h-[210px] [&>*]:lg:min-h-[230px] [&>*]:overflow-visible`}
     >
       {cards.map((card, index) => (
         <FeatureStatCard key={card.text ?? index} card={card} size={size} />
@@ -128,14 +118,14 @@ export default function ProductKeyHighlightsSection({
         <div
           className={`flex w-full flex-col items-center gap-5 sm:gap-8 lg:flex-row lg:items-center lg:justify-between ${preset.rowGap}`}
         >
-          <div className="flex w-full min-w-0 max-w-full flex-col gap-3 text-center sm:max-w-[370px] sm:gap-4 lg:max-w-[522px] lg:min-w-0 lg:flex-1 lg:text-left">
+          <div className="flex w-full min-w-0 max-w-full flex-col gap-3 text-center sm:max-w-[370px] sm:gap-4 lg:max-w-[620px] lg:shrink-0 lg:text-left xl:max-w-[700px]">
             <h2 className={HEADING_CLASS}>{data.heading}</h2>
             {data.description ? (
               <p className={preset.description}>{data.description}</p>
             ) : null}
           </div>
 
-          <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:mx-0 lg:w-[432px] lg:max-w-[432px] xl:w-[472px] xl:max-w-[472px]">
+          <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:ml-auto lg:mr-0 lg:w-[432px] lg:max-w-[432px] xl:w-[472px] xl:max-w-[472px]">
             <HighlightsStatGrid
               cards={data.cards}
               size={preset.cardSize}
