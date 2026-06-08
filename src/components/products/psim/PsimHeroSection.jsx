@@ -20,7 +20,7 @@ export default function PsimHeroSection({
     >
       {/* ── Text block ─────────────────────────────────────────── */}
       <div
-        className={`relative z-20 ${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} pb-8 sm:pb-10 md:pb-12`}
+        className={`relative z-20 ${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} pb-8 sm:pb-10 md:pb-0`}
       >
         {/* Eyebrow */}
         <p
@@ -31,12 +31,8 @@ export default function PsimHeroSection({
 
         {/* Main heading */}
         <h1
-          className="mx-auto max-w-[min(100%,1280px)] break-words whitespace-normal font-display font-semibold tracking-[-0.03em] text-center bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-transparent text-4xl
-    md:text-8xl
-    xl:text-9xl"
-          style={{
-            lineHeight: 0.92,
-          }}
+      className="mx-auto w-full font-display font-semibold tracking-[0.0em] text-center bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-transparent"
+style={{ fontSize: "clamp(1rem, 9.2vw, 9.1rem)", lineHeight: 0.92 }}
         >
           {title}
         </h1>
@@ -58,7 +54,7 @@ export default function PsimHeroSection({
        */}
 
       {/* ── Hero image ─────────────────────────────────────────── */}
-      <div className="relative z-10 mt-8 px-4 sm:px-6 lg:mt-12">
+      <div className="relative z-10 mt-8 px-4 sm:px-6 lg:mt-2">
         <div className="mx-auto w-full max-w-[1200px]">
           <Image
             src={image}

@@ -12,18 +12,18 @@ function HighlightBanner({ highlight, className = "", variant }) {
 
   return (
     <div className={className}>
-      <div className="relative min-h-[340px] w-full overflow-hidden rounded-[32px] sm:min-h-0 sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
+      <div className="relative min-h-[3px] w-full overflow-hidden rounded-[32px] sm:min-h-0 sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
         <Image
           src={highlight.backgroundImage}
           alt=""
           fill
           priority
-          className="object-cover object-center sm:object-[center_35%]"
-          sizes="(max-width: 1024px) 100vw, 1280px"
+    className="object-cover object-center sm:object-fill sm:object-top"
+          // sizes="(max-width: 1024px) 100vw, 1280px"
         />
 
         <div
-          className="absolute inset-y-0 left-0 z-10 w-[72%] bg-gradient-to-r from-black/50 via-black/22 to-transparent sm:w-[58%] sm:from-black/48 sm:via-black/18 lg:w-[50%]"
+          className="absolute inset-y-0 left-0 z-10 w-[72%] bg-gradient-to-r from-black/90 via-black/42 to-transparent sm:w-[58%] sm:from-black/78 sm:via-black/62 lg:w-[50%]"
           aria-hidden
         />
 
