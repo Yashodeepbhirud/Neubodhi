@@ -1,43 +1,31 @@
-# .github/workflows/inspectra-ollama.yml
-name: Inspectra Review
+name: AI Code Review
 
 on:
   pull_request:
-    branches:
-        - Production
-        - UAT
+    types: [opened, synchronize, reopened]
 
 jobs:
-  inspectra:
+  review:
     runs-on: self-hosted
 
-    permissions:
-      pull-requests: write
-      contents: read
-
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Trigger AI Review
+        run: |
+          RESPONSE=$(curl -s -o /tmp/review_response.json -w "%{http_code}" \
+            -X POST \
+            "http://192.168.10.45:8085/review/manual?owner=${{ github.repository_owner }}&repo=${{ github.event.repository.name }}&pr_number=${{ github.event.pull_request.number }}")
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+          echo "HTTP Status: $RESPONSE"
+          echo "Response: $(cat /tmp/review_response.json)"
 
-      - run: pip install inspectra --upgrade
+          if [ "$RESPONSE" != "200" ]; then
+            echo "❌ Review trigger failed"
+            exit 1
+          fi
 
-      - run: ollama serve &
-        continue-on-error: true
+          echo "✅ Review triggered successfully"
 
-      - run: sleep 3
-
-      - run: |
-          inspectra review \
-            --provider ollama \
-            --model qwen2.5-coder:14b \
-            --post-comment \
-            --pr ${{ github.event.pull_request.number }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - name: Wait and verify
+        run: |
+          sleep 10
+          curl -s http://192.168.10.45:8085/health | python3 -m json.tool
