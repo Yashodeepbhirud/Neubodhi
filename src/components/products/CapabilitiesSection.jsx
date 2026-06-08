@@ -35,7 +35,7 @@ export default function CapabilitiesSection({
               </h2>
             </div>
             {description && (
-              <p className="w-full max-w-full px-1 text-center font-body text-base font-light leading-[1.52] text-[#808080] sm:px-0 sm:text-lg lg:text-xl">
+              <p className="w-full max-w-full px-1 text-center font-light text-base font-light leading-[1.52] text-[#808080] sm:px-0 sm:text-lg lg:text-xl">
                 {description}
               </p>
             )}

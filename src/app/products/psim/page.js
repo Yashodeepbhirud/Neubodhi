@@ -20,7 +20,7 @@ import {
 export const metadata = {
   title: "PSIM | NeuBodhi",
   description:
-    "Surveillance AI is an AI-powered industrial safety and surveillance platform with real-time multi-camera analytics, incident management, and sensor telemetry.",
+    "Securewatch is an AI-powered industrial safety and surveillance platform with real-time multi-camera analytics, incident management, and sensor telemetry.",
 };
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";

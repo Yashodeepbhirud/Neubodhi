@@ -7,7 +7,7 @@ export const psimHeroSection = {
 
 export const psimIntroSection = {
   titlePrefix: "What is a",
-  productName: "Surveillance AI",
+  productName: "SECUREWATCH",
   description: "AI-Powered Industrial Safety & Surveillance Platform",
 };
 

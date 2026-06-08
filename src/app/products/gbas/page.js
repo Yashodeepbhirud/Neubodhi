@@ -30,7 +30,7 @@ export default function GBASPage() {
   return (
     <main className="w-full bg-[#f8f8ff]">
       <ProductCenteredTitleHero
-        eyebrow="Ground Based Automation System"
+        eyebrow="Ground Based Ground Based Autonomous System System"
         title="GBAS"
         eyebrowClassName="relative z-10 text-center font-display text-[min(2.5cqw,32px)] font-normal text-[#1b1b1b]"
         sectionMinHeightClassName="min-h-0"
@@ -83,7 +83,7 @@ export default function GBASPage() {
       <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
         <div className="mx-auto flex max-w-8xl flex-col items-center gap-9">
           <ProductSectionBadge>The Challenge</ProductSectionBadge>
-          <h2 className="text-center font-display text-3xl sm:text-4xl text-[#1b1b1b] sm:text-[40px] leading-[38px] sm:leading-[49px]">
+          <h2 className="text-center font-semibold  text-3xl sm:text-4xl text-[#1b1b1b] sm:text-[40px] leading-[38px] sm:leading-[49px]">
             Why rough terrain breaks conventional ground vehicles
           </h2>
           <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-6">
@@ -105,21 +105,23 @@ export default function GBASPage() {
         </div>
       </section>
 
-      {/* Image */}
-      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
-        <div className="relative mx-auto max-w-8xl h-72 sm:h-[760px] overflow-hidden rounded-[32px] sm:rounded-[72px]">
-          <Image
-        src="/images/gbas/gazebo-world.svg"
-        alt="GBAS Command & Control Dashboard"
-        fill
-        className="object-cover"
-      />
-        </div>
-        <p className="mt-4 text-center font-['Exo_2'] text-base font-light text-[#808080]">
-          Live perception view — terrain grid, drivable corridor, tracked
-          obstacles, and a continuously re-planned path
-        </p>
-      </section>
+      {/* Video */}
+    <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+  <div className="relative mx-auto max-w-8xl h-72 sm:h-[760px] overflow-hidden rounded-[32px] sm:rounded-[72px]">
+    <video
+      src="/videos/gazebo_world.mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="w-full h-full object-cover"
+    />
+  </div>
+  <p className="mt-4 text-center font-['Exo_2'] text-base font-light text-[#808080]">
+    Live perception view — terrain grid, drivable corridor, tracked
+    obstacles, and a continuously re-planned path
+  </p>
+</section>
 
       {/* Product Features */}
       <section className="pt-20">
@@ -138,12 +140,14 @@ export default function GBASPage() {
       <section className="w-full px-4 sm:px-6 lg:px-20 pt-20">
   <div className="relative mx-auto h-72 sm:h-[780px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
     
-      <Image
-        src="/images/gbas/real-world.svg"
-        alt="GBAS Command & Control Dashboard"
-        fill
-        className="object-cover"
-      />
+       <video
+      src="/videos/Real_World_Data_img_and_pc2 (1).mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="w-full h-full object-cover"
+    />
   </div>
 </section>
 

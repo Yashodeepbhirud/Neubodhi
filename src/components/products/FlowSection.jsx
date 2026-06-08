@@ -112,7 +112,7 @@ export default function FlowSection({
             style={desktopMinWidth ? { minWidth: desktopMinWidth } : undefined}
           >
             <div
-              className="pointer-events-none absolute top-7 h-0.5 bg-[#7e80d6]"
+              className="pointer-events-none absolute top-7 h-0.5 bg-[#3A3C96]"
               style={{ left: lineInset, right: lineInset }}
               aria-hidden
             />

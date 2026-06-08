@@ -7,7 +7,7 @@ const HEADING_CLASS =
   "font-display text-center text-2xl font-semibold leading-normal text-[#F8F8FF] lg:text-left lg:text-4xl lg:font-normal lg:leading-[60px]";
 
 const DESCRIPTION_BASE =
-  "text-center font-body text-sm font-light leading-6 text-[#F8F8FF]/90 lg:text-left lg:text-2xl lg:font-extralight lg:leading-9";
+  "text-center font-body text-sm font-light leading-6 text-[#F8F8FF]/90 lg:text-left lg:text-2xl lg:font-light lg:leading-9";
 
 const LAYOUT_PRESETS = {
   grid: {
