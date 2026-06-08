@@ -14,14 +14,14 @@ const LAYOUT_PRESETS = {
     section:
       "relative isolate w-full overflow-x-hidden bg-[#1B1B1B] py-8 sm:py-16 lg:py-28",
     description: `${DESCRIPTION_BASE} lg:text-[#E9EAFF]`,
-    rowGap: "lg:gap-16 xl:gap-28",
+    rowGap: "lg:gap-14 xl:gap-16",
     cardSize: "grid",
   },
   platformHighlights: {
     section:
       "relative isolate mt-12 w-full overflow-x-hidden bg-[#1B1B1B] py-10 sm:mt-16 sm:py-16 lg:mt-20 lg:py-20",
     description: `${DESCRIPTION_BASE} lg:text-violet-100/70`,
-    rowGap: "lg:gap-16 xl:gap-24",
+    rowGap: "lg:gap-14 xl:gap-16",
     cardSize: "platform",
   },
 };
@@ -118,14 +118,14 @@ export default function ProductKeyHighlightsSection({
         <div
           className={`flex w-full flex-col items-center gap-5 sm:gap-8 lg:flex-row lg:items-center lg:justify-between ${preset.rowGap}`}
         >
-          <div className="flex w-full min-w-0 max-w-full flex-col gap-3 text-center sm:max-w-[370px] sm:gap-4 lg:max-w-[522px] lg:min-w-0 lg:flex-1 lg:text-left">
+          <div className="flex w-full min-w-0 max-w-full flex-col gap-3 text-center sm:max-w-[370px] sm:gap-4 lg:max-w-[620px] lg:shrink-0 lg:text-left xl:max-w-[700px]">
             <h2 className={HEADING_CLASS}>{data.heading}</h2>
             {data.description ? (
               <p className={preset.description}>{data.description}</p>
             ) : null}
           </div>
 
-          <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:mx-0 lg:w-[432px] lg:max-w-[432px] xl:w-[472px] xl:max-w-[472px]">
+          <div className="relative mx-auto w-full min-w-0 max-w-full shrink-0 sm:max-w-[370px] lg:ml-auto lg:mr-0 lg:w-[432px] lg:max-w-[432px] xl:w-[472px] xl:max-w-[472px]">
             <HighlightsStatGrid
               cards={data.cards}
               size={preset.cardSize}
