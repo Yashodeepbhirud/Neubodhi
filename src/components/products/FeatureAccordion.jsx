@@ -83,7 +83,7 @@ function FeatureAccordionItem({ item, index, isOpen, onToggle, panelId }) {
           </div>
 
           <h3
-            className={`min-w-0 flex-1 font-body text-base font-medium leading-snug sm:text-lg ${
+            className={`min-w-0 flex-1 font-body text-base font-semibold leading-snug sm:text-lg ${
               isOpen ? "text-white" : "text-[#1B1B1B]"
             }`}
           >
@@ -177,7 +177,7 @@ export function FeatureAccordionSection({
             className={`mb-10 text-center ${headingClassName}`.trim()}
           >
             <div className={SECTION_HEADING_STACK_CLASS}>
-              <h2 className="font-display text-[28px] font-semibold leading-[1.2] text-[#1B1B1B] sm:text-[40px]">
+              <h2 className="font-display text-[28px] font-normal  leading-[1.2] text-[#1B1B1B] sm:text-[40px]">
                 {title}
               </h2>
               {showDivider ? <SectionHeadingDivider /> : null}

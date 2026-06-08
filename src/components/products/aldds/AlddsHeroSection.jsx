@@ -60,7 +60,7 @@ export default function AlddsHeroSection({
               height={1125}
               priority
               sizes="72vw"
-              className="block h-auto w-full translate-x-[3.2cqw] translate-y-[calc(2.5cqw-4px)] object-contain object-bottom object-right"
+              className="block h-auto w-full translate-x-[5.2cqw] translate-y-[calc(2.5cqw-4px)] object-contain object-bottom object-right"
             />
           </div>
         </div>
