@@ -29,7 +29,7 @@ export default function RetrofittingStatementSection({
 
         {/* ✅ SINGLE IMAGE VIEW */}
         {images.length === 1 && (
-          <div className="w-full max-w-7xl">
+          <div className="w-full max">
             <div className="relative w-full aspect-[16/7] overflow-hidden rounded-2xl">
               <Image
                 src={images[0].src}
