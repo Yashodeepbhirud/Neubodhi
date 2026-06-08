@@ -26,7 +26,7 @@ export default function ProjectHeroSection({ project }) {
           playsInline
         />
 
-        <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10">
+        <div className="relative z-10 flex h-full flex-col justify-end px-2 py-5 sm:px-4 sm:py-10">
           <div className="w-full">
             <h1
   className="
@@ -34,13 +34,16 @@ export default function ProjectHeroSection({ project }) {
     whitespace-nowrap
     font-display
     font-bold
-    tracking-widest
+    text-center
     text-neutral-50
+    tracking-normal
+    sm:tracking-[0.08em]
+    lg:tracking-[0.1em]
+    text-[46px]
+    sm:text-[40px]
+    lg:text-[118px]
+    xl:text-[180px]
   "
-  style={{
-    fontSize: "clamp(2.5rem, 8vw, 8.8rem)",
-    lineHeight: 0.9,
-  }}
 >
   {hero.heroTitle}
 </h1>
@@ -53,7 +56,7 @@ export default function ProjectHeroSection({ project }) {
       </div>
 
       {/* CONTENT */}
-      <div className="mx-auto max-w-8xl py-8 sm:py-16 lg:py-24">
+      <div className="mx-auto max-w-8xl py-8 sm:py-16 lg:py-20">
         <div className="mx-auto mb-6 flex max-w-[600px] flex-col items-center gap-4 text-center sm:mb-14 sm:mx-0 sm:items-start sm:gap-5 sm:text-left">
           <h2 className="font-display text-2xl font-normal text-zinc-900 sm:text-4xl">
             What is <span className="font-bold">{hero.heroTitle1}</span>?

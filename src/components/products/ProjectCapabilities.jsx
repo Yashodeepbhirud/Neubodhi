@@ -17,10 +17,10 @@ export default function ProjectCapabilities({ data }) {
 
   return (
     <section
-      className="w-full px-4 py-10 sm:px-6 sm:py-16 lg:px-20 lg:py-24"
+      className="w-full px-4 py-10 sm:px-6 sm:py-16 lg:px-20 lg:py-0"
       aria-label="Capabilities section"
     >
-      <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-32">
+      <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-22">
         {/* TOP CARDS */}
         {topCards.length > 0 && (
           <div className="grid grid-cols-1 items-stretch gap-8 overflow-visible rounded-4xl lg:grid-cols-2 lg:gap-[7.5rem]">
@@ -124,7 +124,7 @@ export default function ProjectCapabilities({ data }) {
                 ) : null}
 
                 {/* Title */}
-                <h3 className="font-body text-xl font-medium text-zinc-900 sm:text-3xl lg:text-4xl">
+                <h3 className="font-body text-xl font-normal text-zinc-900 sm:text-3xl lg:text-4xl">
                   {item.title}
                 </h3>
 
@@ -136,29 +136,47 @@ export default function ProjectCapabilities({ data }) {
                 {/* Bottom Info */}
                 <div className="flex flex-wrap items-center justify-center gap-4 pt-2 sm:gap-6 sm:pt-4">
                   {item.distance && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col items-center">
+                    <div className="flex items-center gap-6">
                       <Image
                         src="/icons/temaki-boat.svg"
                         alt="distance"
                         width={16}
                         height={16}
                       />
-                      <span className="text-sm text-zinc-600 font-light font-body">
+                      <span className="text-base text-zinc-600 font-light font-body">
                         {item.distance}
-                      </span>
+                      </span>                     
+                      <Image
+                        src="/icons/temaki-boat.svg"
+                        alt="distance"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                     <div className="mt-2 w-[140px] border-b border-dashed border-zinc-300" />
                     </div>
                   )}
                   {item.control && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col items-center">
+                    <div className="flex items-center gap-6">
                       <Image
                         src="/icons/streering.svg"
                         alt="control"
                         width={16}
                         height={16}
                       />
-                      <span className="text-sm text-zinc-600 font-light font-body">
+                      <span className="text-base text-zinc-600 font-light font-body">
                         {item.control}
                       </span>
+                      <Image
+                        src="/icons/streering.svg"
+                        alt="control"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                    <div className="mt-2 w-[180px] border-b border-dashed border-zinc-300" />
                     </div>
                   )}
                 </div>
@@ -174,7 +192,7 @@ export default function ProjectCapabilities({ data }) {
               <ProductSectionBadge>{chargeCapacity.tag}</ProductSectionBadge>
             ) : null}
 
-            <h2 className="font-body text-3xl font-bold text-zinc-900 sm:text-5xl lg:text-6xl">
+            <h2 className="font-body text-3xl font-normal text-zinc-900 sm:text-5xl lg:text-6xl">
               {chargeCapacity.title}
             </h2>
 

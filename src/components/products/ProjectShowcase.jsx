@@ -71,7 +71,7 @@ export default function ProjectShowcase({
 
   return (
     <section
-      className="w-full overflow-hidden bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-16 lg:px-20 lg:py-24"
+      className="w-full overflow-hidden bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-16 lg:px-20 lg:py-20"
       aria-label="Project showcase section"
     >
       <div className="mx-auto w-full max-w-8xl">
@@ -117,7 +117,7 @@ export default function ProjectShowcase({
                   {item.title}
                 </h4>
 
-                <p className="mt-2 font-body text-sm font-light text-neutral-400 sm:mt-4 sm:text-base">
+                <p className="mt-2 whitespace-pre-line font-body text-sm font-light text-neutral-400 sm:mt-4 sm:text-base">
                   {item.description}
                 </p>
               </div>
