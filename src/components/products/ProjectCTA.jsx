@@ -50,7 +50,7 @@ export default function ProjectCTA({ data, size = "large" }) {
             ) : null}
 
             <div className="relative z-10 flex h-full min-h-[inherit] flex-col items-end justify-end px-5 pb-8 sm:items-stretch sm:justify-center sm:px-10 sm:py-10 lg:px-14">
-              <div className="max-w-[17.5rem] text-right sm:ml-auto sm:w-full sm:max-w-[560px] lg:max-w-[480px]">
+              <div className="max-w-[17.5rem] text-right sm:ml-auto sm:w-full sm:max-w-[560px] lg:max-w-[580px]">
                 <h3 className="font-body text-2xl font-semibold leading-snug text-white sm:text-2xl lg:text-[32px] lg:font-medium lg:whitespace-nowrap">
                   {data.title}
                 </h3>

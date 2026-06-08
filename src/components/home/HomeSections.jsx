@@ -19,9 +19,9 @@ export default function HomeSections() {
               frameBorder="0"
               allow="autoplay; fullscreen"
               title="NeuBodhi robot"
-              className="spline-bg z-0 lg:!inset-auto lg:!bottom-0 lg:!left-auto lg:!right-[-34%] lg:!top-auto lg:!block lg:!h-[112%] lg:!max-h-[1020px] lg:!translate-y-0"
+              className="spline-bg z-0 lg:!inset-auto lg:!bottom-0 lg:!left-auto lg:!right-[-37%] lg:!top-auto lg:!block lg:!h-[112%] lg:!max-h-[1020px] lg:!translate-y-0"
             />
-            <div className="pointer-events-none absolute bottom-23 -right-138 z-[999] h-9 w-[180px] bg-[#F8F8FF]" />
+            <div className="pointer-events-none absolute bottom-5 -right-114 z-[999] h-9 w-[150px] bg-[#F8F8FF] rounded-[10px]" />
           </div>
         </div>
 
@@ -32,7 +32,6 @@ export default function HomeSections() {
 
               <h1 className="mb-4 font-display text-5xl font-bold leading-tight text-zinc-900 sm:leading-18 lg:text-6xl lg:leading-20">
                 Artificial Intelligence & Robotics
-                <span className="block lg:hidden">Services</span>
               </h1>
 
               <p className="mb-8 max-w-[385px] font-body text-base text-neutral-500 lg:text-xl">
@@ -50,11 +49,11 @@ export default function HomeSections() {
               </div>
             </div>
 
-            <div className="mt-10 hidden w-full max-w-[580px] shrink-0 lg:block lg:mt-auto lg:pt-16 lg:pb-12">
-              <p className="font-display text-base font-normal whitespace-nowrap text-zinc-900">
+            <div className="mt-10 visible w-full max-w-[580px] shrink-0 lg:block lg:mt-auto lg:pt-16 lg:pb-12">
+              <p className="font-display text-base font-normal text-zinc-900 break-words">
                 WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
                 {HERO_TAGS.map((tag) => (
                   <span
                     key={tag}
@@ -82,18 +81,18 @@ export default function HomeSections() {
           <div className="flex flex-col items-center lg:max-w-[640px] lg:items-start lg:pt-2 xl:pt-[39px]">
             <p className="mb-8 w-full text-center font-body text-base font-light leading-7 text-zinc-900 sm:text-lg sm:leading-8 lg:text-start lg:text-xl">
               &ldquo;Neu (neural) + Bodhi (enlightenment) — intelligent systems,
-              awakened.&rdquo; At NeuBodhi, we believe intelligence is the foundation
-              of progress. By combining advanced artificial intelligence with
-              cutting-edge robotics, we create solutions that go beyond
-              automation — they think, adapt, and evolve.
+              awakened.&rdquo; At NeuBodhi, we believe intelligence is the
+              foundation of progress. By combining advanced artificial
+              intelligence with cutting-edge robotics, we create solutions that
+              go beyond automation — they think, adapt, and evolve.
               <br className="hidden sm:block" />
               <span className="hidden sm:inline">
                 <br />
                 Our mission is simple: to solve complex engineering challenges
                 and drive innovation that shapes the future of technology.
-                Whether it&apos;s building smarter machines, streamlining industries,
-                or advancing research, NeuBodhi stands at the intersection of
-                science and possibility.
+                Whether it&apos;s building smarter machines, streamlining
+                industries, or advancing research, NeuBodhi stands at the
+                intersection of science and possibility.
               </span>
             </p>
 

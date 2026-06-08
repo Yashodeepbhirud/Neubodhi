@@ -87,7 +87,7 @@ export const digitalTwinData = {
         icon: "vessel-tracking-icon",
         title: "Vessel and truck tracking",
         description:
-          "Monitors the position and movement of ships and trucks within the port, showing where they are, where they're headed, and their current status.",
+          "Monitors the position and movement of ships and trucks within the port, showing where they are, where they're headed, and their current status (arriving, docked, queued, departing).",
       },
       {
         id: 6,
@@ -101,7 +101,7 @@ export const digitalTwinData = {
         icon: "event-alert-icon",
         title: "Event alert cascade",
         description:
-          "When one incident occurs (like a gate closure), the system automatically triggers and displays the chain of follow-on effects across the port.",
+          " When one incident occurs (like a gate closure), the system automatically triggers and displays the chain of follow-on effects — rerouting, delays, alerts — across the port in sequence.",
       },
       {
         id: 8,
