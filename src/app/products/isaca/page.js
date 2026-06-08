@@ -17,7 +17,7 @@ export default function IsacaProductPage() {
   return (
     <main>
       <ProjectHeroSection project={product} />
-      <section className="dark-section pt-12 sm:pt-20">
+      <section className="dark-section pt-12 sm:pt-0">
         <ProductKeyHighlightsSection data={product.featuresSection} />
       </section>
       <ProjectShowcase data={product.showcaseSection} />

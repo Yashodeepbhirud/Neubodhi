@@ -83,7 +83,7 @@ function FeatureAccordionItem({ item, index, isOpen, onToggle, panelId }) {
           </div>
 
           <h3
-            className={`min-w-0 flex-1 font-body text-base font-medium leading-snug sm:text-lg ${
+            className={`min-w-0 flex-1 font-body text-base font-bold leading-snug sm:text-lg ${
               isOpen ? "text-white" : "text-[#1B1B1B]"
             }`}
           >
