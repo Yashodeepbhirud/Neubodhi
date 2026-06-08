@@ -20,7 +20,7 @@ export default function PsimFeatureTabsSection({
     <section className={className}>
       <div className={PAGE_SHELL}>
         <div className={tabsClassName.trim()}>
-          <div className="mx-auto grid grid-cols-2 gap-2.5 font-body sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+          <div className="mx-auto grid grid-cols-2 gap-2.5 font-body sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-12">
             {tabs.map((feature, index) => (
               <button
                 key={feature.title}

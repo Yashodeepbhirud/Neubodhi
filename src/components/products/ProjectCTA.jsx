@@ -16,7 +16,7 @@ export default function ProjectCTA({ data, size = "large" }) {
   const buttonLink = data.buttonLink ?? "/contact";
 
   return (
-    <section className="w-full bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-14 lg:px-20 lg:py-16">
+    <section className="w-full bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-14 lg:px-20 lg:py-5">
       <div className="mx-auto max-w-8xl">
         <div className={hasForeground ? "relative pb-10 sm:pb-14" : "relative"}>
           <div
