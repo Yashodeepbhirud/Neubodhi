@@ -29,8 +29,8 @@ export const productCatalog = [
   },
   {
     slug: "psim",
-    name: "PSIM",
-    tagline: "Surveillance AI",
+    name: "SECUREWATCH",
+    tagline: "SECUREWATCH",
     description:
       "AI-powered industrial safety and surveillance platform for real-time monitoring and incident response.",
     href: "/products/psim",
