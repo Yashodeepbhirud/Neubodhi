@@ -1,0 +1,34 @@
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - Production 
+      - UAT
+
+jobs:
+  review:
+    runs-on: self-hosted
+
+    steps:
+      - name: Trigger AI Review
+        run: |
+          RESPONSE=$(curl -s -o /tmp/review_response.json -w "%{http_code}" \
+            -X POST \
+            "http://192.168.10.45:8085/review/manual?owner=${{ github.repository_owner }}&repo=${{ github.event.repository.name }}&pr_number=${{ github.event.pull_request.number }}")
+
+          echo "HTTP Status: $RESPONSE"
+          echo "Response: $(cat /tmp/review_response.json)"
+
+          if [ "$RESPONSE" != "200" ]; then
+            echo "❌ Review trigger failed"
+            exit 1
+          fi
+
+          echo "✅ Review triggered successfully"
+
+      - name: Wait and verify
+        run: |
+          sleep 10
+          curl -s http://192.168.10.45:8085/health | python3 -m json.tool
