@@ -23,7 +23,7 @@ function HighlightBanner({ highlight, className = "", variant }) {
         />
 
         <div
-          className="absolute inset-y-0 left-0 z-10 w-[72%] bg-gradient-to-r from-black/90 via-black/42 to-transparent sm:w-[58%] sm:from-black/78 sm:via-black/62 lg:w-[50%]"
+          className="absolute inset-y-0 left-0 z-10 w-[125%] bg-gradient-to-r from-black/60 via-black/72 to-transparent sm:w-[58%] sm:from-black/78 sm:via-black/62 lg:w-[50%]"
           aria-hidden
         />
 
@@ -124,7 +124,7 @@ export default function ProjectShowcase({
             ))}
           </div>
           {/* CENTER IMAGE */}
-          <div className="order-1 mx-auto flex w-full max-w-[min(100%,320px)] justify-center sm:max-w-md lg:order-2 lg:-ml-[140px] lg:h-[600px] lg:w-[700px] lg:max-w-none">
+          <div className="order-1 mx-auto flex w-full max-w-[min(100%,180px)] justify-center sm:max-w-md lg:order-2 lg:-ml-[140px] lg:h-[600px] lg:w-[700px] lg:max-w-none">
             <Image
               src={centerImage}
               alt="Project showcase"
