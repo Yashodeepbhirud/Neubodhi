@@ -52,11 +52,13 @@ function NavChevron({ open }) {
   );
 }
 
-function ServiceMenuItem({ item }) {
+function ServiceMenuItem({ item, active }) {
   return (
     <Link
       href={item.href}
-      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-900 transition-colors hover:bg-[#F1F1FA] hover:text-black"
+      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[#F1F1FA] ${
+        active ? "text-[#1B1B1B]" : "text-nav-muted hover:text-[#1B1B1B]"
+      }`}
     >
       <Image
         src={item.icon}
@@ -112,8 +114,8 @@ export default function Navbar() {
                   onFocus={() => setDesktopServicesOpen(true)}
                   className={`text-nav inline-flex min-h-11 cursor-pointer items-center gap-1.5 bg-transparent px-1 text-left transition-colors duration-200 ${
                     item.submenu.some((sub) => isActive(sub.href))
-                      ? "text-zinc-900"
-                      : "text-neutral-400 hover:text-zinc-900"
+                      ? "text-[#1B1B1B]"
+                      : "text-nav-muted hover:text-[#1B1B1B]"
                   }`}
                 >
                   {item.name}
@@ -132,7 +134,11 @@ export default function Navbar() {
                     className="min-w-[180px] overflow-hidden rounded-xl bg-[#F8F8FF]/95 p-1.5 backdrop-blur-sm shadow-[0_8px_24px_rgba(18,18,28,0.08)]"
                   >
                     {item.submenu.map((subItem) => (
-                      <ServiceMenuItem key={subItem.href} item={subItem} />
+                      <ServiceMenuItem
+                        key={subItem.href}
+                        item={subItem}
+                        active={isActive(subItem.href)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -191,8 +197,8 @@ export default function Navbar() {
                     onClick={() => setMobileServicesOpen((prev) => !prev)}
                     className={`flex w-full items-center justify-between rounded-lg px-2 py-2 text-[15px] font-normal font-body transition-colors ${
                       item.submenu.some((sub) => isActive(sub.href))
-                        ? "text-zinc-900"
-                        : "text-neutral-500 hover:text-zinc-900"
+                        ? "text-[#1B1B1B]"
+                        : "text-nav-muted hover:text-[#1B1B1B]"
                     }`}
                   >
                     <span>{item.name}</span>
@@ -216,7 +222,11 @@ export default function Navbar() {
                             setMobileOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-body text-zinc-900 transition-colors hover:bg-[#F1F1FA] hover:text-black"
+                          className={`inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-body transition-colors hover:bg-[#F1F1FA] ${
+                            isActive(subItem.href)
+                              ? "text-[#1B1B1B]"
+                              : "text-nav-muted hover:text-[#1B1B1B]"
+                          }`}
                         >
                           <Image
                             src={subItem.icon}
