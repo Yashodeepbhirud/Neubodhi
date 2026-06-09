@@ -2,6 +2,8 @@ import { Exo_2, Orbitron } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { getBrandMetadataFields } from "@/lib/seo/brand-metadata";
+import { siteConfig } from "@/lib/seo/site";
 
 const exo2 = Exo_2({
   variable: "--font-exo2",
@@ -18,9 +20,46 @@ const orbitron = Orbitron({
 });
 
 export const metadata = {
-  title: "NeuBodhi",
-  description:
-    "NeuBodhi drives innovation in AI and robotics to solve complex engineering challenges.",
+  metadataBase: new URL(siteConfig.url),
+  ...getBrandMetadataFields(),
+  title: {
+    default: "NeuBodhi | Artificial Intelligence & Robotics",
+    template: "%s | NeuBodhi",
+  },
+  description: siteConfig.defaultDescription,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: "NeuBodhi | Artificial Intelligence & Robotics",
+    description: siteConfig.defaultDescription,
+    url: siteConfig.url,
+    emails: [siteConfig.contactEmail],
+    countryName: siteConfig.address.country,
+    images: [
+      {
+        url: siteConfig.defaultOgImage,
+        alt: "NeuBodhi — Artificial Intelligence & Robotics",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NeuBodhi | Artificial Intelligence & Robotics",
+    description: siteConfig.defaultDescription,
+    images: [siteConfig.defaultOgImage],
+  },
 };
 
 export default function RootLayout({ children }) {

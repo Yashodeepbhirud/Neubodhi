@@ -1,7 +1,7 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { FeatureStatCard } from "@/components/products/FeatureStatCard";
 
-const DEFAULT_BACKGROUND = "/rectangle23.svg";
+const DEFAULT_BACKGROUND = "/images/shared/rectangle23.svg";
 
 const HEADING_CLASS =
   "font-display text-center text-2xl font-semibold leading-normal text-[#F8F8FF] lg:text-left lg:text-4xl lg:font-normal lg:leading-[60px]";
@@ -42,7 +42,7 @@ function FeaturesSectionBackgroundDesktop({ src }) {
         aria-hidden
         className="absolute left-[-4%] top-1/2 h-[58%] w-[108%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(24,94,155,0.20)_0%,rgba(24,94,155,0.10)_36%,rgba(27,27,27,0)_72%)] blur-3xl"
       />
-      <Image
+      <OptimizedImage
         src={src}
         alt=""
         width={1128}

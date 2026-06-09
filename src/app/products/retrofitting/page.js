@@ -21,18 +21,23 @@ import {
   retrofittingFeaturesSection,
   nmesWhyChange,
 } from "@/data/products/retrofitting";
+import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = {
+export const metadata = createProductMetadata("retrofitting", {
   title: "Retrofitting | NeuBodhi",
   description:
     "NMES converts conventional fuel-powered boats into intelligent electric vessels with solar-assisted charging, battery management, and real-time monitoring.",
-};
+});
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
 export default function RetrofittingPage() {
   return (
     <main className="w-full overflow-x-hidden bg-[#f8f8ff]">
+      <PageSeoExtras
+        breadcrumbs={getProductBreadcrumbs("retrofitting", "Retrofitting")}
+      />
       <RetrofittingHeroSection {...nmesHero} />
 
       <ProductWhatIsSection

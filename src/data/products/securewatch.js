@@ -1,7 +1,7 @@
 export const securewatchHeroSection = {
   eyebrow: "Artificial Intelligence for",
   title: "SECUREWATCH",
-  image: "/images/herosection.png",
+  image: "/images/securewatch/herosection.png",
   imageAlt: "Surveillance AI dashboard",
 };
 
@@ -14,29 +14,29 @@ export const securewatchIntroSection = {
 export const securewatchFeatureTabs = [
   {
     title: "Smart Portal",
-    icon: "/icons/smart-portal-icon.svg",
-    image: "/images/smart-portal.png",
+    icon: "/images/securewatch/icons/smart-portal-icon.svg",
+    image: "/images/securewatch/smart-portal.png",
     description:
       "Securewatch AI v3 is a full-stack, AI-powered surveillance platform that processes multi- camera RTSP feeds in real time using NVIDIA Triton-hosted YOLO models",
   },
   {
     title: "Advanced Modules",
-    icon: "/icons/modules-icon.png",
-    image: "/images/advanced-modules.png",
+    icon: "/images/securewatch/icons/modules-icon.png",
+    image: "/images/securewatch/advanced-modules.png",
     description:
       "It detects safety violations (helmet/hardhat),tracks people and vehicles, recognizes faces, and monitors crane activity for operational safety",
   },
   {
     title: "Stronghold Protection",
-    icon: "/icons/protection-icon.png",
-    image: "/images/stronghold-protection.png",
+    icon: "/images/securewatch/icons/protection-icon.png",
+    image: "/images/securewatch/stronghold-protection.png",
     description:
       "The system enables rapid detection, incident logging, and response through automated monitoring, centralized dashboards, alerts, and workflow-driven incident management",
   },
   {
     title: "AI - Human Driven",
-    icon: "/icons/ai-icon.png",
-    image: "/images/ai-human-driven.png",
+    icon: "/images/securewatch/icons/ai-icon.png",
+    image: "/images/securewatch/ai-human-driven.png",
     description:
       "Its innovation is continuous 24/7 background AI processing with human-in-the-loop controls for acknowledgement,escalation, and action",
   },
@@ -46,7 +46,7 @@ export const securewatchFeaturesData = {
   heading: "Key Platform Highlights",
   description:
     "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
-  backgroundImage: "/rectangle23.svg",
+  backgroundImage: "/images/shared/rectangle23.svg",
   cards: [
     {
       value: "3",
@@ -108,7 +108,7 @@ export const securewatchChatbotSection = {
     "Voice inputs",
     "Context-aware detection",
   ],
-  image: "/images/chatbot.png",
+  image: "/images/securewatch/chatbot.png",
   imageAlt: "SAI chatbot preview",
 };
 
@@ -118,10 +118,10 @@ export const securewatchPipelineSection = {
     title: "Vision Inference Pipeline",
     description:
       "Processes RTSP feeds through Triton-hosted YOLO models for person/vehicle/PPE/crane detections. This is the core perception layer that drives all downstream automation",
-    image: "/images/cap-screen.png",
+    image: "/images/securewatch/cap-screen.png",
     imageAlt: "Vision inference dashboard",
     stat: {
-      icon: "/icons/camera-icon.png",
+      icon: "/images/securewatch/icons/camera-icon.png",
       iconAlt: "Camera icon",
       title: "Camera Sensors",
       description: "6 Active as of now",
@@ -133,7 +133,7 @@ export const securewatchPipelineSection = {
     description:
       "Synchronizes incidents from violation sources and manages status transitions, acknowledgements, false-positive marking, notes, and SOP/report actions. This converts raw detections into managed operational incidents.",
     stat: {
-      icon: "/icons/settings-icon.png",
+      icon: "/images/securewatch/icons/settings-icon.png",
       iconAlt: "Settings icon",
       title: "Smart Incidents Management",
       description: "AI based detection with manual interventions",
@@ -146,19 +146,19 @@ export const securewatchPipelineSection = {
       "Aggregates intrusion, sound, smoke, temperature, and environmental telemetry from multiple sensor types. It adds context beyond vision-only surveillance for stronger safety situational awareness",
     stats: [
       {
-        icon: "/icons/fire-icon.png",
+        icon: "/images/securewatch/icons/fire-icon.png",
         iconAlt: "Fire icon",
         title: "Fire Detection",
         description: "Protect before cause",
       },
       {
-        icon: "/icons/noise-icon.png",
+        icon: "/images/securewatch/icons/noise-icon.png",
         iconAlt: "Noise icon",
         title: "Noise Detection",
         description: "Manage noise levels",
       },
       {
-        icon: "/icons/temp-icon.png",
+        icon: "/images/securewatch/icons/temp-icon.png",
         iconAlt: "Temperature icon",
         title: "Temperature Detection",
         description: "Inform radical activities",
@@ -168,7 +168,7 @@ export const securewatchPipelineSection = {
 };
 
 export const securewatchCtaSection = {
-  backgroundImage: "/images/cta.png",
+  backgroundImage: "/images/securewatch/cta.png",
   title: "Secure Your Organization Now",
   description:
     "Industries, Schools, Hospitals, etc. no matter where you work at, our smart intelligence covers everything",

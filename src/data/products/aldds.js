@@ -1,7 +1,7 @@
 export const alddsHero = {
   heading: "Data Collection & Leak Detection Platform",
   title: "ALDDS",
-  image: "/aldds/aldds-hero.png",
+  image: "/images/aldds/aldds-hero.png",
   imageAlt: "ALDDS platform dashboard on production hardware",
 };
 
@@ -80,7 +80,7 @@ export const alddsProductHighlight = {
   heading: "What We Brought To The Product?",
   description:
     "A snapshot of the platform's existing leak detection range and its active real-time monitoring performance.",
-  sectionBackgroundImage: "/rectangle23.svg",
+  sectionBackgroundImage: "/images/shared/rectangle23.svg",
   cards: [
     {
       value: "3",
@@ -111,7 +111,7 @@ export const alddsShowcase = {
   title: "Automated Detection & Data Capture",
   caption:
     "From Detection to Insight: How the System Captures, Processes, and Analyzes Critical Safety Data",
-  image: "/aldds/aldds-dashboard.png",
+  image: "/images/aldds/aldds-dashboard.png",
   imageAlt: "ALDDS operations dashboard",
 };
 
@@ -119,7 +119,7 @@ export const alddsCta = {
   title: "Bring Intelligent Monitoring To Your Line",
   description:
     "Combining visual inspection, acoustic leak detection, and live monitoring for continuous LPG post-filling visibility.",
-  backgroundImage: "/aldds/gas-image.png",
+  backgroundImage: "/images/aldds/gas-image.png",
   buttonText: "Connect Now",
   buttonLink: "/contact",
 };

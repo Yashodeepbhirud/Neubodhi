@@ -16,18 +16,23 @@ import {
   securewatchIntroSection,
   securewatchPipelineSection,
 } from "@/data/products/securewatch";
+import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = {
+export const metadata = createProductMetadata("securewatch", {
   title: "SECUREWATCH | NeuBodhi",
   description:
     "SECUREWATCH is an AI-powered industrial safety and surveillance platform with real-time multi-camera analytics, incident management, and sensor telemetry.",
-};
+});
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
 export default function SecurewatchPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8FF] text-[#1C1C33]">
+      <PageSeoExtras
+        breadcrumbs={getProductBreadcrumbs("securewatch", "SECUREWATCH")}
+      />
       <SecurewatchHeroSection {...securewatchHeroSection} />
 
       <section className="bg-[#F3F2F8]">

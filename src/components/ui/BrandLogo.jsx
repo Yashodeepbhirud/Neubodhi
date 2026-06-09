@@ -3,7 +3,7 @@ import clsx from "clsx";
 
 const LOGO_ASSETS = {
   full: {
-    src: "/images/NeuBodhi-logo.svg",
+    src: "/images/shared/NeuBodhi-logo.svg",
     width: 180,
     height: 58,
     defaultClassName: "h-9 w-auto sm:h-10",

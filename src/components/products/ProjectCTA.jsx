@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
 export default function ProjectCTA({ data, size = "large" }) {
@@ -22,12 +22,11 @@ export default function ProjectCTA({ data, size = "large" }) {
           <div
             className={`relative overflow-hidden rounded-[40px] sm:rounded-[48px] lg:rounded-[72px] ${heightClass}`}
           >
-            <Image
+            <OptimizedImage
               src={data.backgroundImage}
               alt=""
               fill
               className="object-cover"
-              priority
               sizes="(max-width: 1280px) 100vw, 1280px"
             />
 
@@ -39,7 +38,7 @@ export default function ProjectCTA({ data, size = "large" }) {
 
             {data.gradientimage ? (
               <div className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-[55%] max-w-md opacity-80">
-                <Image
+                <OptimizedImage
                   src={data.gradientimage}
                   alt=""
                   fill
@@ -75,13 +74,13 @@ export default function ProjectCTA({ data, size = "large" }) {
           {/* 
           {hasForeground ? (
             <div className="pointer-events-none absolute bottom-0 left-0 z-20 hidden sm:block sm:-bottom-12 sm:left-6 lg:-bottom-16 lg:left-10">
-              <Image
+              <OptimizedImage
                 src={data.foregroundImage}
                 alt=""
                 width={620}
                 height={360}
+                sizes="(max-width: 1024px) 72vw, 620px"
                 className="h-auto w-[min(72vw,620px)] max-w-none object-contain object-left-bottom"
-                priority
               />
             </div>
           ) : null} */}

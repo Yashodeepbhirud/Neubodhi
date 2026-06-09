@@ -1,6 +1,7 @@
 import Link from "next/link";
 import jobs from "@/data/careers";
 import { ArrowRight } from "@/components/ui/icons";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
@@ -10,6 +11,12 @@ const JOB_LIST_GRID =
 export default function CareersPage() {
   return (
     <main className="min-h-screen w-full bg-[#F8F8FF] font-body text-base text-[#969696]">
+      <PageSeoExtras
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Careers", path: "/careers" },
+        ]}
+      />
       <section
         className={`${PAGE_SHELL} pb-16 sm:pb-20 lg:pb-24 pt-10 sm:pt-12`}
       >
@@ -29,16 +36,19 @@ export default function CareersPage() {
             <img
               src="/icons/mingcute-suitcase-2-fill.svg"
               alt=""
+              aria-hidden
               className="h-4 w-5 opacity-70"
             />
             <img
               src="/icons/fluent-location-16-filled.svg"
               alt=""
+              aria-hidden
               className="h-5 w-4 opacity-70"
             />
             <img
               src="/icons/solar-pen-bold.svg"
               alt=""
+              aria-hidden
               className="h-5 w-5 opacity-70"
             />
             <span className="sr-only">Actions</span>

@@ -70,7 +70,7 @@ export const nmesStats = {
 export const retrofittingFeaturesSection = {
   heading: nmesStats.title,
   description: nmesStats.description,
-  sectionBackgroundImage: "/rectangle23.svg",
+  sectionBackgroundImage: "/images/shared/rectangle23.svg",
   cards: nmesStats.stats,
 };
 

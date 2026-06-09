@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
   PRODUCT_HERO_CONTENT_PB,
   PRODUCT_HERO_CONTENT_PT,
@@ -48,7 +48,7 @@ export default function ProductCenteredTitleHero({
       : "justify-center";
 
   const imageNode = imageFill ? (
-    <Image
+    <OptimizedImage
       src={imageSrc}
       alt={imageAlt}
       fill
@@ -57,7 +57,7 @@ export default function ProductCenteredTitleHero({
       className={imageClassName}
     />
   ) : (
-    <Image
+    <OptimizedImage
       src={imageSrc}
       alt={imageAlt}
       width={imageWidth}

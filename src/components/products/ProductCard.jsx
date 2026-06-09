@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, priority = false }) {
   const { href, name, tagline, description, media } = product;
   const bodyCopy = description ?? tagline;
   const objectFit = media.fit === "contain" ? "object-contain" : "object-cover";
@@ -22,22 +22,26 @@ export default function ProductCard({ product }) {
             muted
             loop
             playsInline
+            preload="none"
+            aria-label={`${name} product preview video`}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <Image
+          <OptimizedImage
             src={media.src}
             alt={name}
             fill
-            className={`${objectFit} transition-transform duration-500 group-hover:scale-105${media.fit === "contain" ? " p-4 sm:p-6" : ""}`}
+            priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+            className={`${objectFit} transition-transform duration-500 group-hover:scale-105${media.fit === "contain" ? " p-4 sm:p-6" : ""}`}
           />
         )}
 
         <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <Image
+          <OptimizedImage
             src="/icons/hover-button.svg"
             alt=""
+            aria-hidden
             width={40}
             height={40}
             className="h-40 w-40"

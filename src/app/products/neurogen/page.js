@@ -14,18 +14,21 @@ import {
   neurogenKeyFunctionalities,
   neurogenShowcaseSection,
 } from "@/data/products/neurogen";
+import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = {
+export const metadata = createProductMetadata("neurogen", {
   title: "NeuroGen | NeuBodhi",
   description:
     "NeuroGen is an advanced platform for predictive maintenance, anomaly detection, and remaining useful life estimation across generator sets.",
-};
+});
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
 export default function NeurogenPage() {
   return (
     <main className="w-full bg-[#f8f8ff]">
+      <PageSeoExtras breadcrumbs={getProductBreadcrumbs("neurogen", "NeuroGen")} />
       <ProductCenteredTitleHero
         eyebrow="Predictive Intelligence For"
         title="NEUROGEN"

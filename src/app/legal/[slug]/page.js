@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { getItemBySlug, generateStaticParamsForCategory } from "@/lib/slugs";
+import { createMetadata } from "@/lib/seo/create-metadata";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
 export async function generateStaticParams() {
   return generateStaticParamsForCategory("legal");
@@ -10,10 +12,11 @@ export async function generateMetadata({ params }) {
   const page = getItemBySlug(slug, "legal");
   if (!page) return {};
 
-  return {
-    title: page.title || "NeuBodhi - Legal",
-    description: page.intro?.[0] || "",
-  };
+  return createMetadata({
+    title: page.title || "Legal | NeuBodhi",
+    description: page.description || page.intro?.[0] || "",
+    path: `/legal/${slug}`,
+  });
 }
 
 export default async function LegalSlugPage({ params }) {
@@ -25,6 +28,14 @@ export default async function LegalSlugPage({ params }) {
   }
 
   return (
+    <>
+      <PageSeoExtras
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Legal", path: "/legal" },
+          { name: page.title, path: `/legal/${slug}` },
+        ]}
+      />
     <section className="bg-[#F7F8FB] text-gray-900">
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-20 py-10 sm:py-16">
         <h1 className="text-4xl sm:text-5xl font-display mb-2">
@@ -93,5 +104,6 @@ export default async function LegalSlugPage({ params }) {
         </div>
       </div>
     </section>
+    </>
   );
 }

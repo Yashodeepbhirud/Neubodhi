@@ -9,7 +9,7 @@ export default function GrowthSection() {
         {/* Mobile Background */}
   <div className="lg:hidden absolute inset-0 flex justify-center">
     <Image
-      src="/rectangle23.svg"
+      src="/images/shared/rectangle23.svg"
       alt="background glow"
       width={1400}
       height={1400}
@@ -18,14 +18,14 @@ export default function GrowthSection() {
   </div>
 
         <Image
-          src="/rectangle21.svg"
+          src="/images/shared/rectangle21.svg"
           alt="background glow"
           width={960}
           height={990}
           className="hidden lg:block absolute lg:-top-35 rotate-40 lg:-rotate-10 translate-x-6 object-cover object-left-top opacity-[0.38]"
         />
         <Image
-          src="/rectangle22.svg"
+          src="/images/shared/rectangle22.svg"
           alt="background glow"
           width={960}
           height={900}

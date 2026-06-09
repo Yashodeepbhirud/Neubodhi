@@ -1,10 +1,10 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ProductSectionBadge from "@/components/products/ProductSectionBadge";
 import SectionHeadingDivider, {
   SECTION_HEADING_STACK_CLASS,
 } from "@/components/products/SectionHeadingDivider";
 
-const ASSET_PREFIX = "/jnpaDIgitalTwin";
+const ASSET_PREFIX = "/images/digital-twin";
 
 export function WhatIsSection({ description, shellClassName }) {
   return (
@@ -29,7 +29,7 @@ export function DigitalTwinCapabilityCard({ item }) {
     <article className="flex w-full min-w-0 flex-col items-center gap-4">
       <header className="inline-flex max-w-full items-center justify-center gap-3">
         <div className="flex size-6 shrink-0 items-center justify-center">
-          <Image
+          <OptimizedImage
             src={`${ASSET_PREFIX}/${item.icon}.svg`}
             alt=""
             width={24}
@@ -86,7 +86,7 @@ export function DigitalTwinModuleCard({ item }) {
   return (
     <article className="flex w-full max-w-[520px] flex-col items-center gap-6">
       <header className="flex flex-col items-center gap-4">
-        <Image
+        <OptimizedImage
           src={`${ASSET_PREFIX}/${item.icon}.svg`}
           alt=""
           width={72}
@@ -117,7 +117,7 @@ export function CoreSystemModulesSection({ items, shellClassName }) {
           <h2 className="text-center font-display text-3xl font-normal leading-tight text-[#1b1b1b] sm:text-4xl md:text-5xl lg:text-7xl lg:leading-[100.80px]">
             CORE SYSTEM MODULES
           </h2>
-          <Image
+          <OptimizedImage
             src={`${ASSET_PREFIX}/dotted-line-icon.svg`}
             alt=""
             width={1000}
@@ -127,7 +127,7 @@ export function CoreSystemModulesSection({ items, shellClassName }) {
           />
 
           <div className="mt-10 w-full sm:mt-16 lg:mt-20">
-            <Image
+            <OptimizedImage
               src={`${ASSET_PREFIX}/digital-twin-view.png`}
               alt="JNPA Digital Twin 3D port view on laptop"
               width={1000}
@@ -172,11 +172,10 @@ export function TrackingTechSection({ highlight, shellClassName }) {
     <section className="w-full -mt-8 pb-12 sm:-mt-12 sm:pb-20 lg:-mt-16 lg:pb-20">
       <div className={`${shellClassName} w-full`}>
         <div className="relative h-[280px] w-full overflow-hidden rounded-3xl sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
-          <Image
+          <OptimizedImage
             src={highlight.backgroundImage}
             alt=""
             fill
-            priority
             sizes="(max-width: 1480px) 100vw, 1480px"
             className="object-cover object-[center_35%]"
           />

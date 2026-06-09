@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ProductGradientHeading from "@/components/products/ProductGradientHeading";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
@@ -26,7 +26,7 @@ export default function SecurewatchChatbotSection({
   eyebrow,
   title,
   highlights = [],
-  image = "/images/chatbot.png",
+  image = "/images/securewatch/chatbot.png",
   imageAlt = "SAI chatbot preview",
 }) {
   const leftHighlights = [highlights[0], highlights[2], highlights[4]].filter(
@@ -90,12 +90,12 @@ export default function SecurewatchChatbotSection({
             />
             <div className="relative overflow-hidden rounded-t-[24px] sm:rounded-t-[34px]">
               <div className="absolute inset-0 rounded-t-[24px] ring-1 ring-white/10 sm:rounded-t-[34px]" />
-              <Image
+              <OptimizedImage
                 src={image}
                 alt={imageAlt}
                 width={1400}
                 height={900}
-                priority
+                sizes="(max-width: 1024px) 100vw, 1400px"
                 className="relative z-10 block h-auto w-full select-none object-bottom object-contain"
               />
             </div>

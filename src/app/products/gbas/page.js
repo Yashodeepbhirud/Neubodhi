@@ -10,6 +10,7 @@ import { gbasCtaSection } from "@/data/products/gbas";
 import FeatureAccordionSection from "@/components/products/FeatureAccordion";
 import FlowSection from "@/components/products/FlowSection";
 import RetrofittingHeroSection from "@/components/products/retrofitting/RetrofittingHeroSection";
+import LazyVideo from "@/components/ui/LazyVideo";
 import { gbasHero } from "@/data/products/gbas";
 import {
   gbasApproachCards,
@@ -20,17 +21,20 @@ import {
   gbasFeaturesSection,
 } from "@/data/products/gbas";
 import Image from "next/image";
+import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = {
+export const metadata = createProductMetadata("gbas", {
   title: "GBAS | NeuBodhi",
   description:
     "GBAS is an autonomous unmanned ground vehicle platform for real-time terrain-aware operation and safe off-road autonomy.",
-};
+});
 
 export default function GBASPage() {
 
   return (
     <main className="w-full bg-[#f8f8ff]">
+      <PageSeoExtras breadcrumbs={getProductBreadcrumbs("gbas", "GBAS")} />
       <RetrofittingHeroSection {...gbasHero} />
 
       {/* What is GBAS */}
@@ -96,13 +100,11 @@ export default function GBASPage() {
       {/* Video */}
     <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
   <div className="relative mx-auto max-w-8xl h-72 sm:h-[760px] overflow-hidden rounded-[32px] sm:rounded-[72px]">
-    <video
-      src="/videos/gazebo_world.mp4"
-      autoPlay
-      muted
-      loop
-      playsInline
-      className="w-full h-full object-cover"
+    <LazyVideo
+      src="/images/gbas/videos/gazebo_world.mp4"
+      preload="metadata"
+      aria-label="GBAS live perception and terrain navigation demonstration"
+      className="h-full w-full object-cover"
     />
   </div>
   <p className="mt-4 text-center font-['Exo_2'] text-base font-light text-[#808080]">
@@ -128,13 +130,11 @@ export default function GBASPage() {
       <section className="w-full px-4 sm:px-6 lg:px-20 pt-20">
   <div className="relative mx-auto h-72 sm:h-[780px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
     
-       <video
-      src="/videos/Real_World_Data_img_and_pc2 (1).mp4"
-      autoPlay
-      muted
-      loop
-      playsInline
-      className="w-full h-full object-cover"
+       <LazyVideo
+      src="/images/gbas/videos/Real_World_Data_img_and_pc2 (1).mp4"
+      preload="metadata"
+      aria-label="GBAS real-world sensor data and point cloud visualization"
+      className="h-full w-full object-cover"
     />
   </div>
 </section>

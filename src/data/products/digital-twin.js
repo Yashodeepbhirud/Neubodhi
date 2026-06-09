@@ -11,14 +11,14 @@ export const digitalTwinData = {
     title: "Tracking Tech",
     description:
       "The JNPA Digital Twin combines operational systems and simulated live data to deliver a unified, scalable, and intelligent real-time port view.",
-    backgroundImage: "/jnpaDIgitalTwin/digital-twin-simulation.png",
+    backgroundImage: "/images/digital-twin/digital-twin-simulation.png",
   },
   keyPlatformFeatures: {
     layout: "platformHighlights",
     heading: "Key Platform Highlights",
     description:
       "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
-    backgroundImage: "/jnpaDIgitalTwin/linear-gredient-icon.svg",
+    backgroundImage: "/images/digital-twin/linear-gredient-icon.svg",
     cards: [
       {
         value: "6+",
@@ -44,7 +44,7 @@ export const digitalTwinData = {
     ],
   },
   wantToTrackPortsCta: {
-    backgroundImage: "/jnpaDIgitalTwin/digital-twin-port.png",
+    backgroundImage: "/images/digital-twin/digital-twin-port.png",
     title: "Want To Track Ports?",
     description:
       "Built for port operators, planners, and maritime logistics teams",

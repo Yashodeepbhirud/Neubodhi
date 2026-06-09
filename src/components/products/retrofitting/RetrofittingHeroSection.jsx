@@ -1,4 +1,5 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
+import LazyVideo from "@/components/ui/LazyVideo";
 import {
   PRODUCT_HERO_BANNER_HEIGHT,
   PRODUCT_PAGE_SHELL,
@@ -7,7 +8,7 @@ import {
 export default function RetrofittingHeroSection({
   eyebrow = "ELECTRIC BOAT",
   title = "RETROFITTING",
-  image = "/images/retrofitting/hero.png",
+  image = "/images/retrofitting/hero.svg",
   imageAlt = "Solar-equipped electric boat on open water",
   video = null,
   contentPosition = "top",
@@ -20,17 +21,15 @@ export default function RetrofittingHeroSection({
           className={`relative w-full overflow-hidden rounded-[24px] sm:rounded-[32px] lg:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
         >
           {video ? (
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
+            <LazyVideo
+              src={video}
+              preload="metadata"
+              rootMargin="0px"
+              aria-label={`${title} product hero video`}
               className="absolute inset-0 h-full w-full object-cover"
-            >
-              <source src={video} type="video/mp4" />
-            </video>
+            />
           ) : (
-            <Image
+            <OptimizedImage
               src={image}
               alt={imageAlt}
               fill

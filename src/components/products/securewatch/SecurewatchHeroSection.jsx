@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
   PRODUCT_HERO_CONTENT_PT,
   PRODUCT_HERO_GRADIENT,
@@ -10,7 +10,7 @@ export default function SecurewatchHeroSection({
   eyebrow = "Artificial Intelligence for",
   title = "SURVEILLANCE",
   year ="" ,
-  image = "/images/hersection.png",
+  image = "/images/securewatch/herosection.png",
   imageAlt = "Surveillance AI dashboard",
 }) {
   return (
@@ -56,7 +56,7 @@ style={{ fontSize: "clamp(1rem, 9.2vw, 9.1rem)", lineHeight: 0.92 }}
       {/* ── Hero image ─────────────────────────────────────────── */}
       <div className="relative z-10 mt-4 px-4 sm:px-6 lg:mt-2">
         <div className="mx-auto w-full max-w-[1200px]">
-          <Image
+          <OptimizedImage
             src={image}
             alt={imageAlt}
             width={1800}

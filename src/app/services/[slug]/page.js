@@ -2,6 +2,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { services } from "@/data";
 import ServiceBanner from "@/components/services/ServiceBanner";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
+import { createMetadata } from "@/lib/seo/create-metadata";
 
 function getApplicationCardWidthClass() {
   return "w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]";
@@ -22,10 +24,12 @@ export async function generateMetadata({ params }) {
     return {};
   }
 
-  return {
-    title: service.seo?.title || service.title,
+  return createMetadata({
+    title: service.seo?.title || `${service.title} | NeuBodhi`,
     description: service.seo?.description || service.description,
-  };
+    path: `/services/${slug}`,
+    image: service.applications?.[0]?.image,
+  });
 }
 
 export default async function ServiceDetailsPage({ params }) {
@@ -44,6 +48,12 @@ export default async function ServiceDetailsPage({ params }) {
 
   return (
     <main className="w-full overflow-hidden bg-[#F7F8FB]">
+      <PageSeoExtras
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: service.title, path: `/services/${slug}` },
+        ]}
+      />
       {/* HERO SECTION */}
       <ServiceBanner
         title={service.hero.title}

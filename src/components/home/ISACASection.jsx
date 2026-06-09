@@ -24,11 +24,13 @@ export default function ISACASection() {
 
             {/* Video */}
             <video
-              src="/videos/isaca-project-demo-video.mp4"
+              src="/images/isaca/videos/isaca-project-demo-video.mp4"
               autoPlay
               muted
               loop
               playsInline
+              preload="metadata"
+              aria-label="ISACA autonomous vessel demonstration video"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
 
@@ -37,7 +39,8 @@ export default function ISACASection() {
 
               <Image
               src="/icons/hover-button.svg"
-              alt="Hover SVG"
+              alt=""
+              aria-hidden
               width={40}
               height={40}
               className="w-40 h-40"

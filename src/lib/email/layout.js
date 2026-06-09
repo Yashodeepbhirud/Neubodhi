@@ -12,7 +12,7 @@ const HEADER_LINE = "#D7D7D7";
 const FOOTER_BG = "#F7F7F9";
 const COPYRIGHT_YEAR = new Date().getFullYear();
 const DEFAULT_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://neubodhi.com";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://neubodhi.in";
 
 const EMAIL_STYLES = `
   body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }

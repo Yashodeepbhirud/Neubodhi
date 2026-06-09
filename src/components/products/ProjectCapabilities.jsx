@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ProductSectionBadge from "@/components/products/ProductSectionBadge";
 
 export default function ProjectCapabilities({ data }) {
@@ -13,7 +13,7 @@ export default function ProjectCapabilities({ data }) {
   if (!hasContent) return null;
 
   const renderIcon = (src, alt) =>
-    src ? <Image src={src} alt={alt} width={24} height={24} /> : null;
+    src ? <OptimizedImage src={src} alt={alt} width={24} height={24} /> : null;
 
   return (
     <section
@@ -55,7 +55,7 @@ export default function ProjectCapabilities({ data }) {
                       >
                         {spec.icon && (
                           <div className="w-12 h-12 flex items-center justify-center">
-                            <Image
+                            <OptimizedImage
                               src={spec.icon}
                               alt={spec.label}
                               width={40}
@@ -79,26 +79,26 @@ export default function ProjectCapabilities({ data }) {
             ))}
 
             {/* RIGHT SIDE - Boat visual (optional background; ISACA: boat only) */}
-            {topCards[0]?.boatImage && (
+            {topCards[0]?.boatOptimizedImage && (
               <div
                 className={`relative flex h-[520px] w-full items-center justify-center overflow-visible ${data.hideTopVisualOnMobile ? "hidden lg:flex" : ""}`}
               >
                 {topCards[0].backgroundImage ? (
-                  <Image
+                  <OptimizedImage
                     src={topCards[0].backgroundImage}
                     alt=""
                     fill
-                    priority
+                    sizes="(max-width: 1024px) 100vw, 520px"
                     className="rounded-[72px] object-cover"
                   />
                 ) : null}
 
-                <Image
-                  src={topCards[0].boatImage}
+                <OptimizedImage
+                  src={topCards[0].boatOptimizedImage}
                   alt="ISACA vessel"
                   width={1000}
                   height={812}
-                  priority
+                  sizes="(max-width: 1024px) 100vw, 500px"
                   className={
                     topCards[0].backgroundImage
                       ? "absolute top-1/2 -left-68 z-20 h-auto w-[150%] max-w-none -translate-y-1/2 object-contain"
@@ -138,8 +138,8 @@ export default function ProjectCapabilities({ data }) {
                   {item.distance && (
                     <div className="flex flex-col items-center">
                     <div className="flex items-center gap-6">
-                      <Image
-                        src="/icons/temaki-boat.svg"
+                      <OptimizedImage
+                        src="/images/isaca/icons/temaki-boat.svg"
                         alt="distance"
                         width={16}
                         height={16}
@@ -147,8 +147,8 @@ export default function ProjectCapabilities({ data }) {
                       <span className="text-base text-zinc-600 font-light font-body">
                         {item.distance}
                       </span>                     
-                      <Image
-                        src="/icons/temaki-boat.svg"
+                      <OptimizedImage
+                        src="/images/isaca/icons/temaki-boat.svg"
                         alt="distance"
                         width={16}
                         height={16}
@@ -160,8 +160,8 @@ export default function ProjectCapabilities({ data }) {
                   {item.control && (
                     <div className="flex flex-col items-center">
                     <div className="flex items-center gap-6">
-                      <Image
-                        src="/icons/streering.svg"
+                      <OptimizedImage
+                        src="/images/isaca/icons/streering.svg"
                         alt="control"
                         width={16}
                         height={16}
@@ -169,8 +169,8 @@ export default function ProjectCapabilities({ data }) {
                       <span className="text-base text-zinc-600 font-light font-body">
                         {item.control}
                       </span>
-                      <Image
-                        src="/icons/streering.svg"
+                      <OptimizedImage
+                        src="/images/isaca/icons/streering.svg"
                         alt="control"
                         width={16}
                         height={16}
@@ -211,7 +211,7 @@ export default function ProjectCapabilities({ data }) {
                 className="flex flex-col items-center space-y-3 sm:space-y-4"
               >
                 {item.icon && (
-                  <Image
+                  <OptimizedImage
                     src={item.icon}
                     alt={item.title}
                     width={32}

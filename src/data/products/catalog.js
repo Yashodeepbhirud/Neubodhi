@@ -25,6 +25,7 @@ export const productCatalog = [
     description:
       "AI operational autonomous surface vehicle which detected the obstacle in the way with collusion avoidance system",
     href: "/products/isaca",
+    ogImage: "/images/isaca/isaca.png",
     media: heroImage(isacaProduct.heroSection.heroImage),
   },
   {
@@ -34,6 +35,7 @@ export const productCatalog = [
     description:
       "AI-powered industrial safety and surveillance platform for real-time monitoring and incident response.",
     href: "/products/securewatch",
+    ogImage: "/images/securewatch/herosection.png",
     media: heroImage(securewatchHeroSection.image),
   },
   {
@@ -43,7 +45,8 @@ export const productCatalog = [
     description:
       "A unified 3D platform for real-time port operations and asset monitoring",
     href: "/products/digital-twin",
-    media: heroImage(`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`),
+    ogImage: "/images/digital-twin/digital-twin-hero.png",
+    media: heroImage(`/images/digital-twin/${digitalTwinData.heroImage}`),
   },
   {
     slug: "neurogen",
@@ -70,7 +73,7 @@ export const productCatalog = [
     description:
       "An autonomous UGV platform for intelligent navigation and mission execution across challenging terrain",
     href: "/products/gbas",
-    media: heroImage("/images/gbas/gbas.svg"),
+    media: heroImage("/images/gbas/gazebo-world.svg"),
   },
   {
     slug: "aldds",
@@ -79,6 +82,7 @@ export const productCatalog = [
     description:
       "An integrated vision and acoustic intelligence platform for real-time LPG leak detection and monitoring",
     href: "/products/aldds",
+    ogImage: "/images/aldds/aldds-hero.png",
     media: heroImage(alddsHero.image),
   },
 ];

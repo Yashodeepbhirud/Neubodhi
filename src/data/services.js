@@ -12,7 +12,7 @@ const services = [
       title: "Robotics Systems Engineering",
       subtitle:
         "Designing intelligent, reliable robotic systems built for real-world deployment.",
-      background: "/images/bg3.svg",
+      background: "/images/services/robotics/bg3.svg",
       updatedAt: "Dec 2025",
     },
     introduction: {
@@ -32,22 +32,22 @@ const services = [
     applications: [
       {
         title: "Autonomous and unmanned platforms",
-        image: "/images/robotics-1.png",
+        image: "/images/services/robotics/robotics-1.png",
         alt: "Autonomous and unmanned platforms",
       },
       {
         title: "Industrial automation systems",
-        image: "/images/robotics-2.png",
+        image: "/images/services/robotics/robotics-2.png",
         alt: "Industrial automation systems",
       },
       {
         title: "Research and prototype platforms",
-        image: "/images/robotics-3.png",
+        image: "/images/services/robotics/robotics-3.png",
         alt: "Research and prototype platforms",
       },
       {
         title: "Marine and defense robotics",
-        image: "/images/robotics-4.png",
+        image: "/images/services/robotics/robotics-4.png",
         alt: "Marine and defense robotics",
       },
     ],
@@ -70,7 +70,7 @@ const services = [
       title: "AI Systems",
       subtitle:
         "Building intelligence that enables systems to sense, decide, and adapt.",
-      background: "/images/bg4.png",
+      background: "/images/services/ai/bg4.png",
       updatedAt: "Dec 2025",
     },
     introduction: {
@@ -90,27 +90,27 @@ const services = [
     applications: [
       {
         title: "Web platforms and portals",
-        image: "/images/digital-1.png",
+        image: "/images/services/ai/digital-1.png",
         alt: "Web platforms and portals",
       },
       {
         title: "Internal tools and admin panels",
-        image: "/images/digital-2.png",
+        image: "/images/services/ai/digital-2.png",
         alt: "Internal tools and admin panels",
       },
       {
         title: "Monitoring and reporting dashboards",
-        image: "/images/digital-3.png",
+        image: "/images/services/ai/digital-3.png",
         alt: "Monitoring and reporting dashboards",
       },
       {
         title: "Data visualization interfaces",
-        image: "/images/digital-4.png",
+        image: "/images/services/ai/digital-4.png",
         alt: "Data visualization interfaces",
       },
       {
         title: "Product websites and digital ecosystems",
-        image: "/images/digital-5.png",
+        image: "/images/services/ai/digital-5.png",
         alt: "Product websites and digital ecosystems",
       },
     ],
@@ -134,7 +134,7 @@ const services = [
       title: "Mechanical Systems & Design",
       subtitle:
         "Engineering robust mechanical systems that support intelligent platforms.",
-      background: "/images/bg5.svg",
+      background: "/images/services/mechanical/bg5.svg",
       updatedAt: "Dec 2025",
     },
     introduction: {
@@ -154,22 +154,22 @@ const services = [
     applications: [
       {
         title: "Autonomous and electric vessels",
-        image: "/images/mech-1.png",
+        image: "/images/services/mechanical/mech-1.png",
         alt: "Autonomous and electric vessels",
       },
       {
         title: "Robotic platforms and enclosures",
-        image: "/images/mech-2.png",
+        image: "/images/services/mechanical/mech-2.png",
         alt: "Robotic platforms and enclosures",
       },
       {
         title: "Industrial and field-deployed systems",
-        image: "/images/mech-3.png",
+        image: "/images/services/mechanical/mech-3.png",
         alt: "Industrial and field-deployed systems",
       },
       {
         title: "Custom engineering prototypes",
-        image: "/images/mech-4.png",
+        image: "/images/services/mechanical/mech-4.png",
         alt: "Custom engineering prototypes",
       },
     ],

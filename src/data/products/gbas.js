@@ -1,7 +1,7 @@
 export const gbasHero = {
   eyebrow: "GROUND BASED AUTONOMOUS SYSTEM",
   title: "GBAS",
-  video: "/videos/gbas-hero.mp4",
+  video: "/images/gbas/videos/gbas-hero.mp4",
   contentPosition: "bottom",
   showBottomGradient: true,
 };
@@ -75,7 +75,7 @@ export const gbasFeaturesSection = {
   heading: "What We Bought To The Product?",
   description:
     "An end-to-end ground autonomy platform developed in-house, combining environment perception, obstacle tracking, terrain assessment, route planning, and vehicle control for safe, reliable operation across challenging terrain.",
-  sectionBackgroundImage: "/rectangle23.svg",
+  sectionBackgroundImage: "/images/shared/rectangle23.svg",
   cards: gbasProductCards,
 };
 

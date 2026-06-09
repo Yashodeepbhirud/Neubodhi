@@ -1,4 +1,5 @@
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
+import HeroSpline from "@/components/home/HeroSpline";
 
 const HERO_TAGS = [
   "AI-FIRST PRODUCT",
@@ -11,20 +12,11 @@ export default function HomeSections() {
   return (
     <div className="w-full overflow-x-hidden lg:overflow-x-clip">
       {/* HERO SECTION — full-width shell; robot anchored to original max-w-7xl box */}
-      <section className="relative w-full min-h-[480px] sm:min-h-[520px] lg:min-h-[calc(100svh-140px)] lg:pb-0">
-        <div
-          className="hero-spline-stage pointer-events-none absolute inset-0 z-0 hidden overflow-visible lg:block"
-          aria-hidden
-        >
-          <iframe
-            src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
-            frameBorder="0"
-            allow="autoplay; fullscreen"
-            title="NeuBodhi robot"
-            className="spline-bg hero-spline"
-          />
-          <div className="hero-spline-watermark pointer-events-none absolute z-[999] h-10 w-[160px] rounded-[10px] bg-[#F8F8FF]" />
-        </div>
+      <section
+        className="relative w-full min-h-[480px] sm:min-h-[520px] lg:min-h-[calc(100svh-140px)] lg:pb-0"
+        aria-label="Artificial Intelligence and Robotics hero"
+      >
+        <HeroSpline />
 
         <div className="relative z-10 mx-auto flex w-full max-w-8xl flex-col px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:min-h-[calc(100svh-140px)] lg:pointer-events-none lg:pb-10 lg:pt-[60px]">
           <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:flex-1 lg:flex-col lg:pointer-events-auto animate-slide-in-left">

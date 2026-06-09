@@ -1,8 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { siteConfig } from "@/lib/seo/site";
 
 const COPYRIGHT_YEAR = new Date().getFullYear();
+
+const SOCIAL_LINKS = [
+  {
+    href: siteConfig.socialProfiles.linkedin,
+    label: "NeuBodhi on LinkedIn",
+    src: "/icons/linkedin.svg",
+    alt: "LinkedIn",
+    width: 24,
+    height: 24,
+  },
+  {
+    href: siteConfig.socialProfiles.youtube,
+    label: "NeuBodhi on YouTube",
+    src: "/icons/youtube.svg",
+    alt: "Youtube",
+    width: 30,
+    height: 30,
+  },
+];
 
 export default function Footer() {
   return (
@@ -32,33 +52,22 @@ export default function Footer() {
           </a> */}
 
           <div className="flex items-center gap-5">
-            <Link
-              href="https://www.linkedin.com/company/neubodhi/"
-              target="_blank"
-              aria-label="NeuBodhi on LinkedIn"
-            >
-              <Image
-                src="/icons/linkedin.svg"
-                alt="LinkedIn"
-                width={24}
-                height={24}
-                className="hover:opacity-80 transition"
-              />
-            </Link>
-
-            <Link
-              href="https://www.youtube.com/@NeuBodhi"
-              target="_blank"
-              aria-label="NeuBodhi on YouTube"
-            >
-              <Image
-                src="/icons/youtube.svg"
-                alt="Youtube"
-                width={30}
-                height={30}
-                className="hover:opacity-80 transition"
-              />
-            </Link>
+            {SOCIAL_LINKS.map((social) => (
+              <Link
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                aria-label={social.label}
+              >
+                <Image
+                  src={social.src}
+                  alt={social.alt}
+                  width={social.width}
+                  height={social.height}
+                  className="hover:opacity-80 transition"
+                />
+              </Link>
+            ))}
           </div>
         </div>
 

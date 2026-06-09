@@ -71,7 +71,7 @@ export const neurogenFeaturesSection = {
   heading: "What We Brought To The Product?",
   description:
     "We turned raw genset telemetry into a predictive decision-support platform. Instead of reacting to breakdowns, teams see anomalies as they emerge, get a remaining-useful-life estimate for every unit, and schedule maintenance proactively — cutting unplanned downtime while improving reliability, efficiency, and the lifespan of critical assets.",
-  backgroundImage: "/rectangle23.svg",
+  backgroundImage: "/images/shared/rectangle23.svg",
   cards: neurogenProductCards,
 };
 

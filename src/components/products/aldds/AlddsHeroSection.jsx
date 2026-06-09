@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
   PRODUCT_HERO_CONTENT_PT,
   PRODUCT_PAGE_SHELL,
@@ -13,7 +13,7 @@ export default function AlddsHeroSection({
   heading,
   headingLines,
   title,
-  image = "/aldds/aldds-hero.png",
+  image = "/images/aldds/aldds-hero.png",
   imageAlt = "ALDDS platform hero visual",
 }) {
   const eyebrow =
@@ -42,7 +42,7 @@ export default function AlddsHeroSection({
         </h1>
 
         <div className="relative z-10 mx-auto w-full max-w-[1040px] -mt-[calc(clamp(1.5rem,4.5vw,3.5rem)-28px)]">
-          <Image
+          <OptimizedImage
             src={image}
             alt={imageAlt}
             width={1800}

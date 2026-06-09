@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
+import LazyVideo from "@/components/ui/LazyVideo";
 import { FeatureAccordion } from "@/components/products/FeatureAccordion";
 import SectionHeadingDivider from "@/components/products/SectionHeadingDivider";
 import {
@@ -19,13 +20,12 @@ export default function ProjectHeroSection({ project }) {
       <div
         className={`relative mx-auto max-w-8xl overflow-hidden rounded-[40px] sm:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
       >
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
+        <LazyVideo
+          className="absolute inset-0 h-full w-full object-cover"
           src={hero.heroVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
+          preload="metadata"
+          rootMargin="0px"
+          aria-label={`${hero.heroTitle} ${hero.heroSubtitle} product demonstration video`}
         />
 
         <div className="relative z-10 flex h-full flex-col justify-end px-2 py-5 sm:px-4 sm:py-10">
@@ -80,12 +80,12 @@ style={{
 
           {hero.boatImage ? (
             <div className="hidden h-[420px] w-full items-center justify-center overflow-hidden rounded-3xl sm:flex sm:h-[470px]">
-              <Image
+              <OptimizedImage
                 src={hero.boatImage5}
                 alt="ISACA vessel"
                 width={1000}
                 height={812}
-                priority
+                sizes="(max-width: 1024px) 100vw, 500px"
                 className="h-full w-full object-contain"
               />
             </div>

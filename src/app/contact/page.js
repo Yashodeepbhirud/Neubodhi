@@ -24,7 +24,7 @@ export default function ContactPage() {
 
           <div className="relative hidden min-h-[320px] w-full min-w-0 overflow-hidden rounded-3xl lg:block lg:min-h-[480px] lg:rounded-[72px] xl:min-h-[560px]">
             <Image
-              src="/rectangle53.svg"
+              src="/images/contact/rectangle53.svg"
               alt="Partnership handshake"
               fill
               priority

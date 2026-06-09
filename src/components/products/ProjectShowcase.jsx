@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ProductSectionBadge from "@/components/products/ProductSectionBadge";
 
 function HighlightBanner({ highlight, className = "", variant }) {
@@ -13,13 +13,12 @@ function HighlightBanner({ highlight, className = "", variant }) {
   return (
     <div className={className}>
       <div className="relative min-h-[3px] w-full overflow-hidden rounded-[32px] sm:min-h-0 sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
-        <Image
+        <OptimizedImage
           src={highlight.backgroundImage}
           alt=""
           fill
-          priority
-    className="object-cover object-center sm:object-fill sm:object-top"
-          // sizes="(max-width: 1024px) 100vw, 1280px"
+          sizes="(max-width: 1024px) 100vw, 1280px"
+          className="object-cover object-center sm:object-fill sm:object-top"
         />
 
         <div
@@ -96,12 +95,12 @@ export default function ProjectShowcase({
         {pathImage && (
           <div className="relative -mx-4 mb-6 sm:-mx-6 sm:mb-8 lg:mx-0">
             <div className="relative mx-auto h-16 w-full sm:h-40 lg:h-[120px]">
-              <Image
+              <OptimizedImage
                 src={pathImage}
                 alt="Section divider"
                 fill
+                sizes="(max-width: 1024px) 100vw, 1200px"
                 className="object-contain"
-                priority
               />
             </div>
           </div>
@@ -125,13 +124,13 @@ export default function ProjectShowcase({
           </div>
           {/* CENTER IMAGE */}
           <div className="order-1 mx-auto flex w-full max-w-[min(100%,180px)] justify-center sm:max-w-md lg:order-2 lg:-ml-[140px] lg:h-[600px] lg:w-[700px] lg:max-w-none">
-            <Image
+            <OptimizedImage
               src={centerImage}
               alt="Project showcase"
               width={700}
               height={800}
+              sizes="(max-width: 1024px) 100vw, 700px"
               className="h-auto w-full object-contain"
-              priority
             />
           </div>
           {/* RIGHT FEATURES */}

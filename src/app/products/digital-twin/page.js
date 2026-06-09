@@ -9,19 +9,24 @@ import {
   WhatIsSection,
 } from "@/components/products/digital-twin/DigitalTwinSections";
 import { digitalTwinCtaSection, digitalTwinData } from "@/data/products/digital-twin";
+import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
+import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
-export const metadata = {
+export const metadata = createProductMetadata("digital-twin", {
   title: "Digital Twin | NeuBodhi",
   description:
     "JNPA Digital Twin is a browser-based 3D platform providing real-time operational visibility of Jawaharlal Nehru Port.",
-};
+});
 
 
 export default function DigitalTwinPage() {
   return (
     <main className="w-full overflow-x-hidden bg-[#f8f8ff]">
+      <PageSeoExtras
+        breadcrumbs={getProductBreadcrumbs("digital-twin", "Digital Twin")}
+      />
       <ProductCenteredTitleHero
         eyebrow={digitalTwinData.title}
         title="MONITORING"
@@ -29,7 +34,7 @@ export default function DigitalTwinPage() {
         sectionMinHeightClassName="min-h-0"
         eyebrowClassName="w-full pl-[0.6cqw] text-left font-display text-[clamp(1.125rem,2.5cqw,32px)] font-normal text-[#1b1b1b]"
         titleClassName="mt-[clamp(0.75rem,2cqw,1rem)] w-full whitespace-nowrap bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-left font-display text-[clamp(2.5rem,13.8cqw,174px)] font-bold leading-none text-transparent"
-        imageSrc={`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`}
+        imageSrc={`/images/digital-twin/${digitalTwinData.heroImage}`}
         imageAlt="JNPA Digital Twin monitoring dashboard"
         imageFill={false}
         imageWidth={1968}
