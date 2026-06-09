@@ -12,7 +12,9 @@ export default function ProjectHeroSection({ project }) {
   const hero = project.heroSection;
 
   return (
-    <section className={`w-full overflow-hidden pt-6 sm:pt-8 ${PRODUCT_PAGE_SHELL}`}>
+    <section
+      className={`w-full overflow-hidden pt-6 sm:pt-8 ${PRODUCT_PAGE_SHELL}`}
+    >
       {/* HERO VIDEO BANNER */}
       <div
         className={`relative mx-auto max-w-8xl overflow-hidden rounded-[40px] sm:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
