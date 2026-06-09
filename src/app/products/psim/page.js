@@ -34,8 +34,8 @@ export default function PsimPage() {
         <ProductWhatIsSection
           {...psimIntroSection}
           shellClassName={PAGE_SHELL}
-          className="w-full pt-14 pb-0 sm:pt-16 sm:pb-0"
-          descriptionClassName="mt-6 px-2 text-center font-body text-xl font-light leading-10 tracking-[1px] text-[#808080] sm:mt-8"
+          className="w-full pt-6 pb-0 sm:pt-16 sm:pb-0"
+          descriptionClassName="mt-2 sm:mt-6 px-2 text-center font-body text-xl font-light leading-10 tracking-[1px] text-[#808080] sm:mt-8"
         />
 
         <PsimFeatureTabsSection
