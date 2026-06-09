@@ -7,8 +7,8 @@ export default function ProductWhatIsSection({
   productName,
   description,
   shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
-  className = "w-full pt-20",
-  descriptionClassName = "mt-6 text-center font-body text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]",
+  className = "w-full pt-6",
+  descriptionClassName = "mt-1 text-center font-body text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]",
 }) {
   return (
     <section className={className}>
