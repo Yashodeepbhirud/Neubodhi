@@ -22,7 +22,7 @@ function HighlightPill({ label }) {
   );
 }
 
-export default function PsimChatbotSection({
+export default function SecurewatchChatbotSection({
   eyebrow,
   title,
   highlights = [],
