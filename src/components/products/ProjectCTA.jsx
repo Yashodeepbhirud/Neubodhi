@@ -44,7 +44,7 @@ export default function ProjectCTA({ data, size = "large" }) {
                   alt=""
                   fill
                   className="object-cover object-right"
-                  sizes="400px"
+                  sizes="200px"
                 />
               </div>
             ) : null}
