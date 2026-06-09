@@ -17,19 +17,19 @@ export default function ProductsPage() {
         PRODUCTS
       </span>
 
-      <div className="z-10 w-[320px] sm:w-[543px]">
-        <h1 className="heading-page mb-4 text-center">Our Products</h1>
-        <p className="text-lead text-center">
+      <div className="z-10 w-full max-w-[95vw] sm:max-w-[543px] px-4 text-center sm:px-0">
+        <h1 className="heading-page mb-4">Our Products</h1>
+        <p className="text-lead mx-auto max-w-[620px]">
           We build intelligent systems across robotics, AI, and digital
           platforms.
         </p>
       </div>
 
-      <ul className="z-10 grid w-full max-w-8xl grid-cols-1 justify-items-center gap-y-10 px-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:px-6 md:px-20 lg:gap-x-10 lg:gap-y-14">
+      <ul className="z-10 grid w-full max-w-8xl grid-cols-1 justify-items-center gap-y-8 px-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:px-6 md:px-20 lg:gap-x-10 lg:gap-y-14">
         {productCatalog.map((product) => (
           <li
             key={product.slug}
-            className="w-full max-w-[380px] sm:[&:nth-child(odd):last-child]:col-span-2 sm:[&:nth-child(odd):last-child]:justify-self-center"
+            className="w-full max-w-[95vw] sm:max-w-[500px] sm:[&:nth-child(odd):last-child]:col-span-2 sm:[&:nth-child(odd):last-child]:justify-self-center lg:[&:nth-child(odd):last-child]:col-span-2"
           >
             <ProductCard product={product} />
           </li>
