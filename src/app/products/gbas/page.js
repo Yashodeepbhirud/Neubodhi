@@ -9,6 +9,8 @@ import ProjectCTA from "@/components/products/ProjectCTA";
 import { gbasCtaSection } from "@/data/products/gbas";
 import FeatureAccordionSection from "@/components/products/FeatureAccordion";
 import FlowSection from "@/components/products/FlowSection";
+import RetrofittingHeroSection from "@/components/products/retrofitting/RetrofittingHeroSection";
+import { gbasHero } from "@/data/products/gbas";
 import {
   gbasApproachCards,
   gbasArchitectureSection,
@@ -29,21 +31,7 @@ export default function GBASPage() {
 
   return (
     <main className="w-full bg-[#f8f8ff]">
-      <ProductCenteredTitleHero
-        eyebrow="Ground Based Autonomous System"
-        title="GBAS"
-        eyebrowClassName="relative z-10 text-center font-display text-[min(2.5cqw,32px)] font-normal text-[#1b1b1b]"
-        sectionMinHeightClassName="min-h-0"
-        sectionClassName="[container-type:inline-size] overflow-hidden"
-        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center [container-type:inline-size] px-0 pb-0 pt-[clamp(2.25rem,7.5cqw,5.5rem)]"
-        titleClassName="relative z-10 mt-[min(calc(10.5cqw*0.107),1rem)] bg-gradient-to-r from-[#2d3447] to-[#4a4e85] bg-clip-text text-center font-display text-[min(10.5cqw,150px)] font-bold leading-none text-transparent"
-        imageSrc="/images/gbas/hero-laptop.svg"
-        imageAlt="GBAS vehicle"
-        imageClassName="object-contain object-bottom"
-        gradientClassName="bg-gradient-to-b from-[#f8f8ff] via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#d4d4d4]"
-        mediaSpacingClassName="mt-0"
-        mediaHeightClassName="relative z-30 mx-auto w-full max-w-[min(calc(10.5cqw*7.27),1100px)] h-[min(calc(10.5cqw*4.4),660px)] -translate-y-[min(calc(10.5cqw*0.42),4rem)] mb-[calc(-1*min(calc(10.5cqw*0.42),4rem))] leading-[0]"
-      />
+      <RetrofittingHeroSection {...gbasHero} />
 
       {/* What is GBAS */}
       <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">

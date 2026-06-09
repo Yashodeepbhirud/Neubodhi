@@ -1,3 +1,11 @@
+export const gbasHero = {
+  eyebrow: "GROUND BASED AUTONOMOUS SYSTEM",
+  title: "GBAS",
+  video: "/videos/gbas-hero.mp4",
+  contentPosition: "bottom",
+  showBottomGradient: true,
+};
+
 export const gbasApproachCards = [
   {
     title: "Perceive",
