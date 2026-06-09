@@ -10,16 +10,16 @@ const HERO_TAGS = [
 
 export default function HomeSections() {
   return (
-    <div className="w-full overflow-x-hidden lg:overflow-x-clip">
+    <div className="w-full overflow-x-hidden lg:overflow-x-visible">
       {/* HERO SECTION — full-width shell; robot anchored to original max-w-7xl box */}
       <section
-        className="relative w-full min-h-[480px] sm:min-h-[520px] lg:min-h-[calc(100svh-140px)] lg:pb-0"
+        className="relative w-full min-h-[480px] overflow-x-clip sm:min-h-[520px] lg:min-h-[calc(100svh-140px)] lg:overflow-visible lg:pb-0"
         aria-label="Artificial Intelligence and Robotics hero"
       >
         <HeroSpline />
 
         <div className="relative z-10 mx-auto flex w-full max-w-8xl flex-col px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:min-h-[calc(100svh-140px)] lg:pointer-events-none lg:pb-10 lg:pt-[60px]">
-          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:flex-1 lg:flex-col lg:pointer-events-auto animate-slide-in-left">
+          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:min-h-0 lg:flex-1 lg:justify-between lg:gap-y-12 xl:gap-y-20 lg:pointer-events-auto animate-slide-in-left">
             <div className="w-full shrink-0">
               <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
 
@@ -42,7 +42,7 @@ export default function HomeSections() {
               </div>
             </div>
 
-            <div className="mt-10 visible w-full max-w-[580px] shrink-0 lg:mt-auto lg:pb-0">
+            <div className="mt-10 w-full max-w-[580px] shrink-0 lg:mt-0 lg:pb-2">
               <p className="font-display text-base font-normal text-zinc-900 break-words">
                 WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
               </p>

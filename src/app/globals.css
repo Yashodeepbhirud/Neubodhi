@@ -175,34 +175,46 @@ body,
   z-index: 0; 
 }
 
-/* Home hero — Spline robot scales with viewport (lg+ only) */
+/* Home hero — Spline robot bottom-anchored, full-width stage (lg+ only) */
 @media (min-width: 1024px) {
   .hero-spline-stage {
-    /* Match max-w-8xl content shell */
-    left: 50%;
-    right: auto;
-    width: min(100%, 88rem);
-    transform: translateX(-50%);
-    --hero-robot-right: clamp(-14rem, calc(-12rem + 6vw), -7rem);
-    /* Patch tracks iframe corner; negative offset = slightly further right */
-    --hero-watermark-right: calc(var(--hero-robot-right) + 1rem);
+    inset: 0;
+    width: 100%;
   }
 
-  .hero-spline-stage .spline-bg.hero-spline {
-    inset: auto;
+  .hero-spline-frame {
+    position: absolute;
     bottom: 0;
-    left: auto;
-    top: auto;
-    right: var(--hero-robot-right);
-    width: clamp(28rem, 38vw, 50rem);
-    height: clamp(26rem, calc(100svh - 11rem), calc(100svh - 7.5rem));
-    max-width: none;
-    max-height: none;
+    overflow: visible;
+    pointer-events: none;
+    transform-origin: bottom right;
+  }
+
+  /* Wider/taller iframe gives Spline more canvas so arms are not clipped */
+  .hero-spline-iframe {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 120%;
+    height: 112%;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .hero-spline-iframe--ready {
+    opacity: 1;
   }
 
   .hero-spline-watermark {
-    bottom: 1.25rem;
-    right: var(--hero-watermark-right);
+    position: absolute;
+    z-index: 5;
+    border-radius: 10px;
+    background-color: #f8f8ff;
+    box-shadow: 0 0 0 4px #f8f8ff;
+    pointer-events: none;
   }
 }
 
