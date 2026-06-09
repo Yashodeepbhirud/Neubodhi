@@ -175,6 +175,37 @@ body,
   z-index: 0; 
 }
 
+/* Home hero — Spline robot scales with viewport (lg+ only) */
+@media (min-width: 1024px) {
+  .hero-spline-stage {
+    /* Match max-w-8xl content shell */
+    left: 50%;
+    right: auto;
+    width: min(100%, 88rem);
+    transform: translateX(-50%);
+    --hero-robot-right: clamp(-14rem, calc(-12rem + 6vw), -7rem);
+    /* Patch tracks iframe corner; negative offset = slightly further right */
+    --hero-watermark-right: calc(var(--hero-robot-right) + 1rem);
+  }
+
+  .hero-spline-stage .spline-bg.hero-spline {
+    inset: auto;
+    bottom: 0;
+    left: auto;
+    top: auto;
+    right: var(--hero-robot-right);
+    width: clamp(28rem, 38vw, 50rem);
+    height: clamp(26rem, calc(100svh - 11rem), calc(100svh - 7.5rem));
+    max-width: none;
+    max-height: none;
+  }
+
+  .hero-spline-watermark {
+    bottom: 1.25rem;
+    right: var(--hero-watermark-right);
+  }
+}
+
 /* Overlay content */
 .content {
   position: relative;

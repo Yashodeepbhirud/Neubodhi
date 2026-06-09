@@ -9,24 +9,25 @@ const HERO_TAGS = [
 
 export default function HomeSections() {
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full overflow-x-hidden lg:overflow-x-clip">
       {/* HERO SECTION — full-width shell; robot anchored to original max-w-7xl box */}
-      <section className="relative w-full min-h-[480px] sm:min-h-[520px] lg:min-h-[calc(100vh-140px)] lg:pb-0">
-        <div className="absolute inset-x-0 top-0 bottom-0 hidden lg:block">
-          <div className="relative mx-auto h-full w-full max-w-7xl overflow-visible">
-            <iframe
-              src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
-              frameBorder="0"
-              allow="autoplay; fullscreen"
-              title="NeuBodhi robot"
-              className="spline-bg z-0 lg:!inset-auto lg:!bottom-0 lg:!left-auto lg:!right-[-37%] lg:!top-auto lg:!block lg:!h-[112%] lg:!max-h-[1020px] lg:!translate-y-0"
-            />
-            <div className="pointer-events-none absolute bottom-5 -right-114 z-[999] h-9 w-[150px] bg-[#F8F8FF] rounded-[10px]" />
-          </div>
+      <section className="relative w-full min-h-[480px] sm:min-h-[520px] lg:min-h-[calc(100svh-140px)] lg:pb-0">
+        <div
+          className="hero-spline-stage pointer-events-none absolute inset-0 z-0 hidden overflow-visible lg:block"
+          aria-hidden
+        >
+          <iframe
+            src="https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/"
+            frameBorder="0"
+            allow="autoplay; fullscreen"
+            title="NeuBodhi robot"
+            className="spline-bg hero-spline"
+          />
+          <div className="hero-spline-watermark pointer-events-none absolute z-[999] h-10 w-[160px] rounded-[10px] bg-[#F8F8FF]" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-8xl px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:pointer-events-none lg:pt-[60px]">
-          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:min-h-[calc(100vh-200px)] lg:pointer-events-auto animate-slide-in-left">
+        <div className="relative z-10 mx-auto flex w-full max-w-8xl flex-col px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:min-h-[calc(100svh-140px)] lg:pointer-events-none lg:pb-10 lg:pt-[60px]">
+          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:flex-1 lg:flex-col lg:pointer-events-auto animate-slide-in-left">
             <div className="w-full shrink-0">
               <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
 
@@ -49,7 +50,7 @@ export default function HomeSections() {
               </div>
             </div>
 
-            <div className="mt-10 visible w-full max-w-[580px] shrink-0 lg:block lg:mt-auto lg:pt-16 lg:pb-12">
+            <div className="mt-10 visible w-full max-w-[580px] shrink-0 lg:mt-auto lg:pb-0">
               <p className="font-display text-base font-normal text-zinc-900 break-words">
                 WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
               </p>
