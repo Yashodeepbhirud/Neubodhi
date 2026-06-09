@@ -59,7 +59,7 @@ export default function AboutPage() {
                 className="
                   absolute top-1/2 z-10 flex -translate-y-1/2 items-center justify-center
                   rounded-full bg-[#151515]
-                  right-0 translate-x-1/2
+                  right-2 translate-x-7
                   h-16 w-16
                   sm:h-20 sm:w-20
                   lg:right-[-40px] lg:h-[120px] lg:w-[185px] lg:translate-x-0
