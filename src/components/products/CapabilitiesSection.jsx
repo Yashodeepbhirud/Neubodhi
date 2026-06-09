@@ -33,6 +33,7 @@ export default function CapabilitiesSection({
               <h2 className="text-center font-display text-[26px] font-semibold leading-[1.15] text-[#1b1b1b] sm:text-[34px] sm:leading-[50px] lg:text-[40px]">
                 {title}
               </h2>
+              <SectionHeadingDivider />
             </div>
             {description && (
               <p className="w-full max-w-full px-1 text-center font-light text-base font-light leading-[1.52] text-[#808080] sm:px-0 sm:text-lg lg:text-xl">

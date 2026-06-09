@@ -23,7 +23,7 @@ export const productCatalog = [
     name: "ISACA",
     tagline: "Autonomous Surface Vessel",
     description:
-      "AI operational autonomous surface vessel that detects obstacles in its path with a collision avoidance system.",
+      "AI operational autonomous surface vehicle which detected the obstacle in the way with collusion avoidance system",
     href: "/products/isaca",
     media: heroImage(isacaProduct.heroSection.heroImage),
   },
@@ -32,16 +32,16 @@ export const productCatalog = [
     name: "SECUREWATCH",
     tagline: "SECUREWATCH",
     description:
-      "AI-powered industrial safety and surveillance platform for real-time monitoring and incident response.",
+      "A production-ready AI surveillance platform for real-time monitoring and automated incident response",
     href: "/products/psim",
     media: heroImage(psimHeroSection.image),
   },
   {
     slug: "digital-twin",
-    name: "Digital Twin",
+    name: "JNPA - DIGITAL TWIN",
     tagline: "Battery & energy intelligence",
     description:
-      "Live digital twin platform for battery and energy systems with telemetry, analytics, and operational visibility.",
+      "A unified 3D platform for real-time port operations and asset monitoring",
     href: "/products/digital-twin",
     media: heroImage(`/jnpaDIgitalTwin/${digitalTwinData.heroImage}`),
   },
@@ -50,16 +50,16 @@ export const productCatalog = [
     name: "Neurogen",
     tagline: "Neural systems platform",
     description:
-      "Predictive maintenance and anomaly detection for generator sets with continuous telemetry and RUL intelligence.",
+      "AI-powered predictive maintenance and anomaly detection for real-time asset monitoring",
     href: "/products/neurogen",
     media: heroImage(neurogenIntroSection.heroImage),
   },
   {
     slug: "retrofitting",
-    name: "Retrofitting",
+    name: "ELECTRIC BOAT RETROFITTINGS",
     tagline: "Fleet modernization",
     description:
-      "Integrated marine electrification platform combining electric propulsion, smart power management, and renewable energy harvesting.",
+      "A complete retrofit solution for converting conventional boats into intelligent electric vessels",
     href: "/products/retrofitting",
     media: heroImage(nmesHero.image),
   },
@@ -68,7 +68,7 @@ export const productCatalog = [
     name: "GBAS",
     tagline: "Ground-based augmentation",
     description:
-      "End-to-end ground autonomy platform combining perception, terrain assessment, route planning, and vehicle control.",
+      "An autonomous UGV platform for intelligent navigation and mission execution across challenging terrain",
     href: "/products/gbas",
     media: heroImage("/images/gbas/gbas.svg"),
   },
@@ -77,7 +77,7 @@ export const productCatalog = [
     name: "ALDDS",
     tagline: "LPG leak detection & monitoring",
     description:
-      "Intelligent post-filling inspection with acoustic leak detection and real-time operational visibility for LPG safety.",
+      "An integrated vision and acoustic intelligence platform for real-time LPG leak detection and monitoring",
     href: "/products/aldds",
     media: heroImage(alddsHero.image),
   },
