@@ -18,7 +18,9 @@ const nextConfig = {
     return [
       { source: '/projects', destination: '/products', permanent: true },
       { source: '/projects/:path*', destination: '/products/:path*', permanent: true },
-      { source: '/psim', destination: '/products/psim', permanent: true },
+      { source: '/securewatch', destination: '/products/securewatch', permanent: true },
+      { source: '/products/psim', destination: '/products/securewatch', permanent: true },
+      { source: '/psim', destination: '/products/securewatch', permanent: true },
       { source: '/digital-twin', destination: '/products/digital-twin', permanent: true },
       { source: '/neurogen', destination: '/products/neurogen', permanent: true },
       { source: '/gbas', destination: '/products/gbas', permanent: true },

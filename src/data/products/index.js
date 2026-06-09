@@ -5,5 +5,5 @@ export * from "./digital-twin";
 export * from "./gbas";
 export * from "./aldds";
 export * from "./neurogen";
-export * from "./psim";
+export * from "./securewatch";
 export * from "./retrofitting";

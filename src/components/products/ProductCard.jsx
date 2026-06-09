@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
   const mediaFrameClass =
     media.fit === "contain"
       ? "bg-gradient-to-b from-[#f8f8ff] via-[#eef2ff] to-[#e8ebf5]"
-      : "bg-black";
+      : "bg-[#f8f8ff] sm:bg-black";
 
   return (
     <Link href={href} className="group block w-full">

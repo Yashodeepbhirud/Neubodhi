@@ -1,5 +1,5 @@
 /**
- * Section eyebrow pill — PSIM pipeline spec (shared on all product pages).
+ * Section eyebrow pill — securewatch pipeline spec (shared on all product pages).
  * rounded-full · bg #efeff5 · px-6 py-3 · 13px medium · #5e5e66
  */
 export default function ProductSectionBadge({ children, className = "" }) {

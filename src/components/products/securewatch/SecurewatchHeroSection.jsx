@@ -6,7 +6,7 @@ import {
   PRODUCT_PAGE_SHELL,
 } from "@/components/products/productHeroShared";
 
-export default function PsimHeroSection({
+export default function SecurewatchHeroSection({
   eyebrow = "Artificial Intelligence for",
   title = "SURVEILLANCE",
   year ="" ,

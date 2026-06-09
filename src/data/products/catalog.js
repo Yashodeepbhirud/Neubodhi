@@ -1,5 +1,5 @@
 import isacaProduct from "./isaca";
-import { psimHeroSection } from "./psim";
+import { securewatchHeroSection } from "./securewatch";
 import { digitalTwinData } from "./digital-twin";
 import { nmesHero } from "./retrofitting";
 import { alddsHero } from "./aldds";
@@ -28,13 +28,13 @@ export const productCatalog = [
     media: heroImage(isacaProduct.heroSection.heroImage),
   },
   {
-    slug: "psim",
+    slug: "securewatch",
     name: "SECUREWATCH",
     tagline: "SECUREWATCH",
     description:
-      "A production-ready AI surveillance platform for real-time monitoring and automated incident response",
-    href: "/products/psim",
-    media: heroImage(psimHeroSection.image),
+      "AI-powered industrial safety and surveillance platform for real-time monitoring and incident response.",
+    href: "/products/securewatch",
+    media: heroImage(securewatchHeroSection.image),
   },
   {
     slug: "digital-twin",

@@ -33,11 +33,13 @@ export default function ProjectHeroSection({ project }) {
             <h1
  className="
   w-full
-  text-center
+  text-left
   font-display
   font-bold
   text-neutral-50
-  tracking-[-0.01em]
+  tracking-[0.05em]
+  md:tracking-[-0.07em]
+  lg:tracking-[0.0em]
 "
 style={{
   fontSize: "clamp(2rem, 10vw, 12rem)",

@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
-export default function PsimFeatureTabsSection({
+export default function SecurewatchFeatureTabsSection({
   tabs = [],
   className = "relative overflow-hidden bg-[#F3F2F8] pb-14 sm:pb-20",
   tabsClassName = "mt-8 sm:mt-10",

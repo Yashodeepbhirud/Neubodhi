@@ -1,23 +1,23 @@
-export const psimHeroSection = {
+export const securewatchHeroSection = {
   eyebrow: "Artificial Intelligence for",
   title: "SECUREWATCH",
   image: "/images/herosection.png",
   imageAlt: "Surveillance AI dashboard",
 };
 
-export const psimIntroSection = {
+export const securewatchIntroSection = {
   titlePrefix: "What is a",
   productName: "SECUREWATCH",
   description: "AI-Powered Industrial Safety & Surveillance Platform",
 };
 
-export const psimFeatureTabs = [
+export const securewatchFeatureTabs = [
   {
     title: "Smart Portal",
     icon: "/icons/smart-portal-icon.svg",
     image: "/images/smart-portal.png",
     description:
-      "Surveillance AI v3 is a full-stack, AI-powered surveillance platform that processes multi- camera RTSP feeds in real time using NVIDIA Triton-hosted YOLO models",
+      "Securewatch AI v3 is a full-stack, AI-powered surveillance platform that processes multi- camera RTSP feeds in real time using NVIDIA Triton-hosted YOLO models",
   },
   {
     title: "Advanced Modules",
@@ -42,7 +42,7 @@ export const psimFeatureTabs = [
   },
 ];
 
-export const psimFeaturesData = {
+export const securewatchFeaturesData = {
   heading: "Key Platform Highlights",
   description:
     "A snapshot of the platform's key capabilities, operational scale, and real-time monitoring performance",
@@ -71,7 +71,7 @@ export const psimFeaturesData = {
   ],
 };
 
-export const psimCoreFeatureDescriptions = {
+export const securewatchCoreFeatureDescriptions = {
   "Real-Time Multi-Camera Analytics":
     "Processes multiple RTSP camera feeds in parallel with live AI inference for instant safety and security insights.",
   "Helmet/Hardhat Violation Detection":
@@ -90,14 +90,14 @@ export const psimCoreFeatureDescriptions = {
     "Exports incident and analytics data in standard formats for audits and reporting.",
 };
 
-export const psimCoreFeatures = Object.keys(psimCoreFeatureDescriptions);
+export const securewatchCoreFeatures = Object.keys(securewatchCoreFeatureDescriptions);
 
-export const psimCoreFeatureItems = psimCoreFeatures.map((title) => ({
+export const securewatchCoreFeatureItems = securewatchCoreFeatures.map((title) => ({
   title,
-  description: psimCoreFeatureDescriptions[title],
+  description: securewatchCoreFeatureDescriptions[title],
 }));
 
-export const psimChatbotSection = {
+export const securewatchChatbotSection = {
   eyebrow: "Introducing our own smart",
   title: "Chatbot",
   highlights: [
@@ -112,7 +112,7 @@ export const psimChatbotSection = {
   imageAlt: "SAI chatbot preview",
 };
 
-export const psimPipelineSection = {
+export const securewatchPipelineSection = {
   vision: {
     badge: "How we detect?",
     title: "Vision Inference Pipeline",
@@ -167,7 +167,7 @@ export const psimPipelineSection = {
   },
 };
 
-export const psimCtaSection = {
+export const securewatchCtaSection = {
   backgroundImage: "/images/cta.png",
   title: "Secure Your Organization Now",
   description:
@@ -176,24 +176,24 @@ export const psimCtaSection = {
   buttonLink: "/contact",
 };
 
-/** @deprecated Use psimFeaturesData.cards */
-export const psimStats = psimFeaturesData.cards;
+/** @deprecated Use securewatchFeaturesData.cards */
+export const securewatchStats = securewatchFeaturesData.cards;
 
-/** @deprecated Use psimChatbotSection.highlights */
-export const psimChatbotHighlights = psimChatbotSection.highlights;
+/** @deprecated Use securewatchChatbotSection.highlights */
+export const securewatchChatbotHighlights = securewatchChatbotSection.highlights;
 
-/** @deprecated Use psimPipelineSection incident block */
-export const psimPipelineDetails = [
+/** @deprecated Use securewatchPipelineSection incident block */
+export const securewatchPipelineDetails = [
   {
     title: "Smart Detect",
-    description: psimPipelineSection.incident.description,
+    description: securewatchPipelineSection.incident.description,
   },
   {
     title: "Incident Intelligence Engine",
-    description: psimPipelineSection.incident.description,
+    description: securewatchPipelineSection.incident.description,
   },
   {
     title: "Sensor Telemetry & Monitoring",
-    description: psimPipelineSection.sensors.description,
+    description: securewatchPipelineSection.sensors.description,
   },
 ];

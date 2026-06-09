@@ -43,7 +43,7 @@ function IconStat({ icon, iconAlt, title, description }) {
   );
 }
 
-export default function PsimPipelineSection({ vision, incident, sensors }) {
+export default function SecurewatchPipelineSection({ vision, incident, sensors }) {
   return (
     <section className="overflow-hidden bg-[#f5f5fa] py-20">
       <div className={PAGE_SHELL}>

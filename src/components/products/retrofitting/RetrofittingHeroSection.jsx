@@ -9,28 +9,51 @@ export default function RetrofittingHeroSection({
   title = "RETROFITTING",
   image = "/images/retrofitting/hero.png",
   imageAlt = "Solar-equipped electric boat on open water",
+  video = null,
+  contentPosition = "top",
+  showBottomGradient = false,
 }) {
   return (
-    <section className="w-full bg-gradient-to-b from-[#F8F8FF] from-0% via-[rgba(223, 235, 255, 0.50)] via-[54.327%] to-[#DEFBF3] to-100% pt-6 sm:pt-8">
+    <section className="w-full  pt-6 sm:pt-8">
       <div className={PRODUCT_PAGE_SHELL}>
         <div
           className={`relative w-full overflow-hidden rounded-[24px] sm:rounded-[32px] lg:rounded-[72px] ${PRODUCT_HERO_BANNER_HEIGHT}`}
         >
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            priority
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover"
-          />
+          {video ? (
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+            >
+              <source src={video} type="video/mp4" />
+            </video>
+          ) : (
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover"
+            />
+          )}
+
+          {showBottomGradient && (
+            <div
+              className="absolute bottom-0 left-0 right-0 h-[40%] bg-gradient-to-t from-[#161C2D] via-[#081330]/70 to-transparent"
+              aria-hidden
+            />
+          )}
 
           <div
-            className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/35"
-            aria-hidden
-          />
-
-          <div className="relative z-10 flex min-h-[inherit] flex-col items-center justify-start px-4 py-14 text-start sm:py-12 lg:py-18">
+            className={`relative z-10 flex h-full flex-col items-center px-4 text-center ${
+              contentPosition === "bottom"
+                ? "justify-end pt-36 sm:pt-106 lg:pt-134"
+                : "justify-start pt-14 sm:pt-12 lg:pt-18"
+            }`}
+          >
             <p className="font-display text-xl font-normal leading-none text-white sm:text-2xl lg:text-[32px]">
               {eyebrow}
             </p>

@@ -1,8 +1,6 @@
 export const alddsHero = {
   heading: "Data Collection & Leak Detection Platform",
   title: "ALDDS",
-  description:
-    "Enhancing LPG safety through intelligent post-filling inspection, acoustic leak detection, and real-time operational visibility",
   image: "/aldds/aldds-hero.png",
   imageAlt: "ALDDS platform dashboard on production hardware",
 };
