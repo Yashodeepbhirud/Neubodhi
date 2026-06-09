@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { usePathname } from "next/navigation";
@@ -33,6 +32,24 @@ const navItems = [
   { name: "Contact", href: "/contact" },
 ];
 
+function ServiceIcon({ src, alt, size = 24, active }) {
+  return (
+    <span
+      role="img"
+      aria-label={alt}
+      className={`inline-block shrink-0 transition-colors [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center] [-webkit-mask-size:contain] [-webkit-mask-repeat:no-repeat] [-webkit-mask-position:center] ${
+        active ? "bg-[#1B1B1B]" : "bg-[#9B9B9B] group-hover:bg-[#1B1B1B]"
+      }`}
+      style={{
+        width: size,
+        height: size,
+        maskImage: `url(${src})`,
+        WebkitMaskImage: `url(${src})`,
+      }}
+    />
+  );
+}
+
 function NavChevron({ open }) {
   return (
     <svg
@@ -56,17 +73,11 @@ function ServiceMenuItem({ item, active }) {
   return (
     <Link
       href={item.href}
-      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[#F1F1FA] ${
+      className={`group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[#F1F1FA] ${
         active ? "text-[#1B1B1B]" : "text-nav-muted hover:text-[#1B1B1B]"
       }`}
     >
-      <Image
-        src={item.icon}
-        width={24}
-        height={24}
-        alt={item.name}
-        className="text-slate-700"
-      />
+      <ServiceIcon src={item.icon} alt={item.name} active={active} />
       <span>{item.name}</span>
     </Link>
   );
@@ -222,17 +233,17 @@ export default function Navbar() {
                             setMobileOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className={`inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-body transition-colors hover:bg-[#F1F1FA] ${
+                          className={`group inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-normal font-body transition-colors hover:bg-[#F1F1FA] ${
                             isActive(subItem.href)
                               ? "text-[#1B1B1B]"
                               : "text-nav-muted hover:text-[#1B1B1B]"
                           }`}
                         >
-                          <Image
+                          <ServiceIcon
                             src={subItem.icon}
-                            width={16}
-                            height={16}
                             alt={`${subItem.name} icon`}
+                            size={16}
+                            active={isActive(subItem.href)}
                           />
                           {subItem.name}
                         </Link>
