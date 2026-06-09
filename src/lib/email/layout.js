@@ -1,4 +1,4 @@
-import { LOGO_CID } from "@/lib/email/logo-attachment";
+import { getEmailLogoUrl } from "@/lib/email/logo-url";
 import { escapeHtml } from "@/lib/email/utils";
 
 const PAGE_BG = "#F3F3F5";
@@ -35,10 +35,12 @@ const EMAIL_STYLES = `
   }
 `;
 
-function buildLogoImage(width = 148, alt = "NeuBodhi") {
+function buildLogoImage(width = 148, alt = "NeuBodhi", siteUrl = DEFAULT_SITE_URL) {
+  const logoUrl = escapeHtml(getEmailLogoUrl(siteUrl));
+
   return `
     <img
-      src="cid:${LOGO_CID}"
+      src="${logoUrl}"
       width="${width}"
       alt="${escapeHtml(alt)}"
       draggable="false"

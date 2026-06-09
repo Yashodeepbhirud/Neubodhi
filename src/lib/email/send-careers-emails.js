@@ -6,7 +6,6 @@ import {
   buildCareersSubmissionEmailHtml,
   buildCareersSubmissionEmailText,
 } from "@/lib/email/careers-templates";
-import { loadLogoAttachment } from "@/lib/email/logo-attachment";
 import { getSmtpTransporter } from "@/lib/email/smtp-transporter";
 
 export async function sendCareersEmails({
@@ -16,7 +15,6 @@ export async function sendCareersEmails({
   resumeAttachment,
   applicationFields,
 }) {
-  const logoAttachment = await loadLogoAttachment();
   const transporter = getSmtpTransporter();
   const { name, position } = applicationFields;
 
@@ -30,7 +28,7 @@ export async function sendCareersEmails({
     subject: adminSubject,
     html: buildCareersSubmissionEmailHtml(applicationFields),
     text: buildCareersSubmissionEmailText(applicationFields),
-    attachments: [logoAttachment, resumeAttachment],
+    attachments: [resumeAttachment],
   });
 
   const acknowledgementMail = transporter.sendMail({
@@ -46,7 +44,6 @@ export async function sendCareersEmails({
       name,
       position,
     }),
-    attachments: [logoAttachment],
   });
 
   const results = await Promise.allSettled([

@@ -6,7 +6,6 @@ import {
   buildContactSubmissionEmailHtml,
   buildContactSubmissionEmailText,
 } from "@/lib/email/contact-templates";
-import { loadLogoAttachment } from "@/lib/email/logo-attachment";
 import { getSmtpTransporter } from "@/lib/email/smtp-transporter";
 
 export async function sendContactEmails({
@@ -17,9 +16,7 @@ export async function sendContactEmails({
   subject,
   message,
 }) {
-  const logoAttachment = await loadLogoAttachment();
   const transporter = getSmtpTransporter();
-  const mailAttachments = [logoAttachment];
   const adminSubject = buildContactAdminEmailSubject({ name, subject });
   const ackSubject = buildContactAckEmailSubject({ subject });
 
@@ -30,7 +27,6 @@ export async function sendContactEmails({
     subject: adminSubject,
     html: buildContactSubmissionEmailHtml({ name, email, subject, message }),
     text: buildContactSubmissionEmailText({ name, email, subject, message }),
-    attachments: mailAttachments,
   });
 
   const acknowledgementMail = transporter.sendMail({
@@ -44,7 +40,6 @@ export async function sendContactEmails({
       message,
     }),
     text: buildContactAcknowledgementEmailText({ name, subject, message }),
-    attachments: mailAttachments,
   });
 
   const results = await Promise.allSettled([
