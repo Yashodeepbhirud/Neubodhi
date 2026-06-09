@@ -81,7 +81,7 @@ export default function ProjectCapabilities({ data }) {
             {/* RIGHT SIDE - Boat visual (optional background; ISACA: boat only) */}
             {topCards[0]?.boatImage && (
               <div
-                className={`relative flex h-[520px] w-full max-w-[700px] items-center justify-center overflow-visible lg:mx-0 lg:w-[700px] ${data.hideTopVisualOnMobile ? "hidden lg:flex" : ""}`}
+                className={`relative flex h-[520px] w-full items-center justify-center overflow-visible ${data.hideTopVisualOnMobile ? "hidden lg:flex" : ""}`}
               >
                 {topCards[0].backgroundImage ? (
                   <Image
@@ -102,7 +102,7 @@ export default function ProjectCapabilities({ data }) {
                   className={
                     topCards[0].backgroundImage
                       ? "absolute top-1/2 -left-68 z-20 h-auto w-[150%] max-w-none -translate-y-1/2 object-contain"
-                      : "relative z-10 h-auto w-full max-w-[620px] object-contain"
+                      : "relative z-10 h-auto w-full max-w-full object-contain"
                   }
                 />
               </div>
