@@ -116,7 +116,7 @@ function FeatureAccordionItem({ item, index, isOpen, onToggle, panelId }) {
 }
 
 /**
- * Feature accordion — one visual style; use `columns` for layout (1 = ISACA hero, 2 = GBAS / PSIM).
+ * Feature accordion — one visual style; use `columns` for layout (1 = ISACA hero, 2 = GBAS / securewatch).
  *
  * @param {{ title: string, description: string }[]} items
  * @param {1 | 2} [columns]
@@ -156,7 +156,7 @@ export function FeatureAccordion({
 }
 
 /**
- * Section wrapper with optional centered title (GBAS / PSIM pattern).
+ * Section wrapper with optional centered title (GBAS / securewatch pattern).
  */
 export function FeatureAccordionSection({
   title,

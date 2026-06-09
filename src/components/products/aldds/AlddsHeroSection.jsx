@@ -13,7 +13,6 @@ export default function AlddsHeroSection({
   heading,
   headingLines,
   title,
-  description,
   image = "/aldds/aldds-hero.png",
   imageAlt = "ALDDS platform hero visual",
 }) {
@@ -22,47 +21,36 @@ export default function AlddsHeroSection({
 
   return (
     <section
-      className="relative w-full overflow-hidden [container-type:inline-size]"
+      className="relative w-full overflow-hidden"
       style={{ background: ALDDS_HERO_GRADIENT }}
     >
       <div
-        className={`${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} pb-[calc(1.5cqw+2.5cqw-12px)]`}
+        className={`${PRODUCT_PAGE_SHELL} ${PRODUCT_HERO_CONTENT_PT} flex flex-col items-center pb-0`}
       >
-        <div className="relative -mt-[clamp(2rem,5vw,5rem)] aspect-[1440/760] min-w-0 [container-type:inline-size]">
-          <div className="absolute left-0 top-[8cqw] z-10 flex w-[58cqw] flex-col items-start text-left">
-            <p className="whitespace-nowrap font-display text-[2.35cqw] font-medium leading-snug text-[#1b1b1b]">
-              {eyebrow}
-            </p>
-            <h1
-              className="mt-[1cqw] bg-gradient-to-r from-[#202F44] to-[#2D4E7C] bg-clip-text font-display font-bold leading-none text-transparent"
-              style={{
-                fontSize: "12cqw",
-                lineHeight: 0.95,
-              }}
-            >
-              {title}
-            </h1>
-            {description ? (
-              <p className="mt-[2cqw] max-w-xl font-body text-[1.35cqw] font-light leading-relaxed text-[#808080]">
-                {description}
-              </p>
-            ) : null}
-          </div>
+        <p className="max-w-[min(100%,720px)] text-center font-display text-xl font-medium leading-snug text-[#1b1b1b] sm:text-2xl md:text-3xl">
+          {eyebrow}
+        </p>
 
-          <div
-            className="absolute right-0 z-20 w-[72cqw] leading-none"
-            style={{ bottom: "-1.5cqw" }}
-          >
-            <Image
-              src={image}
-              alt={imageAlt}
-              width={1800}
-              height={1125}
-              priority
-              sizes="72vw"
-              className="block h-auto w-full translate-x-[5.2cqw] translate-y-[calc(2.5cqw-4px)] object-contain object-bottom object-right"
-            />
-          </div>
+        <h1
+          className="mt-3 w-full text-center font-display font-bold leading-none tracking-tight bg-gradient-to-r from-[#202F44] to-[#2D4E7C] bg-clip-text text-transparent"
+          style={{
+            fontSize: "clamp(3rem, 12vw, 9rem)",
+            lineHeight: 0.95,
+          }}
+        >
+          {title}
+        </h1>
+
+        <div className="relative z-10 mx-auto w-full max-w-[1040px] -mt-[calc(clamp(1.5rem,4.5vw,3.5rem)-28px)]">
+          <Image
+            src={image}
+            alt={imageAlt}
+            width={1800}
+            height={1125}
+            priority
+            sizes="(max-width: 1040px) 100vw, 1040px"
+            className="block h-auto w-full object-contain object-center"
+          />
         </div>
       </div>
     </section>
