@@ -1,7 +1,8 @@
 export const securewatchHeroSection = {
   eyebrow: "Artificial Intelligence for",
   title: "SECUREWATCH",
-  image: "/images/securewatch/herosection.png",
+  image: "/images/securewatch/hero-section.png",
+  cardImage: "/images/securewatch/securewatch.svg",
   imageAlt: "Surveillance AI dashboard",
 };
 
@@ -118,7 +119,7 @@ export const securewatchPipelineSection = {
     title: "Vision Inference Pipeline",
     description:
       "Processes RTSP feeds through Triton-hosted YOLO models for person/vehicle/PPE/crane detections. This is the core perception layer that drives all downstream automation",
-    image: "/images/securewatch/cap-screen.png",
+    image: "/images/securewatch/vision-inference-dashboard.png",
     imageAlt: "Vision inference dashboard",
     stat: {
       icon: "/images/securewatch/icons/camera-icon.png",

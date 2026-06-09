@@ -15,7 +15,7 @@ const heroVideo = (src) => ({ type: "video", src, fit: "cover" });
 
 /**
  * Product listing metadata — each product page owns its own layout and content.
- * Card media uses each product's hero image/video until dedicated listing assets are added.
+ * Card media uses dedicated cardImage assets where set; otherwise each product's hero image/video.
  */
 export const productCatalog = [
   {
@@ -35,8 +35,8 @@ export const productCatalog = [
     description:
       "AI-powered industrial safety and surveillance platform for real-time monitoring and incident response.",
     href: "/products/securewatch",
-    ogImage: "/images/securewatch/herosection.png",
-    media: heroImage(securewatchHeroSection.image),
+    ogImage: "/images/securewatch/hero-section.png",
+    media: heroImage(securewatchHeroSection.cardImage),
   },
   {
     slug: "digital-twin",
@@ -46,7 +46,7 @@ export const productCatalog = [
       "A unified 3D platform for real-time port operations and asset monitoring",
     href: "/products/digital-twin",
     ogImage: "/images/digital-twin/digital-twin-hero.png",
-    media: heroImage(`/images/digital-twin/${digitalTwinData.heroImage}`),
+    media: heroImage(`/images/digital-twin/${digitalTwinData.cardImage}`),
   },
   {
     slug: "neurogen",
@@ -83,7 +83,7 @@ export const productCatalog = [
       "An integrated vision and acoustic intelligence platform for real-time LPG leak detection and monitoring",
     href: "/products/aldds",
     ogImage: "/images/aldds/aldds-hero.png",
-    media: heroImage(alddsHero.image),
+    media: heroImage(alddsHero.cardImage),
   },
 ];
 

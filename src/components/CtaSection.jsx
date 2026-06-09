@@ -4,7 +4,7 @@ import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 export default function CtaSection({
   title = "Put NeuroGen On Your Genset",
   description = "Predictive maintenance, anomaly detection, and remaining-useful-life intelligence — reducing unplanned downtime from day one.",
-  backgroundImage = "/images/neurogen/Rectangle 43.svg",
+  backgroundImage = "/images/neurogen/cta-background.svg",
   buttonLabel = "Connect Now",
   buttonHref = "/contact",
 }) {

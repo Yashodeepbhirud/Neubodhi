@@ -10,14 +10,21 @@ export default function LazyVideo({
   loop = true,
   playsInline = true,
   preload = "none",
-  rootMargin = "80px",
+  rootMargin = "320px",
+  /** Above-the-fold heroes — load immediately, skip Intersection Observer */
+  priority = false,
   "aria-label": ariaLabel,
   ...props
 }) {
   const containerRef = useRef(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(priority);
 
   useEffect(() => {
+    if (priority) {
+      setShouldLoad(true);
+      return;
+    }
+
     const node = containerRef.current;
     if (!node) return;
 
@@ -33,7 +40,7 @@ export default function LazyVideo({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [rootMargin]);
+  }, [priority, rootMargin]);
 
   return (
     <video
@@ -44,7 +51,7 @@ export default function LazyVideo({
       muted={muted}
       loop={loop}
       playsInline={playsInline}
-      preload={shouldLoad ? preload : "none"}
+      preload={shouldLoad ? (priority ? "auto" : preload) : "none"}
       aria-label={ariaLabel}
       {...props}
     />

@@ -12,8 +12,8 @@ const isacaProduct = {
     heroImage: "/images/isaca/isaca.svg",
     description:
       "The ISACA Autonomous Surface Vehicle (ASV) is a next-generation unmanned marine platform engineered to operate independently across a wide range of maritime missions.",
-    boatImage: "/images/isaca/boat3.svg",
-    boatImage5: "/images/isaca/boat5.svg",
+    boatImage: "/images/isaca/vessel-sensor-suite.svg",
+    boatImage5: "/images/isaca/hero-vessel-accent.svg",
     heroFeatures: [
       {
         title: "Autonomous Mission Execution",
@@ -51,8 +51,8 @@ const isacaProduct = {
       line1: { normal: "The Ultimate", bold: "Autonomous" },
       line2: { bold: "Navigation", normal: "System" },
     },
-    pathImage: "/images/isaca/group35.svg",
-    centerImage: "/images/isaca/boat1.svg",
+    pathImage: "/images/isaca/navigation-route-path.svg",
+    centerImage: "/images/isaca/navigation-center-vessel.svg",
     leftFeatures: [
       {
         title: "Collision Avoidance",
@@ -80,7 +80,7 @@ const isacaProduct = {
       title: "Human Oversight with Seamless Control Transfer",
       description:
         "ISACA's navigation core is built for fully autonomous operations, yet flexible enough to allow manual interventions",
-      backgroundImage: "/images/isaca/image7.svg",
+      backgroundImage: "/images/isaca/human-oversight-background.svg",
     },
   },
 
@@ -119,7 +119,7 @@ const isacaProduct = {
         title: "Multi Sensor Integration",
         description:
           "A robust mix of Radar and Infra-red/RGB cameras that continuously scans the environment to detect obstacles and gather real-time data.",
-        boatImage: "/images/isaca/boat3.svg",
+        boatImage: "/images/isaca/vessel-sensor-suite.svg",
         specs: [
           {
             icon: "/images/isaca/icons/chip-fill.svg",
@@ -163,12 +163,12 @@ const isacaProduct = {
     },
     bottom: [
       {
-        icon: "/images/isaca/icons/engine1.svg",
+        icon: "/images/isaca/icons/engine-outboard-icon.svg",
         title: "300 HP",
         description: "Mercury OBM Combabilities",
       },
       {
-        icon: "/images/isaca/icons/engine2.svg",
+        icon: "/images/isaca/icons/engine-bldc-icon.svg",
         title: "BLDC",
         description:
           "The motor type we have integrated in the vessel with 20HP output",
@@ -183,8 +183,8 @@ const isacaProduct = {
 
   ctaSection: {
     layout: "foreground",
-    backgroundImage: "/images/isaca/bg2.svg",
-    foregroundImage: "/images/isaca/boat4.svg",
+    backgroundImage: "/images/isaca/cta-background.svg",
+    foregroundImage: "/images/isaca/cta-vessel-foreground.svg",
     title: "Built for Maritime Operations",
     description:
       "Enables autonomous maritime surveillance, monitoring, and vessel operations across coastal, inland, and offshore environments",

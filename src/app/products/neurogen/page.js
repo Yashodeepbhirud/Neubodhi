@@ -36,7 +36,7 @@ export default function NeurogenPage() {
         sectionMinHeightClassName="min-h-0"
         sectionClassName="[container-type:inline-size]"
         titleClassName="mt-[clamp(0.75rem,2cqw,1rem)] bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-center font-display text-[min(13.8cqw,150px)] font-bold leading-none text-transparent"
-        imageSrc="/images/neurogen/herolaptop.svg"
+        imageSrc="/images/neurogen/hero-laptop.svg"
         imageAlt="NeuroGen dashboard on laptop"
         imageFill={false}
         imageWidth={1968}

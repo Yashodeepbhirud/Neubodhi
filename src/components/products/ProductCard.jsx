@@ -1,5 +1,6 @@
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import LazyVideo from "@/components/ui/LazyVideo";
 
 export default function ProductCard({ product, priority = false }) {
   const { href, name, tagline, description, media } = product;
@@ -16,13 +17,11 @@ export default function ProductCard({ product, priority = false }) {
         className={`relative aspect-3/4 w-full overflow-hidden rounded-[40px] sm:rounded-[72px] ${mediaFrameClass}`}
       >
         {media.type === "video" ? (
-          <video
+          <LazyVideo
             src={media.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
+            priority={priority}
+            preload={priority ? "auto" : "metadata"}
+            rootMargin="320px"
             aria-label={`${name} product preview video`}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -32,7 +31,8 @@ export default function ProductCard({ product, priority = false }) {
             alt={name}
             fill
             priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+            quality={90}
+            sizes="(max-width: 640px) 95vw, (max-width: 1024px) 50vw, 500px"
             className={`${objectFit} transition-transform duration-500 group-hover:scale-105${media.fit === "contain" ? " p-4 sm:p-6" : ""}`}
           />
         )}

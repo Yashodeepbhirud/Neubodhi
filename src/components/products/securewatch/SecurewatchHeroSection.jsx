@@ -10,7 +10,7 @@ export default function SecurewatchHeroSection({
   eyebrow = "Artificial Intelligence for",
   title = "SURVEILLANCE",
   year ="" ,
-  image = "/images/securewatch/herosection.png",
+  image = "/images/securewatch/hero-section.png",
   imageAlt = "Surveillance AI dashboard",
 }) {
   return (

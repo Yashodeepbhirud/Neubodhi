@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 export default function ProductMediaShowcaseSection({
   eyebrow,
@@ -11,6 +11,7 @@ export default function ProductMediaShowcaseSection({
   className = "w-full py-20",
   imageClassName = "object-cover object-start",
   imageSizes = "(max-width: 1011px) 100vw, 1011px",
+  priority = false,
 }) {
   const captionAbove = captionPosition === "above";
 
@@ -40,10 +41,11 @@ export default function ProductMediaShowcaseSection({
         {captionAbove ? captionNode : null}
 
         <div className="relative mt-6 h-[220px] w-full overflow-hidden max-w-[1140px] sm:mt-10 sm:h-[480px] lg:h-[600px] rounded-3xl">
-          <Image
+          <OptimizedImage
             src={image}
             alt={imageAlt}
             fill
+            priority={priority}
             sizes={imageSizes}
             className={imageClassName}
           />

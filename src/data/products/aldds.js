@@ -2,6 +2,7 @@ export const alddsHero = {
   heading: "Data Collection & Leak Detection Platform",
   title: "ALDDS",
   image: "/images/aldds/aldds-hero.png",
+  cardImage: "/images/aldds/aldds.svg",
   imageAlt: "ALDDS platform dashboard on production hardware",
 };
 
@@ -119,7 +120,7 @@ export const alddsCta = {
   title: "Bring Intelligent Monitoring To Your Line",
   description:
     "Combining visual inspection, acoustic leak detection, and live monitoring for continuous LPG post-filling visibility.",
-  backgroundImage: "/images/aldds/gas-image.png",
+  backgroundImage: "/images/aldds/cta-lpg-cylinder.png",
   buttonText: "Connect Now",
   buttonLink: "/contact",
 };

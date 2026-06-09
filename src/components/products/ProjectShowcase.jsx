@@ -12,13 +12,14 @@ function HighlightBanner({ highlight, className = "", variant }) {
 
   return (
     <div className={className}>
-      <div className="relative min-h-[3px] w-full overflow-hidden rounded-[32px] sm:min-h-0 sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
+      <div className="relative aspect-[1280/470] w-full min-h-[280px] overflow-hidden rounded-[32px] sm:min-h-[360px] sm:rounded-[48px] lg:min-h-[420px]">
         <OptimizedImage
           src={highlight.backgroundImage}
           alt=""
           fill
+          priority
           sizes="(max-width: 1024px) 100vw, 1280px"
-          className="object-cover object-center sm:object-fill sm:object-top"
+          className="object-cover object-right"
         />
 
         <div

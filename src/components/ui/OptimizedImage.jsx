@@ -10,6 +10,7 @@ export default function OptimizedImage({
   alt = "",
   priority = false,
   loading,
+  quality,
   className,
   fill,
   width,
@@ -47,6 +48,7 @@ export default function OptimizedImage({
       alt={alt}
       priority={priority}
       loading={priority ? undefined : lazyLoading}
+      quality={quality}
       fill={fill}
       width={width}
       height={height}

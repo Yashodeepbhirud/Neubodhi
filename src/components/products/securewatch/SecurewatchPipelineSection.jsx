@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ProductSectionBadge from "@/components/products/ProductSectionBadge";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
@@ -25,7 +25,7 @@ function IconStat({ icon, iconAlt, title, description }) {
   return (
     <div className="flex flex-col items-center text-center">
       <div className="flex h-10 w-10 items-center justify-center">
-        <Image
+        <OptimizedImage
           src={icon}
           alt={iconAlt}
           width={28}
@@ -61,11 +61,12 @@ export default function SecurewatchPipelineSection({ vision, incident, sensors }
 
           <div className="flex justify-center">
             <div className="relative flex w-full items-center justify-center px-2 py-6 sm:px-6 sm:py-10">
-              <Image
+              <OptimizedImage
                 src={vision.image}
                 alt={vision.imageAlt}
                 width={760}
                 height={470}
+                sizes="(max-width: 1024px) 100vw, 760px"
                 className="w-full max-w-[760px] object-contain lg:scale-[1.02]"
               />
             </div>

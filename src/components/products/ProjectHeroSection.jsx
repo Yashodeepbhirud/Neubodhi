@@ -23,8 +23,8 @@ export default function ProjectHeroSection({ project }) {
         <LazyVideo
           className="absolute inset-0 h-full w-full object-cover"
           src={hero.heroVideo}
-          preload="metadata"
-          rootMargin="0px"
+          priority
+          preload="auto"
           aria-label={`${hero.heroTitle} ${hero.heroSubtitle} product demonstration video`}
         />
 
@@ -85,6 +85,7 @@ style={{
                 alt="ISACA vessel"
                 width={1000}
                 height={812}
+                priority
                 sizes="(max-width: 1024px) 100vw, 500px"
                 className="h-full w-full object-contain"
               />

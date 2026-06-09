@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
@@ -12,9 +12,19 @@ export default function SecurewatchFeatureTabsSection({
 }) {
   const [activeFeature, setActiveFeature] = useState(0);
 
+  useEffect(() => {
+    tabs.forEach((tab) => {
+      if (!tab.image) return;
+      const img = new window.Image();
+      img.src = tab.image;
+    });
+  }, [tabs]);
+
   if (!tabs.length) {
     return null;
   }
+
+  const activeTab = tabs[activeFeature];
 
   return (
     <section className={className}>
@@ -33,7 +43,7 @@ export default function SecurewatchFeatureTabsSection({
                 }`}
               >
                 {feature.icon ? (
-                  <Image
+                  <OptimizedImage
                     src={feature.icon}
                     alt=""
                     width={18}
@@ -59,25 +69,19 @@ export default function SecurewatchFeatureTabsSection({
           />
 
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[22px] sm:rounded-[34px]">
-            {tabs.map((tab, index) => (
-              <Image
-                key={tab.title}
-                src={tab.image}
-                alt={tab.title}
-                fill
-                priority={index === activeFeature}
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className={`rounded-[22px] object-cover transition-opacity duration-700 ease-in-out sm:rounded-[34px] ${
-                  activeFeature === index
-                    ? "z-20 opacity-100"
-                    : "z-0 opacity-0"
-                }`}
-              />
-            ))}
+            <OptimizedImage
+              key={activeTab.title}
+              src={activeTab.image}
+              alt={activeTab.title}
+              fill
+              priority={activeFeature === 0}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="rounded-[22px] object-cover sm:rounded-[34px]"
+            />
           </div>
 
           <p className="mt-5 w-full text-center font-body text-base leading-[1.7] text-[#808080] sm:mt-6 sm:text-xl px-2">
-            {tabs[activeFeature].description}
+            {activeTab.description}
           </p>
         </div>
       </div>

@@ -3,7 +3,7 @@
 export const nmesHero = {
   eyebrow: "ELECTRIC BOAT",
   title: "RETROFITTING",
-  image: "/images/retrofitting/hero.svg",
+  image: "/images/retrofitting/retrofitting-hero.svg",
   imageAlt: "Solar-equipped electric boat on open water",
 };
 
@@ -147,7 +147,7 @@ export const nmesStatement = {
   line2: "Energy Management Design",
   gallery: [
     {
-      src: "/images/retrofitting/merge.png", // your combined image
+      src: "/images/retrofitting/system-overview.png",
       alt: "NMES retrofit system overview",
     },
   ],
@@ -259,7 +259,7 @@ export const nmesCta = {
   title: "Built For Clean Marine Operations",
   description:
     "Commercial operators, tourism fleets, inland water transport, marina services, and sustainable maritime programs — NMES retrofits existing vessels for clean electric operation, no full replacement required.",
-  backgroundImage: "/images/retrofitting/rectangle-43.svg",
+  backgroundImage: "/images/retrofitting/cta-background.svg",
   buttonText: "Connect Now",
   buttonLink: "/contact",
 };

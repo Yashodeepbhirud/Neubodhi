@@ -22,7 +22,12 @@ export default function ProjectCapabilities({ data }) {
     >
       <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-22">
         {/* TOP CARDS */}
-        {topCards.length > 0 && (
+        {topCards.length > 0 && (() => {
+          const topCard = topCards[0];
+          const boatVisual =
+            topCard?.boatImage ?? topCard?.boatOptimizedImage;
+
+          return (
           <div className="grid grid-cols-1 items-stretch gap-8 overflow-visible rounded-4xl lg:grid-cols-2 lg:gap-[7.5rem]">
             {/* LEFT SIDE - Content */}
             {topCards.map((card, index) => (
@@ -79,13 +84,13 @@ export default function ProjectCapabilities({ data }) {
             ))}
 
             {/* RIGHT SIDE - Boat visual (optional background; ISACA: boat only) */}
-            {topCards[0]?.boatOptimizedImage && (
+            {boatVisual ? (
               <div
-                className={`relative flex h-[520px] w-full items-center justify-center overflow-visible ${data.hideTopVisualOnMobile ? "hidden lg:flex" : ""}`}
+                className={`relative flex min-h-[320px] w-full items-center justify-center overflow-hidden sm:min-h-[420px] lg:min-h-[520px] ${data.hideTopVisualOnMobile ? "hidden lg:flex" : ""}`}
               >
-                {topCards[0].backgroundImage ? (
+                {topCard.backgroundImage ? (
                   <OptimizedImage
-                    src={topCards[0].backgroundImage}
+                    src={topCard.backgroundImage}
                     alt=""
                     fill
                     sizes="(max-width: 1024px) 100vw, 520px"
@@ -94,21 +99,22 @@ export default function ProjectCapabilities({ data }) {
                 ) : null}
 
                 <OptimizedImage
-                  src={topCards[0].boatOptimizedImage}
+                  src={boatVisual}
                   alt="ISACA vessel"
                   width={1000}
                   height={812}
                   sizes="(max-width: 1024px) 100vw, 500px"
                   className={
-                    topCards[0].backgroundImage
+                    topCard.backgroundImage
                       ? "absolute top-1/2 -left-68 z-20 h-auto w-[150%] max-w-none -translate-y-1/2 object-contain"
-                      : "relative z-10 h-auto w-full max-w-full object-contain"
+                      : "relative z-10 h-full w-full max-h-[520px] object-contain object-center"
                   }
                 />
               </div>
-            )}
+            ) : null}
           </div>
-        )}
+          );
+        })()}
 
         {/* CENTER - Two Cards Side by Side */}
         {Array.isArray(center) && center.length > 0 && (
@@ -139,7 +145,7 @@ export default function ProjectCapabilities({ data }) {
                     <div className="flex flex-col items-center">
                     <div className="flex items-center gap-6">
                       <OptimizedImage
-                        src="/images/isaca/icons/temaki-boat.svg"
+                        src="/images/isaca/icons/boat-icon.svg"
                         alt="distance"
                         width={16}
                         height={16}
@@ -148,7 +154,7 @@ export default function ProjectCapabilities({ data }) {
                         {item.distance}
                       </span>                     
                       <OptimizedImage
-                        src="/images/isaca/icons/temaki-boat.svg"
+                        src="/images/isaca/icons/boat-icon.svg"
                         alt="distance"
                         width={16}
                         height={16}
@@ -161,7 +167,7 @@ export default function ProjectCapabilities({ data }) {
                     <div className="flex flex-col items-center">
                     <div className="flex items-center gap-6">
                       <OptimizedImage
-                        src="/images/isaca/icons/streering.svg"
+                        src="/images/isaca/icons/steering-wheel-icon.svg"
                         alt="control"
                         width={16}
                         height={16}
@@ -170,7 +176,7 @@ export default function ProjectCapabilities({ data }) {
                         {item.control}
                       </span>
                       <OptimizedImage
-                        src="/images/isaca/icons/streering.svg"
+                        src="/images/isaca/icons/steering-wheel-icon.svg"
                         alt="control"
                         width={16}
                         height={16}

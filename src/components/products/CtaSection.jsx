@@ -1,8 +1,8 @@
-import Image from "next/image";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 
 export default function CtaSection({
-  backgroundImage = "/images/neurogen/rectangle43.svg",
+  backgroundImage = "/images/neurogen/cta-background.svg",
   title = "Put NeuroGen On Your Genset",
   description = "Predictive maintenance, anomaly detection, and remaining-useful-life intelligence — reducing unplanned downtime from day one.",
   buttonText = "Connect Now",
@@ -11,12 +11,12 @@ export default function CtaSection({
   return (
     <section className="w-full px-4 sm:px-6 lg:px-20">
       <div className="relative mx-auto h-72 sm:h-[470px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
-        <Image
+        <OptimizedImage
           src={backgroundImage}
           alt=""
           fill
+          sizes="(max-width: 1280px) 100vw, 1280px"
           className="object-cover"
-          priority={false}
         />
         <div className="absolute inset-y-0 right-0 w-full bg-gradient-to-r from-transparent via-[rgba(27,27,27,0.5)] to-[#1b1b1b] sm:w-[56%] lg:w-[720px]" />
 

@@ -20,7 +20,6 @@ import {
   gbasModules,
   gbasFeaturesSection,
 } from "@/data/products/gbas";
-import Image from "next/image";
 import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
@@ -101,7 +100,7 @@ export default function GBASPage() {
     <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
   <div className="relative mx-auto max-w-8xl h-72 sm:h-[760px] overflow-hidden rounded-[32px] sm:rounded-[72px]">
     <LazyVideo
-      src="/images/gbas/videos/gazebo_world.mp4"
+      src="/images/gbas/videos/gazebo-world-demo.mp4"
       preload="metadata"
       aria-label="GBAS live perception and terrain navigation demonstration"
       className="h-full w-full object-cover"
@@ -131,7 +130,7 @@ export default function GBASPage() {
   <div className="relative mx-auto h-72 sm:h-[780px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
     
        <LazyVideo
-      src="/images/gbas/videos/Real_World_Data_img_and_pc2 (1).mp4"
+      src="/images/gbas/videos/real-world-data.mp4"
       preload="metadata"
       aria-label="GBAS real-world sensor data and point cloud visualization"
       className="h-full w-full object-cover"
