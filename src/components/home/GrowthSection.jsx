@@ -10,25 +10,31 @@ export default function GrowthSection() {
   <div className="lg:hidden absolute inset-0 flex justify-center">
     <Image
       src="/images/shared/rectangle23.svg"
-      alt="background glow"
+      alt=""
+      aria-hidden
       width={1400}
       height={1400}
+      loading="lazy"
       className="absolute w-[960px] max-w-none bottom-168 rotate-92 translate-x-8 object-cover object-left-top opacity-[0.30]"
     />
   </div>
 
         <Image
           src="/images/shared/rectangle21.svg"
-          alt="background glow"
+          alt=""
+          aria-hidden
           width={960}
           height={990}
+          loading="lazy"
           className="hidden lg:block absolute lg:-top-35 rotate-40 lg:-rotate-10 translate-x-6 object-cover object-left-top opacity-[0.38]"
         />
         <Image
           src="/images/shared/rectangle22.svg"
-          alt="background glow"
+          alt=""
+          aria-hidden
           width={960}
           height={900}
+          loading="lazy"
           className="hidden lg:block absolute right-0 -top-35 rotate-10  object-cover object-right-top opacity-[0.38]"
         />
         <div className="hidden lg:block absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 w-[320px] h-40 bg-yellow-400 rounded-full blur-[40px]" />

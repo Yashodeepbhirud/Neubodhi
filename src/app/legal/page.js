@@ -3,6 +3,7 @@ import { legal } from "@/data";
 
 export default function LegalPage() {
   return (
+    <main>
     <section className="p-10">
       <h1 className="text-3xl font-bold mb-6">Legal</h1>
 
@@ -19,5 +20,6 @@ export default function LegalPage() {
         ))}
       </div>
     </section>
+    </main>
   );
 }

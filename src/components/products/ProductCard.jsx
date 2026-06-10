@@ -12,7 +12,7 @@ export default function ProductCard({ product, priority = false }) {
       : "bg-[#f8f8ff] sm:bg-black";
 
   return (
-    <Link href={href} className="group block w-full">
+    <Link href={href} prefetch={false} className="group block w-full">
       <div
         className={`relative aspect-3/4 w-full overflow-hidden rounded-[40px] sm:rounded-[72px] ${mediaFrameClass}`}
       >

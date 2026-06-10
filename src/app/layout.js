@@ -7,6 +7,8 @@ import {
   getSiteIcons,
 } from "@/lib/seo/brand-metadata";
 import { siteConfig } from "@/lib/seo/site";
+import { getCdnOrigin } from "@/lib/assets";
+import { SPLINE_ASSETS_ORIGIN, SPLINE_ORIGIN } from "@/lib/spline";
 
 const exo2 = Exo_2({
   variable: "--font-exo2",
@@ -78,12 +80,26 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const cdnOrigin = getCdnOrigin();
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${exo2.variable} ${orbitron.variable}`}
     >
+      <head>
+        <link rel="dns-prefetch" href={SPLINE_ORIGIN} />
+        <link rel="preconnect" href={SPLINE_ORIGIN} crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href={SPLINE_ASSETS_ORIGIN} />
+        <link rel="preconnect" href={SPLINE_ASSETS_ORIGIN} crossOrigin="anonymous" />
+        {cdnOrigin ? (
+          <>
+            <link rel="dns-prefetch" href={cdnOrigin} />
+            <link rel="preconnect" href={cdnOrigin} crossOrigin="anonymous" />
+          </>
+        ) : null}
+      </head>
       <body
         suppressHydrationWarning
         className="font-body antialiased bg-surface overflow-x-hidden"

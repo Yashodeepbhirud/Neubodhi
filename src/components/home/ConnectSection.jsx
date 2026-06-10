@@ -1,8 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import Image from "next/image";
-import ContactForm from "@/components/contact/ContactForm";
+
+const ContactForm = dynamic(() => import("@/components/contact/ContactForm"), {
+  loading: () => (
+    <div
+      className="min-h-[320px] animate-pulse rounded-2xl bg-white/5"
+      aria-hidden
+    />
+  ),
+});
 
 export default function ConnectSection() {
   return (

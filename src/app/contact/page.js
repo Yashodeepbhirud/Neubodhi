@@ -1,7 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import ContactForm from "@/components/contact/ContactForm";
+
+const ContactForm = dynamic(() => import("@/components/contact/ContactForm"), {
+  loading: () => (
+    <div className="min-h-[360px] animate-pulse rounded-2xl bg-black/5" aria-hidden />
+  ),
+});
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 

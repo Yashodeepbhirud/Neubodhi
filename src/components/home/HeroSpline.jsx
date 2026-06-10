@@ -1,9 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-
-const SPLINE_SRC =
-  "https://my.spline.design/nexbotrobotcharacterconcept-IP7BPCreV9vG8CUbN1XkQch0/";
+import { SPLINE_SCENE_URL } from "@/lib/spline";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 const LG_BREAKPOINT = 1024;
 
@@ -72,7 +76,6 @@ export default function HeroSpline() {
       iframe.style.transform = `translateX(-50%) scale(${robotScale})`;
     }
 
-    /* Track iframe corner — badge stays on the scaled iframe, not the frame box */
     if (iframe && watermark && iframeReady) {
       const stageRect = stage.getBoundingClientRect();
       const iframeRect = iframe.getBoundingClientRect();
@@ -84,23 +87,25 @@ export default function HeroSpline() {
     }
   }, [iframeReady]);
 
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
+  useLayoutEffect(() => {
+    const desktopQuery = window.matchMedia(`(min-width: ${LG_BREAKPOINT}px)`);
+    const reducedMotionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) return;
-
-    const desktopQuery = window.matchMedia(
-      `(min-width: ${LG_BREAKPOINT}px)`,
     );
 
-    const enableLoad = () => {
-      if (desktopQuery.matches) setShouldLoad(true);
+    const syncLoad = () => {
+      setShouldLoad(
+        desktopQuery.matches && !reducedMotionQuery.matches,
+      );
     };
 
-    enableLoad();
-    desktopQuery.addEventListener("change", enableLoad);
-    return () => desktopQuery.removeEventListener("change", enableLoad);
+    syncLoad();
+    desktopQuery.addEventListener("change", syncLoad);
+    reducedMotionQuery.addEventListener("change", syncLoad);
+    return () => {
+      desktopQuery.removeEventListener("change", syncLoad);
+      reducedMotionQuery.removeEventListener("change", syncLoad);
+    };
   }, []);
 
   useEffect(() => {
@@ -139,17 +144,21 @@ export default function HeroSpline() {
       aria-hidden
     >
       <div ref={frameRef} className="hero-spline-frame">
+        {shouldLoad && !iframeReady ? (
+          <div className="hero-spline-placeholder" aria-hidden />
+        ) : null}
         {shouldLoad ? (
           <iframe
             ref={iframeRef}
-            src={SPLINE_SRC}
+            src={SPLINE_SCENE_URL}
             frameBorder="0"
             allow="autoplay; fullscreen; xr-spatial-tracking"
             loading="eager"
+            fetchPriority="high"
             title="NeuBodhi robotics hero — interactive 3D robot"
             onLoad={handleIframeLoad}
             tabIndex={-1}
-            className="hero-spline-iframe"
+            className={`hero-spline-iframe${iframeReady ? " hero-spline-iframe--ready" : ""}`}
           />
         ) : null}
       </div>

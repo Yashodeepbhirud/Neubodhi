@@ -12,7 +12,7 @@ export const metadata = createMetadata({
 
 export default function ProductsPage() {
   return (
-    <>
+    <main>
       <PageSeoExtras
         breadcrumbs={[
           { name: "Home", path: "/" },
@@ -47,6 +47,6 @@ export default function ProductsPage() {
           ))}
         </ul>
       </div>
-    </>
+    </main>
   );
 }

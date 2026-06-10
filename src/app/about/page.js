@@ -3,6 +3,7 @@ import about from "@/data/about";
 import { assetUrl } from "@/lib/assets";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 import BrandLogo from "@/components/ui/BrandLogo";
+import LazyVideo from "@/components/ui/LazyVideo";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
@@ -45,13 +46,11 @@ export default function AboutPage() {
 
             <div className="relative mx-auto flex w-full max-w-[300px] justify-center lg:my-0 lg:max-w-none">
               <div className="relative h-[340px] w-full overflow-hidden rounded-[40px] bg-[#E8D9C6] lg:h-[420px] lg:w-[360px] lg:rounded-[54px]">
-                <video
-                  src={assetUrl(hero.video)}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
+                <LazyVideo
+                  src={hero.video}
+                  priority
+                  preload="auto"
+                  aria-label="NeuBodhi team and workspace"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
@@ -101,13 +100,10 @@ export default function AboutPage() {
           </div>
 
           <div className="relative mx-auto hidden aspect-628/486 w-full max-w-2xl overflow-hidden rounded-[40px] bg-black lg:block lg:justify-self-end lg:rounded-[72px]">
-            <video
-              src={assetUrl(mission.video)}
-              autoPlay
-              loop
-              muted
-              playsInline
+            <LazyVideo
+              src={mission.video}
               preload="metadata"
+              aria-label="NeuBodhi mission in action"
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
@@ -285,13 +281,10 @@ export default function AboutPage() {
                 maskSize: "contain",
               }}
             >
-              <video
-                src={assetUrl(cta.video)}
-                autoPlay
-                loop
-                muted
-                playsInline
+              <LazyVideo
+                src={cta.video}
                 preload="metadata"
+                aria-label="NeuBodhi partnership and collaboration"
                 className="h-full w-full origin-left scale-[1.18] object-cover"
                 style={{ objectPosition: "35% center" }}
               />

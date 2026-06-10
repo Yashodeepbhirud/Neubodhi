@@ -1,9 +1,17 @@
 "use client";
 
 import { useMotionValue, motion, useMotionTemplate } from "motion/react";
+import dynamic from "next/dynamic";
 import React, { useState } from "react";
-import { CanvasRevealEffect } from "@/components/ui/canvas-reveal-effect";
 import { cn } from "@/lib/utils";
+
+const CanvasRevealEffect = dynamic(
+  () =>
+    import("@/components/ui/canvas-reveal-effect").then(
+      (mod) => mod.CanvasRevealEffect,
+    ),
+  { ssr: false },
+);
 
 export const CardSpotlight = ({
   children,
