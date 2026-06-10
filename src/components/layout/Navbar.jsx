@@ -36,10 +36,11 @@ const servicesMenu = services.map((service) => ({
 }));
 
 const productsMenu = productCatalog.map((product) => {
+  const mediaSrc = product.media?.type === "image" ? product.media.src : null;
   const rawThumbnail =
-    product.media?.type === "image"
-      ? product.media.src
-      : product.ogImage ?? null;
+    mediaSrc && isSvgSrc(mediaSrc) && product.ogImage
+      ? product.ogImage
+      : mediaSrc ?? product.ogImage ?? null;
 
   return {
     name: product.name,
@@ -48,6 +49,38 @@ const productsMenu = productCatalog.map((product) => {
     thumbnail: rawThumbnail ? assetUrl(rawThumbnail) : null,
   };
 });
+
+function ProductMenuThumbnail({ src, name, size = "md" }) {
+  const frameClass =
+    size === "sm"
+      ? "relative size-7 shrink-0 overflow-hidden rounded-md bg-[#EEEEF4]"
+      : "relative size-11 shrink-0 overflow-hidden rounded-lg bg-[#E8E8F0]";
+
+  if (!src) {
+    return (
+      <div className={frameClass}>
+        <span
+          className={`flex size-full items-center justify-center font-bold uppercase text-[#484AB8] ${
+            size === "sm" ? "text-[9px]" : "font-display text-xs"
+          }`}
+        >
+          {name.charAt(0)}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={frameClass}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+    </div>
+  );
+}
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -124,20 +157,7 @@ function CompactProductItem({ item, active, onNavigate }) {
         active ? "bg-[#EEF0FF]" : ""
       }`}
     >
-      <div className="relative size-7 shrink-0 overflow-hidden rounded-md bg-[#EEEEF4]">
-        {item.thumbnail ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={item.thumbnail}
-            alt=""
-            className={`size-full ${isSvgSrc(item.thumbnail) ? "object-contain p-0.5" : "object-cover"}`}
-          />
-        ) : (
-          <span className="flex size-full items-center justify-center text-[9px] font-bold uppercase text-[#484AB8]">
-            {item.name.charAt(0)}
-          </span>
-        )}
-      </div>
+      <ProductMenuThumbnail src={item.thumbnail} name={item.name} size="sm" />
       <span
         className={`min-w-0 flex-1 truncate text-[13px] font-medium leading-none ${
           active ? "text-[#484AB8]" : "text-[#1B1B1B] group-hover:text-[#484AB8]"
@@ -205,20 +225,7 @@ function ProductMenuItem({ item, active, onNavigate }) {
         active ? "bg-[#F1F1FA]" : ""
       }`}
     >
-      <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-[#E8E8F0]">
-        {item.thumbnail ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={item.thumbnail}
-            alt=""
-            className={`size-full ${isSvgSrc(item.thumbnail) ? "object-contain p-0.5" : "object-cover"}`}
-          />
-        ) : (
-          <span className="flex size-full items-center justify-center font-display text-xs font-bold uppercase text-[#484AB8]">
-            {item.name.charAt(0)}
-          </span>
-        )}
-      </div>
+      <ProductMenuThumbnail src={item.thumbnail} name={item.name} />
       <div className="min-w-0 flex-1 text-left">
         <span
           className={`block truncate text-sm font-medium leading-tight transition-colors ${
