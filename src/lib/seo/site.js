@@ -7,8 +7,8 @@ export const siteConfig = {
   language: "en-IN",
   defaultDescription:
     "NeuBodhi drives innovation in AI and robotics to solve complex engineering challenges and advance technology.",
-  /** Existing public asset — used as default Open Graph image */
-  defaultOgImage: "/images/isaca/isaca.png",
+  /** PNG logo for Open Graph / link previews (SVG is not supported by most chat apps) */
+  defaultOgImage: "/images/shared/neubodhi-logo.png",
   logo: "/images/shared/NeuBodhi-logo.svg",
   foundingDate: "2023",
   contactEmail: "sarvesh.devi@neubodhi.in",
