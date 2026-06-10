@@ -225,12 +225,7 @@ body,
     transform: translateX(-50%);
     transform-origin: bottom center;
     border: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-
-  .hero-spline-iframe--ready {
-    opacity: 1;
+    pointer-events: auto;
   }
 
   .hero-spline-watermark {

@@ -42,15 +42,15 @@ export default function HomeSections() {
               </div>
             </div>
 
-            <div className="mt-10 w-full max-w-[580px] shrink-0 lg:mt-0 lg:pb-2">
+            <div className="mt-10 w-full shrink-0 lg:mt-auto lg:pb-2">
               <p className="font-display text-base font-normal text-zinc-900 break-words">
                 WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
               </p>
-              <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
+              <div className="mt-5 flex flex-wrap gap-2 lg:flex-nowrap lg:gap-2.5">
                 {HERO_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 font-body text-xs font-normal text-neutral-500 sm:px-4 sm:py-2 sm:text-base"
+                    className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 font-body text-xs font-normal text-neutral-500 lg:px-3 lg:py-1.5 lg:text-xs"
                   >
                     {tag}
                   </span>

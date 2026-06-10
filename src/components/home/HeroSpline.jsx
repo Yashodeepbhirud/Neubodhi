@@ -62,26 +62,22 @@ export default function HeroSpline() {
   }, [iframeReady]);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (reducedMotion) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "120px" },
+    const desktopQuery = window.matchMedia(
+      `(min-width: ${LG_BREAKPOINT}px)`,
     );
 
-    observer.observe(stage);
-    return () => observer.disconnect();
+    const enableLoad = () => {
+      if (desktopQuery.matches) setShouldLoad(true);
+    };
+
+    enableLoad();
+    desktopQuery.addEventListener("change", enableLoad);
+    return () => desktopQuery.removeEventListener("change", enableLoad);
   }, []);
 
   useEffect(() => {
@@ -116,7 +112,7 @@ export default function HeroSpline() {
   return (
     <div
       ref={stageRef}
-      className="hero-spline-stage pointer-events-none absolute inset-0 z-0 hidden lg:block"
+      className="hero-spline-stage absolute inset-0 z-0 hidden lg:block"
       aria-hidden
     >
       <div ref={frameRef} className="hero-spline-frame">
@@ -125,11 +121,12 @@ export default function HeroSpline() {
             ref={iframeRef}
             src={SPLINE_SRC}
             frameBorder="0"
-            allow="autoplay; fullscreen"
-            loading="lazy"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+            loading="eager"
             title="NeuBodhi robotics hero — interactive 3D robot"
             onLoad={handleIframeLoad}
-            className={`hero-spline-iframe${iframeReady ? " hero-spline-iframe--ready" : ""}`}
+            tabIndex={-1}
+            className="hero-spline-iframe"
           />
         ) : null}
       </div>
