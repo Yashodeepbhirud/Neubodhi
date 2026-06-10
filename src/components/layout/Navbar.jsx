@@ -5,6 +5,8 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { productCatalog, services } from "@/data";
+import { assetUrl } from "@/lib/assets";
+import { isSvgSrc } from "@/lib/media";
 
 const SERVICE_ICONS = {
   robotics: "/icons/robo-icon.svg",
@@ -33,15 +35,19 @@ const servicesMenu = services.map((service) => ({
   tagline: service.description,
 }));
 
-const productsMenu = productCatalog.map((product) => ({
-  name: product.name,
-  href: product.href,
-  tagline: product.tagline,
-  thumbnail:
+const productsMenu = productCatalog.map((product) => {
+  const rawThumbnail =
     product.media?.type === "image"
       ? product.media.src
-      : product.ogImage ?? null,
-}));
+      : product.ogImage ?? null;
+
+  return {
+    name: product.name,
+    href: product.href,
+    tagline: product.tagline,
+    thumbnail: rawThumbnail ? assetUrl(rawThumbnail) : null,
+  };
+});
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -124,7 +130,7 @@ function CompactProductItem({ item, active, onNavigate }) {
           <img
             src={item.thumbnail}
             alt=""
-            className="size-full object-cover"
+            className={`size-full ${isSvgSrc(item.thumbnail) ? "object-contain p-0.5" : "object-cover"}`}
           />
         ) : (
           <span className="flex size-full items-center justify-center text-[9px] font-bold uppercase text-[#484AB8]">
@@ -205,7 +211,7 @@ function ProductMenuItem({ item, active, onNavigate }) {
           <img
             src={item.thumbnail}
             alt=""
-            className="size-full object-cover"
+            className={`size-full ${isSvgSrc(item.thumbnail) ? "object-contain p-0.5" : "object-cover"}`}
           />
         ) : (
           <span className="flex size-full items-center justify-center font-display text-xs font-bold uppercase text-[#484AB8]">
