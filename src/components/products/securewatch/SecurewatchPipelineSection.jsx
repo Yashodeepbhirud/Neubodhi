@@ -45,9 +45,9 @@ function IconStat({ icon, iconAlt, title, description }) {
 
 export default function SecurewatchPipelineSection({ vision, incident, sensors }) {
   return (
-    <section className="overflow-hidden bg-[#f5f5fa] py-20">
+    <section className="overflow-hidden bg-[#f5f5fa] pt-10 sm:pt-20">
       <div className={PAGE_SHELL}>
-        <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <PipelineBlock
             badge={vision.badge}
             title={vision.title}
@@ -60,7 +60,7 @@ export default function SecurewatchPipelineSection({ vision, incident, sensors }
           />
 
           <div className="flex justify-center">
-            <div className="relative flex w-full items-center justify-center px-2 py-6 sm:px-6 sm:py-10">
+            <div className="relative flex w-full items-center justify-center px-2 py- sm:px-6 sm:py-10">
               <OptimizedImage
                 src={vision.image}
                 alt={vision.imageAlt}
@@ -73,7 +73,7 @@ export default function SecurewatchPipelineSection({ vision, incident, sensors }
           </div>
         </div>
 
-        <div className="mt-16 grid gap-20 lg:grid-cols-2 lg:gap-24">
+        <div className="mt-10 sm:mt-16 grid gap-10 lg:grid-cols-2 lg:gap-24">
           <PipelineBlock
             badge={incident.badge}
             title={incident.title}
@@ -90,7 +90,7 @@ export default function SecurewatchPipelineSection({ vision, incident, sensors }
             title={sensors.title}
             description={sensors.description}
             footer={
-              <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-12">
+              <div className="mt-8 sm:mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-12">
                 {sensors.stats.map((stat) => (
                   <IconStat key={stat.title} {...stat} />
                 ))}

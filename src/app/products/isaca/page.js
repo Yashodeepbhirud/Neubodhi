@@ -20,7 +20,7 @@ export default function IsacaProductPage() {
     <main>
       <PageSeoExtras breadcrumbs={getProductBreadcrumbs("isaca", "ISACA")} />
       <ProjectHeroSection project={product} />
-      <section className="dark-section pt-12 sm:pt-0">
+      <section className="dark-section pt-4 sm:pt-0">
         <ProductKeyHighlightsSection data={product.featuresSection} />
       </section>
       <ProjectShowcase data={product.showcaseSection} />

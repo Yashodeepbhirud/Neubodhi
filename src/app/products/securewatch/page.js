@@ -39,7 +39,7 @@ export default function SecurewatchPage() {
         <ProductWhatIsSection
           {...securewatchIntroSection}
           shellClassName={PAGE_SHELL}
-          className="w-full pt-14 pb-0 sm:pt-16 sm:pb-0"
+          className="w-full pt-10 sm:pt-16"
           descriptionClassName="mt-6 px-2 text-center font-body text-xl font-light leading-10 tracking-[1px] text-[#808080] sm:mt-8"
         />
 

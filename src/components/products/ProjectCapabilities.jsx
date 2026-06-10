@@ -17,10 +17,10 @@ export default function ProjectCapabilities({ data }) {
 
   return (
     <section
-      className="w-full px-4 py-5 sm:px-6 sm:py-16 lg:px-20 lg:py-0"
+      className="w-full px-4 py-0 sm:px-6 sm:py-16 lg:px-20 lg:py-0"
       aria-label="Capabilities section"
     >
-      <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-22">
+      <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-10">
         {/* TOP CARDS */}
         {topCards.length > 0 && (() => {
           const topCard = topCards[0];
