@@ -37,7 +37,7 @@ export default function GBASPage() {
       <RetrofittingHeroSection {...gbasHero} />
 
       {/* What is GBAS */}
-      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+      <section className="w-full px-4 pt-10 sm:pt-20 sm:px-6 lg:px-20">
         <div className="mx-auto flex max-w-8xl flex-col items-center">
           <div className={SECTION_HEADING_STACK_CLASS}>
             <h2 className="text-center font-display text-3xl text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
@@ -61,7 +61,7 @@ export default function GBASPage() {
       </section>
 
       {/* Core Approach */}
-      <section className="pt-20">
+      <section className="pt-10 sm:pt-20">
         <CapabilitiesSection
           tag="Core Approach"
           title="Reason about the ground, not just the obstacles"
@@ -71,7 +71,7 @@ export default function GBASPage() {
       </section>
 
       {/* Challenge */}
-      <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+      <section className="w-full px-4 pt-10 sm:pt-20 sm:px-6 lg:px-20">
         <div className="mx-auto flex max-w-8xl flex-col items-center gap-9">
           <ProductSectionBadge>The Challenge</ProductSectionBadge>
           <h2 className="text-center font-semibold  text-3xl sm:text-4xl text-[#1b1b1b] sm:text-[40px] leading-[38px] sm:leading-[49px]">
@@ -97,7 +97,7 @@ export default function GBASPage() {
       </section>
 
       {/* Video */}
-    <section className="w-full px-4 pt-20 sm:px-6 lg:px-20">
+    <section className="w-full px-4 pt-10 sm:pt-20 sm:px-6 lg:px-20">
   <div className="relative mx-auto max-w-8xl h-72 sm:h-[760px] overflow-hidden rounded-[32px] sm:rounded-[72px]">
     <LazyVideo
       src="/images/gbas/videos/gazebo-world-demo.mp4"
@@ -113,7 +113,7 @@ export default function GBASPage() {
 </section>
 
       {/* Product Features */}
-      <section className="pt-20">
+      <section className="pt-10 sm:pt-20">
       <ProductKeyHighlightsSection data={gbasFeaturesSection} />
       </section>
 
@@ -126,7 +126,7 @@ export default function GBASPage() {
       <FlowSection data={gbasArchitectureSection} /> 
 
       {/* Image */}
-      <section className="w-full px-4 sm:px-6 lg:px-20 pt-20">
+      <section className="w-full px-4 sm:px-6 lg:px-20 pt-10 sm:pt-20">
   <div className="relative mx-auto h-72 sm:h-[780px] max-w-8xl overflow-hidden rounded-[32px] sm:rounded-[72px]">
     
        <LazyVideo
@@ -144,7 +144,7 @@ export default function GBASPage() {
         capabilities={gbasModules}
         columns={3}
         splitRows={false}
-        className="py-10 sm:py-20"
+        className="pt-10 sm:pt-20"
       />
 
       <ProjectCTA data={gbasCtaSection} />

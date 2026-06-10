@@ -26,7 +26,7 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="w-full px-4 sm:px-6 lg:px-20 pt-10 sm:pt-14 lg:pt-20 pb-10">
+    <footer className="w-full px-4 sm:px-6 lg:px-20 pt-2 sm:pt-14 lg:pt-20 pb-10">
       <div className="mx-auto w-full max-w-8xl flex flex-col gap-10 md:flex-row md:justify-between">
         {/* Left block */}
         <div className="max-w-xs flex flex-col gap-5">

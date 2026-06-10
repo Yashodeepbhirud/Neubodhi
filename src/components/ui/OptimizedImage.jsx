@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetUrl } from "@/lib/assets";
 import { isSvgSrc } from "@/lib/media";
 
 /**
@@ -19,9 +20,10 @@ export default function OptimizedImage({
   style,
   ...rest
 }) {
+  const resolvedSrc = assetUrl(src);
   const lazyLoading = priority ? "eager" : (loading ?? "lazy");
 
-  if (isSvgSrc(src)) {
+  if (isSvgSrc(resolvedSrc)) {
     const imgClassName = fill
       ? `absolute inset-0 h-full w-full ${className ?? ""}`.trim()
       : className;
@@ -29,7 +31,7 @@ export default function OptimizedImage({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         width={fill ? undefined : width}
         height={fill ? undefined : height}
@@ -44,7 +46,7 @@ export default function OptimizedImage({
 
   return (
     <Image
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       priority={priority}
       loading={priority ? undefined : lazyLoading}
