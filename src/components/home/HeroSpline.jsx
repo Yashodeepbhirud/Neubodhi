@@ -29,7 +29,7 @@ function getTextReservePx(viewportWidth) {
 
 function getRobotScale(viewportWidth, viewportHeight) {
   let scale = 1.04;
-  if (viewportHeight < 760) scale = 0.9;
+  if (viewportHeight < 760) scale = 1.36;
   else if (viewportHeight < 860) scale = 0.95;
   if (viewportWidth < 1100) scale *= 0.94;
   else if (viewportWidth < 1280) scale *= 0.98;
