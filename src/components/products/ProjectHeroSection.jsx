@@ -31,23 +31,14 @@ export default function ProjectHeroSection({ project }) {
         <div className="relative z-10 flex h-full flex-col justify-end px-2 py-5 sm:px-4 sm:py-10">
           <div className="w-full">
             <h1
- className="
-  w-full
-  text-left
-  font-display
-  font-bold
-  text-neutral-50
-  tracking-[0.05em]
-  md:tracking-[-0.07em]
-  lg:tracking-[0.0em]
-"
-style={{
-  fontSize: "clamp(2rem, 10vw, 12rem)",
-  lineHeight: 0.9,
-}}
->
-  {hero.heroTitle}
-</h1>
+              className="w-full text-left font-display font-bold text-neutral-50 tracking-[0.05em] md:tracking-[-0.07em] lg:tracking-[0.0em]"
+              style={{
+                fontSize: "clamp(2rem, 10vw, 12rem)",
+                lineHeight: 0.9,
+              }}
+            >
+              {hero.heroTitle}
+            </h1>
 
             <p className="mt-1 font-display text-base text-white sm:mt-2 sm:text-4xl">
               {hero.heroSubtitle}

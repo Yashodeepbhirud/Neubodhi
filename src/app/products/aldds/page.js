@@ -48,7 +48,7 @@ export default function AlddsPage() {
         variant="filled"
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-12 sm:pt-20"
+        className="pt-10 sm:pt-20"
       />
 
       <section className="dark-section pt-12 sm:pt-20">
@@ -64,7 +64,7 @@ export default function AlddsPage() {
         variant="filled"
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-12 sm:pt-20"
+        className="pt-10 sm:pt-20"
       />
 
       <ProductMediaShowcaseSection
@@ -74,7 +74,7 @@ export default function AlddsPage() {
         caption={alddsShowcase.caption}
         captionPosition="above"
         shellClassName={PAGE_SHELL}
-        className="w-full py-12 sm:py-20"
+        className="w-full pt-10 sm:pt-20"
         imageClassName="object-contain object-center"
         imageSizes="(max-width: 1040px) 100vw, 1040px"
       />
@@ -88,7 +88,7 @@ export default function AlddsPage() {
         variant="filled"
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-12 sm:pt-20"
+        className="pt-10 sm:pt-20"
       />
 
       <AlddsPlatformMetricsSection items={alddsPlatformMetrics.items} />

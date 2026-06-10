@@ -3,16 +3,35 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+function getCdnRemotePattern() {
+  const cdnUrl = process.env.NEXT_PUBLIC_CDN_URL?.trim();
+  if (!cdnUrl) return [];
+
+  try {
+    const { protocol, hostname } = new URL(cdnUrl);
+    return [
+      {
+        protocol: protocol.replace(':', ''),
+        hostname,
+        pathname: '/**',
+      },
+    ];
+  } catch {
+    return [];
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
   output: 'standalone',
   distDir: '.next',
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2678400,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 500, 640],
+    remotePatterns: getCdnRemotePattern(),
   },
   turbopack: {
     root: __dirname,
