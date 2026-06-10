@@ -8,7 +8,7 @@ export default function ProductMediaShowcaseSection({
   caption,
   captionPosition = "below",
   shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
-  className = "w-full py-20",
+  className = "w-full py-10 sm:py-20",
   imageClassName = "object-cover object-start",
   imageSizes = "(max-width: 1011px) 100vw, 1011px",
   priority = false,
