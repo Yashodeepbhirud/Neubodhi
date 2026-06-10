@@ -10,6 +10,11 @@ export const siteConfig = {
   /** PNG logo for Open Graph / link previews (SVG is not supported by most chat apps) */
   defaultOgImage: "/images/shared/neubodhi-logo.png",
   logo: "/images/shared/NeuBodhi-logo.svg",
+  /** Theme-aware favicons — dark mark on light UI, light mark on dark UI */
+  favicon: {
+    lightScheme: "/images/shared/neubodhi-logo.png",
+    darkScheme: "/images/shared/neubodhi-logo1.png",
+  },
   foundingDate: "2023",
   contactEmail: "sarvesh.devi@neubodhi.in",
   /** City from careers listings — no street address in project data */

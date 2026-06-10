@@ -1,5 +1,24 @@
 import { siteConfig } from "@/lib/seo/site";
 
+const FAVICON_PNG = "image/png";
+
+/** Favicon + apple-touch icons that follow prefers-color-scheme. */
+export function getSiteIcons() {
+  const { lightScheme, darkScheme } = siteConfig.favicon;
+  const themed = (url, media) => ({ url, type: FAVICON_PNG, media });
+
+  return {
+    icon: [
+      themed(lightScheme, "(prefers-color-scheme: light)"),
+      themed(darkScheme, "(prefers-color-scheme: dark)"),
+    ],
+    apple: [
+      themed(lightScheme, "(prefers-color-scheme: light)"),
+      themed(darkScheme, "(prefers-color-scheme: dark)"),
+    ],
+  };
+}
+
 /** Shared brand meta fields applied site-wide (root layout + every page). */
 export function getBrandMetadataFields({ keywords } = {}) {
   return {
