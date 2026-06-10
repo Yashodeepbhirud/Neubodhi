@@ -91,6 +91,8 @@ export default function ContactForm({
     requireMessage: showMessageField,
   });
 
+  const isButtonEnabled = canSubmit && !loading;
+
   useEffect(() => {
     if (!submitted) return;
     const timer = setTimeout(() => setSubmitted(false), 5000);
@@ -349,14 +351,12 @@ export default function ContactForm({
 
         <button
           type="submit"
-          disabled={loading}
+          disabled={!isButtonEnabled}
           aria-busy={loading}
           className={clsx(
             styles.button,
-            loading && "pointer-events-none animate-pulse",
-            canSubmit && !loading
-              ? styles.buttonActive
-              : styles.buttonInactive,
+            loading && "animate-pulse",
+            isButtonEnabled ? styles.buttonActive : styles.buttonInactive,
           )}
         >
           <span className={styles.buttonLabel}>
@@ -364,9 +364,10 @@ export default function ContactForm({
           </span>
           <span
             className={clsx(
-              "absolute right-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black transition-all duration-500 ease-in-out group-hover:w-[calc(100%-1rem)] group-hover:rounded-2xl",
-              loading && "w-12 bg-[#E8E8E8] group-hover:w-12",
-              !loading && "group-hover:w-[calc(100%-1rem)]",
+              "absolute right-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black transition-all duration-500 ease-in-out",
+              loading && "bg-[#E8E8E8]",
+              isButtonEnabled &&
+                "group-hover:w-[calc(100%-1rem)] group-hover:rounded-2xl",
             )}
           >
             {loading ? (
@@ -380,7 +381,7 @@ export default function ContactForm({
                 alt=""
                 width={24}
                 height={24}
-                className="group-hover:-rotate-45"
+                className={clsx(isButtonEnabled && "group-hover:-rotate-45")}
               />
             )}
           </span>

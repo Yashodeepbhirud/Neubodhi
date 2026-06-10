@@ -1,4 +1,5 @@
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
+import { assetUrl } from "@/lib/assets";
 
 export default function ServiceBanner({
   title,
@@ -15,7 +16,7 @@ export default function ServiceBanner({
         <div
           className={`relative min-h-[340px] sm:min-h-[380px] ${height} overflow-hidden rounded-[28px] sm:rounded-[40px] lg:rounded-[72px] px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-12 flex items-center justify-center text-center`}
           style={{
-            backgroundImage: background ? `url(${background})` : "none",
+            backgroundImage: background ? `url(${assetUrl(background)})` : "none",
             backgroundSize: "cover",
             backgroundPosition: "center center",
             backgroundRepeat: "no-repeat",

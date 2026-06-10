@@ -12,9 +12,10 @@ export default function manifest() {
     lang: siteConfig.language,
     icons: [
       {
-        src: "/images/shared/NeuBodhi-logo.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: siteConfig.favicon.lightScheme,
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
       },
     ],
   };

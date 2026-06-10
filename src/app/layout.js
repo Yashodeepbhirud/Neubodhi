@@ -2,7 +2,10 @@ import { Exo_2, Orbitron } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { getBrandMetadataFields } from "@/lib/seo/brand-metadata";
+import {
+  getBrandMetadataFields,
+  getSiteIcons,
+} from "@/lib/seo/brand-metadata";
 import { siteConfig } from "@/lib/seo/site";
 
 const exo2 = Exo_2({
@@ -22,13 +25,17 @@ const orbitron = Orbitron({
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light",
-  themeColor: "#f8f8ff",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f8ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1B1B1B" },
+  ],
 };
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   ...getBrandMetadataFields(),
+  icons: getSiteIcons(),
   title: {
     default: "NeuBodhi | Artificial Intelligence & Robotics",
     template: "%s | NeuBodhi",
@@ -58,6 +65,7 @@ export const metadata = {
       {
         url: siteConfig.defaultOgImage,
         alt: "NeuBodhi — Artificial Intelligence & Robotics",
+        type: "image/svg+xml",
       },
     ],
   },

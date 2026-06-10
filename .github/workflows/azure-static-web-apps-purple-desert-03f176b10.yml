@@ -1,65 +1,81 @@
-name: Azure Static Web Apps CI/CD
+name: Deploy Production (Azure SWA)
 
 on:
   push:
-    branches:
-      - Production
+    branches: [Production]
   pull_request:
     types: [opened, synchronize, reopened, closed]
-    branches:
-      - Production
+    branches: [Production]
+
+concurrency:
+  group: swa-production
+  cancel-in-progress: true
 
 jobs:
-  build_and_deploy_job:
+  deploy:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
-    name: Build and Deploy Job
+    permissions:
+      contents: read
     steps:
-      # 1️⃣ Checkout repository
-      - uses: actions/checkout@v3
-        with:
-          submodules: true
-          lfs: false
+      - uses: actions/checkout@v4
 
-      # 2️⃣ Setup Node.js 20
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
 
-      # 3️⃣ Install dependencies
-      - name: Install Dependencies
-        run: npm install
+      # NEXT_PUBLIC_* must exist at build time (baked into client JS).
+      # Azure portal settings are runtime-only and do not replace this step.
+      - name: Build for SWA
+        env:
+          SWA_STRIP_LARGE_ASSETS: 'true'
+          NEXT_PUBLIC_CDN_URL: https://userimages123.blob.core.windows.net/neubodhi-media
+          NEXT_PUBLIC_SITE_URL: https://www.neubodhi.in
+        run: |
+          npm ci
+          npm run build:swa
+          test -f .next/standalone/server.js
+          test -f .next/standalone/public/.swa/health.html
+          SIZE=$(du -sb .next/standalone | cut -f1)
+          LIMIT=262144000
+          echo "Standalone package: $(( SIZE / 1024 / 1024 )) MB (limit: 250 MB)"
+          if [ "$SIZE" -gt "$LIMIT" ]; then
+            echo "::error::Deploy package exceeds Azure SWA 250 MB limit"
+            exit 1
+          fi
 
-      # 4️⃣ Build Next.js app
-      - name: Build App
-        run: npm run build
-
-      # 5️⃣ Deploy to Azure Static Web Apps
       - name: Deploy to Azure Static Web Apps
-        id: builddeploy
+        id: deploy
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1}}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "/"          # Root of your Next.js app
-          api_location: ""           # Skip API (Functions) deployment
-          output_location: ".next"   # Output folder created by next build/export
-          skip_api_build: true       # Prevent API deployment errors
+          action: upload
+          app_location: .next/standalone
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
+          production_branch: Production
 
-  close_pull_request_job:
+      - name: Trigger QA Cypress
+        if: github.event_name == 'push' && steps.deploy.outcome == 'success'
+        run: |
+          HTTP_STATUS=$(curl -s -o /tmp/qa_response.txt -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: token ${{ secrets.QA_TRIGGER_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/AccurateIC/QA-automation-testing-workspace/dispatches \
+            -d "{\"event_type\":\"deployment-done\",\"client_payload\":{\"environment\":\"production\",\"url\":\"https://www.neubodhi.in\",\"triggered_by\":\"${{ github.actor }}\",\"commit\":\"${{ github.sha }}\",\"branch\":\"Production\"}}")
+          echo "QA trigger HTTP: $HTTP_STATUS"
+          cat /tmp/qa_response.txt
+          test "$HTTP_STATUS" = "204"
+
+  close_pr:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: ubuntu-latest
-    name: Close Pull Request Job
     steps:
-      - name: Close Pull Request
-        uses: Azure/static-web-apps-deploy@v1
+      - uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1 }}
-          action: "close"
-
-
-
-
-
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close

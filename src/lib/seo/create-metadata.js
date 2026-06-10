@@ -74,6 +74,9 @@ export function createMetadata({
         {
           url: ogImageUrl,
           alt: `${siteConfig.name} — ${title}`,
+          ...(ogImagePath.endsWith(".svg")
+            ? { type: "image/svg+xml" }
+            : {}),
         },
       ],
     },

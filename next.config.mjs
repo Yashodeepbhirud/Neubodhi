@@ -3,16 +3,46 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+const CDN_REMOTE_PATTERN = {
+  protocol: 'https',
+  hostname: 'userimages123.blob.core.windows.net',
+  pathname: '/neubodhi-media/**',
+};
+
+function getCdnRemotePatterns() {
+  const patterns = [CDN_REMOTE_PATTERN];
+  const cdnUrl = process.env.NEXT_PUBLIC_CDN_URL?.trim();
+  if (!cdnUrl) return patterns;
+
+  try {
+    const { protocol, hostname, pathname } = new URL(cdnUrl);
+    const prefix = pathname.replace(/\/$/, '') || '';
+    const fromEnv = {
+      protocol: protocol.replace(':', ''),
+      hostname,
+      pathname: `${prefix}/**`,
+    };
+    if (fromEnv.hostname !== CDN_REMOTE_PATTERN.hostname) {
+      patterns.push(fromEnv);
+    }
+  } catch {
+    // keep hardcoded production CDN pattern
+  }
+
+  return patterns;
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
   output: 'standalone',
   distDir: '.next',
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2678400,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 500, 640],
+    remotePatterns: getCdnRemotePatterns(),
   },
   turbopack: {
     root: __dirname,
