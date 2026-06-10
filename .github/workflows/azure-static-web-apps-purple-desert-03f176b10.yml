@@ -3,11 +3,11 @@ name: Azure Static Web Apps CI/CD
 on:
   push:
     branches:
-      - Production
+      - PROD
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches:
-      - Production
+      - PROD
 
 jobs:
   build_and_deploy_job:
@@ -15,8 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
-      # 1️⃣ Checkout repository
-      - uses: actions/checkout@v3
+      # 1️⃣ Checkout the repo
+      - name: Checkout Repository
+        uses: actions/checkout@v3
         with:
           submodules: true
           lfs: false
@@ -26,27 +27,64 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '20'
+          cache: 'npm'
 
       # 3️⃣ Install dependencies
-      - name: Install Dependencies
+      - name: Install dependencies
         run: npm install
 
       # 4️⃣ Build Next.js app
-      - name: Build App
+      - name: Build Next.js App
         run: npm run build
 
       # 5️⃣ Deploy to Azure Static Web Apps
-      - name: Deploy to Azure Static Web Apps
+      - name: Build and Deploy to Azure Static Web Apps
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1}}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "/"          # Root of your Next.js app
-          api_location: ""           # Skip API (Functions) deployment
-          output_location: ".next"   # Output folder created by next build/export
-          skip_api_build: true       # Prevent API deployment errors
+          action: upload
+          app_location: "/"
+          api_location: ""
+          output_location: ".next"
+
+      # 6️⃣ Trigger QA Cypress Tests on CICD branch
+      - name: 🔔 Trigger QA Cypress Tests
+        if: always()
+        run: |
+          echo "========================================"
+          echo "Deploy status : ${{ steps.builddeploy.outcome }}"
+          echo "Triggered by  : ${{ github.actor }}"
+          echo "Commit        : ${{ github.sha }}"
+          echo "Targeting QA repo branch: CICD"
+          echo "========================================"
+
+          HTTP_STATUS=$(curl -s -o /tmp/curl_response.txt -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: token ${{ secrets.QA_TRIGGER_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/AccurateIC/QA-automation-testing-workspace/dispatches \
+            -d '{
+              "event_type": "deployment-done",
+              "client_payload": {
+                "environment": "production",
+                "url": "https://www.neubodhi.in",
+                "triggered_by": "${{ github.actor }}",
+                "commit": "${{ github.sha }}",
+                "branch": "${{ github.ref_name }}"
+              }
+            }')
+
+          echo "HTTP Status: $HTTP_STATUS"
+          cat /tmp/curl_response.txt
+
+          if [ "$HTTP_STATUS" = "204" ]; then
+            echo "✅ QA pipeline triggered successfully on CICD branch!"
+          else
+            echo "❌ Failed to trigger QA pipeline. HTTP: $HTTP_STATUS"
+            exit 1
+          fi
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
@@ -56,10 +94,6 @@ jobs:
       - name: Close Pull Request
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN1 }}
-          action: "close"
-
-
-
-
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
 
