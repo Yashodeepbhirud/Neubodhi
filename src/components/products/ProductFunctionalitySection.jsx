@@ -32,7 +32,7 @@ export default function ProductFunctionalitySection({
   title = "Key Functionalities",
   blocks = [],
   shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
-  className = "w-full py-20",
+  className = "w-full pt-10 sm:pt-20 ",
 }) {
   if (!blocks.length) {
     return null;
