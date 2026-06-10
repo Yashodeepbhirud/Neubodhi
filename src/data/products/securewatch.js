@@ -16,14 +16,14 @@ export const securewatchFeatureTabs = [
   {
     title: "Smart Portal",
     icon: "/images/securewatch/icons/smart-portal-icon.svg",
-    image: "/images/securewatch/smart-portal.png",
+    image: "/images/securewatch/portal.png",
     description:
       "Securewatch AI v3 is a full-stack, AI-powered surveillance platform that processes multi- camera RTSP feeds in real time using NVIDIA Triton-hosted YOLO models",
   },
   {
     title: "Advanced Modules",
     icon: "/images/securewatch/icons/modules-icon.png",
-    image: "/images/securewatch/advanced-modules.png",
+    image: "/images/securewatch/module.png",
     description:
       "It detects safety violations (helmet/hardhat),tracks people and vehicles, recognizes faces, and monitors crane activity for operational safety",
   },
