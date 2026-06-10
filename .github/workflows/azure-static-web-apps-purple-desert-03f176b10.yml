@@ -1,110 +1,77 @@
-name: Azure Static Web Apps CI/CD
+name: Deploy Production (Azure SWA)
 
 on:
   push:
-    branches:
-      - PROD
+    branches: [Production]
   pull_request:
     types: [opened, synchronize, reopened, closed]
-    branches:
-      - PROD
+    branches: [Production]
+
+concurrency:
+  group: swa-production
+  cancel-in-progress: true
 
 jobs:
-  build_and_deploy_job:
+  deploy:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
-    name: Build and Deploy Job
     permissions:
-      id-token: write
       contents: read
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          submodules: true
-          lfs: false
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      # Strips CDN manifest assets, builds standalone (~175 MB). Requires GitHub secrets:
-      # NEXT_PUBLIC_CDN_URL, NEXT_PUBLIC_SITE_URL
-      - name: Build for Azure SWA
+      - name: Build for SWA
         env:
           SWA_STRIP_LARGE_ASSETS: 'true'
           NEXT_PUBLIC_CDN_URL: ${{ secrets.NEXT_PUBLIC_CDN_URL }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
-        run: npm run build:swa
-
-      - name: Verify deploy package size
         run: |
+          npm ci
+          npm run build:swa
           SIZE=$(du -sb .next/standalone | cut -f1)
           LIMIT=262144000
-          echo "Standalone package: $(( SIZE / 1024 / 1024 )) MB (limit: $(( LIMIT / 1024 / 1024 )) MB)"
+          echo "Standalone package: $(( SIZE / 1024 / 1024 )) MB (limit: 250 MB)"
           if [ "$SIZE" -gt "$LIMIT" ]; then
-            echo "::error::Deploy package exceeds Azure SWA 250 MB limit. Run npm run cdn:sync-manifest && npm run cdn:upload"
+            echo "::error::Deploy package exceeds Azure SWA 250 MB limit"
             exit 1
           fi
 
       - name: Deploy to Azure Static Web Apps
-        id: builddeploy
+        id: deploy
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
-          app_location: "/"
-          api_location: ""
-          output_location: ".next/standalone"
+          app_location: /
+          api_location: ''
+          output_location: .next/standalone
           skip_app_build: true
-          production_branch: PROD
+          production_branch: Production
 
-      - name: Trigger QA Cypress Tests
-        if: always()
+      - name: Trigger QA Cypress
+        if: github.event_name == 'push' && steps.deploy.outcome == 'success'
         run: |
-          echo "========================================"
-          echo "Deploy status : ${{ steps.builddeploy.outcome }}"
-          echo "Triggered by  : ${{ github.actor }}"
-          echo "Commit        : ${{ github.sha }}"
-          echo "Targeting QA repo branch: CICD"
-          echo "========================================"
-          HTTP_STATUS=$(curl -s -o /tmp/curl_response.txt -w "%{http_code}" \
+          HTTP_STATUS=$(curl -s -o /tmp/qa_response.txt -w "%{http_code}" \
             -X POST \
             -H "Authorization: token ${{ secrets.QA_TRIGGER_TOKEN }}" \
             -H "Accept: application/vnd.github.v3+json" \
             https://api.github.com/repos/AccurateIC/QA-automation-testing-workspace/dispatches \
-            -d '{
-              "event_type": "deployment-done",
-              "client_payload": {
-                "environment": "production",
-                "url": "https://www.neubodhi.in",
-                "triggered_by": "${{ github.actor }}",
-                "commit": "${{ github.sha }}",
-                "branch": "${{ github.ref_name }}"
-              }
-            }')
-          echo "HTTP Status: $HTTP_STATUS"
-          cat /tmp/curl_response.txt
-          if [ "$HTTP_STATUS" = "204" ]; then
-            echo "QA pipeline triggered successfully on CICD branch"
-          else
-            echo "Failed to trigger QA pipeline. HTTP: $HTTP_STATUS"
-            exit 1
-          fi
+            -d "{\"event_type\":\"deployment-done\",\"client_payload\":{\"environment\":\"production\",\"url\":\"https://www.neubodhi.in\",\"triggered_by\":\"${{ github.actor }}\",\"commit\":\"${{ github.sha }}\",\"branch\":\"Production\"}}")
+          echo "QA trigger HTTP: $HTTP_STATUS"
+          cat /tmp/qa_response.txt
+          test "$HTTP_STATUS" = "204"
 
-  close_pull_request_job:
+  close_pr:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: ubuntu-latest
-    name: Close Pull Request Job
     steps:
-      - name: Close Pull Request
-        uses: Azure/static-web-apps-deploy@v1
+      - uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           action: close
