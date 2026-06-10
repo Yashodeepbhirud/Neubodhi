@@ -73,7 +73,7 @@ export const productCatalog = [
     description:
       "An autonomous UGV platform for intelligent navigation and mission execution across challenging terrain",
     href: "/products/gbas",
-    media: heroImage("/images/gbas/gazebo-world.svg"),
+    media: heroImage("/images/gbas/gbas.svg"),
   },
   {
     slug: "aldds",
