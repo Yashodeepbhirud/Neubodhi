@@ -200,8 +200,18 @@ body,
   z-index: 0; 
 }
 
-/* Home hero — Spline robot bottom-anchored, full-width stage (lg+ only) */
+/* Home hero — left copy column + bottom-anchored Spline robot (lg+ only) */
 @media (min-width: 1024px) {
+  .hero-content-column {
+    min-height: calc(100svh - 170px);
+    max-width: min(520px, 46vw);
+    padding-bottom: 0;
+  }
+
+  .hero-content-bottom {
+    padding-top: 1.5rem;
+  }
+
   .hero-spline-stage {
     inset: 0;
     width: 100%;
@@ -220,9 +230,9 @@ body,
     position: absolute;
     left: 50%;
     bottom: 0;
-    width: 120%;
-    height: 112%;
-    transform: translateX(-50%);
+    width: 126%;
+    height: 100%;
+    transform: translateX(-50%) scale(1.04);
     transform-origin: bottom center;
     border: none;
     pointer-events: auto;
@@ -235,6 +245,28 @@ body,
     background-color: #f8f8ff;
     box-shadow: 0 0 0 4px #f8f8ff;
     pointer-events: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-content-column {
+    max-width: 520px;
+  }
+
+  .hero-content-bottom {
+    max-width: 580px;
+    padding-top: 2rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 860px) {
+  .hero-content-column {
+    min-height: auto;
+    padding-bottom: 1rem;
+  }
+
+  .hero-content-bottom {
+    padding-top: 2rem;
   }
 }
 

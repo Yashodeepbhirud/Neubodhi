@@ -13,14 +13,14 @@ export default function HomeSections() {
     <div className="w-full overflow-x-hidden lg:overflow-x-visible">
       {/* HERO SECTION — full-width shell; robot anchored to original max-w-7xl box */}
       <section
-        className="relative w-full min-h-[480px] overflow-x-clip sm:min-h-[520px] lg:min-h-[calc(100svh-140px)] lg:overflow-visible lg:pb-0"
+        className="relative w-full min-h-[480px] overflow-x-clip sm:min-h-[520px] lg:min-h-[calc(100svh-110px)] lg:overflow-visible lg:pb-0"
         aria-label="Artificial Intelligence and Robotics hero"
       >
         <HeroSpline />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-8xl flex-col px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:min-h-[calc(100svh-140px)] lg:pointer-events-none lg:pb-10 lg:pt-[60px]">
-          <div className="flex w-full max-w-[520px] flex-col items-start text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:min-h-0 lg:flex-1 lg:justify-between lg:gap-y-12 xl:gap-y-20 lg:pointer-events-auto animate-slide-in-left">
-            <div className="w-full shrink-0">
+        <div className="relative z-10 mx-auto w-full max-w-8xl px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:flex lg:min-h-[calc(100svh-130px)] lg:flex-col lg:pb-0 lg:pt-[60px] lg:pointer-events-none">
+          <div className="hero-content-column flex w-full flex-1 flex-col items-start gap-10 text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:pointer-events-auto lg:animate-slide-in-left">
+            <div className="w-full min-w-0 shrink-0">
               <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
 
               <h1 className="mb-4 font-display text-5xl font-bold leading-tight text-zinc-900 sm:leading-18 lg:text-6xl lg:leading-20">
@@ -32,7 +32,7 @@ export default function HomeSections() {
                 challenges and advance technology.
               </p>
 
-              <div className="flex w-full max-w-[13.5rem] flex-col gap-3 max-sm:mx-auto sm:inline-flex sm:w-auto sm:max-w-none sm:gap-4">
+              <div className="flex w-full max-w-[13.5rem] flex-col gap-3 max-sm:mx-auto sm:w-auto sm:max-w-none sm:flex-row sm:gap-4">
                 <ConnectCtaButton href="/products" label="Explore Products" />
                 <ConnectCtaButton
                   href="/about"
@@ -42,15 +42,15 @@ export default function HomeSections() {
               </div>
             </div>
 
-            <div className="mt-10 w-full shrink-0 lg:mt-auto lg:pb-2">
+            <div className="hero-content-bottom w-full min-w-0 shrink-0 lg:mt-auto">
               <p className="font-display text-base font-normal text-zinc-900 break-words">
                 WE DON&apos;T HAVE IMAGINE FUTURE - WE ARCHITECT THEM
               </p>
-              <div className="mt-5 flex flex-wrap gap-2 lg:flex-nowrap lg:gap-2.5">
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
                 {HERO_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-3 py-1.5 font-body text-xs font-normal text-neutral-500 lg:px-3 lg:py-1.5 lg:text-xs"
+                    className="inline-flex min-w-0 items-center justify-center rounded-full border border-[#D9D9D9] bg-[#EAF1F6] px-2.5 py-1.5 text-center font-body text-[11px] font-normal leading-tight text-neutral-500 sm:px-4 sm:py-2 sm:text-sm lg:px-3 lg:text-xs xl:text-sm"
                   >
                     {tag}
                   </span>

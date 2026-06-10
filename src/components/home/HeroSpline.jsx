@@ -15,11 +15,25 @@ const SPLINE_WATERMARK = {
   insetBottom: 4,
 };
 
-/** Left column + padding — robot uses everything to the right */
-const TEXT_RESERVE_PX = 580;
-
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
+}
+
+/** Match left column width + horizontal padding so the robot does not cover copy */
+function getTextReservePx(viewportWidth) {
+  if (viewportWidth < 1100) return 500;
+  if (viewportWidth < 1280) return 540;
+  if (viewportWidth < 1536) return 580;
+  return 620;
+}
+
+function getRobotScale(viewportWidth, viewportHeight) {
+  let scale = 1.04;
+  if (viewportHeight < 760) scale = 0.9;
+  else if (viewportHeight < 860) scale = 0.95;
+  if (viewportWidth < 1100) scale *= 0.94;
+  else if (viewportWidth < 1280) scale *= 0.98;
+  return scale;
 }
 
 export default function HeroSpline() {
@@ -40,14 +54,23 @@ export default function HeroSpline() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const robotHeight = clamp(vh - 120, 440, vh - 72);
-    const availableWidth = vw - TEXT_RESERVE_PX;
-    const robotWidth = Math.max(availableWidth, robotHeight * 0.92, vw * 0.46);
+    const textReserve = getTextReservePx(vw);
+    const robotScale = getRobotScale(vw, vh);
+    const robotHeight = clamp((vh - 104) * robotScale, 400, vh - 60);
+    const availableWidth = Math.max(vw - textReserve, 280);
+    const robotWidth = Math.min(
+      Math.max(availableWidth * 1.02, robotHeight * 0.94, vw * 0.44),
+      vw - textReserve + 40,
+    );
 
     frame.style.width = `${robotWidth}px`;
     frame.style.height = `${robotHeight}px`;
     frame.style.right = "0px";
     frame.style.bottom = "0px";
+
+    if (iframe) {
+      iframe.style.transform = `translateX(-50%) scale(${robotScale})`;
+    }
 
     /* Track iframe corner — badge stays on the scaled iframe, not the frame box */
     if (iframe && watermark && iframeReady) {
