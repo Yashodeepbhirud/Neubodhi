@@ -23,6 +23,7 @@ jobs:
           echo "SMTP_USER=${{ secrets.SMTP_USER }}" >> .env
           echo "SMTP_PASS=${{ secrets.SMTP_PASS }}" >> .env
           echo "HR_EMAIL=${{ secrets.HR_EMAIL }}" >> .env
+          echo "NEXT_PUBLIC_CDN_URL=${{ secrets.NEXT_PUBLIC_CDN_URL }}" >> .env
           echo "OWNER_EMAIL=${{ secrets.OWNER_EMAIL }}" >> .env
           echo "NODE_ENV=production" >> .env
           echo "PORT=3000" >> .env
