@@ -63,6 +63,7 @@ jobs:
           api_location: ""
           output_location: ".next/standalone"
           skip_app_build: true
+          production_branch: PROD
 
       - name: Trigger QA Cypress Tests
         if: always()

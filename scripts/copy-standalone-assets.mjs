@@ -15,4 +15,9 @@ await cp(path.join(root, '.next', 'static'), path.join(standaloneDir, '.next', '
 });
 await cp(path.join(root, 'public'), path.join(standaloneDir, 'public'), { recursive: true });
 
-console.log('Copied .next/static and public into .next/standalone for Azure SWA.');
+const swaConfig = path.join(root, 'staticwebapp.config.json');
+if (existsSync(swaConfig)) {
+  await cp(swaConfig, path.join(standaloneDir, 'staticwebapp.config.json'));
+}
+
+console.log('Copied .next/static, public, and staticwebapp.config.json into .next/standalone for Azure SWA.');
