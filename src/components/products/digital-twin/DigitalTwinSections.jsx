@@ -8,7 +8,7 @@ const ASSET_PREFIX = "/images/digital-twin";
 
 export function WhatIsSection({ description, shellClassName }) {
   return (
-    <section className="w-full pt-12 sm:pt-16 lg:pt-20">
+    <section className="w-full pt-10 sm:pt-16 lg:pt-20">
       <div className={`${shellClassName} flex w-full flex-col items-center`}>
         <div className={SECTION_HEADING_STACK_CLASS}>
           <h2 className="w-full text-center font-display text-3xl font-normal text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
@@ -62,7 +62,7 @@ export function CoreCapabilitiesSection({ title, items, shellClassName }) {
           <ProductSectionBadge>{title}</ProductSectionBadge>
         </div>
 
-        <div className="mt-10 flex w-full flex-col gap-y-10 pb-12 sm:mt-16 sm:gap-y-16 sm:pb-20 lg:gap-y-20">
+        <div className="mt-10 flex w-full flex-col gap-y-10 pb-2 sm:mt-16 sm:gap-y-16 sm:pb-20 lg:gap-y-20">
           {rows.map((row, index) => (
             <div
               key={index}
@@ -112,7 +112,7 @@ export function CoreSystemModulesSection({ items, shellClassName }) {
 
   return (
     <>
-      <section className="w-full pt-16 sm:pt-20">
+      <section className="w-full pt-10 sm:pt-20">
         <div className={`${shellClassName} flex w-full flex-col items-center`}>
           <h2 className="text-center font-display text-3xl font-normal leading-tight text-[#1b1b1b] sm:text-4xl md:text-5xl lg:text-7xl lg:leading-[100.80px]">
             CORE SYSTEM MODULES
@@ -138,13 +138,13 @@ export function CoreSystemModulesSection({ items, shellClassName }) {
         </div>
       </section>
 
-      <section className="w-full pb-16 pt-12 sm:pb-24 lg:pb-32 lg:pt-16">
+      <section className="w-full pb-10 pt-10 sm:pb-24 lg:pb-32 lg:pt-16">
         <div className={`${shellClassName} w-full`}>
-          <div className="flex w-full flex-col gap-y-12 sm:gap-y-16 lg:gap-y-24">
+          <div className="flex w-full flex-col gap-y-10 sm:gap-y-16 lg:gap-y-24">
             {moduleRows.map((row, index) => (
               <div
                 key={index}
-                className="grid w-full grid-cols-1 gap-y-12 sm:gap-y-16 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-0 xl:gap-x-28"
+                className="grid w-full grid-cols-1 gap-y-10 sm:gap-y-16 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-0 xl:gap-x-28"
               >
                 <div className="flex justify-center px-2 lg:px-6">
                   <DigitalTwinModuleCard item={row.left} />
@@ -169,7 +169,7 @@ export function CoreSystemModulesSection({ items, shellClassName }) {
 
 export function TrackingTechSection({ highlight, shellClassName }) {
   return (
-    <section className="w-full -mt-8 pb-12 sm:-mt-12 sm:pb-20 lg:-mt-16 lg:pb-20">
+    <section className="w-full pb-10 sm:-mt-12 sm:pb-20 lg:-mt-16 lg:pb-20">
       <div className={`${shellClassName} w-full`}>
         <div className="relative h-[280px] w-full overflow-hidden rounded-3xl sm:h-[360px] sm:rounded-[48px] md:h-[460px] lg:h-[560px]">
           <OptimizedImage
@@ -244,7 +244,7 @@ const TECH_STACK_BOTTOM_COL = ["col-start-2", "col-start-4"];
 
 export function TechnologyStackSection({ heading, items, shellClassName }) {
   return (
-    <section className="w-full pb-12 sm:pb-20 lg:pb-32">
+    <section className="w-full pb- sm:pb-20 lg:pb-32">
       <div className={`${shellClassName} w-full`}>
         <div className="mb-8 flex justify-center sm:mb-12 lg:mb-16">
           <ProductSectionBadge>{heading}</ProductSectionBadge>

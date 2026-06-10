@@ -54,7 +54,7 @@ style={{ fontSize: "clamp(1rem, 9.2vw, 9.1rem)", lineHeight: 0.92 }}
        */}
 
       {/* ── Hero image ─────────────────────────────────────────── */}
-      <div className="relative z-10 mt-4 px-4 sm:px-6 lg:mt-2">
+      <div className="relative z-10 mt-0 px-4 sm:px-6 lg:mt-2">
         <div className="mx-auto w-full max-w-[1200px]">
           <OptimizedImage
             src={image}

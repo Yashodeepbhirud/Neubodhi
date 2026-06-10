@@ -23,7 +23,7 @@ export const digitalTwinData = {
     cards: [
       {
         value: "6+",
-        text: "Core entity types tracked (Ships, Trucks, Cranes, Road. Gate, Rail)",
+        text: "Core entity types tracked (Ships, Trucks, Cranes, Road Gate, Rail)",
         variant: "secondary",
       },
       {
