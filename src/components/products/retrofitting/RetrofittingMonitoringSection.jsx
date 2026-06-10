@@ -6,7 +6,7 @@ export default function RetrofittingMonitoringSection({
   features = [],
 }) {
   return (
-    <section className="w-full bg-[#f8f8ff] py-12 sm:py-16 lg:py-20">
+    <section className="w-full bg-[#f8f8ff] py-10 sm:py-16 lg:py-20">
       <div className={`${PAGE_SHELL} flex flex-col items-center gap-6 sm:gap-9`}>
         <div className="flex w-full flex-col items-center gap-3 text-center sm:gap-4">
           <h2 className="w-full font-display text-[26px] font-semibold leading-[1.15] text-[#1b1b1b] sm:text-4xl lg:text-[56px] lg:leading-[1.15]">

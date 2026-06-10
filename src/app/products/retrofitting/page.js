@@ -57,10 +57,10 @@ export default function RetrofittingPage() {
         columns={3}
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-12 sm:pt-20"
+        className="pt-10 sm:pt-20"
       />
 
-      <section className="dark-section pt-12 sm:pt-20">
+      <section className="dark-section pt-10 sm:pt-20">
       <ProductKeyHighlightsSection data={retrofittingFeaturesSection} />
       </section>
 
@@ -73,11 +73,11 @@ export default function RetrofittingPage() {
         columns={4}
         splitRows={false}
         sectionClassName={PAGE_SHELL}
-        className="pt-12 pb-16 sm:pt-20 sm:pb-24"
+        className="pt-10 pb-10 sm:pt-20 sm:pb-24"
       />
 
       <FlowSection
-        className="dark-section pt-14 sm:pt-24"
+        className="dark-section pt-10 sm:pt-20"
         data={nmesArchitecture}
       />
 
