@@ -65,6 +65,7 @@ export const metadata = {
       {
         url: siteConfig.defaultOgImage,
         alt: "NeuBodhi — Artificial Intelligence & Robotics",
+        type: "image/svg+xml",
       },
     ],
   },

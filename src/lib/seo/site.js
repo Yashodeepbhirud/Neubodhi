@@ -1,3 +1,5 @@
+const BRAND_LOGO_SVG = "/images/shared/NeuBodhi-logo.svg";
+
 /** Verified site constants — do not invent URLs or copy not backed by project data. */
 export const siteConfig = {
   name: "NeuBodhi",
@@ -7,9 +9,9 @@ export const siteConfig = {
   language: "en-IN",
   defaultDescription:
     "NeuBodhi drives innovation in AI and robotics to solve complex engineering challenges and advance technology.",
-  /** PNG logo for Open Graph / link previews (SVG is not supported by most chat apps) */
-  defaultOgImage: "/images/shared/neubodhi-logo.png",
-  logo: "/images/shared/NeuBodhi-logo.svg",
+  logo: BRAND_LOGO_SVG,
+  /** Default Open Graph / link preview image */
+  defaultOgImage: BRAND_LOGO_SVG,
   /** Theme-aware favicons — dark mark on light UI, light mark on dark UI */
   favicon: {
     lightScheme: "/images/shared/neubodhi-logo.png",
