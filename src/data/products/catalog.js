@@ -50,7 +50,7 @@ export const productCatalog = [
   },
   {
     slug: "neurogen",
-    name: "Neurogen",
+    name: "NEUROGEN",
     tagline: "Neural systems platform",
     description:
       "AI-powered predictive maintenance and anomaly detection for real-time asset monitoring",
