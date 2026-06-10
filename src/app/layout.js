@@ -19,6 +19,13 @@ const orbitron = Orbitron({
   display: "swap",
 });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
+  themeColor: "#f8f8ff",
+};
+
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   ...getBrandMetadataFields(),

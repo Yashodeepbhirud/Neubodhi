@@ -7,7 +7,7 @@ export default function manifest() {
     description: siteConfig.defaultDescription,
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
+    background_color: "#f8f8ff",
     theme_color: "#1B1B1B",
     lang: siteConfig.language,
     icons: [
