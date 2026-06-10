@@ -36,7 +36,7 @@ export default function NeurogenPage() {
         sectionMinHeightClassName="min-h-0"
         sectionClassName="[container-type:inline-size]"
         titleClassName="mt-[clamp(0.75rem,2cqw,1rem)] bg-gradient-to-r from-[#1b1b1b] to-[#6c5a9d] bg-clip-text text-center font-display text-[min(13.8cqw,150px)] font-bold leading-none text-transparent"
-        imageSrc="/images/neurogen/hero-laptop.svg"
+        imageSrc="/images/neurogen/hero-laptop.png"
         imageAlt="NeuroGen dashboard on laptop"
         imageFill={false}
         imageWidth={1968}
@@ -46,7 +46,7 @@ export default function NeurogenPage() {
         mediaSpacingClassName="mt-[clamp(0.25rem,1cqw,0.75rem)]"
         mediaHeightClassName="relative mb-[-6.45cqw] w-full max-w-[min(100%,80cqw)] self-start ml-[calc(50%-39cqw)]"
         gradientClassName="bg-gradient-to-b from-[#f8f8ff] from-0% via-[rgba(223,235,255,0.5)] via-[54.327%] to-[#def2fb] to-100%"
-        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center [container-type:inline-size] px-0 pb-0 pt-[clamp(4.5rem,10cqw,8rem)]"
+        contentClassName="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col items-center [container-type:inline-size] px-0 pb-0 pt-[clamp(2.5rem,5cqw,3.5rem)] sm:pt-[clamp(4.5rem,10cqw,8rem)]"
       />
 
       <ProductWhatIsSection
@@ -54,11 +54,11 @@ export default function NeurogenPage() {
         shellClassName={PAGE_SHELL}
       />
 
-      <div className="pt-20">
+      <div className="pt-10 sm:pt-20">
         <CapabilitiesSection sectionClassName="w-full px-4 sm:px-6 md:px-20" />
       </div>
 
-      <div className="pt-20">
+      <div className="pt-10 sm:pt-20">
         <ProjectFeatures data={neurogenFeaturesSection} />
       </div>
 
