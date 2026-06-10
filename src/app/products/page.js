@@ -19,7 +19,7 @@ export default function ProductsPage() {
           { name: "Products", path: "/products" },
         ]}
       />
-    <div className="relative flex w-full flex-col items-center gap-10 bg-[url(/images/shared/grids.png)] bg-cover bg-center bg-no-repeat pb-14 pt-9">
+    <div className="relative flex w-full flex-col items-center gap-6 sm:gap-10 bg-[url(/images/shared/grids.png)] bg-cover bg-center bg-no-repeat pb-4 sm:pb-14 pt-6 sm:pt-9">
       <span
         className="pointer-events-none absolute inset-0 -z-10 hidden select-none text-center font-display text-[100px] font-semibold leading-[0.25] tracking-[12px] text-[#F8F8FF] opacity-80 sm:block sm:text-[220px] sm:tracking-[24px] lg:text-[350px] lg:tracking-[48.5px] translate-y-108 lg:translate-y-90"
         aria-hidden
@@ -35,7 +35,7 @@ export default function ProductsPage() {
         </p>
       </div>
 
-      <ul className="z-10 grid w-full max-w-8xl grid-cols-1 justify-items-center gap-y-8 px-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:px-6 md:px-20 lg:gap-x-10 lg:gap-y-14">
+      <ul className="z-10 grid w-full max-w-8xl grid-cols-1 justify-items-center gap-y-6 px-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:px-6 md:px-20 lg:gap-x-10 lg:gap-y-14">
         {productCatalog.map((product, index) => (
           <li
             key={product.slug}
