@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { assetUrl } from "@/lib/assets";
 
 export default function LazyVideo({
   src,
@@ -46,7 +47,7 @@ export default function LazyVideo({
     <video
       ref={containerRef}
       className={className}
-      src={shouldLoad ? src : undefined}
+      src={shouldLoad ? assetUrl(src) : undefined}
       autoPlay={autoPlay && shouldLoad}
       muted={muted}
       loop={loop}

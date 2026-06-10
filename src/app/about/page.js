@@ -1,5 +1,6 @@
 import Image from "next/image";
 import about from "@/data/about";
+import { assetUrl } from "@/lib/assets";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 import BrandLogo from "@/components/ui/BrandLogo";
 
@@ -45,7 +46,7 @@ export default function AboutPage() {
             <div className="relative mx-auto flex w-full max-w-[300px] justify-center lg:my-0 lg:max-w-none">
               <div className="relative h-[340px] w-full overflow-hidden rounded-[40px] bg-[#E8D9C6] lg:h-[420px] lg:w-[360px] lg:rounded-[54px]">
                 <video
-                  src={hero.video}
+                  src={assetUrl(hero.video)}
                   autoPlay
                   loop
                   muted
@@ -101,7 +102,7 @@ export default function AboutPage() {
 
           <div className="relative mx-auto hidden aspect-628/486 w-full max-w-2xl overflow-hidden rounded-[40px] bg-black lg:block lg:justify-self-end lg:rounded-[72px]">
             <video
-              src={mission.video}
+              src={assetUrl(mission.video)}
               autoPlay
               loop
               muted
@@ -274,18 +275,18 @@ export default function AboutPage() {
             <div
               className="absolute inset-y-0 right-[-6%] h-full w-full lg:w-[112%]"
               style={{
-                WebkitMaskImage: `url('${cta.maskImage}')`,
+                WebkitMaskImage: `url('${assetUrl(cta.maskImage)}')`,
                 WebkitMaskRepeat: "no-repeat",
                 WebkitMaskPosition: "right bottom",
                 WebkitMaskSize: "contain",
-                maskImage: `url('${cta.maskImage}')`,
+                maskImage: `url('${assetUrl(cta.maskImage)}')`,
                 maskRepeat: "no-repeat",
                 maskPosition: "right bottom",
                 maskSize: "contain",
               }}
             >
               <video
-                src={cta.video}
+                src={assetUrl(cta.video)}
                 autoPlay
                 loop
                 muted

@@ -7,8 +7,11 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "npx serve build",
+    "build": "next build && node scripts/copy-standalone-assets.mjs",
+    "build:swa": "node scripts/strip-large-assets-for-swa.mjs && npm run build",
+    "cdn:sync-manifest": "node scripts/sync-cdn-manifest.mjs",
+    "cdn:upload": "node scripts/upload-cdn-assets.mjs",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint"
   },
   "dependencies": {

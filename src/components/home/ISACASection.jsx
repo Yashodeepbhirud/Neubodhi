@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
+import { assetUrl } from "@/lib/assets";
 
 export default function ISACASection() {
   return (
@@ -24,7 +25,7 @@ export default function ISACASection() {
 
             {/* Video */}
             <video
-              src="/images/isaca/videos/isaca-project-demo-video.mp4"
+              src={assetUrl("/images/isaca/videos/isaca-project-demo-video.mp4")}
               autoPlay
               muted
               loop
