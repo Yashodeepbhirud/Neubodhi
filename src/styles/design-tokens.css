@@ -61,6 +61,8 @@
 
   html {
     font-family: var(--font-family-body);
+    /* Prevent OS dark mode from recoloring the site (mobile Safari/Chrome) */
+    color-scheme: light only;
   }
 
   body {
@@ -69,6 +71,17 @@
     font-weight: var(--font-weight-normal);
     color: var(--color-ink);
     background-color: var(--color-surface);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html {
+      color-scheme: light only;
+    }
+
+    body {
+      color: var(--color-ink);
+      background-color: var(--color-surface);
+    }
   }
 
   h1,
