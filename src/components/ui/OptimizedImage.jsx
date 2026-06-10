@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { assetUrl } from "@/lib/assets";
-import { isSvgSrc } from "@/lib/media";
+import { isRemoteSrc, isSvgSrc } from "@/lib/media";
 
 /**
- * SVGs skip next/image (large embedded raster SVGs stall the optimizer).
- * Raster images use next/image with lazy loading unless priority is set.
+ * SVGs and CDN URLs skip next/image (optimizer blocks or needlessly re-fetches remote blobs).
+ * Local raster images use next/image with lazy loading unless priority is set.
  */
 export default function OptimizedImage({
   src,
@@ -23,7 +23,7 @@ export default function OptimizedImage({
   const resolvedSrc = assetUrl(src);
   const lazyLoading = priority ? "eager" : (loading ?? "lazy");
 
-  if (isSvgSrc(resolvedSrc)) {
+  if (isSvgSrc(resolvedSrc) || isRemoteSrc(resolvedSrc)) {
     const imgClassName = fill
       ? `absolute inset-0 h-full w-full ${className ?? ""}`.trim()
       : className;
