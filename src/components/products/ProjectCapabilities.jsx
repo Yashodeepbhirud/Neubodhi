@@ -17,10 +17,10 @@ export default function ProjectCapabilities({ data }) {
 
   return (
     <section
-      className="w-full px-4 py-0 sm:px-6 sm:py-16 lg:px-20 lg:py-0"
+      className="w-full px-4 py-0 sm:px-6 sm:py-16 lg:px-20 lg:py-15"
       aria-label="Capabilities section"
     >
-      <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-10">
+      <div className="mx-auto w-full max-w-8xl space-y-10 sm:space-y-20 lg:space-y-20">
         {/* TOP CARDS */}
         {topCards.length > 0 && (() => {
           const topCard = topCards[0];
@@ -28,7 +28,7 @@ export default function ProjectCapabilities({ data }) {
             topCard?.boatImage ?? topCard?.boatOptimizedImage;
 
           return (
-          <div className="grid grid-cols-1 items-stretch gap-8 overflow-visible rounded-4xl lg:grid-cols-2 lg:gap-[7.5rem]">
+          <div className="grid grid-cols-1 items-stretch gap-8 overflow-visible rounded-4xl lg:grid-cols-2 lg:gap-[8.5rem]">
             {/* LEFT SIDE - Content */}
             {topCards.map((card, index) => (
               <div
@@ -52,7 +52,7 @@ export default function ProjectCapabilities({ data }) {
 
                 {/* Specs Grid - 3 columns */}
                 {card.specs && card.specs.length > 0 && (
-                  <div className="flex flex-wrap items-start justify-center gap-x-6 gap-y-8 pt-2 sm:gap-x-10 sm:gap-y-10 sm:pt-4 lg:gap-x-16 lg:gap-y-8 lg:pt-6">
+                  <div className="flex flex-wrap items-start justify-center gap-x-30 gap-y-8 pt-2 sm:gap-x-10 sm:gap-y-10 sm:pt-4 lg:gap-x-16 lg:gap-y-8 lg:pt-6">
                     {card.specs.map((spec, specIndex) => (
                       <div
                         key={specIndex}
@@ -63,8 +63,8 @@ export default function ProjectCapabilities({ data }) {
                             <OptimizedImage
                               src={spec.icon}
                               alt={spec.label}
-                              width={40}
-                              height={40}
+                              width={30}
+                              height={30}
                             />
                           </div>
                         )}
@@ -118,7 +118,7 @@ export default function ProjectCapabilities({ data }) {
 
         {/* CENTER - Two Cards Side by Side */}
         {Array.isArray(center) && center.length > 0 && (
-          <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-52 xl:gap-0">
+          <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-50 ">
             {center.map((item, index) => (
               <div
                 key={index}
@@ -135,7 +135,7 @@ export default function ProjectCapabilities({ data }) {
                 </h3>
 
                 {/* Description */}
-                <p className="max-w-[520px] font-body text-sm font-light leading-relaxed text-zinc-600 sm:text-base lg:text-lg">
+                <p className="max-w-[520px] font-body text-sm font-light leading-relaxed text-zinc-500 sm:text-base lg:text-lg">
                   {item.description}
                 </p>
 
@@ -150,17 +150,17 @@ export default function ProjectCapabilities({ data }) {
                         width={16}
                         height={16}
                       />
-                      <span className="text-base text-zinc-600 font-light font-body">
+                      <span className="text-base text-black font-light font-body">
                         {item.distance}
                       </span>                     
                       <OptimizedImage
-                        src="/images/isaca/icons/boat-icon.svg"
+                        src="/images/isaca/icons/token-icon.svg"
                         alt="distance"
                         width={16}
                         height={16}
                       />
                     </div>
-                     <div className="mt-2 w-[140px] border-b border-dashed border-zinc-300" />
+                     <div className="mt-2 w-[140px] border-b border-dashed border-neutral-400" />
                     </div>
                   )}
                   {item.control && (
@@ -172,17 +172,17 @@ export default function ProjectCapabilities({ data }) {
                         width={16}
                         height={16}
                       />
-                      <span className="text-base text-zinc-600 font-light font-body">
+                      <span className="text-base text-black font-light font-body">
                         {item.control}
                       </span>
                       <OptimizedImage
-                        src="/images/isaca/icons/steering-wheel-icon.svg"
+                        src="/images/isaca/icons/boat-icon.svg"
                         alt="control"
                         width={16}
                         height={16}
                       />
                     </div>
-                    <div className="mt-2 w-[180px] border-b border-dashed border-zinc-300" />
+                     <div className="mt-2 w-[180px] border-b border-dashed border-neutral-400" />
                     </div>
                   )}
                 </div>
@@ -193,7 +193,7 @@ export default function ProjectCapabilities({ data }) {
 
         {/* CHARGE CAPACITY - Center Section */}
         {chargeCapacity && chargeCapacity.title && (
-          <div className="mx-auto max-w-4xl space-y-4 px-2 text-center sm:space-y-6">
+          <div className="mx-auto max-w-4xl space-y-4 px-2 text-center sm:space-y-6 pt-15">
             {chargeCapacity.tag ? (
               <ProductSectionBadge>{chargeCapacity.tag}</ProductSectionBadge>
             ) : null}
@@ -202,7 +202,7 @@ export default function ProjectCapabilities({ data }) {
               {chargeCapacity.title}
             </h2>
 
-            <p className="font-body text-sm font-light leading-relaxed text-zinc-600 sm:text-lg lg:text-xl">
+            <p className="font-body text-sm font-normal leading-relaxed text-zinc-500 sm:text-lg lg:text-xl">
               {chargeCapacity.description}
             </p>
           </div>

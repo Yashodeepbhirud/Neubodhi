@@ -71,12 +71,12 @@ export default function ProjectShowcase({
 
   return (
     <section
-      className="w-full overflow-hidden bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-16 lg:px-20 lg:py-20"
+      className="w-full overflow-hidden bg-[#F7F8FC] px-4 py-[48px] sm:px-6 sm:py-16 lg:px-20 lg:py-[100px]"
       aria-label="Project showcase section"
     >
       <div className="mx-auto w-full max-w-8xl">
         {/* HEADING */}
-        <div className="mb-8 text-center sm:mb-16 lg:mb-20">
+        <div className="text-center mb-4 lg:mb-12">
           <h2 className="font-display text-3xl text-neutral-400 sm:text-5xl md:text-7xl">
             {heading.line1.normal}{" "}
             <span className="font-medium text-zinc-900">
@@ -93,19 +93,17 @@ export default function ProjectShowcase({
         </div>
 
         {/* PATH IMAGE */}
-        {pathImage && (
-          <div className="relative -mx-4 mb-6 sm:-mx-6 sm:mb-8 lg:mx-0">
-            <div className="relative mx-auto h-16 w-full sm:h-40 lg:h-[120px]">
-              <OptimizedImage
-                src={pathImage}
-                alt="Section divider"
-                fill
-                sizes="(max-width: 1024px) 100vw, 1200px"
-                className="object-contain"
-              />
-            </div>
-          </div>
-        )}
+        <div className="relative w-screen left-1/2 -translate-x-1/2 mb-14">
+    <div className="relative h-16 sm:h-40 lg:h-[60px] xl:h-[60px] 2xl:h-[100px]">
+      <OptimizedImage
+        src={pathImage}
+        alt="Section divider"
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+    </div>
+  </div>
 
         {/* CONTENT GRID */}
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-3 lg:gap-[10.5rem]">
@@ -153,7 +151,7 @@ export default function ProjectShowcase({
         {highlight && (
           <HighlightBanner
             highlight={highlight}
-            className="mt-10 sm:mt-14 lg:mt-20"
+            className="mt-10 sm:mt-14 lg:mt-[80px]"
             variant={highlightVariant}
           />
         )}
