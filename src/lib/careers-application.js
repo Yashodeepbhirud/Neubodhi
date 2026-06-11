@@ -12,6 +12,38 @@ import { isValidEmail } from "@/lib/email/utils";
 
 export const CELEBRATE_ICON_SRC = "/icons/mingcute-celebrate-fill.svg";
 
+/** Letters and single spaces between words (e.g. "Mary Jane"). */
+export const FULL_NAME_PATTERN = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+
+export const MAX_FULL_NAME_LENGTH = 100;
+export const MAX_EMAIL_LENGTH = 100;
+export const MAX_PORTFOLIO_URL_LENGTH = 2048;
+export const MAX_EXPERIENCE_YEARS = 50;
+export const MAX_CTC_VALUE = 999_999_999;
+
+export function sanitizeFullNameInput(value) {
+  return String(value ?? "").replace(/[^a-zA-Z\s]/g, "");
+}
+
+export function sanitizeNumericInput(value) {
+  const digitsAndDot = String(value ?? "").replace(/[^\d.]/g, "");
+  const [whole, ...fraction] = digitsAndDot.split(".");
+  if (fraction.length === 0) return whole;
+  return `${whole}.${fraction.join("")}`;
+}
+
+export function sanitizeEmailInput(value) {
+  return String(value ?? "")
+    .replace(/\s/g, "")
+    .slice(0, MAX_EMAIL_LENGTH);
+}
+
+export function isValidFullName(value) {
+  const name = (value ?? "").trim();
+  if (name.length < 2 || name.length > MAX_FULL_NAME_LENGTH) return false;
+  return FULL_NAME_PATTERN.test(name);
+}
+
 export function isValidUrl(value) {
   try {
     const url = /^https?:\/\//i.test(value) ? value : `https://${value}`;
@@ -67,15 +99,16 @@ export function validateCareersApplication({
   const name = (fullName ?? "").trim();
   if (!name) {
     errors.fullName = "Please enter your full name.";
-  } else if (name.length < 2) {
-    errors.fullName = "Please enter at least 2 characters.";
-  } else if (name.length > 100) {
-    errors.fullName = "Name must be 100 characters or fewer.";
+  } else if (!isValidFullName(name)) {
+    errors.fullName =
+      "Name can only contain letters and spaces (e.g. John Doe).";
   }
 
-  const emailValue = (email ?? "").trim();
+  const emailValue = sanitizeEmailInput(email).trim();
   if (!emailValue) {
     errors.email = "Please enter your email.";
+  } else if (emailValue.length > MAX_EMAIL_LENGTH) {
+    errors.email = "Email must be 100 characters or fewer.";
   } else if (!isValidEmail(emailValue)) {
     errors.email = "Please enter a valid email address.";
   }
@@ -88,19 +121,31 @@ export function validateCareersApplication({
     errors.experience = "Experience must be a number (e.g., 1 or 1.5).";
   } else {
     const years = Number.parseFloat(exp);
-    if (years < 0 || years > 50) {
-      errors.experience = "Experience must be between 0 and 50 years.";
+    if (years < 0 || years > MAX_EXPERIENCE_YEARS) {
+      errors.experience = `Experience must be between 0 and ${MAX_EXPERIENCE_YEARS} years.`;
     }
   }
 
   const portfolio = (githubPortfolio ?? "").trim();
-  if (portfolio && !isValidUrl(portfolio)) {
-    errors.githubPortfolio = "Please enter a valid portfolio or profile URL.";
+  if (portfolio) {
+    if (portfolio.length > MAX_PORTFOLIO_URL_LENGTH) {
+      errors.githubPortfolio = "URL must be 2048 characters or fewer.";
+    } else if (!isValidUrl(portfolio)) {
+      errors.githubPortfolio =
+        "Please enter a valid portfolio or profile URL.";
+    }
   }
 
   const ctc = (currentCtc ?? "").trim();
-  if (ctc && !/^\d+(\.\d+)?$/.test(ctc)) {
-    errors.currentCtc = "CTC must be a number (e.g. 12 or 12.5).";
+  if (ctc) {
+    if (!/^\d+(\.\d+)?$/.test(ctc)) {
+      errors.currentCtc = "CTC must be a number (e.g. 12 or 12.5).";
+    } else {
+      const amount = Number.parseFloat(ctc);
+      if (amount <= 0 || amount > MAX_CTC_VALUE) {
+        errors.currentCtc = "Please enter a valid CTC amount.";
+      }
+    }
   }
 
   resumeError = validateResumeFile(resumeFile);
