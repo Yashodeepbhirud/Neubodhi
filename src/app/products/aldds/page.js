@@ -27,6 +27,9 @@ export const metadata = createProductMetadata("aldds", {
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
+const ALDDS_MOBILE_HEADING =
+  "text-3xl leading-[1.08] sm:text-[34px] sm:leading-[50px] lg:text-[40px]";
+
 export default function AlddsPage() {
   return (
     <main className="w-full overflow-x-hidden bg-[#f8f8ff]">
@@ -37,6 +40,7 @@ export default function AlddsPage() {
         {...alddsIntro}
         shellClassName={PAGE_SHELL}
         className="w-full pt-10 sm:pt-16"
+        titleClassName="text-3xl leading-[1.08] sm:text-4xl lg:text-4xl"
         descriptionClassName="mt-6 px-2 text-center font-body text-base font-light leading-[1.6] text-[#808080] sm:px-0 sm:text-lg sm:leading-[1.6] lg:text-[21px]"
       />
 
@@ -49,6 +53,7 @@ export default function AlddsPage() {
         splitRows={false}
         sectionClassName={PAGE_SHELL}
         className="pt-10 sm:pt-20"
+        titleClassName={ALDDS_MOBILE_HEADING}
       />
 
       <section className="dark-section pt-12 sm:pt-20">
@@ -65,6 +70,7 @@ export default function AlddsPage() {
         splitRows={false}
         sectionClassName={PAGE_SHELL}
         className="pt-10 sm:pt-20"
+        titleClassName={ALDDS_MOBILE_HEADING}
       />
 
       <ProductMediaShowcaseSection
@@ -75,6 +81,7 @@ export default function AlddsPage() {
         captionPosition="above"
         shellClassName={PAGE_SHELL}
         className="w-full pt-10 sm:pt-20"
+        titleClassName="max-w-[900px] font-body text-3xl font-semibold leading-[1.28] text-zinc-900 sm:text-4xl lg:text-6xl lg:leading-[76.80px]"
         imageClassName="object-contain object-center"
         imageSizes="(max-width: 1040px) 100vw, 1040px"
       />
@@ -89,11 +96,12 @@ export default function AlddsPage() {
         splitRows={false}
         sectionClassName={PAGE_SHELL}
         className="pt-10 sm:pt-20"
+        titleClassName={ALDDS_MOBILE_HEADING}
       />
 
       <AlddsPlatformMetricsSection items={alddsPlatformMetrics.items} />
 
-      <ProjectCTA data={alddsCta} />
+      <ProjectCTA data={alddsCta} className="!pt-0 sm:!pt-0 lg:!pt-0" />
     </main>
   );
 }

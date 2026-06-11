@@ -1,7 +1,8 @@
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
+import { cn } from "@/lib/utils";
 
-export default function ProjectCTA({ data, size = "large" }) {
+export default function ProjectCTA({ data, size = "large", className }) {
   if (!data?.title) return null;
 
   const isLarge = size === "large";
@@ -16,7 +17,12 @@ export default function ProjectCTA({ data, size = "large" }) {
   const buttonLink = data.buttonLink ?? "/contact";
 
   return (
-    <section className="w-full bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-14 lg:px-20 lg:py-10">
+    <section
+      className={cn(
+        "w-full bg-[#F7F8FC] px-4 py-10 sm:px-6 sm:py-14 lg:px-20 lg:py-10",
+        className
+      )}
+    >
       <div className="mx-auto max-w-8xl">
         <div className={hasForeground ? "relative" : "relative"}>
           <div
