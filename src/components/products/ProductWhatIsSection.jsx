@@ -8,10 +8,10 @@ export default function ProductWhatIsSection({
   productName,
   description,
   shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
-  className = "w-full pt-6",
+  className = "w-full pt-6 sm:pt-20 ",
+  descriptionClassName = "mt-1 text-center font-['Exo_2'] text-xl font-light leading-8 text-zinc-500",
   titleClassName,
-  titleWrapperClassName = "",
-  descriptionClassName = "mt-1 text-center font-body text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]",
+  titleWrapperClassName,
 }) {
   const defaultTitleClassName =
     "text-center font-display text-[26px] font-normal leading-[1.08] tracking-[-0.04em] text-[#1b1b1b] sm:text-[40px] lg:text-[54px]";
@@ -34,12 +34,8 @@ export default function ProductWhatIsSection({
       <div
         className={`${shellClassName} flex flex-col items-center`}
       >
-        <div className={SECTION_HEADING_STACK_CLASS}>
-          {titleWrapperClassName ? (
-            <div className={titleWrapperClassName}>{title}</div>
-          ) : (
-            title
-          )}
+     <div className={SECTION_HEADING_STACK_CLASS}>
+          {title}
           <SectionHeadingDivider />
         </div>
         <p className={descriptionClassName}>{description}</p>
