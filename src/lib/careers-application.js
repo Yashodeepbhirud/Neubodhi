@@ -16,7 +16,7 @@ export const CELEBRATE_ICON_SRC = "/icons/mingcute-celebrate-fill.svg";
 export const FULL_NAME_PATTERN = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
 export const MAX_FULL_NAME_LENGTH = 100;
-export const MAX_EMAIL_LENGTH = 254;
+export const MAX_EMAIL_LENGTH = 100;
 export const MAX_PORTFOLIO_URL_LENGTH = 2048;
 export const MAX_EXPERIENCE_YEARS = 50;
 export const MAX_CTC_VALUE = 999_999_999;
@@ -33,7 +33,9 @@ export function sanitizeNumericInput(value) {
 }
 
 export function sanitizeEmailInput(value) {
-  return String(value ?? "").replace(/\s/g, "");
+  return String(value ?? "")
+    .replace(/\s/g, "")
+    .slice(0, MAX_EMAIL_LENGTH);
 }
 
 export function isValidFullName(value) {
@@ -106,7 +108,7 @@ export function validateCareersApplication({
   if (!emailValue) {
     errors.email = "Please enter your email.";
   } else if (emailValue.length > MAX_EMAIL_LENGTH) {
-    errors.email = "Email must be 254 characters or fewer.";
+    errors.email = "Email must be 100 characters or fewer.";
   } else if (!isValidEmail(emailValue)) {
     errors.email = "Please enter a valid email address.";
   }

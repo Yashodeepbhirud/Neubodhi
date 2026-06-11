@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUp } from "@/components/ui/icons";
 import {
+  MAX_EMAIL_LENGTH,
   sanitizeEmailInput,
   sanitizeFullNameInput,
   sanitizeNumericInput,
@@ -233,6 +234,7 @@ export default function CareerJobDetail({ job }) {
                 id="careers-email"
                 type="email"
                 autoComplete="email"
+                maxLength={MAX_EMAIL_LENGTH}
                 value={form.email}
                 onChange={(e) => updateField("email", e.target.value)}
                 placeholder="Your Email*"
