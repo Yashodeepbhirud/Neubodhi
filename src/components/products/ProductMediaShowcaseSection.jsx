@@ -36,7 +36,13 @@ export default function ProductMediaShowcaseSection({
           </p>
         ) : null}
 
-      <h2 className="w-full max-w-[1011px] px-2 text-center font-['Exo_2'] text-4xl font-light leading-tight text-zinc-900 sm:px-0 sm:text-6xl sm:leading-tight lg:text-9xl lg:leading-[185.6px]">
+      <h2
+          className={cn(
+            "w-full px-2 text-center sm:px-0",
+            titleClassName ??
+              "max-w-[1011px] font-['Exo_2'] text-4xl font-light leading-tight text-zinc-900 sm:text-6xl sm:leading-tight lg:text-9xl lg:leading-[185.6px]",
+          )}
+        >
           {title}
         </h2>
 
