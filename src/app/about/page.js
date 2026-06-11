@@ -194,12 +194,24 @@ export default function AboutPage() {
                   <p className="mt-2 px-0.5 font-body text-[10px] font-normal leading-snug text-[#8A8A8A] sm:mt-3 sm:text-xs">
                     {leader.mobileRole || leader.role}
                   </p>
+                  {leader.bio?.length ? (
+                    <div className="mt-3 space-y-2 px-1 text-left">
+                      {leader.bio.map((paragraph) => (
+                        <p
+                          key={paragraph.slice(0, 40)}
+                          className="font-body text-[11px] leading-relaxed text-[#5A5A5A] sm:text-xs"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
 
                 {/* DESKTOP CARD */}
                 <div className="hidden lg:block">
-                  <div className="group relative h-[clamp(360px,35vw,480px)] w-[clamp(280px,28vw,380px)] overflow-hidden rounded-[32px] xl:rounded-[40px]">
-                    <div className="absolute inset-0 z-0 rounded-[28px] bg-[#F3F5FF] p-5 text-left xl:rounded-[32px] xl:p-6">
+                  <div className="group relative min-h-[clamp(420px,40vw,560px)] w-[clamp(280px,28vw,380px)] overflow-hidden rounded-[32px] xl:rounded-[40px]">
+                    <div className="absolute inset-0 z-0 overflow-y-auto rounded-[28px] bg-[#F3F5FF] p-5 text-left xl:rounded-[32px] xl:p-6">
                       <h3 className="font-body text-xl font-semibold leading-tight text-[#1B1B1B] xl:text-2xl">
                         {leader.name}
                       </h3>
@@ -211,6 +223,19 @@ export default function AboutPage() {
                       <p className="mt-4 text-lg leading-relaxed text-[#4B4B4B] xl:mt-5 xl:text-xl">
                         &ldquo;{leader.quote}&rdquo;
                       </p>
+
+                      {leader.bio?.length ? (
+                        <div className="mt-4 space-y-2 border-t border-[#E0E4F0] pt-4">
+                          {leader.bio.map((paragraph) => (
+                            <p
+                              key={paragraph.slice(0, 40)}
+                              className="text-sm leading-relaxed text-[#5A5A5A] xl:text-base"
+                            >
+                              {paragraph}
+                            </p>
+                          ))}
+                        </div>
+                      ) : null}
 
                       <div className="absolute bottom-2 left-10 h-10 w-10 overflow-hidden rounded-full border border-white">
                         <Image

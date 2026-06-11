@@ -10,8 +10,8 @@ export const siteConfig = {
   defaultDescription:
     "NeuBodhi drives innovation in AI and robotics to solve complex engineering challenges and advance technology.",
   logo: BRAND_LOGO_SVG,
-  /** Default Open Graph / link preview image */
-  defaultOgImage: BRAND_LOGO_SVG,
+  /** Default Open Graph / link preview image (1200×630 PNG for social crawlers) */
+  defaultOgImage: "/images/shared/og-cover.png",
   /** public/favicon/ — dark mark on light UI, light mark on dark UI */
   favicon: {
     light: "/favicon/light.png",
@@ -23,6 +23,7 @@ export const siteConfig = {
   /** City from careers listings — no street address in project data */
   address: {
     locality: "Pune",
+    region: "Maharashtra",
     country: "IN",
   },
   /** Verified social profiles (also linked in footer) */

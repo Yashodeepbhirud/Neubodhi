@@ -3,10 +3,12 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FaviconHeadScript from "@/components/seo/FaviconHeadScript";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getBrandMetadataFields,
   getSiteIcons,
 } from "@/lib/seo/brand-metadata";
+import { buildOrganizationSchema } from "@/lib/seo/json-ld";
 import { siteConfig } from "@/lib/seo/site";
 import { getCdnOrigin } from "@/lib/assets";
 import { SPLINE_ASSETS_ORIGIN, SPLINE_ORIGIN } from "@/lib/spline";
@@ -40,7 +42,7 @@ export const metadata = {
   ...getBrandMetadataFields(),
   icons: getSiteIcons(),
   title: {
-    default: "NeuBodhi | Artificial Intelligence & Robotics",
+    default: "NeuBodhi — AI & Robotics Engineering Company",
     template: "%s | NeuBodhi",
   },
   description: siteConfig.defaultDescription,
@@ -59,7 +61,7 @@ export const metadata = {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
-    title: "NeuBodhi | Artificial Intelligence & Robotics",
+    title: "NeuBodhi — AI & Robotics Engineering Company",
     description: siteConfig.defaultDescription,
     url: siteConfig.url,
     emails: [siteConfig.contactEmail],
@@ -68,13 +70,15 @@ export const metadata = {
       {
         url: siteConfig.defaultOgImage,
         alt: "NeuBodhi — Artificial Intelligence & Robotics",
-        type: "image/svg+xml",
+        type: "image/png",
+        width: 1200,
+        height: 630,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NeuBodhi | Artificial Intelligence & Robotics",
+    title: "NeuBodhi — AI & Robotics Engineering Company",
     description: siteConfig.defaultDescription,
     images: [siteConfig.defaultOgImage],
   },
@@ -106,6 +110,12 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="font-body antialiased bg-surface overflow-x-hidden"
       >
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            ...buildOrganizationSchema(),
+          }}
+        />
         <Navbar />
 
         {children}

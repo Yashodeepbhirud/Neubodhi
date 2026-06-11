@@ -24,11 +24,7 @@ import {
 import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = createProductMetadata("retrofitting", {
-  title: "Retrofitting | NeuBodhi",
-  description:
-    "NMES converts conventional fuel-powered boats into intelligent electric vessels with solar-assisted charging, battery management, and real-time monitoring.",
-});
+export const metadata = createProductMetadata("retrofitting");
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 

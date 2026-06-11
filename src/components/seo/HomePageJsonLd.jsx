@@ -1,14 +1,11 @@
-import {
-  buildOrganizationSchema,
-  buildWebSiteSchema,
-} from "@/lib/seo/json-ld";
+import { buildWebSiteSchema } from "@/lib/seo/json-ld";
 import { JsonLd } from "@/components/seo/JsonLd";
 
-/** Linked Organization + WebSite graph for brand entity recognition on the home page. */
+/** WebSite schema on the home page (Organization is in root layout). */
 export function HomePageJsonLd() {
   const schema = {
     "@context": "https://schema.org",
-    "@graph": [buildOrganizationSchema(), buildWebSiteSchema()],
+    ...buildWebSiteSchema(),
   };
 
   return <JsonLd data={schema} />;

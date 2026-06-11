@@ -76,7 +76,9 @@ export function createMetadata({
           alt: `${siteConfig.name} — ${title}`,
           ...(ogImagePath.endsWith(".svg")
             ? { type: "image/svg+xml" }
-            : {}),
+            : ogImagePath.endsWith(".png")
+              ? { type: "image/png", width: 1200, height: 630 }
+              : {}),
         },
       ],
     },

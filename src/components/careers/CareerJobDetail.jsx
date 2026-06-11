@@ -9,8 +9,18 @@ import {
   sanitizeFullNameInput,
   sanitizeNumericInput,
   validateCareersApplication,
+  validateCareersField,
   validateResumeFile,
 } from "@/lib/careers-application";
+
+const FORM_FIELDS = [
+  "fullName",
+  "email",
+  "experience",
+  "githubPortfolio",
+  "currentCtc",
+  "resume",
+];
 
 const FIELD_SANITIZERS = {
   fullName: sanitizeFullNameInput,
@@ -36,30 +46,63 @@ export default function CareerJobDetail({ job }) {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
   const [resumeError, setResumeError] = useState("");
   const [submitError, setSubmitError] = useState("");
 
-  const updateField = (field, value) => {
-    const sanitize = FIELD_SANITIZERS[field];
-    const nextValue = sanitize ? sanitize(value) : value;
-    setForm((prev) => ({ ...prev, [field]: nextValue }));
+  const getFormSnapshot = (overrides = {}) => ({
+    fullName: overrides.fullName ?? form.fullName,
+    email: overrides.email ?? form.email,
+    experience: overrides.experience ?? form.experience,
+    githubPortfolio: overrides.githubPortfolio ?? form.githubPortfolio,
+    currentCtc: overrides.currentCtc ?? form.currentCtc,
+    resumeFile: overrides.resumeFile !== undefined ? overrides.resumeFile : file,
+  });
+
+  const setFieldError = (field, message) => {
+    if (field === "resume") {
+      setResumeError(message);
+      return;
+    }
     setErrors((prev) => {
       const next = { ...prev };
-      delete next[field];
+      if (message) next[field] = message;
+      else delete next[field];
       return next;
     });
   };
 
-  const validateApplication = () => {
-    const result = validateCareersApplication({
-      fullName: form.fullName,
-      email: form.email,
-      experience: form.experience,
-      githubPortfolio: form.githubPortfolio,
-      currentCtc: form.currentCtc,
-      resumeFile: file,
-    });
+  const validateField = (field, snapshot = getFormSnapshot()) => {
+    const message = validateCareersField(field, snapshot);
+    setFieldError(field, message);
+    return !message;
+  };
 
+  const touchField = (field) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+  };
+
+  const handleFieldBlur = (field) => {
+    touchField(field);
+    validateField(field);
+  };
+
+  const updateField = (field, value) => {
+    const sanitize = FIELD_SANITIZERS[field];
+    const nextValue = sanitize ? sanitize(value) : value;
+    const nextForm = { ...form, [field]: nextValue };
+    setForm(nextForm);
+    if (touched[field]) {
+      validateField(field, getFormSnapshot({ [field]: nextValue }));
+    }
+  };
+
+  const validateApplication = () => {
+    setTouched(
+      Object.fromEntries(FORM_FIELDS.map((field) => [field, true])),
+    );
+
+    const result = validateCareersApplication(getFormSnapshot());
     setErrors(result.errors);
     setResumeError(result.resumeError);
     return result.valid;
@@ -71,7 +114,11 @@ export default function CareerJobDetail({ job }) {
 
     if (!selected) {
       setFile(null);
-      setResumeError("");
+      if (touched.resume) {
+        setResumeError(validateResumeFile(null));
+      } else {
+        setResumeError("");
+      }
       return;
     }
 
@@ -79,12 +126,19 @@ export default function CareerJobDetail({ job }) {
     if (error) {
       setFile(null);
       setResumeError(error);
+      touchField("resume");
       event.target.value = "";
       return;
     }
 
     setFile(selected);
     setResumeError("");
+    touchField("resume");
+  };
+
+  const handleResumeBlur = () => {
+    touchField("resume");
+    validateField("resume");
   };
 
   const submitResume = async (event) => {
@@ -209,6 +263,7 @@ export default function CareerJobDetail({ job }) {
                 autoComplete="name"
                 value={form.fullName}
                 onChange={(e) => updateField("fullName", e.target.value)}
+                onBlur={() => handleFieldBlur("fullName")}
                 placeholder="Your Full Name*"
                 className={inputClass("fullName")}
                 aria-invalid={!!errors.fullName}
@@ -237,6 +292,7 @@ export default function CareerJobDetail({ job }) {
                 maxLength={MAX_EMAIL_LENGTH}
                 value={form.email}
                 onChange={(e) => updateField("email", e.target.value)}
+                onBlur={() => handleFieldBlur("email")}
                 placeholder="Your Email*"
                 className={inputClass("email")}
                 aria-invalid={!!errors.email}
@@ -264,6 +320,7 @@ export default function CareerJobDetail({ job }) {
                 inputMode="decimal"
                 value={form.experience}
                 onChange={(e) => updateField("experience", e.target.value)}
+                onBlur={() => handleFieldBlur("experience")}
                 placeholder="Total Number of Experience (e.g. 1.5 year) *"
                 className={inputClass("experience")}
                 aria-invalid={!!errors.experience}
@@ -292,6 +349,7 @@ export default function CareerJobDetail({ job }) {
                 onChange={(e) =>
                   updateField("githubPortfolio", e.target.value)
                 }
+                onBlur={() => handleFieldBlur("githubPortfolio")}
                 placeholder="Portfolio or GitHub link (optional)"
                 className={inputClass("githubPortfolio")}
                 aria-invalid={!!errors.githubPortfolio}
@@ -321,6 +379,7 @@ export default function CareerJobDetail({ job }) {
                 inputMode="decimal"
                 value={form.currentCtc}
                 onChange={(e) => updateField("currentCtc", e.target.value)}
+                onBlur={() => handleFieldBlur("currentCtc")}
                 placeholder="Current CTC (optional)"
                 className={inputClass("currentCtc")}
                 aria-invalid={!!errors.currentCtc}
@@ -346,6 +405,7 @@ export default function CareerJobDetail({ job }) {
                 role="button"
                 tabIndex={0}
                 onClick={() => fileInputRef.current?.click()}
+                onBlur={handleResumeBlur}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();

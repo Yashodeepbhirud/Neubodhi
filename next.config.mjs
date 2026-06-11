@@ -49,6 +49,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.neubodhi.in' }],
+        destination: 'https://neubodhi.in/:path*',
+        permanent: true,
+      },
       { source: '/projects', destination: '/products', permanent: true },
       { source: '/projects/:path*', destination: '/products/:path*', permanent: true },
       { source: '/securewatch', destination: '/products/securewatch', permanent: true },

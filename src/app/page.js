@@ -3,8 +3,6 @@ import HomeSections from "@/components/home/HomeSections";
 import SplineResourceHints from "@/components/home/SplineResourceHints";
 import { HomePageJsonLd } from "@/components/seo/HomePageJsonLd";
 import { createMetadata } from "@/lib/seo/create-metadata";
-import { siteConfig } from "@/lib/seo/site";
-
 const sectionFallback = (minHeight) =>
   function SectionFallback() {
     return <div className={minHeight} aria-hidden />;
@@ -20,8 +18,9 @@ const ConnectSection = dynamic(() => import("@/components/home/ConnectSection"),
   loading: sectionFallback("min-h-[480px] bg-[#1B1B1B]"),
 });
 export const metadata = createMetadata({
-  title: "NeuBodhi | Artificial Intelligence & Robotics",
-  description: siteConfig.defaultDescription,
+  title: "NeuBodhi — AI & Robotics Engineering Company",
+  description:
+    "NeuBodhi builds custom AI and robotics systems for industrial and engineering applications. Explore products and services.",
   path: "/",
 });
 

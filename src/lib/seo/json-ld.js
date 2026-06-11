@@ -31,6 +31,9 @@ export function buildOrganizationSchema() {
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.address.locality,
+      ...(siteConfig.address.region
+        ? { addressRegion: siteConfig.address.region }
+        : {}),
       addressCountry: siteConfig.address.country,
     },
     contactPoint: {

@@ -7,11 +7,7 @@ import ProjectCTA from "@/components/products/ProjectCTA";
 import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = createProductMetadata("isaca", {
-  title: "ISACA | NeuBodhi",
-  description:
-    "ISACA Autonomous Surface Vehicle — intelligent maritime navigation and collision avoidance.",
-});
+export const metadata = createProductMetadata("isaca");
 
 export default function IsacaProductPage() {
   const product = isacaProduct;
