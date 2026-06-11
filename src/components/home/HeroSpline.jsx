@@ -163,9 +163,6 @@ export default function HeroSpline() {
       aria-hidden
     >
       <div ref={frameRef} className="hero-spline-frame">
-        {shouldLoad && !iframeReady ? (
-          <div className="hero-spline-placeholder" aria-hidden />
-        ) : null}
         {shouldLoad ? (
           <iframe
             ref={iframeRef}
