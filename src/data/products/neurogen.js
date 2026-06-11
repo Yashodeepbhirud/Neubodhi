@@ -55,7 +55,7 @@ export const neurogenProductCards = [
   {
     value: "24/7",
     text: "Continuous genset tracking available",
-    variant: "secondary",
+   valueClassName: "tracking-[0.18em]",
   },
 ];
 
@@ -80,6 +80,7 @@ export const neurogenShowcaseSection = {
   title: "Like Never Before",
   image: "/images/neurogen/dashboard.svg",
   imageAlt: "NeuroGen monitoring dashboard",
+    imageClassName: "object-contain",
   caption:
     "NeuroGen monitoring dashboard — live genset telemetry, anomaly flags, and RUL estimates in one view",
 };
