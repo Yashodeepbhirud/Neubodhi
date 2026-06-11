@@ -10,6 +10,8 @@ import {
 } from "react";
 
 const LG_BREAKPOINT = 1024;
+/** Keep robot head below the hero top edge on short/tight layouts */
+const HEAD_TOP_CLEARANCE = 72;
 
 /** Spline "Built with Spline" badge — sized generously to fully cover */
 const SPLINE_WATERMARK = {
@@ -32,11 +34,15 @@ function getTextReservePx(viewportWidth) {
 }
 
 function getRobotScale(viewportWidth, viewportHeight) {
-  let scale = 1.04;
-  if (viewportHeight < 760) scale = 1.36;
-  else if (viewportHeight < 860) scale = 0.95;
-  if (viewportWidth < 1100) scale *= 0.94;
-  else if (viewportWidth < 1280) scale *= 0.98;
+  let scale = 1.02;
+  if (viewportHeight < 700) scale = 0.76;
+  else if (viewportHeight < 780) scale = 0.82;
+  else if (viewportHeight < 860) scale = 0.88;
+  else if (viewportHeight < 940) scale = 0.94;
+
+  if (viewportWidth < 1100) scale *= 0.92;
+  else if (viewportWidth < 1280) scale *= 0.96;
+
   return scale;
 }
 
@@ -56,11 +62,16 @@ export default function HeroSpline() {
     if (!stage || !frame || window.innerWidth < LG_BREAKPOINT) return;
 
     const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const stageHeight = stage.getBoundingClientRect().height;
+    const shortHero = window.matchMedia(
+      "(min-width: 1024px) and (max-height: 860px)",
+    ).matches;
+    const headClearance = shortHero ? 96 : HEAD_TOP_CLEARANCE;
 
     const textReserve = getTextReservePx(vw);
-    const robotScale = getRobotScale(vw, vh);
-    const robotHeight = clamp((vh - 104) * robotScale, 400, vh - 60);
+    const robotScale = getRobotScale(vw, window.innerHeight);
+    const heightBudget = Math.max(stageHeight - headClearance, 320);
+    const robotHeight = clamp(heightBudget / robotScale, 320, heightBudget / robotScale);
     const availableWidth = Math.max(vw - textReserve, 280);
     const robotWidth = Math.min(
       Math.max(availableWidth * 1.02, robotHeight * 0.94, vw * 0.44),
@@ -74,6 +85,7 @@ export default function HeroSpline() {
 
     if (iframe) {
       iframe.style.transform = `translateX(-50%) scale(${robotScale})`;
+      iframe.style.transformOrigin = "50% 92%";
     }
 
     if (iframe && watermark && iframeReady) {

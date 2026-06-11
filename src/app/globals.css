@@ -223,6 +223,7 @@ body,
   .hero-spline-stage {
     inset: 0;
     width: 100%;
+    overflow: visible;
   }
 
   .hero-spline-frame {
@@ -275,8 +276,8 @@ body,
     bottom: 0;
     width: 126%;
     height: 100%;
-    transform: translateX(-50%) scale(1.04);
-    transform-origin: bottom center;
+    transform: translateX(-50%) scale(1);
+    transform-origin: 50% 92%;
     border: none;
     pointer-events: auto;
     opacity: 0;
@@ -316,6 +317,10 @@ body,
 
   .hero-content-bottom {
     padding-top: 2rem;
+  }
+
+  .hero-spline-stage {
+    --hero-head-clearance: 88px;
   }
 }
 
