@@ -237,6 +237,12 @@ export default function AboutPage() {
                           priority={i < 2}
                           className="object-cover"
                         />
+
+                        <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-b from-zinc-900/20 to-zinc-900 px-4 py-3 opacity-100 transition-opacity duration-700 ease-in-out group-hover:opacity-0 group-hover:pointer-events-none">
+                          <p className="text-center font-body text-xl font-light leading-6 text-slate-50">
+                            {leader.name}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
