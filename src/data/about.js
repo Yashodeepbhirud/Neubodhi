@@ -4,10 +4,10 @@ const about = {
     titleBold: "BETTER",
     quote: {
       text: "\"We don't build concepts—we engineer systems that perform in the real world.\"",
-      author: "– Mr. Sarvesh Devi",
+      author: "– Mr. Sarvesh Devi (VP)",
     },
     video: "/images/about/videos/about2.mp4",
-    since: "Est. 2023",
+    since: "Since 2023",
   },
 
   mission: {
@@ -46,7 +46,7 @@ const about = {
           "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
       },
       {
-        name: "Mr. Sarvesh Devi",
+        name: "Mr. Sarvesh Devi ",
         role: "Vice President",
         mobileRole: "Vice President at NeuBodhi driving excellence",
         image: "/images/about/sarvesh-devi.png",

@@ -82,7 +82,7 @@ export default function AlddsPage() {
         captionPosition="above"
         shellClassName={PAGE_SHELL}
         className="w-full pt-10 sm:pt-20"
-        titleClassName="max-w-[900px] font-body text-3xl font-semibold leading-[1.28] text-zinc-900 sm:text-4xl lg:text-6xl lg:leading-[76.80px]"
+        titleClassName="max-w-[900px] font-body text-3xl font-semibold leading-[1.28] text-zinc-900 sm:text-4xl sm:leading-[1.25] md:text-5xl lg:text-6xl lg:leading-[76.80px]"
         imageClassName="object-contain object-center"
         imageSizes="(max-width: 1040px) 100vw, 1040px"
       />
