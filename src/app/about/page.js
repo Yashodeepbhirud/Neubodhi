@@ -3,6 +3,7 @@ import about from "@/data/about";
 import { assetUrl } from "@/lib/assets";
 import ConnectCtaButton from "@/components/ui/ConnectCtaButton";
 import BrandLogo from "@/components/ui/BrandLogo";
+import LazyVideo from "@/components/ui/LazyVideo";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
@@ -114,6 +115,7 @@ export default function AboutPage() {
               muted
               playsInline
               preload="metadata"
+              aria-label="NeuBodhi mission in action"
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
@@ -288,12 +290,8 @@ export default function AboutPage() {
                 maskSize: "contain",
               }}
             >
-              <video
-                src={assetUrl(cta.video)}
-                autoPlay
-                loop
-                muted
-                playsInline
+              <LazyVideo
+                src={cta.video}
                 preload="metadata"
                 className="h-full w-full origin-left scale-[1.2] object-cover md:scale-[1.28] lg:scale-[1.35]"
                 style={{ objectPosition: "5% center" }}

@@ -53,7 +53,7 @@ export default function SecurewatchPipelineSection({ vision, incident, sensors }
             title={vision.title}
             description={vision.description}
             footer={
-              <div className="mt-16 flex flex-col items-center sm:mt-20">
+              <div className="mt-4 flex flex-col items-center sm:mt-10">
                 <IconStat {...vision.stat} />
               </div>
             }
@@ -73,7 +73,7 @@ export default function SecurewatchPipelineSection({ vision, incident, sensors }
           </div>
         </div>
 
-        <div className="mt-10 sm:mt-16 grid gap-10 lg:grid-cols-2 lg:gap-24">
+        <div className="mt-4 sm:mt-12 grid gap-10 lg:grid-cols-2 lg:gap-24">
           <PipelineBlock
             badge={incident.badge}
             title={incident.title}

@@ -55,6 +55,7 @@ export const productCatalog = [
     description:
       "AI-powered predictive maintenance and anomaly detection for real-time asset monitoring",
     href: "/products/neurogen",
+    ogImage: "/images/neurogen/neurogen.png",
     media: heroImage(neurogenIntroSection.heroImage),
   },
   {

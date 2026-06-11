@@ -18,7 +18,7 @@ export const securewatchFeatureTabs = [
     icon: "/images/securewatch/icons/smart-portal-icon.svg",
     image: "/images/securewatch/portal.png",
     description:
-      "Securewatch AI v3 is a full-stack, AI-powered surveillance platform that processes multi- camera RTSP feeds in real time using NVIDIA Triton-hosted YOLO models",
+      "Securewatch v3 is a full-stack, AI-powered surveillance platform that processes multi- camera RTSP feeds in real time using NVIDIA Triton-hosted YOLO models",
   },
   {
     title: "Advanced Modules",

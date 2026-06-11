@@ -5,8 +5,10 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { productCatalog, services } from "@/data";
-import { assetUrl } from "@/lib/assets";
-import { isSvgSrc } from "@/lib/media";
+import {
+  getProductListingImageFit,
+  getProductListingImageSrc,
+} from "@/lib/products/listing-media";
 
 const SERVICE_ICONS = {
   robotics: "/icons/robo-icon.svg",
@@ -35,26 +37,31 @@ const servicesMenu = services.map((service) => ({
   tagline: service.description,
 }));
 
-const productsMenu = productCatalog.map((product) => {
-  const mediaSrc = product.media?.type === "image" ? product.media.src : null;
-  const rawThumbnail =
-    mediaSrc && isSvgSrc(mediaSrc) && product.ogImage
-      ? product.ogImage
-      : mediaSrc ?? product.ogImage ?? null;
+const productsMenu = productCatalog.map((product) => ({
+  name: product.name,
+  href: product.href,
+  tagline: product.tagline,
+  thumbnail: getProductListingImageSrc(product),
+  thumbnailFit: getProductListingImageFit(product),
+}));
 
-  return {
-    name: product.name,
-    href: product.href,
-    tagline: product.tagline,
-    thumbnail: rawThumbnail ? assetUrl(rawThumbnail) : null,
-  };
-});
-
-function ProductMenuThumbnail({ src, name, size = "md" }) {
+function ProductMenuThumbnail({ src, name, size = "md", fit = "cover" }) {
   const frameClass =
     size === "sm"
-      ? "relative size-7 shrink-0 overflow-hidden rounded-md bg-[#EEEEF4]"
-      : "relative size-11 shrink-0 overflow-hidden rounded-lg bg-[#E8E8F0]";
+      ? `relative size-7 shrink-0 overflow-hidden rounded-md ${
+          fit === "contain"
+            ? "bg-gradient-to-b from-[#f8f8ff] via-[#eef2ff] to-[#e8ebf5]"
+            : "bg-[#EEEEF4]"
+        }`
+      : `relative size-11 shrink-0 overflow-hidden rounded-lg ${
+          fit === "contain"
+            ? "bg-gradient-to-b from-[#f8f8ff] via-[#eef2ff] to-[#e8ebf5]"
+            : "bg-[#E8E8F0]"
+        }`;
+  const imageClass =
+    fit === "contain"
+      ? "absolute inset-0 h-full w-full object-contain object-center p-0.5"
+      : "absolute inset-0 h-full w-full object-cover object-center";
 
   if (!src) {
     return (
@@ -76,7 +83,7 @@ function ProductMenuThumbnail({ src, name, size = "md" }) {
       <img
         src={src}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className={imageClass}
       />
     </div>
   );
@@ -148,16 +155,22 @@ function NavChevron({ open }) {
   );
 }
 
-function CompactProductItem({ item, active, onNavigate }) {
+function CompactProductItem({ item, active, onNavigate, loadThumbnails = false }) {
   return (
     <Link
       href={item.href}
+      prefetch={false}
       onClick={onNavigate}
       className={`group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#F4F4FA] ${
         active ? "bg-[#EEF0FF]" : ""
       }`}
     >
-      <ProductMenuThumbnail src={item.thumbnail} name={item.name} size="sm" />
+      <ProductMenuThumbnail
+        src={loadThumbnails ? item.thumbnail : null}
+        name={item.name}
+        size="sm"
+        fit={item.thumbnailFit}
+      />
       <span
         className={`min-w-0 flex-1 truncate text-[13px] font-medium leading-none ${
           active ? "text-[#484AB8]" : "text-[#1B1B1B] group-hover:text-[#484AB8]"
@@ -194,6 +207,7 @@ function ViewAllLink({ href, label, onNavigate, active }) {
   return (
     <Link
       href={href}
+      prefetch={false}
       onClick={onNavigate}
       className={`group/view-all flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-[#EEF0FF] ${
         active ? "text-[#484AB8]" : "text-[#484AB8] hover:text-[#3538A0]"
@@ -216,16 +230,21 @@ function ViewAllLink({ href, label, onNavigate, active }) {
   );
 }
 
-function ProductMenuItem({ item, active, onNavigate }) {
+function ProductMenuItem({ item, active, onNavigate, loadThumbnails = false }) {
   return (
     <Link
       href={item.href}
+      prefetch={false}
       onClick={onNavigate}
       className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#F1F1FA] ${
         active ? "bg-[#F1F1FA]" : ""
       }`}
     >
-      <ProductMenuThumbnail src={item.thumbnail} name={item.name} />
+      <ProductMenuThumbnail
+        src={loadThumbnails ? item.thumbnail : null}
+        name={item.name}
+        fit={item.thumbnailFit}
+      />
       <div className="min-w-0 flex-1 text-left">
         <span
           className={`block truncate text-sm font-medium leading-tight transition-colors ${
@@ -278,7 +297,7 @@ function ServiceMenuItem({ item, active, onNavigate }) {
   );
 }
 
-function DesktopProductsPanel({ item, isActive, onClose }) {
+function DesktopProductsPanel({ item, isActive, onClose, loadThumbnails = false }) {
   return (
     <div
       role="menu"
@@ -295,6 +314,7 @@ function DesktopProductsPanel({ item, isActive, onClose }) {
             item={subItem}
             active={isActive(subItem.href)}
             onNavigate={onClose}
+            loadThumbnails={loadThumbnails}
           />
         ))}
       </div>
@@ -373,11 +393,14 @@ function DesktopNavDropdown({ item, isActive, isNavItemActive, open, onOpen, onC
         }`}
       >
         {item.variant === "products" ? (
-          <DesktopProductsPanel
-            item={item}
-            isActive={isActive}
-            onClose={onClose}
-          />
+          open ? (
+            <DesktopProductsPanel
+              item={item}
+              isActive={isActive}
+              onClose={onClose}
+              loadThumbnails
+            />
+          ) : null
         ) : (
           <DesktopServicesPanel
             item={item}
@@ -435,6 +458,7 @@ function MobileSubmenuSection({
                   item={subItem}
                   active={isActive(subItem.href)}
                   onNavigate={onNavigate}
+                  loadThumbnails={open}
                 />
               ))
             : submenuItems.map((subItem) => (
