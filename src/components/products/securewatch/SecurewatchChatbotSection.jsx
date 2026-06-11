@@ -1,25 +1,23 @@
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import ProductGradientHeading from "@/components/products/ProductGradientHeading";
+import Image from "next/image";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
 function HighlightPill({ label }) {
   return (
-    <div className="flex items-center gap-4 rounded-full bg-white/95 px-7 py-4 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-md">
-      <div
-        className="h-10 w-10 shrink-0 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 30%, #D9B8FF 0%, #A855F7 55%, #7C3AED 100%)",
-          boxShadow: "0 0 25px rgba(168,85,247,0.45)",
-        }}
-        aria-hidden
-      />
-      <div className="whitespace-nowrap font-body text-[15px] font-medium text-[#1B1B1B]">
-        {label}
-      </div>
-    </div>
-  );
+<div className="flex items-center gap-4 rounded-full bg-white/95 px-5 py-4 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-md">
+  <img
+    src="/icons/chat.svg"
+    alt=""
+    className="h-10 w-10 shrink-0"
+  />
+
+  <div className="whitespace-nowrap font-body text-[15px] font-medium text-[#1B1B1B]">
+    {label}
+  </div>
+</div>
+  )
 }
 
 export default function SecurewatchChatbotSection({
