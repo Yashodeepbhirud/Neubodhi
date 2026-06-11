@@ -1,7 +1,7 @@
 import { siteConfig } from "@/lib/seo/site";
 
 export default function manifest() {
-  const { light, dark } = siteConfig.favicon;
+  const { light, dark, type } = siteConfig.favicon;
 
   return {
     name: siteConfig.name,
@@ -13,8 +13,8 @@ export default function manifest() {
     theme_color: "#1B1B1B",
     lang: siteConfig.language,
     icons: [
-      { src: light, sizes: "any", type: "image/svg+xml", purpose: "any" },
-      { src: dark, sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: light, sizes: "any", type, purpose: "any" },
+      { src: dark, sizes: "any", type, purpose: "any" },
     ],
   };
 }

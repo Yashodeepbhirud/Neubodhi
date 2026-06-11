@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/seo/site";
 /** Icon is set by FaviconHeadScript (theme-aware). SSR icon would stick on refresh in Firefox. */
 export function getSiteIcons() {
   return {
-    apple: { url: siteConfig.favicon.light, type: "image/svg+xml" },
+    apple: { url: siteConfig.favicon.light, type: siteConfig.favicon.type },
   };
 }
 
