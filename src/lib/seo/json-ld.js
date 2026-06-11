@@ -31,6 +31,9 @@ export function buildOrganizationSchema() {
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.address.locality,
+      ...(siteConfig.address.region
+        ? { addressRegion: siteConfig.address.region }
+        : {}),
       addressCountry: siteConfig.address.country,
     },
     contactPoint: {
@@ -65,6 +68,31 @@ export function buildBreadcrumbSchema(items) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export function buildArticleSchema({ title, description, slug, publishedAt, author }) {
+  return {
+    "@type": "Article",
+    headline: title,
+    description,
+    author: {
+      "@type": "Organization",
+      name: author ?? siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl(siteConfig.logo),
+      },
+    },
+    datePublished: publishedAt,
+    dateModified: publishedAt,
+    mainEntityOfPage: absoluteUrl(`/blog/${slug}`),
+    url: absoluteUrl(`/blog/${slug}`),
   };
 }
 

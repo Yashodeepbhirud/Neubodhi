@@ -5,7 +5,9 @@ const services = [
     description:
       "Intelligent robotic systems and autonomous platform development.",
     seo: {
-      title: "NeuBodhi - Robotics Services",
+      title: "Robotics Engineering — Autonomous Systems | NeuBodhi",
+      description:
+        "Intelligent robotic systems and autonomous platform development by NeuBodhi. From design to deployment, we engineer robots that perform in the real world.",
       updatedAt: "Dec 2025",
     },
     hero: {
@@ -63,7 +65,9 @@ const services = [
     title: "AI Systems",
     description: "AI, software, and AI platform development services.",
     seo: {
-      title: "NeuBodhi - AI Systems",
+      title: "AI Development Services — Custom AI Solutions | NeuBodhi",
+      description:
+        "Custom AI development by NeuBodhi: ML models, computer vision, AI platforms, and software integration for engineering applications.",
       updatedAt: "Dec 2025",
     },
     hero: {
@@ -127,7 +131,9 @@ const services = [
     description:
       "Advanced mechanical design, simulation, and manufacturing services.",
     seo: {
-      title: "NeuBodhi - Mechanical Services",
+      title: "Mechanical Engineering Services | NeuBodhi",
+      description:
+        "Advanced mechanical design, simulation, and manufacturing services by NeuBodhi for robotics and intelligent engineering platforms.",
       updatedAt: "Dec 2025",
     },
     hero: {

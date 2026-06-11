@@ -23,11 +23,7 @@ import {
 import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = createProductMetadata("gbas", {
-  title: "GBAS | NeuBodhi",
-  description:
-    "GBAS is an autonomous unmanned ground vehicle platform for real-time terrain-aware operation and safe off-road autonomy.",
-});
+export const metadata = createProductMetadata("gbas");
 
 export default function GBASPage() {
 

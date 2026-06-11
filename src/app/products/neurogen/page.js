@@ -17,11 +17,7 @@ import {
 import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = createProductMetadata("neurogen", {
-  title: "NeuroGen | NeuBodhi",
-  description:
-    "NeuroGen is an advanced platform for predictive maintenance, anomaly detection, and remaining useful life estimation across generator sets.",
-});
+export const metadata = createProductMetadata("neurogen");
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 

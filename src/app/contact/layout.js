@@ -2,9 +2,9 @@ import { createMetadata } from "@/lib/seo/create-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
 export const metadata = createMetadata({
-  title: "Contact | NeuBodhi",
+  title: "Contact NeuBodhi — AI & Robotics Company",
   description:
-    "Contact NeuBodhi to discuss AI, robotics, and intelligent engineering systems for your organization.",
+    "Get in touch with NeuBodhi's team in Pune for AI development, robotics engineering, or autonomous systems projects.",
   path: "/contact",
 });
 

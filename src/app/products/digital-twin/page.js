@@ -14,11 +14,7 @@ import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 
-export const metadata = createProductMetadata("digital-twin", {
-  title: "Digital Twin | NeuBodhi",
-  description:
-    "JNPA Digital Twin is a browser-based 3D platform providing real-time operational visibility of Jawaharlal Nehru Port.",
-});
+export const metadata = createProductMetadata("digital-twin");
 
 
 export default function DigitalTwinPage() {

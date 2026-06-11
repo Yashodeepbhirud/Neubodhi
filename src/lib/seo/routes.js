@@ -1,3 +1,4 @@
+import { blogPosts } from "@/data/blog/posts";
 import { productCatalog } from "@/data/products/catalog";
 import { services } from "@/data";
 import jobs from "@/data/careers";
@@ -10,8 +11,17 @@ export const staticRoutes = [
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/products", changeFrequency: "weekly", priority: 0.9 },
   { path: "/careers", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/legal", changeFrequency: "yearly", priority: 0.3 },
 ];
+
+export function getBlogRoutes() {
+  return blogPosts.map((post) => ({
+    path: `/blog/${post.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+}
 
 export function getProductRoutes() {
   return productCatalog.map((product) => ({
@@ -51,6 +61,7 @@ export function getAllSitemapRoutes() {
     ...getProductRoutes(),
     ...getServiceRoutes(),
     ...getCareerRoutes(),
+    ...getBlogRoutes(),
     ...getLegalRoutes(),
   ];
 }

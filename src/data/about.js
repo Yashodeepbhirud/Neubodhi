@@ -36,6 +36,11 @@ const about = {
         image: "/images/about/kiran-jadhav.png",
         quote:
           "Chairman & Managing Director of the Accurate Group, steering large-scale industrial solutions through leadership, precision, and innovation.",
+        bio: [
+          "Mr. Kiran Jadhav serves as Chairman & Managing Director of the Accurate Group, bringing decades of leadership across large-scale industrial engineering and manufacturing.",
+          "At NeuBodhi, he provides strategic direction for building intelligent systems that must perform reliably in real operating environments.",
+          "His focus is on disciplined execution, engineering rigor, and translating advanced technology into practical industrial outcomes.",
+        ],
       },
       {
         name: "Mr. Dharmesh Gala",
@@ -44,14 +49,24 @@ const about = {
         image: "/images/about/dharmesh-gala.png",
         quote:
           "Driving the convergence of AI, robotics, and industrial science to build practical autonomous engineering systems.",
+        bio: [
+          "Mr. Dharmesh Gala leads NeuBodhi's AI and robotics programs, connecting perception, control, and software into deployable autonomous platforms.",
+          "He works across robotics architecture, AI model development, and system integration for maritime, industrial, and field applications.",
+          "His approach treats autonomy as an engineering discipline — measurable, testable, and designed for operators who depend on it daily.",
+        ],
       },
       {
-        name: "Mr. Sarvesh Devi ",
+        name: "Mr. Sarvesh Devi",
         role: "Vice President",
         mobileRole: "Vice President at NeuBodhi driving excellence",
         image: "/images/about/sarvesh-devi.png",
         quote:
           "Forefront of NeuBodhi's growth, steering the company with strategic insight and commitment to delivering outstanding solutions.",
+        bio: [
+          "Mr. Sarvesh Devi is Vice President at NeuBodhi and helps steer company strategy, delivery, and client engagement.",
+          "He works closely with engineering teams to align product development with customer requirements and long-term platform reliability.",
+          "His leadership emphasizes clear communication, operational excellence, and building teams that can ship complex systems on schedule.",
+        ],
       },
     ],
   },

@@ -19,11 +19,7 @@ import {
 import { createProductMetadata, getProductBreadcrumbs } from "@/lib/seo/product-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
-export const metadata = createProductMetadata("aldds", {
-  title: "ALDDS | NeuBodhi",
-  description:
-    "ALDDS is an integrated LPG post-filling platform combining industrial vision, acoustic leak detection, and real-time operations monitoring.",
-});
+export const metadata = createProductMetadata("aldds");
 
 const PAGE_SHELL = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20";
 

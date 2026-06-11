@@ -1,18 +1,28 @@
 import { productCatalog } from "@/data/products/catalog";
 import { createMetadata } from "@/lib/seo/create-metadata";
+import { siteConfig } from "@/lib/seo/site";
 
 /**
- * Product page metadata with catalog OG image when available.
+ * Product page metadata with catalog SEO defaults and OG image when available.
  */
-export function createProductMetadata(slug, { title, description, keywords }) {
+export function createProductMetadata(slug, overrides = {}) {
   const product = productCatalog.find((item) => item.slug === slug);
 
   return createMetadata({
-    title,
-    description,
+    title:
+      overrides.title ??
+      product?.seo?.title ??
+      `${product?.name ?? "Product"} | NeuBodhi`,
+    description:
+      overrides.description ??
+      product?.seo?.description ??
+      product?.description ??
+      siteConfig.defaultDescription,
     path: product?.href ?? `/products/${slug}`,
-    image: product?.ogImage,
-    keywords: keywords ?? (product?.name ? [product.name, product.tagline] : undefined),
+    image: overrides.image ?? product?.ogImage,
+    keywords:
+      overrides.keywords ??
+      (product?.name ? [product.name, product.tagline] : undefined),
   });
 }
 

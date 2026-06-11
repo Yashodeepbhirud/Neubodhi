@@ -2,9 +2,9 @@ import { createMetadata } from "@/lib/seo/create-metadata";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 
 export const metadata = createMetadata({
-  title: "About | NeuBodhi",
+  title: "About NeuBodhi — AI & Robotics Startup | Est. 2023",
   description:
-    "Learn about NeuBodhi — our mission, culture, and leadership in AI and robotics engineering since 2023.",
+    "Meet the NeuBodhi leadership team — Kiran Jadhav, Dharmesh Gala, and Sarvesh Devi — building real-world AI and robotics systems since 2023.",
   path: "/about",
 });
 
