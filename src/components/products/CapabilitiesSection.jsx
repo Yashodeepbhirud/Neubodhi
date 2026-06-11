@@ -7,6 +7,7 @@ import ProductSectionBadge from "@/components/products/ProductSectionBadge";
 import SectionHeadingDivider, {
   SECTION_HEADING_STACK_CLASS,
 } from "@/components/products/SectionHeadingDivider";
+import { cn } from "@/lib/utils";
 
 export default function CapabilitiesSection({
   tag = "Core Capabilities",
@@ -18,19 +19,31 @@ export default function CapabilitiesSection({
   splitRows,
   className = "",
   sectionClassName = "w-full px-4 sm:px-6 lg:px-20",
+  titleClassName,
+  contentClassName = "",
 }) {
   const useSplitRows =
     splitRows ?? (capabilities.length > 4 && columns === 4);
 
   return (
     <section className={`${sectionClassName} ${className}`}>
-      <div className="mx-auto flex w-full max-w-8xl flex-col items-center gap-6 px-0 sm:gap-8">
+      <div
+        className={cn(
+          "mx-auto flex w-full max-w-8xl flex-col items-center gap-6 px-0 sm:gap-8",
+          contentClassName
+        )}
+      >
         <ProductSectionBadge>{tag}</ProductSectionBadge>
 
         {title && (
           <div className="flex w-full flex-col items-center gap-6">
             <div className={SECTION_HEADING_STACK_CLASS}>
-              <h2 className="text-center font-display text-[26px] font-semibold leading-[1.15] text-[#1b1b1b] sm:text-[34px] sm:leading-[50px] lg:text-[40px]">
+              <h2
+                className={cn(
+                  "text-center font-display text-[26px] font-semibold leading-[1.15] text-[#1b1b1b] sm:text-[34px] sm:leading-[50px] lg:text-[40px]",
+                  titleClassName
+                )}
+              >
                 {title}
               </h2>
               <SectionHeadingDivider />

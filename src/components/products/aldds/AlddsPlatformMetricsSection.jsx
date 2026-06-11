@@ -4,7 +4,7 @@ export default function AlddsPlatformMetricsSection({ items = [] }) {
   if (!items.length) return null;
 
   return (
-    <section className="w-full bg-[#f8f8ff] pt-10 sm:pt-12 lg:pt-16">
+    <section className="w-full bg-[#f8f8ff] pt-10 pb-20 sm:pt-12 lg:pt-16">
       <div className={PAGE_SHELL}>
         {/* 2×2 on mobile/tablet; single row of 4 on lg+ */}
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
