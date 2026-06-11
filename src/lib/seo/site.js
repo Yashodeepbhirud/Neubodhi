@@ -12,10 +12,10 @@ export const siteConfig = {
   logo: BRAND_LOGO_SVG,
   /** Default Open Graph / link preview image */
   defaultOgImage: BRAND_LOGO_SVG,
-  /** Theme-aware favicons — dark mark on light UI, light mark on dark UI */
+  /** public/favicon/ — light.svg on light UI, dark.svg on dark UI */
   favicon: {
-    lightScheme: "/images/shared/neubodhi-logo.png",
-    darkScheme: "/images/shared/neubodhi-logo1.png",
+    light: "/favicon/light.svg",
+    dark: "/favicon/dark.svg",
   },
   foundingDate: "2023",
   contactEmail: "sarvesh.devi@neubodhi.in",
