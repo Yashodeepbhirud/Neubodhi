@@ -19,7 +19,7 @@ export default function HomeSections() {
         <HeroSpline />
 
         <div className="relative z-10 mx-auto w-full max-w-8xl px-4 pb-10 pt-10 sm:px-6 md:px-20 lg:flex lg:min-h-[calc(100svh-130px)] lg:flex-col lg:pb-0 lg:pt-[60px] lg:pointer-events-none">
-          <div className="hero-content-column flex w-full flex-1 flex-col items-start gap-10 text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:pointer-events-auto lg:animate-slide-in-left">
+          <div className="hero-content-column animate-slide-in-left flex w-full flex-1 flex-col items-start gap-10 text-start max-sm:mx-auto max-sm:items-center max-sm:text-center lg:pointer-events-auto">
             <div className="w-full min-w-0 shrink-0">
               <div className="absolute top-1/4 left-1/2 -z-10 size-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#185E9B] blur-[30px] sm:hidden" />
 

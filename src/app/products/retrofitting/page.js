@@ -46,6 +46,8 @@ export default function RetrofittingPage() {
         description={nmesIntro.body}
         shellClassName={PAGE_SHELL}
         className="w-full pt-10 sm:pt-20"
+        titleWrapperClassName="flex min-h-12 w-full items-center justify-center text-center sm:h-16"
+        titleClassName="text-center font-display text-2xl font-normal leading-[36px] text-zinc-900 sm:text-[40px] sm:leading-[67px]"
         descriptionClassName="mt-6 px-2 text-center font-body text-lg font-light leading-8 tracking-[0.02em] text-[#808080] sm:text-xl sm:leading-8"
       />
 

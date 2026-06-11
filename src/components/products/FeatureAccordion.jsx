@@ -132,25 +132,50 @@ export function FeatureAccordion({
 }) {
   const { isOpen, toggle } = useAccordionState(allowMultiple, defaultOpen);
 
-  const gridClass =
-    columns === 1
-      ? "grid-cols-1"
-      : "grid-cols-1 md:grid-cols-2";
+  const renderItem = (item, index) => (
+    <FeatureAccordionItem
+      key={item.title ?? index}
+      item={item}
+      index={index}
+      isOpen={isOpen(index)}
+      onToggle={toggle}
+      panelId={`${idPrefix}-panel-${index}`}
+    />
+  );
+
+  const itemGapClass = "gap-4 sm:gap-5";
+
+  if (columns === 2) {
+    return (
+      <>
+        <div
+          className={`flex flex-col ${itemGapClass} md:hidden ${listClassName} ${className}`.trim()}
+        >
+          {items.map((item, index) => renderItem(item, index))}
+        </div>
+        <div
+          className={`hidden md:grid md:grid-cols-2 md:items-start md:gap-5 ${listClassName} ${className}`.trim()}
+        >
+          <div className={`flex flex-col ${itemGapClass}`}>
+            {items.map((item, index) =>
+              index % 2 === 0 ? renderItem(item, index) : null
+            )}
+          </div>
+          <div className={`flex flex-col ${itemGapClass}`}>
+            {items.map((item, index) =>
+              index % 2 === 1 ? renderItem(item, index) : null
+            )}
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <div
-      className={`grid items-start gap-4 sm:gap-5 ${gridClass} ${listClassName} ${className}`.trim()}
+      className={`grid grid-cols-1 items-start ${itemGapClass} ${listClassName} ${className}`.trim()}
     >
-      {items.map((item, index) => (
-        <FeatureAccordionItem
-          key={item.title ?? index}
-          item={item}
-          index={index}
-          isOpen={isOpen(index)}
-          onToggle={toggle}
-          panelId={`${idPrefix}-panel-${index}`}
-        />
-      ))}
+      {items.map((item, index) => renderItem(item, index))}
     </div>
   );
 }

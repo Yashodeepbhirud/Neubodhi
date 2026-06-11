@@ -1,4 +1,5 @@
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { cn } from "@/lib/utils";
 
 export default function ProductMediaShowcaseSection({
   eyebrow,
@@ -9,6 +10,7 @@ export default function ProductMediaShowcaseSection({
   captionPosition = "below",
   shellClassName = "mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-20",
   className = "w-full py-10 sm:py-20",
+  titleClassName,
   imageClassName = "object-cover object-start",
   imageSizes = "(max-width: 1011px) 100vw, 1011px",
   priority = false,
@@ -34,13 +36,13 @@ export default function ProductMediaShowcaseSection({
           </p>
         ) : null}
 
-        <h2 className="w-full max-w-[1011px] px-2 text-center font-semibold text-3xl font-light leading-[1.15] text-[#1b1b1b] sm:px-0 sm:text-5xl md:text-7xl  lg:leading-[1.12]">
+      <h2 className="w-full max-w-[1011px] px-2 text-center font-['Exo_2'] text-4xl font-light leading-tight text-zinc-900 sm:px-0 sm:text-6xl sm:leading-tight lg:text-9xl lg:leading-[185.6px]">
           {title}
         </h2>
 
         {captionAbove ? captionNode : null}
 
-        <div className="relative mt-6 h-[220px] w-full overflow-hidden max-w-[1140px] sm:mt-10 sm:h-[480px] lg:h-[600px] rounded-3xl">
+     <div className="relative mt-2 h-[200px] w-full overflow-hidden max-w-[1320px] sm:mt-4 sm:h-[560px] lg:h-[700px] rounded-3xl">
           <OptimizedImage
             src={image}
             alt={imageAlt}

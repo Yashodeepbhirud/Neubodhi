@@ -2,6 +2,7 @@ import { Exo_2, Orbitron } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FaviconHeadScript from "@/components/seo/FaviconHeadScript";
 import {
   getBrandMetadataFields,
   getSiteIcons,
@@ -89,6 +90,7 @@ export default function RootLayout({ children }) {
       className={`${exo2.variable} ${orbitron.variable}`}
     >
       <head>
+        <FaviconHeadScript />
         <link rel="dns-prefetch" href={SPLINE_ORIGIN} />
         <link rel="preconnect" href={SPLINE_ORIGIN} crossOrigin="anonymous" />
         <link rel="dns-prefetch" href={SPLINE_ASSETS_ORIGIN} />
