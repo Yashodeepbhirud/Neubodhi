@@ -4,9 +4,19 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUp } from "@/components/ui/icons";
 import {
+  sanitizeEmailInput,
+  sanitizeFullNameInput,
+  sanitizeNumericInput,
   validateCareersApplication,
   validateResumeFile,
 } from "@/lib/careers-application";
+
+const FIELD_SANITIZERS = {
+  fullName: sanitizeFullNameInput,
+  email: sanitizeEmailInput,
+  experience: sanitizeNumericInput,
+  currentCtc: sanitizeNumericInput,
+};
 
 const INITIAL_FORM = {
   fullName: "",
@@ -29,7 +39,9 @@ export default function CareerJobDetail({ job }) {
   const [submitError, setSubmitError] = useState("");
 
   const updateField = (field, value) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    const sanitize = FIELD_SANITIZERS[field];
+    const nextValue = sanitize ? sanitize(value) : value;
+    setForm((prev) => ({ ...prev, [field]: nextValue }));
     setErrors((prev) => {
       const next = { ...prev };
       delete next[field];
