@@ -108,7 +108,7 @@ export default function ProjectShowcase({
         )}
 
         {/* CONTENT GRID */}
-        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-3 lg:gap-[15.5rem]">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-3 lg:gap-[10.5rem]">
           {/* LEFT FEATURES */}
           <div className="order-2 mx-auto w-full max-w-sm space-y-8 text-left sm:max-w-md sm:space-y-12 lg:order-1 lg:mx-0 lg:max-w-xs lg:space-y-20">
             {leftFeatures.map((item, index) => (
@@ -124,14 +124,14 @@ export default function ProjectShowcase({
             ))}
           </div>
           {/* CENTER IMAGE */}
-          <div className="order-1 mx-auto flex w-full max-w-[min(100%,180px)] justify-center sm:max-w-md lg:order-2 lg:-ml-[140px] lg:h-[600px] lg:w-[700px] lg:max-w-none">
+          <div className="order-1 mx-auto flex w-full max-w-[min(100%,180px)] justify-center sm:max-w-md lg:order-2  lg:h-[600px] lg:max-w-none">
             <OptimizedImage
               src={centerImage}
               alt="Project showcase"
               width={700}
               height={800}
               sizes="(max-width: 1024px) 100vw, 700px"
-              className="h-auto w-full object-contain"
+              className="h-auto w-full object-contain object-center"
             />
           </div>
           {/* RIGHT FEATURES */}
