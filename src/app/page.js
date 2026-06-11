@@ -20,7 +20,7 @@ const ConnectSection = dynamic(() => import("@/components/home/ConnectSection"),
 export const metadata = createMetadata({
   title: "NeuBodhi — AI & Robotics Engineering Company",
   description:
-    "NeuBodhi builds custom AI and robotics systems for industrial and engineering applications. Explore products, services, and engineering insights.",
+    "NeuBodhi builds custom AI and robotics systems for industrial and engineering applications. Explore products and services.",
   path: "/",
 });
 

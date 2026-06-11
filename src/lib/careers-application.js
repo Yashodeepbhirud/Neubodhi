@@ -156,3 +156,10 @@ export function validateCareersApplication({
     valid: Object.keys(errors).length === 0 && !resumeError,
   };
 }
+
+/** Single-field error for inline validation (reuses full application rules). */
+export function validateCareersField(field, values) {
+  const result = validateCareersApplication(values);
+  if (field === "resume") return result.resumeError;
+  return result.errors[field] ?? "";
+}

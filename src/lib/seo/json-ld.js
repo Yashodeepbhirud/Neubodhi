@@ -71,31 +71,6 @@ export function buildBreadcrumbSchema(items) {
   };
 }
 
-export function buildArticleSchema({ title, description, slug, publishedAt, author }) {
-  return {
-    "@type": "Article",
-    headline: title,
-    description,
-    author: {
-      "@type": "Organization",
-      name: author ?? siteConfig.name,
-      url: siteConfig.url,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: {
-        "@type": "ImageObject",
-        url: absoluteUrl(siteConfig.logo),
-      },
-    },
-    datePublished: publishedAt,
-    dateModified: publishedAt,
-    mainEntityOfPage: absoluteUrl(`/blog/${slug}`),
-    url: absoluteUrl(`/blog/${slug}`),
-  };
-}
-
 export function buildJobPostingSchema(job, slug) {
   return {
     "@type": "JobPosting",

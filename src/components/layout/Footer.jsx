@@ -99,14 +99,6 @@ export default function Footer() {
                   Careers
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="hover:text-zinc-600 transition-colors"
-                >
-                  Blog
-                </Link>
-              </li>
             </ul>
           </div>
 
