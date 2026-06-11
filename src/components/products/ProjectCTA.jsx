@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export default function ProjectCTA({ data, size = "large", className }) {
   if (!data?.title) return null;
 
-  const isLarge = size === "large";
+  const isLarge = size === "medium";
   const hasForeground =
     data.layout === "foreground" && Boolean(data.foregroundImage);
 

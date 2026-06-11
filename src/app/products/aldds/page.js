@@ -40,7 +40,8 @@ export default function AlddsPage() {
         {...alddsIntro}
         shellClassName={PAGE_SHELL}
         className="w-full pt-10 sm:pt-16"
-        titleClassName="text-3xl leading-[1.08] sm:text-4xl lg:text-4xl"
+        titleWrapperClassName="flex min-h-12 w-full items-center justify-center text-center sm:h-16"
+        titleClassName="text-center font-display text-2xl font-normal leading-[36px] text-zinc-900 sm:text-[40px] sm:leading-[67px]"
         descriptionClassName="mt-6 px-2 text-center font-body text-base font-light leading-[1.6] text-[#808080] sm:px-0 sm:text-lg sm:leading-[1.6] lg:text-[21px]"
       />
 

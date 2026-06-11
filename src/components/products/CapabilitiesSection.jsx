@@ -20,13 +20,19 @@ export default function CapabilitiesSection({
   className = "",
   sectionClassName = "w-full px-4 sm:px-6 lg:px-20",
   titleClassName,
+  contentClassName = "",
 }) {
   const useSplitRows =
     splitRows ?? (capabilities.length > 4 && columns === 4);
 
   return (
     <section className={`${sectionClassName} ${className}`}>
-      <div className="mx-auto flex w-full max-w-8xl flex-col items-center gap-6 px-0 sm:gap-8">
+      <div
+        className={cn(
+          "mx-auto flex w-full max-w-8xl flex-col items-center gap-6 px-0 sm:gap-8",
+          contentClassName
+        )}
+      >
         <ProductSectionBadge>{tag}</ProductSectionBadge>
 
         {title && (

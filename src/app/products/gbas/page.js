@@ -40,9 +40,13 @@ export default function GBASPage() {
       <section className="w-full px-4 pt-10 sm:pt-20 sm:px-6 lg:px-20">
         <div className="mx-auto flex max-w-8xl flex-col items-center">
           <div className={SECTION_HEADING_STACK_CLASS}>
-            <h2 className="text-center font-display text-3xl text-[#1b1b1b] sm:text-[40px] sm:leading-[67px]">
-              What is a <span className="font-semibold">GBAS</span>?
-            </h2>
+            <div className="flex min-h-12 w-full items-center justify-center text-center sm:h-16">
+              <h2 className="text-center font-display text-2xl font-normal leading-[36px] text-zinc-900 sm:text-[40px] sm:leading-[67px]">
+                <span>What is a </span>
+                <span className="font-semibold">GBAS</span>
+                <span>?</span>
+              </h2>
+            </div>
             <SectionHeadingDivider />
           </div>
           <p className="mt-6 text-center font-body text-lg font-light leading-[1.6] text-[#808080] sm:text-[21px]">
@@ -67,6 +71,7 @@ export default function GBASPage() {
           title="Reason about the ground, not just the obstacles"
           description="GBAS combines real-time perception with terrain-aware reasoning — understanding not just where obstacles are, but whether the ground ahead can be safely driven on — and fuses it into one autonomy stack with a human always in the loop."
           capabilities={gbasApproachCards}
+          contentClassName="lg:py-10"
         />
       </section>
 
@@ -145,6 +150,7 @@ export default function GBASPage() {
         columns={3}
         splitRows={false}
         className="pt-10 sm:pt-20"
+        contentClassName="lg:py-10"
       />
 
       <ProjectCTA data={gbasCtaSection} />
