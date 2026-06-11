@@ -11,7 +11,11 @@ import {
 
 const LG_BREAKPOINT = 1024;
 /** Keep robot head below the hero top edge on short/tight layouts */
-const HEAD_TOP_CLEARANCE = 72;
+const HEAD_TOP_CLEARANCE = 48;
+/** How much taller/wider the robot renders vs the safe height budget */
+const ROBOT_VISUAL_SCALE = 1.14;
+const ROBOT_VISUAL_SCALE_SHORT = 1.08;
+const IFRAME_WIDTH_PERCENT = 145;
 
 /** Spline "Built with Spline" badge — sized generously to fully cover */
 const SPLINE_WATERMARK = {
@@ -34,14 +38,14 @@ function getTextReservePx(viewportWidth) {
 }
 
 function getRobotScale(viewportWidth, viewportHeight) {
-  let scale = 1.02;
-  if (viewportHeight < 700) scale = 0.76;
-  else if (viewportHeight < 780) scale = 0.82;
-  else if (viewportHeight < 860) scale = 0.88;
-  else if (viewportHeight < 940) scale = 0.94;
+  let scale = 1.04;
+  if (viewportHeight < 700) scale = 0.8;
+  else if (viewportHeight < 780) scale = 0.86;
+  else if (viewportHeight < 860) scale = 0.92;
+  else if (viewportHeight < 940) scale = 0.98;
 
-  if (viewportWidth < 1100) scale *= 0.92;
-  else if (viewportWidth < 1280) scale *= 0.96;
+  if (viewportWidth < 1100) scale *= 0.94;
+  else if (viewportWidth < 1280) scale *= 0.98;
 
   return scale;
 }
@@ -66,16 +70,18 @@ export default function HeroSpline() {
     const shortHero = window.matchMedia(
       "(min-width: 1024px) and (max-height: 860px)",
     ).matches;
-    const headClearance = shortHero ? 96 : HEAD_TOP_CLEARANCE;
+    const headClearance = shortHero ? 64 : HEAD_TOP_CLEARANCE;
+    const visualScale = shortHero ? ROBOT_VISUAL_SCALE_SHORT : ROBOT_VISUAL_SCALE;
 
     const textReserve = getTextReservePx(vw);
     const robotScale = getRobotScale(vw, window.innerHeight);
     const heightBudget = Math.max(stageHeight - headClearance, 320);
-    const robotHeight = clamp(heightBudget / robotScale, 320, heightBudget / robotScale);
+    const targetVisualHeight = heightBudget * visualScale;
+    const robotHeight = targetVisualHeight / robotScale;
     const availableWidth = Math.max(vw - textReserve, 280);
     const robotWidth = Math.min(
-      Math.max(availableWidth * 1.02, robotHeight * 0.94, vw * 0.44),
-      vw - textReserve + 40,
+      Math.max(availableWidth * 1.1, robotHeight * 1.02, vw * 0.5),
+      vw - textReserve + 64,
     );
 
     frame.style.width = `${robotWidth}px`;
@@ -84,6 +90,7 @@ export default function HeroSpline() {
     frame.style.bottom = "0px";
 
     if (iframe) {
+      iframe.style.width = `${IFRAME_WIDTH_PERCENT}%`;
       iframe.style.transform = `translateX(-50%) scale(${robotScale})`;
       iframe.style.transformOrigin = "50% 92%";
     }
